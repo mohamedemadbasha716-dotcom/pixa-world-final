@@ -1,17 +1,23 @@
 'use client';
-import {Suspense,useEffect,useRef,useState} from 'react';
+import {Suspense,useEffect,useRef,useState,type ReactNode} from 'react';
 import Link from 'next/link';
 import {useSearchParams} from 'next/navigation';
 import map1 from '@/lib/adultsWorld/map1.json';
 import FrenchGhostInput from '@/app/language-adventure/FrenchGhostInput';
-import SpeechPractice from '@/app/language-adventure/SpeechPractice';
+import AdultsSpeech from '../AdultsSpeech';
 import {speakGerman,stopAdultsAudio,playAdultsChime} from '../adultsAudio';
 import {adultsBootstrap} from '../adultsSession';
 import {playBuzzSound,playComboSound} from '@/lib/audio/sounds';
 
-type Item={de:string;ar:string;en:string;type?:boolean;speak?:boolean};
+type Item={de:string;ar:string;en:string;type?:boolean;speak?:boolean;icon?:string};
 type Situation={promptAr:string;promptEn:string;answer:string;options:string[];audio?:string};
 const norm=(s:string)=>s.normalize('NFC').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim().toLocaleLowerCase('de-DE');
+
+// Pixa card craft (kids quality, mature tone): deep glass card, gold edge.
+const card:React.CSSProperties={width:'100%',maxWidth:520,borderRadius:28,padding:22,background:'rgba(8,20,28,.88)',backdropFilter:'blur(6px)',border:'2px solid rgba(245,166,35,.5)',boxShadow:'0 18px 50px rgba(0,0,0,.5)',boxSizing:'border-box'};
+const goldBtn:React.CSSProperties={borderRadius:999,padding:'12px 26px',fontWeight:900,background:'#f5a623',color:'#12333f',border:'none',minHeight:48,cursor:'pointer'};
+const ghostBtn:React.CSSProperties={borderRadius:999,padding:'10px 22px',fontWeight:900,background:'transparent',color:'#fff',border:'2px solid rgba(255,255,255,.4)',minHeight:44,cursor:'pointer'};
+function IconTile({children,size=104}:{children:ReactNode;size?:number}){return <div aria-hidden style={{width:size,height:size,borderRadius:size*0.3,display:'flex',alignItems:'center',justifyContent:'center',fontSize:size*0.54,background:'linear-gradient(145deg,#1d4ed8,#0f2a4a)',border:'2px solid rgba(245,166,35,.55)',boxShadow:'0 10px 30px rgba(0,0,0,.45)'}}>{children}</div>}
 
 function LessonInner(){
  const params=useSearchParams();
@@ -28,7 +34,6 @@ function LessonInner(){
  const [phase,setPhase]=useState<'write'|'speak'>('write');
  const [answer,setAnswer]=useState('');
  const [status,setStatus]=useState<'idle'|'correct'|'wrong'>('idle');
- const [speechReady,setSpeechReady]=useState(false);
  const [picked,setPicked]=useState<string|null>(null);
  const [quizScore,setQuizScore]=useState(0);
  const gen=useRef(0);
@@ -40,7 +45,6 @@ function LessonInner(){
  useEffect(()=>{if(!current)return;const t=setTimeout(()=>speakGerman(current.de),450);return()=>clearTimeout(t)},[stage,idx]);
 
  // quiz questions: 3 from today + 2 review from earlier days (de -> meaning)
- const quizRef=useRef<{q:Item;options:string[]}|null>(null);
  const buildQuiz=(n:number)=>{
   const earlier=map1.days.filter(d=>d.id<dayId).flatMap(d=>d.items as Item[]);
   const pick=(pool:Item[],k:number)=>[...pool].sort(()=>Math.random()-0.5).slice(0,k);
@@ -52,7 +56,7 @@ function LessonInner(){
  useEffect(()=>{if(stage==='quiz'&&!quiz)setQuiz(buildQuiz(5))},[stage]);
 
  const advance=()=>{
-  setAnswer('');setStatus('idle');setSpeechReady(false);setPicked(null);
+  setAnswer('');setStatus('idle');setPicked(null);
   if(stage==='words'){
    if(phase==='write'&&current?.speak){setPhase('speak');return}
    setPhase('write');
@@ -83,10 +87,10 @@ function LessonInner(){
   setStatus('correct');playAdultsChime();setTimeout(advance,650);
  };
 
- const speechDone=()=>{playAdultsChime();advance()};
+ const speechPass=()=>{playAdultsChime();advance()};
  const quit=()=>{stopAdultsAudio();location.assign('/adults-world')};
 
- const pickOption=(opt:string,expected:string,last:boolean)=>{
+ const pickOption=(opt:string,expected:string)=>{
   if(picked)return;
   const ok=opt===expected;setPicked(opt);
   if(ok){playAdultsChime();if(stage==='quiz')setQuizScore(s=>s+1)}else playBuzzSound();
@@ -100,68 +104,78 @@ function LessonInner(){
 
  const stepTotal=items.length+sentences.length+dialogue.length+situations.length+5;
  const stepNow=(stage==='words'?idx:stage==='sentences'?items.length+idx:stage==='dialogue'?items.length+sentences.length+idx:stage==='situations'?items.length+sentences.length+dialogue.length+idx:stage==='quiz'?items.length+sentences.length+dialogue.length+situations.length+idx:stepTotal);
+ const optionStyle=(o:string,expected:string):React.CSSProperties=>({borderRadius:18,padding:'14px 18px',fontWeight:800,fontSize:17,textAlign:'center',cursor:'pointer',border:'2px solid '+(picked===o?(o===expected?'#2f9e63':'#b0433a'):'rgba(255,255,255,.25)'),background:picked===o?(o===expected?'#2f9e63':'#b0433a'):'rgba(255,255,255,.08)',color:'#fff'});
+ const counter=<p style={{margin:0,fontSize:13,opacity:.8,fontWeight:700}}>{stage==='words'?'كلمات':stage==='sentences'?'جمل':stage==='dialogue'?'المحادثة':stage==='situations'?'مواقف':'الاختبار'}{current?` · ${stage==='words'?'كلمة':'جملة'} ${idx+1}/${stage==='words'?items.length:sentences.length}`:stage==='dialogue'?` · جملة ${idx+1}/${dialogue.length}`:stage==='situations'?` · موقف ${idx+1}/${situations.length}`:stage==='quiz'?` · سؤال ${idx+1}/5 ${idx>=3?'(مراجعة)':''}`:''}</p>;
 
- return <main dir="rtl" className="min-h-screen flex flex-col items-center" style={{background:'linear-gradient(#0b1d26,#12333f)',color:'#fff'}}>
-  <header className="w-full flex items-center justify-between px-4 py-3" style={{background:'#12333f'}}>
+ return <main dir="rtl" className="min-h-screen flex flex-col items-center" style={{background:'linear-gradient(rgba(6,16,22,.78),rgba(6,16,22,.92)),url(/adults-world/street.webp) center/cover fixed',color:'#fff'}}>
+  <header className="w-full flex items-center justify-between px-4 py-3" style={{background:'rgba(9,25,34,.85)',borderBottom:'1px solid rgba(245,166,35,.35)'}}>
    <button onClick={quit} className="text-sm font-bold opacity-80 hover:opacity-100">→ الخريطة</button>
    <h1 className="text-lg font-black">اليوم {day.id}: {day.titleAr}</h1>
    <span className="text-xs opacity-70">{Math.min(stepNow+1,stepTotal)}/{stepTotal}</span>
   </header>
   <p id="adults-audio-status" className="text-xs opacity-70 mt-2" role="status"/>
   <div className="w-full max-w-lg flex-1 flex flex-col items-center justify-center gap-4 p-4">
-   {stage==='done'?<div className="text-center flex flex-col items-center gap-4">
-     <div className="text-6xl">{pass?'🏆':'💪'}</div>
-     <h2 className="text-2xl font-black">{pass?'مبروك! عديت اليوم '+day.id:'قريب! نتيجتك '+quizScore+'/5'}</h2>
-     <p className="opacity-80">{pass?'اليوم الجاي اتفتح على الخريطة.':'محتاج 4/5 عشان تعدي. راجع وحاول تاني.'}</p>
+   {stage==='done'?<div style={{...card,textAlign:'center',display:'flex',flexDirection:'column',alignItems:'center',gap:14}}>
+     <div style={{fontSize:72,lineHeight:1}}>{pass?'🏆':'💪'}</div>
+     <h2 className="text-2xl font-black" style={{margin:0}}>{pass?'مبروك! عديت اليوم '+day.id:'قريب! نتيجتك '+quizScore+'/5'}</h2>
+     <p className="opacity-80" style={{margin:0}}>{pass?'اليوم الجاي اتفتح على الخريطة.':'محتاج 4/5 عشان تعدي. راجع وحاول تاني.'}</p>
      <div className="flex gap-3">
-      <Link href="/adults-world" className="rounded-full px-6 py-3 font-black" style={{background:'#f5a623',color:'#12333f'}}>الخريطة</Link>
-      {!pass&&<button onClick={()=>{setStage('words');setIdx(0);setPhase('write');setQuizScore(0);setQuiz(null)}} className="rounded-full px-6 py-3 font-black border-2 border-white">إعادة اليوم</button>}
+      <Link href="/adults-world" style={{...goldBtn,textDecoration:'none',display:'inline-block'}}>الخريطة</Link>
+      {!pass&&<button onClick={()=>{setStage('words');setIdx(0);setPhase('write');setQuizScore(0);setQuiz(null)}} style={ghostBtn}>إعادة اليوم</button>}
      </div>
     </div>
-   :stage==='quiz'&&quiz?<div className="w-full flex flex-col items-center gap-4">
-     <p className="text-sm opacity-80">الاختبار · سؤال {idx+1}/5 {idx>=3?'(مراجعة)':''}</p>
-     <h2 lang="de" dir="ltr" className="text-3xl font-black">{quiz[idx].q.de}</h2>
-     <p className="text-sm opacity-80">اختار المعنى الصح</p>
+   :stage==='quiz'&&quiz?<div style={{...card,display:'flex',flexDirection:'column',alignItems:'center',gap:12}}>
+     {counter}
+     <IconTile size={88}>⭐</IconTile>
+     <h2 lang="de" dir="ltr" className="text-3xl font-black" style={{margin:0}}>{quiz[idx].q.de}</h2>
+     <p style={{margin:0,fontSize:14,opacity:.8}}>اختار المعنى الصح</p>
      <div className="grid gap-2 w-full">
-      {quiz[idx].options.map(o=><button key={o} onClick={()=>pickOption(o,quiz[idx].q.ar,false)} disabled={!!picked}
-        className="rounded-2xl px-4 py-3 font-bold text-lg border-2"
-        style={{background:picked===o?(o===quiz[idx].q.ar?'#2f9e63':'#b0433a'):'rgba(255,255,255,0.08)',borderColor:'rgba(255,255,255,0.25)'}}>{o}</button>)}
+      {quiz[idx].options.map(o=><button key={o} onClick={()=>pickOption(o,quiz[idx].q.ar)} disabled={!!picked} style={optionStyle(o,quiz[idx].q.ar)}>{o}</button>)}
      </div>
     </div>
-   :stage==='situations'?<div className="w-full flex flex-col items-center gap-4">
-     <p className="text-sm opacity-80">موقف {idx+1}/{situations.length}</p>
-     <h2 className="text-2xl font-black text-center">{situations[idx].promptAr}</h2>
-     <p className="text-sm opacity-70">{situations[idx].promptEn}</p>
+   :stage==='situations'?<div style={{...card,display:'flex',flexDirection:'column',alignItems:'center',gap:12}}>
+     {counter}
+     <IconTile size={88}>🧭</IconTile>
+     <h2 className="text-2xl font-black text-center" style={{margin:0}}>{situations[idx].promptAr}</h2>
+     <p style={{margin:0,fontSize:13,opacity:.7}}>{situations[idx].promptEn}</p>
+     <p style={{margin:0,fontSize:14,opacity:.85}}>اختار الجملة الألمانية الصح</p>
      <div className="grid gap-2 w-full">
-      {situations[idx].options.map(o=><button key={o} lang="de" dir="ltr" onClick={()=>pickOption(o,situations[idx].answer,false)} disabled={!!picked}
-        className="rounded-2xl px-4 py-3 font-bold text-lg border-2"
-        style={{background:picked===o?(o===situations[idx].answer?'#2f9e63':'#b0433a'):'rgba(255,255,255,0.08)',borderColor:'rgba(255,255,255,0.25)'}}>{o}</button>)}
+      {situations[idx].options.map(o=><button key={o} lang="de" dir="ltr" onClick={()=>pickOption(o,situations[idx].answer)} disabled={!!picked} style={optionStyle(o,situations[idx].answer)}>{o}</button>)}
      </div>
     </div>
-   :stage==='dialogue'?<div className="w-full flex flex-col items-center gap-4">
-     <p className="text-sm opacity-80">المحادثة · جملة {idx+1}/{dialogue.length}</p>
-     <h2 lang="de" dir="ltr" className="text-2xl font-black text-center">{dialogue[idx].de}</h2>
-     <p className="opacity-80">{dialogue[idx].ar}</p>
+   :stage==='dialogue'?<div style={{...card,display:'flex',flexDirection:'column',alignItems:'center',gap:12}}>
+     {counter}
+     <div dir="rtl" style={{width:'100%',display:'flex',flexDirection:'column',gap:10}}>
+      {dialogue.slice(0,idx+1).map((line,i)=>{
+       const officer=i%2===0;
+       return <div key={i} style={{alignSelf:officer?'flex-start':'flex-end',maxWidth:'88%',display:'flex',gap:8,alignItems:'flex-end',flexDirection:officer?'row':'row-reverse'}}>
+        <span aria-hidden style={{fontSize:26}}>{officer?'👮':'🧳'}</span>
+        <div style={{borderRadius:18,padding:'10px 14px',background:officer?'rgba(29,78,216,.35)':'rgba(245,166,35,.2)',border:'1.5px solid '+(officer?'rgba(120,160,255,.5)':'rgba(245,166,35,.55)'),opacity:i===idx?1:.55}}>
+         <p lang="de" dir="ltr" style={{margin:0,fontWeight:800,fontSize:17}}>{line.de}</p>
+         <p style={{margin:'2px 0 0',fontSize:13,opacity:.85}}>{line.ar}</p>
+        </div>
+       </div>})}
+     </div>
      <div className="flex gap-3">
-      <button onClick={()=>speakGerman(dialogue[idx].de)} aria-label="استمع" className="rounded-full px-5 py-2 font-black border-2 border-white">🔊 اسمع</button>
-      <button onClick={advance} className="rounded-full px-5 py-2 font-black" style={{background:'#f5a623',color:'#12333f'}}>اللي بعده</button>
+      <button onClick={()=>speakGerman(dialogue[idx].de)} aria-label="استمع" style={ghostBtn}>🔊 اسمع</button>
+      <button onClick={advance} style={goldBtn}>اللي بعده</button>
      </div>
     </div>
-   :current?<div className="w-full flex flex-col items-center gap-4">
-     <p className="text-sm opacity-80">{stage==='words'?'كلمة':'جملة'} {idx+1}/{stage==='words'?items.length:sentences.length} · {phase==='write'?'اسمع واكتب':'قول بصوتك'}</p>
-     {phase!=='write'&&<h2 lang="de" dir="ltr" className="text-3xl font-black">{current.de}</h2>}
-     <p className="opacity-80">{current.ar}</p>
-     <button onClick={()=>speakGerman(current.de)} aria-label="استمع" className="rounded-full px-5 py-2 font-black border-2 border-white">🔊 اسمع</button>
-     {stage==='sentences'||phase==='speak'?
-      <div className="w-full flex flex-col items-center gap-3">
-       <SpeechPractice target={current.de} locale="de-DE" onReady={setSpeechReady} onOutcome={()=>{}}/>
-       <button disabled={!speechReady} onClick={speechDone} className="rounded-full px-6 py-3 font-black" style={{background:'#f5a623',color:'#12333f',opacity:speechReady?1:0.5}}>كمّل</button>
-      </div>
-     :<div className="w-full" dir="ltr">
-       <FrenchGhostInput word={current.de} value={answer} onChange={v=>{setAnswer(v);if(norm(v)===norm(current.de))void checkTyped(v);else if(status!=='idle')setStatus('idle')}} onEnter={()=>void checkTyped(answer)} status={status}/>
-      </div>}
-     <p role="status" className="font-bold" style={{color:status==='correct'?'#7ee2a8':status==='wrong'?'#ff9d8f':'transparent'}}>{status==='correct'?'صحيح!':status==='wrong'?'جرّب تاني.':'.'}</p>
-    </div>:null}
+   :current?(stage==='sentences'||phase==='speak'?
+    <div style={{...card,display:'flex',flexDirection:'column',alignItems:'center',gap:12}}>
+     {counter}
+     <AdultsSpeech key={`${stage}-${idx}-${phase}`} target={current.de} ar={current.ar} icon={current.icon||(stage==='sentences'?'💬':'🗣️')} onListen={()=>speakGerman(current.de)} onPass={speechPass} onSkip={advance}/>
+    </div>
+   :<div style={{...card,display:'flex',flexDirection:'column',alignItems:'center',gap:12}}>
+     {counter}
+     <IconTile>{current.icon||'🗣️'}</IconTile>
+     <p style={{margin:0,fontSize:18,fontWeight:800}}>{current.ar}</p>
+     <button onClick={()=>speakGerman(current.de)} aria-label="استمع" style={goldBtn}>🔊 اسمع واكتب</button>
+     <div className="w-full" dir="ltr">
+      <FrenchGhostInput word={current.de} value={answer} onChange={v=>{setAnswer(v);if(norm(v)===norm(current.de))void checkTyped(v);else if(status!=='idle')setStatus('idle')}} onEnter={()=>void checkTyped(answer)} status={status}/>
+     </div>
+     <p role="status" className="font-bold" style={{margin:0,color:status==='correct'?'#7ee2a8':status==='wrong'?'#ff9d8f':'transparent'}}>{status==='correct'?'صحيح!':status==='wrong'?'جرّب تاني.':'.'}</p>
+    </div>):null}
   </div>
  </main>;
 }

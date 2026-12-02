@@ -12,6 +12,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // Standalone only for the Cloudflare (OpenNext) build; Vercel stays default.
+  ...(process.env.CF_BUILD==='1'?{output:'standalone' as const,outputFileTracingRoot:import.meta.dirname,experimental:{webpackMemoryOptimizations:true,cpus:1}}:{}),
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   async headers() {

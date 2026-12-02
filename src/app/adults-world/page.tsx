@@ -24,8 +24,8 @@ const pos:[number,number][]=[
 ];
 
 const KEY='pixa-adults-progress';
-export function readProgress():number[]{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(n=>typeof n==='number'):[]}catch{return[]}}
-export function writeProgress(days:number[]){localStorage.setItem(KEY,JSON.stringify(days))}
+function readProgress():number[]{try{const v=JSON.parse(localStorage.getItem(KEY)||'[]');return Array.isArray(v)?v.filter(n=>typeof n==='number'):[]}catch{return[]}}
+function writeProgress(days:number[]){localStorage.setItem(KEY,JSON.stringify(days))}
 
 export default function AdultsWorld(){
  const router=useRouter();
