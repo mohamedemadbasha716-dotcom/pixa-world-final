@@ -71,11 +71,8 @@ function SignUpContent() {
       return;
     }
 
-    if (planType === 'paid') {
-      router.push('/pricing');
-    } else {
-      router.push('/character-and-map');
-    }
+    // Always return to language selection after successful authentication.
+    router.replace('/');
   };
 
   return (

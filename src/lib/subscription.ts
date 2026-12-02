@@ -22,7 +22,8 @@ export interface Subscription {
 // 🎁 قائمة الدروس المجانية لكل اللغات (تفتح بدون قفل أو تسلسل)
 export const FREE_LESSONS = [
   'hamburg',               // الدرس الأول بالألماني
-  'es-muniellos-alphabet'  // الدرس الأول بالأسباني
+  'es-muniellos-alphabet', // الدرس الأول بالأسباني
+  'london-phonics'         // الدرس الأول بالإنجليزي القديم
 ];
 
 // 🇪🇸 الدروس المجانية للأسباني (أول درس فقط في أول خريطة)
@@ -93,6 +94,14 @@ export async function canAccessLesson(lessonId: string): Promise<{
   const subscribed = await isUserSubscribed(lessonId);
   if (!subscribed) {
     return { canAccess: false, reason: 'not_subscribed', redirectTo: '/plans' };
+  }
+
+  // الإنجليزي القديم: القرار من القاعدة الخادمية نفسها (اشتراك + اكتمال phonics)
+  if (lessonId.startsWith('london-')) {
+    const { data, error } = await supabase.rpc('pixa_can_access_lesson', { p_lesson: lessonId });
+    return error || data !== true
+      ? { canAccess: false, reason: 'locked_sequence' }
+      : { canAccess: true, reason: 'subscribed' };
   }
 
   const isSpanish = lessonId.startsWith('es-');

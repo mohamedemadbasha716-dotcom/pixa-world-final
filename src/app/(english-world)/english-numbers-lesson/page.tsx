@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, useRef, useMemo, useCallback, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -8,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
-import { saveLessonProgress, getLessonProgress } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped } from '@/lib/playerData';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
 
 import LeoLion, { type LeoMood, type LeoMessage } from '@/app/components/lesson/LeoLion';
@@ -551,61 +554,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
 // ═══════════════════════════════════════
 function SpeakingPractice({ numData, onSuccess, onSkip, isMobile }: {
   numData: EnglishNumberItem; onSuccess: (cx: number, cy: number) => void; onSkip: () => void; isMobile: boolean;
-}) {
-  const [isListening, setIsListening] = useState(false);
-
-  const handleStart = () => {
-    if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
-      onSkip(); return;
-    }
-    const SpeechRecognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'en-US';
-    setIsListening(true);
-
-    recognition.onresult = (e: any) => {
-      const text = e.results[0][0].transcript.toLowerCase();
-      setIsListening(false);
-      if (text.includes(numData.en.toLowerCase()) || text.includes(String(numData.num))) {
-        onSuccess(window.innerWidth / 2, window.innerHeight / 2);
-      } else {
-        playBuzzSound();
-      }
-    };
-    recognition.onerror = () => setIsListening(false);
-    recognition.start();
-  };
-
-  return (
-    <motion.div 
-      initial={{ opacity: 0, scale: 0.95 }} 
-      animate={{ opacity: 1, scale: 1 }} 
-      exit={{ opacity: 0, scale: 0.95 }}
-      className="flex flex-col items-center justify-center w-full max-w-lg mx-auto gap-6 relative z-10 mb-12"
-    >
-      <motion.div 
-        initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
-        className="bg-black/40 backdrop-blur-md border border-white/20 px-6 py-2.5 rounded-full text-sm font-black text-white text-center shadow-lg"
-      >
-        Speak the number out loud 🎤
-      </motion.div>
-      
-      <HeroNumberDisplay numData={numData} isMobile={isMobile} />
-      
-      <motion.button 
-        whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
-        onClick={handleStart} 
-        className={`w-24 h-24 rounded-full flex items-center justify-center border-4 shadow-[0_10px_30px_rgba(0,0,0,0.5)] transition-all ${isListening ? 'bg-red-500 border-red-300 animate-pulse shadow-[0_0_40px_rgba(239,68,68,0.6)]' : 'bg-blue-500 border-blue-300 hover:bg-blue-400'}`}
-      >
-        <Mic size={40} className="text-white" />
-      </motion.button>
-      
-      <button onClick={onSkip} className="text-xs font-bold text-white/50 hover:text-white transition-colors bg-white/5 px-5 py-2.5 rounded-full mt-2 border border-white/10">
-        تخطي الاختبار الصوتي ⏭️
-      </button>
-    </motion.div>
-  );
-}
+}) { return <SpeechAttempt target={numData.en} locale="en-US" onSuccess={()=>onSuccess(window.innerWidth/2,window.innerHeight/2)} onSkip={onSkip}/>; }
 
 // ═══════════════════════════════════════
 // 🎡 Phase 4: London Eye Spinning Wheel Test!
@@ -760,6 +709,9 @@ function FinalScreen({ onReturn }: { onReturn: () => void }) {
 // 🎯 Page Inner Component
 // ═══════════════════════════════════════
 function EnglishNumbersLessonPageInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   const [groupIdx, setGroupIdx] = useState(0);
@@ -848,7 +800,7 @@ function EnglishNumbersLessonPageInner() {
             <SuccessScreen key="success" groupTitle={currentGroup.titleAr} onNext={handleNextGroup} />
           )}
           {phase === 'all-done' && (
-            <FinalScreen key="final" onReturn={() => { saveLessonProgress(LESSON_ID, 3, true); handleHomeClick(); }} />
+            <FinalScreen key="final" onReturn={async () => { if (!await saveLessonProgress(LESSON_ID, 3, true)) return; handleHomeClick(); }} />
           )}
         </AnimatePresence>
       </div>

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import useLegacyMapGestures from '../english-identity/useLegacyMapGestures';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Sparkles, Lock, Star, ChevronRight, X, Trophy, Map as MapIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -10,7 +11,6 @@ import {
   getUserPlanStatus,
   type LessonProgress 
 } from '@/lib/playerData';
-import { supabase } from '@/lib/supabase';
 import {
   getAllSpanishProgress,
   isSpanishMapCompleted,
@@ -20,7 +20,9 @@ import {
   ES_MAP_4_LESSONS,
   ES_MAP_5_LESSONS,
   ES_TOTAL_MAPS,
+  ES_LESSON_ORDER,
 } from '@/lib/spanishPlayerData';
+import { unlockedCountInOrder } from '@/lib/lessonAliases';
 
 // ═══════════════════════════════════════
 // 🌲 الخريطة 1: غابات الشمال (Los Bosques del Norte)
@@ -446,7 +448,7 @@ const LANDMARKS_MAP_5 = [
     nameEs: 'Palacio Real de Madrid',
     emoji: '👑',
     lesson: 8,
-    description: 'القصر الملكي في مدريد! هنا هتعمل الاختبار النهائي الكبير وتحصل على شهادة A2!',
+    description: 'القصر الملكي في مدريد! هنا هتعمل الاختبار النهائي الكبير وتحصل على شهادة إتمام تدريب Pixa لمهارات A2، غير معتمدة لغويًا!',
     color: '#FCD34D',
     route: '/spanish-palacio-final-test',
   },
@@ -628,7 +630,7 @@ const MAPS_DATA = {
     imageMobile: '/maps/spanish-map-5-mob.webp',
     titleAr: 'الجزر والعاصمة',
     titleEs: 'Islas y Capital',
-    description: 'المرحلة الخامسة الأخيرة: الأعياد، الثقافة وشهادة A2',
+    description: 'المرحلة الخامسة الأخيرة: الأعياد، الثقافة وشهادة إتمام تدريب Pixa',
   },
 };
 
@@ -705,7 +707,6 @@ export default function SpanishCharacterAndMapPage() {
   
   const [isMobileView, setIsMobileView] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [userEmail, setUserEmail] = useState<string | null>(null);
 
   const getInitialMap = (): MapNumber => {
     if (typeof window === 'undefined') return 1;
@@ -744,6 +745,7 @@ export default function SpanishCharacterAndMapPage() {
   const dragStart = useRef({ x: 0, y: 0, posX: 0, posY: 0 });
   const hasDragged = useRef(false);
   const mapRef = useRef<HTMLDivElement>(null);
+  useLegacyMapGestures(mapRef,step==='map'&&!debugMode,mapScale,mapPosition,setMapScale,setMapPosition,hasDragged);
 
   const currentMapData = MAPS_DATA[currentMap];
   const LANDMARKS = currentMapData.landmarks.map(landmark => {
@@ -809,15 +811,6 @@ export default function SpanishCharacterAndMapPage() {
     const loadUserStatus = async () => {
       const status = await getUserPlanStatus();
       setUserStatus({ ...status, loaded: true });
-      
-      try {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (user?.email) {
-          setUserEmail(user.email.toLowerCase().trim());
-        }
-      } catch (err) {
-        console.error("Error loading user email:", err);
-      }
     };
     
     loadPlayer();
@@ -889,17 +882,8 @@ export default function SpanishCharacterAndMapPage() {
       else if (currentMap === 4) currentMapLessons = ES_MAP_4_LESSONS;
       else currentMapLessons = ES_MAP_5_LESSONS;
 
-      let lastUnlocked = 1;
-      for (let i = 0; i < currentMapLessons.length; i++) {
-        const lessonId = currentMapLessons[i];
-        const progress = map[lessonId];
-        
-        if (progress?.completed) {
-          lastUnlocked = i + 2;
-        } else {
-          break;
-        }
-      }
+      // التسلسل على ترتيب اللغة الكامل، لا داخل كل خريطة على حدة
+      const lastUnlocked = unlockedCountInOrder(ES_LESSON_ORDER, currentMapLessons, allProgress);
       
       setUnlockedLessonInMap(Math.min(lastUnlocked, currentMapLessons.length));
 
@@ -940,7 +924,7 @@ export default function SpanishCharacterAndMapPage() {
 
   const isLocked = (lesson: number) => {
     // 🔓 استثناء كامل: فتح كل الدروس لحسابك الشخصي فقط
-    if (userEmail === 'mohamedemadbasha716@gmail.com') {
+    if (userStatus.loaded && userStatus.isSuperAdmin) {
       return false;
     }
 
@@ -949,7 +933,7 @@ export default function SpanishCharacterAndMapPage() {
       const params = new URLSearchParams(window.location.search);
       const isFreeTrial = params.get('firstLessonOnly') === 'true' || params.get('freeTrial') || localStorage.getItem('firstLessonOnly') === 'true';
       if (isFreeTrial) {
-        return lesson !== 1;
+        return !(currentMap === 1 && lesson === 1);
       }
     }
 
@@ -968,7 +952,7 @@ export default function SpanishCharacterAndMapPage() {
   // 🔒 التحقق إذا كان الدرس مكتمل وعايز يفتح درس تاني بحساب مجاني
   const shouldRedirectToPlans = (landmark: typeof LANDMARKS[0]) => {
     // 🔓 منع تحويل حسابك الشخصي لصفحة الدفع
-    if (userEmail === 'mohamedemadbasha716@gmail.com') {
+    if (userStatus.loaded && userStatus.isSuperAdmin) {
       return false;
     }
 
@@ -1351,12 +1335,8 @@ export default function SpanishCharacterAndMapPage() {
       >
         <div 
           ref={mapRef}
+          data-legacy-map
           onClick={handleMapClickForDebug}
-          onMouseDown={!isMobileView ? handleMouseDown : undefined}
-          onMouseMove={!isMobileView ? handleMouseMove : undefined}
-          onMouseUp={!isMobileView ? handleMouseUp : undefined}
-          onMouseLeave={!isMobileView ? handleMouseUp : undefined}
-          onWheel={!isMobileView ? handleWheel : undefined}
           className="relative"
           style={{
             width: '100%',
@@ -1364,7 +1344,8 @@ export default function SpanishCharacterAndMapPage() {
             height: isMobileView ? 'calc(100vh - 64px)' : 'auto',
             aspectRatio: isMobileView ? 'auto' : '16 / 9',
             cursor: isMobileView ? 'default' : (debugMode ? 'crosshair' : (isDragging ? 'grabbing' : 'grab')),
-            transform: isMobileView ? 'none' : `scale(${mapScale}) translate(${mapPosition.x / mapScale}px, ${mapPosition.y / mapScale}px)`,
+            transform: `scale(${mapScale}) translate(${mapPosition.x / mapScale}px, ${mapPosition.y / mapScale}px)`,
+            touchAction:'none',userSelect:'none',
             transformOrigin: 'center center',
             transition: isDragging ? 'none' : 'transform 0.2s ease-out',
           }}
@@ -1444,6 +1425,7 @@ export default function SpanishCharacterAndMapPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: index * 0.15 }}
+                  data-map-landmark={landmark.id}
                   onClick={() => handleLandmarkClick(landmark)}
                   onMouseEnter={() => setHoveredLandmark(landmark)}
                   onMouseLeave={() => setHoveredLandmark(null)}

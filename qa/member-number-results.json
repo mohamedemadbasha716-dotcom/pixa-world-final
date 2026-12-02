@@ -1,0 +1,170 @@
+[
+  {
+    "language": "fr",
+    "kind": "listen",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "fr",
+    "kind": "write",
+    "stage": "number:1:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "fr",
+    "kind": "speech",
+    "stage": "number:1:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "fr",
+    "kind": "search",
+    "stage": "number:3:search",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "listen",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "write",
+    "stage": "number:1:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "speech",
+    "stage": "number:1:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "search",
+    "stage": "number:3:search",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "listen",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "write",
+    "stage": "number:1:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "speech",
+    "stage": "number:1:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "search",
+    "stage": "number:3:search",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "listen",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "write",
+    "stage": "number:1:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "speech",
+    "stage": "number:1:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "search",
+    "stage": "number:3:search",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "listen",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "write",
+    "stage": "number:1:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "speech",
+    "stage": "number:1:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "search",
+    "stage": "number:3:search",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "listen",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "write",
+    "stage": "number:1:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "speech",
+    "stage": "number:1:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "search",
+    "stage": "number:3:search",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  }
+]

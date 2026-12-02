@@ -62,10 +62,10 @@ export const FINAL_TEST_QUESTIONS: TestQuestion[] = [
     type: 'multiple-choice',
     category: 'directions',
     question: 'إذا قال "geradeaus"، يعني:',
-    correctAnswer: 'تودتودت',
-    options: ['يمين', 'يسار', 'تودتودت'],
+    correctAnswer: 'على طول',
+    options: ['يمين', 'يسار', 'على طول'],
     emoji: '⬆️',
-    ar: 'تودتودت',
+    ar: 'على طول',
     points: 10,
   },
   {

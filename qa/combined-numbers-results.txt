@@ -1,0 +1,7 @@
+PASS wrong digit server-rejected, no advance
+PASS correct digit advances on server reply
+PASS typed word graded by server (case-insensitive)
+PASS numbers speech skip -> technical-skip, advances
+PASS after reload resumes at 2:listen (server cursor)
+[{"answer":"en-number:1:listen","a":"1","correct":true,"advanced":true},{"answer":"en-number:1:write","a":"One","correct":true,"advanced":true},{"answer":"en-number:1:speech","a":"","outcome":"technical-skip","correct":false,"advanced":true},{"begin":"numbers","index":3},{"answer":"en-number:2:listen","a":"9","correct":false,"advanced":false}]
+5 passed, 0 failed

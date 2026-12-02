@@ -9,7 +9,7 @@ import {
   ShieldCheck, Lock, LogIn, LogOut, Sparkles, Rocket
 } from 'lucide-react';
 import { getParentDashboardData, type ParentDashboardData } from '@/lib/parentsDashboard';
-import { supabase } from '@/lib/supabase';
+import { signOut } from '@/lib/auth';
 
 export default function ParentsDashboardPage() {
   const router = useRouter();
@@ -31,7 +31,7 @@ export default function ParentsDashboardPage() {
   }, []);
 
   const handleLogout = async () => {
-    await supabase.auth.signOut();
+    await signOut();
     window.location.reload();
   };
 

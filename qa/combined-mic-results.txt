@@ -1,0 +1,18 @@
+PASS direct mic card shown
+PASS no consent checkbox / pre-question
+PASS mic button enabled immediately
+PASS recognition not started before the click (no auto mic)
+PASS inline privacy / not-a-pronunciation-score text visible
+PASS first unheard attempt ends after ~3s (3090ms)
+PASS skip not offered after first miss
+PASS second unheard attempt ends after ~3s (3087ms)
+PASS exactly two recognition starts, each from an explicit click
+PASS skip offered after the second miss
+PASS skip -> technical-skip (no credit), advances
+PASS denied -> clear permission message
+PASS denied -> skip allowed, no credit
+PASS unsupported -> clear message
+PASS unsupported -> skip allowed, no credit
+PASS no-speech x2 -> skip offered
+PASS recognised on retry -> target word, server-graded, not a skip
+17 pass 0 fail

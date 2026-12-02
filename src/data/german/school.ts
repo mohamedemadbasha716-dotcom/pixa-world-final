@@ -105,7 +105,7 @@ const SUPPLIES_ITEMS: SchoolItem[] = [
   {
     id: 'schultasche',
     de: 'Schultasche',
-    ar: 'شنطة',
+    ar: 'شنطة المدرسة',
     emoji: '🎒',
     article: 'die',
     color: '#F8B739',

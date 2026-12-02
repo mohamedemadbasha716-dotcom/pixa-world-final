@@ -73,7 +73,7 @@ const GROUP_1_KULTUR: PlaceItem[] = [
     id: 'place-4',
     de: 'Die Bibliothek',
     deBase: 'Bibliothek',
-    ar: 'مكتبة',
+    ar: 'مكتبة للقراءة والاستعارة',
     artikel: 'die',
     plural: 'die Bibliotheken',
     emoji: '📚',

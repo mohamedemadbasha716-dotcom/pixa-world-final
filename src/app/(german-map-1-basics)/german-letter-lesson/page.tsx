@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, useRef, useMemo, useCallback, RefObject } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -19,7 +22,7 @@ import {
 
 import { speakLetter, speakWord } from '@/lib/audio/speech';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
-import { getLessonProgress, saveLessonProgress } from '@/lib/playerData';
+import { getLessonProgress as getLessonProgressUnscoped, saveLessonProgress as saveLessonProgressUnscoped } from '@/lib/playerData';
 
 import GermanLetterArt from '@/app/components/lesson/GermanLetterArt';
 import KarlEagle from '@/app/components/lesson/KarlEagle';
@@ -91,7 +94,7 @@ type GameStats = {
 
 function useGameStats() {
   const [stats, setStats] = useState<GameStats>({
-    points: 1250, streak: 7, gems: 35, level: 4, energy: 5, hints: 3, levelProgress: 0,
+    points: 0, streak: 0, gems: 0, level: 1, energy: 5, hints: 3, levelProgress: 0,
   });
   const addPoints = (n: number) => setStats(s => ({ ...s, points: s.points + n }));
   const incStreak = () => setStats(s => ({ ...s, streak: s.streak + 1 }));
@@ -578,7 +581,7 @@ function GlassCard({ children, className = '', accentColor = '#9D4EDD', isMobile
         style={{ background: 'rgba(20,15,55,0.45)', backdropFilter: 'blur(30px) saturate(180%)', WebkitBackdropFilter: 'blur(30px) saturate(180%)', border: '2px solid rgba(255,255,255,0.2)', boxShadow: `0 20px 60px rgba(0,0,0,0.5), 0 0 50px ${accentColor}33, inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -1px 0 rgba(0,0,0,0.2)`, ...(style || {}) }}>
         {useBgImage && (
           <>
-            <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.webp')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5 }} />
+            <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.png')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5 }} />
             <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ background: `linear-gradient(180deg, rgba(20,15,55,0.65) 0%, rgba(15,10,45,0.75) 100%)` }} />
           </>
         )}
@@ -603,7 +606,7 @@ function LetterBox({ letterData, size, useBgImage = false }: { letterData: Lette
       style={{ width: size, height: size, background: 'linear-gradient(145deg, rgba(35,25,85,0.9), rgba(20,15,55,0.95))', border: `2px solid ${letterData.color}99`, boxShadow: `0 10px 30px ${letterData.color}77, inset 0 1px 0 ${letterData.color}66` }}>
       {useBgImage && (
         <>
-          <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.webp')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
+          <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.png')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
           <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}55, ${letterData.gradient[1]}66)` }} />
         </>
       )}
@@ -692,7 +695,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
             transition={status === 'correct' ? { duration: 0.5, times: [0, 0.5, 1] } : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             className="relative rounded-[1.2rem] flex items-center justify-center select-none flex-shrink-0 overflow-hidden"
             style={{ width: 85, height: 85, background: 'linear-gradient(145deg, rgba(35,25,85,0.9), rgba(20,15,55,0.95))', border: `2px solid ${letterData.color}99`, boxShadow: status === 'correct' ? `0 10px 35px ${letterData.color}, 0 0 50px ${letterData.color}aa, inset 0 1px 0 ${letterData.color}` : `0 8px 25px ${letterData.color}77, inset 0 1px 0 ${letterData.color}66` }}>
-            <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ backgroundImage: `url('/card-image/card-mob.webp')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
+            <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ backgroundImage: `url('/card-image/card-mob.png')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
             <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}55, ${letterData.gradient[1]}66)` }} />
             <span className="font-black relative z-10"
               style={{ fontSize: '3.5rem', background: `linear-gradient(180deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', filter: `drop-shadow(0 3px 12px ${letterData.color}cc)`, lineHeight: 1 }}>
@@ -891,509 +894,7 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
 function SpeakingPractice({ letterData, isMobile, onSuccess, onSkip }: {
   letterData: Letter; isMobile: boolean;
   onSuccess: (clientX: number, clientY: number) => void; onSkip: () => void;
-}) {
-  const [isListening, setIsListening] = useState(false);
-  const [transcript, setTranscript] = useState('');
-  const [interimText, setInterimText] = useState('');
-  const [status, setStatus] = useState<'idle' | 'listening' | 'success' | 'try-again' | 'error'>('idle');
-  const [attempts, setAttempts] = useState(0);
-  const [supported, setSupported] = useState(true);
-  const [volumeLevel, setVolumeLevel] = useState(0);
-
-  const recognitionRef = useRef<any>(null);
-  const micButtonRef = useRef<HTMLButtonElement>(null);
-  const safetyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const autoStopTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const audioContextRef = useRef<AudioContext | null>(null);
-  const analyserRef = useRef<AnalyserNode | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-  const animationFrameRef = useRef<number | null>(null);
-  const bestScoreRef = useRef(0);
-  const bestTranscriptRef = useRef('');
-  const heardSpeechRef = useRef(false);
-  const resolvedRef = useRef(false);
-  const manualStopRef = useRef(false);
-  const heardAnythingRef = useRef(false);
-
-  const sessionRef = useRef(0);
-  const successTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  const target = letterData.word;
-  const targetAr = letterData.wordAr;
-
-  const isMobileDevice =
-    typeof navigator !== 'undefined' &&
-    /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const SpeechRecognition =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) { setSupported(false); return; }
-
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'de-DE';
-    recognition.continuous = true;
-    recognition.interimResults = true;
-    recognition.maxAlternatives = 1;
-    recognitionRef.current = recognition;
-
-    return () => {
-      sessionRef.current++; resolvedRef.current = true;
-      if (successTimeoutRef.current) clearTimeout(successTimeoutRef.current);
-      cleanup();
-      if (recognitionRef.current) { try { recognitionRef.current.abort(); } catch {} }
-    };
-  }, []);
-
-  useEffect(() => {
-    sessionRef.current++;
-    if (successTimeoutRef.current) clearTimeout(successTimeoutRef.current);
-    setTranscript(''); setInterimText(''); setStatus('idle');
-    setAttempts(0); setIsListening(false);
-    bestScoreRef.current = 0; bestTranscriptRef.current = '';
-    heardSpeechRef.current = false; resolvedRef.current = false;
-    manualStopRef.current = false; heardAnythingRef.current = false;
-    cleanup();
-    if (recognitionRef.current) { try { recognitionRef.current.abort(); } catch {} }
-  }, [target]);
-
-  const clearAllTimers = () => {
-    if (safetyTimeoutRef.current) { clearTimeout(safetyTimeoutRef.current); safetyTimeoutRef.current = null; }
-    if (autoStopTimeoutRef.current) { clearTimeout(autoStopTimeoutRef.current); autoStopTimeoutRef.current = null; }
-  };
-
-  const cleanup = () => {
-    clearAllTimers();
-    if (animationFrameRef.current) { cancelAnimationFrame(animationFrameRef.current); animationFrameRef.current = null; }
-    if (streamRef.current) { streamRef.current.getTracks().forEach(t => t.stop()); streamRef.current = null; }
-    if (audioContextRef.current && audioContextRef.current.state !== 'closed') {
-      audioContextRef.current.close().catch(() => {}); audioContextRef.current = null;
-    }
-    analyserRef.current = null; setVolumeLevel(0);
-  };
-
-  const requestStop = () => {
-    clearAllTimers();
-    if (recognitionRef.current) { try { recognitionRef.current.stop(); } catch {} }
-    safetyTimeoutRef.current = setTimeout(() => {
-      if (!resolvedRef.current) finishTryAgain(bestTranscriptRef.current || undefined);
-    }, 1000);
-  };
-
-  const forceStop = () => {
-    cleanup(); setIsListening(false);
-    if (recognitionRef.current) { try { recognitionRef.current.stop(); } catch {} }
-  };
-
-  // ═══════════════════════════════════════
-  // Final transcript matching, not pronunciation grading.
-  // ═══════════════════════════════════════
-  const scoreTranscript = (rawText: string): { score: number; match: string } => {
-    const normalize = (text: string) => text.normalize('NFC').toLocaleLowerCase('de-DE')
-      .replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
-    const text = normalize(rawText), expected = normalize(target);
-    const matches = text.split(/\s+/).includes(expected);
-    return { score: matches ? 1 : 0, match: rawText.trim() };
-  };
-
-  const finishSuccess = (matchText?: string) => {
-    if (resolvedRef.current) return;
-    resolvedRef.current = true;
-
-    const finalText = (matchText || bestTranscriptRef.current || '').trim();
-    setTranscript(finalText); setInterimText(''); setStatus('success');
-    playCoinSound(); forceStop();
-
-    let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-    if (micButtonRef.current) {
-      const rect = micButtonRef.current.getBoundingClientRect();
-      cx = rect.left + rect.width / 2; cy = rect.top + rect.height / 2;
-    }
-    const session = sessionRef.current;
-    successTimeoutRef.current = setTimeout(() => {
-      if (session === sessionRef.current) onSuccess(cx, cy);
-    }, 1200);
-  };
-
-  const finishTryAgain = (matchText?: string) => {
-    if (resolvedRef.current) return;
-    resolvedRef.current = true;
-    if (matchText?.trim()) setTranscript(matchText.trim());
-    setInterimText(''); setStatus('try-again');
-    playBuzzSound(); setAttempts(a => a + 1); forceStop();
-  };
-
-  // ═══════════════════════════════════════
-  // Exact complete-word match on both devices.
-  // ═══════════════════════════════════════
-  const ACCEPT_THRESHOLD = 1;
-  const INSTANT_ACCEPT = 1;
-  const AUTO_STOP_MS = 5000;
-  const SAFETY_MS = 6000;
-
-  const handleStart = async () => {
-    if (!recognitionRef.current || isListening) return;
-
-    const session = ++sessionRef.current;
-    setTranscript(''); setInterimText(''); setStatus('listening'); setIsListening(true);
-    bestScoreRef.current = 0; bestTranscriptRef.current = '';
-    heardSpeechRef.current = false; resolvedRef.current = false;
-    manualStopRef.current = false; heardAnythingRef.current = false;
-
-    // ═══ Mic + Volume ═══
-    if (!isMobileDevice) {
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
-        });
-        if (session !== sessionRef.current) { stream.getTracks().forEach(t => t.stop()); return; }
-        streamRef.current = stream;
-        const AudioCtx = (window as any).AudioContext || (window as any).webkitAudioContext;
-        const audioContext = new AudioCtx(); audioContextRef.current = audioContext;
-        const source = audioContext.createMediaStreamSource(stream);
-        const analyser = audioContext.createAnalyser();
-        analyser.fftSize = 256; analyser.smoothingTimeConstant = 0.8;
-        source.connect(analyser); analyserRef.current = analyser;
-        const dataArray = new Uint8Array(analyser.frequencyBinCount);
-        const detectVolume = () => {
-          if (!analyserRef.current) return;
-          analyserRef.current.getByteFrequencyData(dataArray);
-          const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
-          setVolumeLevel(Math.min(100, (avg / 128) * 100));
-          if (avg > 5) heardSpeechRef.current = true;
-          animationFrameRef.current = requestAnimationFrame(detectVolume);
-        };
-        detectVolume();
-      } catch (e) {
-        if (session !== sessionRef.current) return;
-        console.error('❌ Mic denied:', e);
-        setIsListening(false); setStatus('error'); return;
-      }
-    } else {
-      // Fake volume on mobile
-      let dir = 1, vol = 30;
-      const fakeVol = () => {
-        vol += dir * (Math.random() * 15);
-        if (vol > 80) dir = -1; if (vol < 20) dir = 1;
-        setVolumeLevel(vol);
-        animationFrameRef.current = requestAnimationFrame(fakeVol);
-      };
-      fakeVol();
-    }
-
-    // ✅ إيقاف تلقائي بعد 5 ثواني - يبدأ الاستماع فوراً ويقفل لوحده
-    autoStopTimeoutRef.current = setTimeout(() => {
-      console.log('⏱️ Auto-stop after 5s');
-      if (!resolvedRef.current) {
-        manualStopRef.current = true;
-        requestStop();
-      }
-    }, AUTO_STOP_MS);
-
-    // Safety timeout
-    safetyTimeoutRef.current = setTimeout(() => {
-      if (!resolvedRef.current) {
-        forceStop(); setIsListening(false);
-        if (bestTranscriptRef.current && bestScoreRef.current >= ACCEPT_THRESHOLD) {
-          finishSuccess(bestTranscriptRef.current);
-        } else finishTryAgain(bestTranscriptRef.current || undefined);
-      }
-    }, SAFETY_MS);
-
-    // ═══ Recognition Events ═══
-    recognitionRef.current.onresult = (event: any) => {
-      if (session !== sessionRef.current || resolvedRef.current) return;
-      for (let r = 0; r < event.results.length; r++) {
-        const result = event.results[r];
-        // Only the recognizer's primary final transcript may resolve an attempt.
-        const rawText = result[0]?.transcript?.trim() || '';
-        if (!rawText) continue;
-        heardAnythingRef.current = true;
-        heardSpeechRef.current = true;
-        if (!result.isFinal) { setInterimText(rawText); continue; }
-        const { score, match } = scoreTranscript(rawText);
-        if (score >= bestScoreRef.current) {
-          bestScoreRef.current = score; bestTranscriptRef.current = match;
-        }
-        setTranscript(rawText); setInterimText('');
-        if (score >= INSTANT_ACCEPT) { finishSuccess(match); return; }
-      }
-    };
-
-    recognitionRef.current.onerror = (event: any) => {
-      if (session !== sessionRef.current || resolvedRef.current) return;
-      console.error('❌ Error:', event.error);
-      if (event.error === 'not-allowed' || event.error === 'permission-denied') {
-        resolvedRef.current = true; forceStop(); setStatus('error'); return;
-      }
-      if (event.error === 'aborted') return;
-
-      finishTryAgain(bestTranscriptRef.current || undefined);
-    };
-
-    recognitionRef.current.onend = () => {
-      if (session !== sessionRef.current) return;
-      console.log('🛑 Ended. Best:', bestScoreRef.current.toFixed(2), bestTranscriptRef.current);
-      cleanup(); setIsListening(false);
-      if (resolvedRef.current) return;
-
-      if (bestTranscriptRef.current && bestScoreRef.current >= ACCEPT_THRESHOLD) {
-        finishSuccess(bestTranscriptRef.current);
-      } else finishTryAgain(bestTranscriptRef.current || undefined);
-    };
-
-    try {
-      recognitionRef.current.start();
-    } catch (e) {
-      console.error('❌ Start failed:', e);
-      cleanup(); setIsListening(false); setStatus('error');
-    }
-  };
-
-  const handleSkip = () => {
-    sessionRef.current++; resolvedRef.current = true;
-    if (successTimeoutRef.current) clearTimeout(successTimeoutRef.current);
-    forceStop();
-    onSkip();
-  };
-
-  const handleManualStop = () => {
-    manualStopRef.current = true;
-    requestStop();
-  };
-
-  // ═══════════════════════════════════════
-  // 🎨 UI
-  // ═══════════════════════════════════════
-
-  if (!supported) {
-    return (
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md mx-auto">
-        <GlassCard className="p-6 text-center" accentColor={letterData.color} isMobile={isMobile}>
-          <div className="text-5xl mb-3">😅</div>
-          <h3 className="text-lg font-black text-white mb-2">المتصفح مش بيدعم النطق</h3>
-          <p className="text-white/60 text-sm mb-4">جرب Chrome أو Edge</p>
-          <button onClick={handleSkip} aria-label="تخطّي التدريب بدون نقاط" className="px-8 py-3 rounded-2xl font-black text-white"
-            style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})` }}>
-            تخطي ⏭️
-          </button>
-        </GlassCard>
-      </motion.div>
-    );
-  }
-
-  // ✅ زر التخطي يظهر من أول محاولة فاشلة
-  const showSkipButton = attempts >= 1 || status === 'error';
-
-  const MicButton = () => (
-    <div className="relative">
-      <motion.button ref={micButtonRef} aria-label={isListening ? 'إيقاف الاستماع' : 'ابدأ الاستماع'}
-        whileHover={!isListening ? { scale: 1.05 } : {}}
-        whileTap={{ scale: 0.95 }}
-        onClick={isListening ? handleManualStop : handleStart}
-        disabled={status === 'success'}
-        className={`relative rounded-full flex items-center justify-center transition-all flex-shrink-0 ${isMobile ? 'w-14 h-14' : 'w-16 h-16'}`}
-        style={{
-          background: status === 'success' ? 'linear-gradient(135deg, #58CC02, #096A02)' :
-            isListening ? 'linear-gradient(135deg, #FF4444, #C70039)' :
-            `linear-gradient(135deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`,
-          boxShadow: isListening
-            ? `0 0 ${20 + volumeLevel * 0.4}px rgba(255,68,68,${0.5 + volumeLevel / 200})`
-            : `0 8px 25px ${letterData.color}66`,
-        }}>
-        {isListening && (
-          <>
-            {[0, 0.3, 0.6].map((delay, i) => (
-              <motion.div key={i} className="absolute inset-0 rounded-full"
-                style={{ border: `${isMobile ? 2 : 3}px solid #FF4444` }}
-                initial={{ scale: 1, opacity: 0.8 }}
-                animate={{ scale: 1.6, opacity: 0 }}
-                transition={{ duration: 1.5, delay, repeat: Infinity, ease: 'easeOut' }} />
-            ))}
-            <div className="absolute inset-0 rounded-full border-2"
-              style={{
-                borderColor: `rgba(255,255,255,${0.3 + volumeLevel / 200})`,
-                transform: `scale(${1 + volumeLevel / 150})`,
-                transition: 'all 0.1s'
-              }} />
-          </>
-        )}
-        {status === 'success'
-          ? <Check size={isMobile ? 24 : 28} className="text-white" strokeWidth={3} />
-          : <Mic size={isMobile ? 22 : 26} className="text-white" />
-        }
-      </motion.button>
-    </div>
-  );
-
-  const StatusMessage = () => (
-    <AnimatePresence mode="wait">
-      {status === 'listening' && (
-        <motion.div key="listening" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-          className="flex items-center gap-1.5">
-          <motion.span animate={{ scale: [1, 1.3, 1] }} transition={{ duration: 0.8, repeat: Infinity }}
-            className="text-red-400 text-sm">●</motion.span>
-          <span className={`font-black text-red-400 ${isMobile ? 'text-[11px]' : 'text-xs'}`}>بسمعك... قول الكلمة</span>
-        </motion.div>
-      )}
-      {status === 'success' && (
-        <motion.p key="success" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
-          className={`font-black text-green-400 ${isMobile ? 'text-sm' : 'text-base'}`}>
-          سمعت الكلمة المطلوبة ✅
-        </motion.p>
-      )}
-      {status === 'try-again' && (
-        <motion.div key="try-again" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center space-y-1">
-          <p className={`font-black text-yellow-400 ${isMobile ? 'text-[11px]' : 'text-xs'}`}>
-            {transcript ? 'التعرّف كتب كلمة مختلفة، نجرّب تاني؟' : 'مقدرتش أتعرف على الكلمة، نجرّب تاني؟'}
-          </p>
-          <p className={`font-bold text-white/50 ${isMobile ? 'text-[9px]' : 'text-[10px]'}`}>
-            اضغط المايك وقول الكلمة بصوت واضح، أو تخطي
-          </p>
-        </motion.div>
-      )}
-      {status === 'error' && (
-        <motion.p key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          className={`font-black text-red-400 ${isMobile ? 'text-[11px]' : 'text-xs'}`}>
-          ❌ سمّح للموقع باستخدام المايك
-        </motion.p>
-      )}
-      {status === 'idle' && !isListening && (
-        <motion.p key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-          className={`font-bold text-white/40 ${isMobile ? 'text-[9px]' : 'text-[10px]'}`}>
-          {attempts > 0 ? 'اضغط المايك وجرب تاني' : 'اضغط على المايك وابدأ'}
-        </motion.p>
-      )}
-    </AnimatePresence>
-  );
-
-  const TranscriptDisplay = () => (
-    <AnimatePresence mode="wait">
-      {interimText && isListening && (
-        <motion.div key="interim" initial={{ opacity: 0 }} animate={{ opacity: 0.6 }} exit={{ opacity: 0 }}
-          className="text-center">
-          <p className={`text-white/60 font-bold italic ${isMobile ? 'text-[10px]' : 'text-xs'}`}
-            style={{ direction: 'ltr' }}>"{interimText}..."</p>
-        </motion.div>
-      )}
-      {transcript && !isListening && status !== 'idle' && (
-        <motion.div key="transcript" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0 }} className="text-center">
-          <p className={`text-white/40 font-bold ${isMobile ? 'text-[9px]' : 'text-[10px]'}`}>سمعت:</p>
-          <p className={`font-black text-white ${isMobile ? 'text-xs' : 'text-sm'}`}
-            style={{ direction: 'ltr' }}>"{transcript}"</p>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  );
-
-  const SkipButtons = () => (
-    <>
-      {/* ✅ زر تخطي كبير بعد أول محاولة فاشلة (مسمعش حاجة) */}
-      <AnimatePresence>
-        {showSkipButton && status !== 'success' && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }} className="flex flex-col items-center gap-1.5 w-full">
-            <button onClick={handleSkip} aria-label="تخطّي التدريب بدون نقاط"
-              className={`flex items-center gap-1.5 rounded-xl font-black text-white border-2 transition-all w-full justify-center
-                ${isMobile ? 'px-4 py-2.5 text-xs' : 'px-5 py-2.5 text-sm'}`}
-              style={{
-                background: 'linear-gradient(135deg, rgba(76,201,240,0.3), rgba(114,9,183,0.3))',
-                borderColor: 'rgba(76,201,240,0.6)',
-                boxShadow: '0 4px 15px rgba(76,201,240,0.25)'
-              }}>
-              <SkipForward size={isMobile ? 14 : 16} /> تخطّي، من غير نقاط
-            </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ✅ زر تخطي صغير دايماً موجود (بعد 3 ثانية) */}
-      {!showSkipButton && status !== 'success' && (
-        <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.5 }} transition={{ delay: 3 }}
-          className="flex justify-center">
-          <button onClick={handleSkip} aria-label="تخطّي التدريب بدون نقاط"
-            className={`text-white/40 hover:text-white/70 font-bold underline transition-colors
-              ${isMobile ? 'text-[9px]' : 'text-xs'}`}>
-            تخطي
-          </button>
-        </motion.div>
-      )}
-    </>
-  );
-
-  return (
-    <motion.div key={`speak-word-${target}`}
-      initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-      className="w-full flex items-center justify-center [@media(max-height:650px)]:[&_button]:!my-0">
-
-      <GlassCard
-        className={`mx-auto ${isMobile ? 'w-full max-w-[340px] p-3' : 'w-full max-w-md p-5 [@media(max-height:650px)]:p-3'}`}
-        accentColor={letterData.color} isMobile={isMobile} useBgImage={isMobile}>
-        <div className={`flex flex-col items-center ${isMobile ? 'gap-2' : 'gap-3 [@media(max-height:650px)]:gap-1'}`}>
-
-          {/* العنوان */}
-          <div className="flex items-center gap-2">
-            <motion.div initial={{ scale: 0 }} animate={{ scale: [0, 1.2, 1] }}
-              transition={{ duration: 0.5 }}
-              className={isMobile ? 'text-2xl' : 'text-3xl'}><Mic size={isMobile ? 24 : 30} /></motion.div>
-            <div className="text-center">
-              <h3 className={`font-black text-white leading-tight ${isMobile ? 'text-sm' : 'text-lg'}`}>
-                تدريب على الكلمة
-              </h3>
-              <p className={`text-white/60 font-bold ${isMobile ? 'text-[9px]' : 'text-xs'}`}>
-                بنطابق الكلام المكتوب، مش بنقيّم جودة النطق
-              </p>
-            </div>
-          </div>
-
-          {/* الكلمة المطلوبة */}
-          <div className={`w-full rounded-xl border-2 text-center backdrop-blur-md ${isMobile ? 'p-2' : 'p-3 [@media(max-height:650px)]:p-1'}`}
-            style={{
-              background: `linear-gradient(135deg, ${letterData.color}22, ${letterData.color}08)`,
-              borderColor: `${letterData.color}55`
-            }}>
-            <div className="flex items-center justify-center gap-2 mb-0.5">
-              <GermanLetterArt word={letterData.word} size={isMobile ? 20 : 24} color={letterData.color} />
-              <p className={`font-black text-white ${isMobile ? 'text-lg' : 'text-2xl'}`}
-                style={{ textShadow: `0 0 15px ${letterData.color}88`, direction: 'ltr' }}>
-                {target}
-              </p>
-            </div>
-            <p className={`font-bold ${isMobile ? 'text-[10px]' : 'text-xs'}`}
-              style={{ color: letterData.color }}>{targetAr}</p>
-            <button onClick={() => speakWord(target)}
-              className={`inline-flex items-center gap-1 mt-1 rounded-lg border border-white/20 
-                bg-white/5 text-white/70 hover:bg-white/10 transition-all font-bold
-                ${isMobile ? 'px-2 py-0.5 text-[9px]' : 'px-3 py-1 text-[11px]'}`}>
-              <Volume2 size={isMobile ? 10 : 12} /> اسمع النطق
-            </button>
-          </div>
-
-          {/* زر المايك */}
-          <MicButton />
-
-          {isListening && (
-            <p className={`text-white/50 font-bold ${isMobile ? 'text-[9px]' : 'text-[10px]'}`}>
-              بسمعك لمدة 5 ثواني...
-            </p>
-          )}
-
-          {/* النص المسموع */}
-          <TranscriptDisplay />
-
-          {/* حالة النتيجة */}
-          <StatusMessage />
-
-          {/* أزرار التخطي */}
-          <SkipButtons />
-        </div>
-      </GlassCard>
-    </motion.div>
-  );
-}
+}) { return <SpeechAttempt visual={<span style={{fontSize:64}}>{letterData.emoji}</span>} target={letterData.word} locale="de-DE" onSuccess={()=>onSuccess(window.innerWidth/2,window.innerHeight/2)} onSkip={onSkip}/>; }
 
 function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inputRef }: {
   letterData: Letter; input: string; status: 'idle' | 'correct' | 'wrong';
@@ -2145,6 +1646,7 @@ function HarborTest({ groupLetters, onPass, onFail, onKarlReact, onCombo, onCorr
       <img src={harborImage.src} alt="ميناء" className="block"
         style={{ width: '100%', height: '100%', objectFit: 'fill', pointerEvents: 'none' }} draggable={false} />
 
+
       <AnimatePresence>
         {showHint && shapes.length > 0 && (
           <motion.svg key="hint-svg" initial={{ opacity: 0 }} animate={{ opacity: [0.4, 0.85, 0.4] }} exit={{ opacity: 0 }}
@@ -2377,6 +1879,9 @@ function trainingPosition(rank: number): { group: number; letter: number; phase:
 }
 
 function GermanLetterLessonPageInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const searchParams = useSearchParams();
   const isMobile = useIsMobile();
@@ -2518,6 +2023,7 @@ function GermanLetterLessonPageInner() {
   const resetCombo = () => setCombo(0);
 
   const calculateRating = (starsCount: number): number => {
+    if (starsCount <= 0) return 0;
     const totalPossibleStars = LETTERS.length * 3; // learn-letter + learn-word + speak-word
     const progressRatio = starsCount / totalPossibleStars;
     if (progressRatio >= 0.67) return 3;
@@ -2638,7 +2144,7 @@ function GermanLetterLessonPageInner() {
                 <motion.button onClick={async () => {
                     if (checkpointRef.current.completed) { router.push('/character-and-map?from=lesson'); return; }
                     if (replayRef.current) return;
-                    await saveLessonProgress(LESSON_ID, 3, true);
+                    if (!await saveLessonProgress(LESSON_ID, 3, true)) return;
                     router.push('/character-and-map?from=lesson');
                   }}
                   className="flex items-center gap-2 px-6 md:px-8 py-3 md:py-4 rounded-2xl font-black text-base md:text-lg text-white"

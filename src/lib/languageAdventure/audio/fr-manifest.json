@@ -1,0 +1,2108 @@
+{
+ "Bonjour !": {
+  "file": "fr-000.mp3",
+  "spoken": "Bonjour !",
+  "target": "Bonjour !",
+  "sha256": "a9c1c5006d3d24ada8decb1cbc3280278596a8dcc596995cf8fa06927da80593",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Salut !": {
+  "file": "fr-001.mp3",
+  "spoken": "Salut !",
+  "target": "Salut !",
+  "sha256": "9be1ff48725a477170c76b4c7c962a079b9a5fdff00b588c367310e724db1522",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Au revoir !": {
+  "file": "fr-002.mp3",
+  "spoken": "Au revoir !",
+  "target": "Au revoir !",
+  "sha256": "be66dfc02286ab783e74184115867ed89c7e20d16c91ea19411e4a54e3cb9d1f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Merci !": {
+  "file": "fr-003.mp3",
+  "spoken": "Merci !",
+  "target": "Merci !",
+  "sha256": "4a05fff58452fc477cbd6ac23197a4c6587cf14930c7b9bb8489dc9614189685",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Comment tu t’appelles ?": {
+  "file": "fr-004.mp3",
+  "spoken": "Comment tu t’appelles ?",
+  "target": "Comment tu t’appelles ?",
+  "sha256": "cb451156cd9bec4569d4a6da473f213ea46fc7530220492b39a249ccd641fa5c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je m’appelle Lina.": {
+  "file": "fr-005.mp3",
+  "spoken": "Je m’appelle Lina.",
+  "target": "Je m’appelle Lina.",
+  "sha256": "3d2d3a706f49b0257abe56e18960e879b03d09b5c3cafb08cc1d702d2ed81e2e",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "zéro": {
+  "file": "fr-006-iso.mp3",
+  "spoken": "zéro",
+  "target": "zéro",
+  "sha256": "2a54dcdfa47d4595abbf9616ecb424662183085e55b5caf56314e424486169ea",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un": {
+  "file": "fr-007-iso.mp3",
+  "spoken": "un",
+  "target": "un",
+  "sha256": "8d4e2d0cc97a346fbf795e2bb3baf35ee2e004413b5eb6fb7e751529dea02b43",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "deux": {
+  "file": "fr-008-iso.mp3",
+  "spoken": "deux",
+  "target": "deux",
+  "sha256": "f1848dc6e8c2e8d2ec5ebff56da44dddebfcf73d380abcd84a220b09e6cc8765",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "trois": {
+  "file": "fr-009.mp3",
+  "spoken": "trois",
+  "target": "trois",
+  "sha256": "e20ca9e165aa4bafd604e8b159e731a61b423fc02e6f9d6aeddf82e3ac83352a",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "quatre": {
+  "file": "fr-010-iso.mp3",
+  "spoken": "quatre",
+  "target": "quatre",
+  "sha256": "24b4e95bfca010de0f340e8cfb48fb46f8fc51f788f1d87730c6c3465913c27a",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "cinq": {
+  "file": "fr-011-iso.mp3",
+  "spoken": "cinq",
+  "target": "cinq",
+  "sha256": "e238f1dae10e0a7567e68d39610c0b3f3e08e4321800fa8751944ae836a26de2",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "six": {
+  "file": "fr-012-iso.mp3",
+  "spoken": "six",
+  "target": "six",
+  "sha256": "4f98d0ee5d439c5a81057bfdd8327cc9b02a189f65ce460c136b811bdf7a785f",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "sept": {
+  "file": "fr-013-iso.mp3",
+  "spoken": "sept",
+  "target": "sept",
+  "sha256": "ac1248bf94e87974228c8ed1c9894e4852352383569acc3ec2593510aa49c11b",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "huit": {
+  "file": "fr-014-iso.mp3",
+  "spoken": "huit",
+  "target": "huit",
+  "sha256": "3d6dc68d2fadc1d981d1d5031d2199422399ef6811cb053785fd42e5609565ee",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "neuf": {
+  "file": "fr-015-iso.mp3",
+  "spoken": "neuf",
+  "target": "neuf",
+  "sha256": "f69319ba2e85bee6adde455bf0e73dcdc2c2f1f54b16058af0e7af9b60913257",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "dix": {
+  "file": "fr-016-iso.mp3",
+  "spoken": "dix",
+  "target": "dix",
+  "sha256": "bb670d525ed3fc4489dfc96c191676831df13e72d6976f9614d4a7d4062efef1",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "J’ai sept ans.": {
+  "file": "fr-017-iso.mp3",
+  "spoken": "J’ai sept ans.",
+  "target": "J’ai sept ans.",
+  "sha256": "506e71dfa4e3f04fdc8d096e58334b483838c95543794afdc6665ad66dca7f88",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la mère": {
+  "file": "fr-018-iso.mp3",
+  "spoken": "la mère",
+  "target": "la mère",
+  "sha256": "1717eb360ff7db979d2cae256d5e6e44feed8610dd071392fa2995dbfcd1e384",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le père": {
+  "file": "fr-019.mp3",
+  "spoken": "le père",
+  "target": "le père",
+  "sha256": "73359e5bfe2c5a50f72fa6f771312f982a3e3de78c67b1a7b6cb4de55db9f85d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la sœur": {
+  "file": "fr-020.mp3",
+  "spoken": "la sœur",
+  "target": "la sœur",
+  "sha256": "bd506c6117964fc1b2e6d4b9aff00f4c76f70301faa671474669db6f83ff68b0",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le frère": {
+  "file": "fr-021-iso.mp3",
+  "spoken": "le frère",
+  "target": "le frère",
+  "sha256": "230542d3ff57d944c3b80f1baad65ca104d58c14c2d51b689283727deb9a0db9",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la grand-mère": {
+  "file": "fr-022.mp3",
+  "spoken": "la grand-mère",
+  "target": "la grand-mère",
+  "sha256": "ccb101d9454a5b8dbea21689ed43ea8df6d43e02bfa35a614d48949ce00db586",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le grand-père": {
+  "file": "fr-023.mp3",
+  "spoken": "le grand-père",
+  "target": "le grand-père",
+  "sha256": "16dbb79df0301c403f97e3a8eb21f9a9eddec23c38f94226f391c379caeeeaba",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la famille": {
+  "file": "fr-024.mp3",
+  "spoken": "la famille",
+  "target": "la famille",
+  "sha256": "8d84ab003021c954408dced0936e823890a08a4d61958f170275fdfcd5437253",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Voici ma famille.": {
+  "file": "fr-025-iso.mp3",
+  "spoken": "Voici ma famille.",
+  "target": "Voici ma famille.",
+  "sha256": "db0cd049f5a95851c9ea3b4fec1ced052afb8716a4378bd0f349365314d4184f",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "rouge": {
+  "file": "fr-026.mp3",
+  "spoken": "rouge",
+  "target": "rouge",
+  "sha256": "a685a20b1c62f97b9984b3736051d43bd5ac1031eef4a202c4b070c1d3cb981d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "bleu": {
+  "file": "fr-027-iso.mp3",
+  "spoken": "bleu",
+  "target": "bleu",
+  "sha256": "f8f659123f14e7ff4988b753003a5d0403c22a77840c1a8abcc52253c00d5ced",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "vert": {
+  "file": "fr-028-iso.mp3",
+  "spoken": "vert",
+  "target": "vert",
+  "sha256": "b6d43005a331045e96cfd6345f3dbb879e867ef7441640e8287d42707c18ffb4",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "jaune": {
+  "file": "fr-029.mp3",
+  "spoken": "jaune",
+  "target": "jaune",
+  "sha256": "055ad18541311fa52271e58b2adae407f937c153106ddb2747ba2c52e485c380",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "noir": {
+  "file": "fr-030.mp3",
+  "spoken": "noir",
+  "target": "noir",
+  "sha256": "91fe3c795bcd6f239e264e6473bfc4204cea70daf61b01792bb9db378aab676a",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "blanc": {
+  "file": "fr-031.mp3",
+  "spoken": "blanc",
+  "target": "blanc",
+  "sha256": "c7009b8582272552092b8323de56249544ede44ee3eb2e18dc3969930047458d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "rose": {
+  "file": "fr-032.mp3",
+  "spoken": "rose",
+  "target": "rose",
+  "sha256": "276f2ec0bbcdece6567159226cc977a06158654c4d1c8be2e7fb81a55b25193c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "orange": {
+  "target": "orange",
+  "spoken": "orange",
+  "file": "fr-alpha-o.mp3",
+  "sha256": "42f13411527aab05bb5eed10512f9ebf7aee440b210e2427cca4cd52ef77901c",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "Le ballon est rouge.": {
+  "file": "fr-034.mp3",
+  "spoken": "Le ballon est rouge.",
+  "target": "Le ballon est rouge.",
+  "sha256": "88dc90387e1261b8ab4bfad7bb7197fa4c72744e9f1767ccddbf198c13974b22",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la tête": {
+  "file": "fr-035.mp3",
+  "spoken": "la tête",
+  "target": "la tête",
+  "sha256": "4bf74a2e645740c3d2eca8a876f1f4b5caba38e5f5f022b1c0b8bb121d343d02",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la main": {
+  "file": "fr-036.mp3",
+  "spoken": "la main",
+  "target": "la main",
+  "sha256": "1d473cde66999e10b6333892725c9693b811f4d1ad7a68df18881aa3f5695847",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le pied": {
+  "file": "fr-037-iso.mp3",
+  "spoken": "le pied",
+  "target": "le pied",
+  "sha256": "80e7b760a12c35fce2193af629129919168b479a4639a20af8ab7c298ecc17d8",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le nez": {
+  "file": "fr-038-iso.mp3",
+  "spoken": "le nez",
+  "target": "le nez",
+  "sha256": "c085da52eed688e921506a3b442b4178fcfb802773b68108d6d5084ad4188111",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la bouche": {
+  "file": "fr-039.mp3",
+  "spoken": "la bouche",
+  "target": "la bouche",
+  "sha256": "91a89ae88219fa9915c20478d21fe3371accb369076c585220a15dfa39234e63",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "les yeux": {
+  "file": "fr-040-iso.mp3",
+  "spoken": "les yeux",
+  "target": "les yeux",
+  "sha256": "17038389608d5441a98f200f6177d60df7bf99469cf7a25f8cd6aeee2b381c08",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "les oreilles": {
+  "file": "fr-041.mp3",
+  "spoken": "les oreilles",
+  "target": "les oreilles",
+  "sha256": "bd9b7c2755febf31fe804e671dbfed7ca694ea4c24d164e13f3e2e4b6a95b7cf",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Touche ta tête.": {
+  "file": "fr-042-iso.mp3",
+  "spoken": "Touche ta tête.",
+  "target": "Touche ta tête.",
+  "sha256": "71424bd36b15ebe5cedb006c24ecc8b4cd606404dfac89e7b68df0e973a380d4",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la maison": {
+  "file": "fr-043.mp3",
+  "spoken": "la maison",
+  "target": "la maison",
+  "sha256": "8f35082704f4ff3cc073595b30e6d86378d7902bddb44d4e8d32dba901633178",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la cuisine": {
+  "file": "fr-044.mp3",
+  "spoken": "la cuisine",
+  "target": "la cuisine",
+  "sha256": "c5a63dcd1e029735c42ebce395cfdc35cf19e64dbe512b4f70b22130c771750d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la chambre": {
+  "file": "fr-045.mp3",
+  "spoken": "la chambre",
+  "target": "la chambre",
+  "sha256": "6d0a814b4814e8b74650744aef4e09f034d0d65012291e01f8f55498a1b6d46b",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le salon": {
+  "file": "fr-046.mp3",
+  "spoken": "le salon",
+  "target": "le salon",
+  "sha256": "7eef86a791beecc37d1f66bd5f7b23aee6958685fae2d96ed4ea53ae785e84e0",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la salle de bains": {
+  "file": "fr-047-iso.mp3",
+  "spoken": "la salle de bains",
+  "target": "la salle de bains",
+  "sha256": "ec6fa838fe28023b8d45eddc54c22773c7066b3177f534aff528f388273a89b0",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le jardin": {
+  "file": "fr-048-iso.mp3",
+  "spoken": "le jardin",
+  "target": "le jardin",
+  "sha256": "34eacd01c7a01ddd982c426a05624ebcc0c135a06440b748dc9cf39497330731",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Voici la cuisine.": {
+  "file": "fr-049.mp3",
+  "spoken": "Voici la cuisine.",
+  "target": "Voici la cuisine.",
+  "sha256": "0f289efa1bf0302c4e7fd1e68c7f0dcee92da27a7e45a7f1b63da69f99a585d3",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une table": {
+  "file": "fr-050.mp3",
+  "spoken": "une table",
+  "target": "une table",
+  "sha256": "5bafb66c6bcb551daa9cf1f2e435d7a1962e6999bde5e220adb4cf9de084a554",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une chaise": {
+  "file": "fr-051.mp3",
+  "spoken": "une chaise",
+  "target": "une chaise",
+  "sha256": "1831577f77551a32ffe1f884b367a72f32efd3d1851d0bd84b6024cdf2a40255",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un lit": {
+  "file": "fr-052.mp3",
+  "spoken": "un lit",
+  "target": "un lit",
+  "sha256": "3812d5487d151742ebec8fa03e547cd11714c07ae8add66cf2b74e6539f9146f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un canapé": {
+  "file": "fr-053-iso.mp3",
+  "spoken": "un canapé",
+  "target": "un canapé",
+  "sha256": "61b40100c9791f74e8e4b41030d1b249da8646196245f2a0a7d52a3e9e7f8d3d",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une porte": {
+  "file": "fr-054-iso.mp3",
+  "spoken": "une porte",
+  "target": "une porte",
+  "sha256": "a3c3af6ed11aaad876cd12734c3b59c3502eb65f15094957a4958dcc956f32a3",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une fenêtre": {
+  "file": "fr-055.mp3",
+  "spoken": "une fenêtre",
+  "target": "une fenêtre",
+  "sha256": "3161931a61ace6787e3cc2e65c33621fe9a7896bf852b8e1ad2f96368392043f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il y a une table.": {
+  "file": "fr-056.mp3",
+  "spoken": "Il y a une table.",
+  "target": "Il y a une table.",
+  "sha256": "62278fbb7a9c0a6608f9f20e58bd17555e08c20ea688dca95b69f3a5c030999b",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un cartable": {
+  "file": "fr-057-iso.mp3",
+  "spoken": "un cartable",
+  "target": "un cartable",
+  "sha256": "546f562a52759401a32a188c0cb7f590c7b2c5d68f207a3e59aeb170ea0e4a25",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un livre": {
+  "file": "fr-058.mp3",
+  "spoken": "un livre",
+  "target": "un livre",
+  "sha256": "2f45d2b7533eeb620f745102b58f87b55cec1f4f969c9a3efff8f0102af20283",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un cahier": {
+  "file": "fr-059-iso.mp3",
+  "spoken": "un cahier",
+  "target": "un cahier",
+  "sha256": "630d67277f71e7542a07b9ac9050233d957fa6b0c933190856d032aa0fc525eb",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un crayon": {
+  "file": "fr-060.mp3",
+  "spoken": "un crayon",
+  "target": "un crayon",
+  "sha256": "61bcd9413257f0821c5a388ab3e48b97235070b37e37258b99742e2a060850e5",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une gomme": {
+  "file": "fr-061-iso.mp3",
+  "spoken": "une gomme",
+  "target": "une gomme",
+  "sha256": "0ed6fb8a09e60337f16e27aeeeb9c1ec66d7d94aaa5a012967a468692cf1c84e",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une règle": {
+  "file": "fr-062.mp3",
+  "spoken": "une règle",
+  "target": "une règle",
+  "sha256": "4c7a5bd0608d05c1625678efc89b0c64a27fd134b6a4b9d30e6f0771122dbf34",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "J’ai un livre.": {
+  "file": "fr-063.mp3",
+  "spoken": "J’ai un livre.",
+  "target": "J’ai un livre.",
+  "sha256": "b767b351b69738b10b59ae51b90f2c06b3696f3f5284238d215b653fe3c40032",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "dans la boîte": {
+  "file": "fr-064.mp3",
+  "spoken": "dans la boîte",
+  "target": "dans la boîte",
+  "sha256": "b7e15e9edb15f862e1631819e8098bdb120b71010428e5c307f3b19e1da6c8e6",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "sur la table": {
+  "file": "fr-065.mp3",
+  "spoken": "sur la table",
+  "target": "sur la table",
+  "sha256": "32be964da1ecd76fa5ff2619599a4516c8d23ce99c38cdf785bd0d39b4d1ac0a",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "sous la chaise": {
+  "file": "fr-066.mp3",
+  "spoken": "sous la chaise",
+  "target": "sous la chaise",
+  "sha256": "8d5e04a8652a8b635c10348d00d3357e5cd98f53f72636ca860ee6c1da0e2e15",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la boîte": {
+  "file": "fr-067.mp3",
+  "spoken": "la boîte",
+  "target": "la boîte",
+  "sha256": "fc0e057850338afc58fffe118e453149ea68210e6c2b554859f517ce66939ea7",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le ballon": {
+  "file": "fr-068.mp3",
+  "spoken": "le ballon",
+  "target": "le ballon",
+  "sha256": "7ff5d41abba6258ba0a185784936a69b3da111c4bd36d5d1b44ef962440dec2f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le chat": {
+  "file": "fr-069.mp3",
+  "spoken": "le chat",
+  "target": "le chat",
+  "sha256": "852c360fdbcf6d4f88d4e8492f96cbedec9cf6bb9aa3bed20ebc862e149f7f3f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Le chat est sous la table.": {
+  "file": "fr-070.mp3",
+  "spoken": "Le chat est sous la table.",
+  "target": "Le chat est sous la table.",
+  "sha256": "f42d0922b140daa05caaa2bd3e0d71df9f7d2ab2c5528a47e2478d3131d0bd90",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Écoute !": {
+  "file": "fr-071.mp3",
+  "spoken": "Écoute !",
+  "target": "Écoute !",
+  "sha256": "8dc7b1686c7af4fe2303118263162ac660d1d42b10edd6debd0dd1008feede4f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Regarde !": {
+  "file": "fr-072.mp3",
+  "spoken": "Regarde !",
+  "target": "Regarde !",
+  "sha256": "e88c878b70c662104dcb571426e848a0bfe6eb07013ab066066eae8956912965",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Lis !": {
+  "file": "fr-073-iso.mp3",
+  "spoken": "Lis !",
+  "target": "Lis !",
+  "sha256": "4c9bcc73b4b509318eb435899dec70d63e83f93e2be9f9795f065a812c8a4753",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Ouvre le livre !": {
+  "file": "fr-074.mp3",
+  "spoken": "Ouvre le livre !",
+  "target": "Ouvre le livre !",
+  "sha256": "cd93c3439f42a3b10905ee1f0f5526c10457f4ae3e7c5da13ddaf4108dc0191c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Ferme le livre !": {
+  "file": "fr-075.mp3",
+  "spoken": "Ferme le livre !",
+  "target": "Ferme le livre !",
+  "sha256": "459fe4d7109592c92da45f39a140d9d49976635e5842a936b89c49279a0ecddf",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Assieds-toi !": {
+  "file": "fr-076-iso.mp3",
+  "spoken": "Assieds-toi !",
+  "target": "Assieds-toi !",
+  "sha256": "5e26326da71c7c167968c4f3eba219889457f59be67dec06d5b34b4ec4af1552",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un chat": {
+  "file": "fr-077-iso.mp3",
+  "spoken": "un chat",
+  "target": "un chat",
+  "sha256": "1277f80c1a7019bea113a9177eb201be78af0d1ba9ca299f80728762ab9d9067",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un chien": {
+  "file": "fr-078-iso.mp3",
+  "spoken": "un chien",
+  "target": "un chien",
+  "sha256": "78dbb22b65ee93f30015f42116ab1c1ea900e262519bed217099a52181661048",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un lapin": {
+  "file": "fr-079.mp3",
+  "spoken": "un lapin",
+  "target": "un lapin",
+  "sha256": "0d8d69b944f2242b31cbcc79aa5e57c54e833c6fc32ef89a4fca04995829e083",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un poisson": {
+  "file": "fr-080-iso.mp3",
+  "spoken": "un poisson",
+  "target": "un poisson",
+  "sha256": "19e8486c679a0b6b186babcd77b92777413ce3c74028e731377c88c4a220a2a0",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un oiseau": {
+  "file": "fr-081.mp3",
+  "spoken": "un oiseau",
+  "target": "un oiseau",
+  "sha256": "f80f816188fba66e1f5ad4f70f72f90e0b52fa5402d17deccb88273d580a0d6a",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une tortue": {
+  "file": "fr-082.mp3",
+  "spoken": "une tortue",
+  "target": "une tortue",
+  "sha256": "00a05ad8d342ae1b9cd7da03026226b74be841523f4e2fb2fa25ffb4c3aa245d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Voici un lapin.": {
+  "file": "fr-083.mp3",
+  "spoken": "Voici un lapin.",
+  "target": "Voici un lapin.",
+  "sha256": "6fb20ea09120cdb74a5a5fa58f879a0e27c62ccb711ae1612660d27d56d17fdf",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un lion": {
+  "file": "fr-084.mp3",
+  "spoken": "un lion",
+  "target": "un lion",
+  "sha256": "ca5139280d77a87be71c997bfdcdea29a2147ee5b85d2316126dae35494427ae",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une girafe": {
+  "file": "fr-085-iso.mp3",
+  "spoken": "une girafe",
+  "target": "une girafe",
+  "sha256": "b454b35b16b4f25d118cd26f9ef5bc20323be28494d63e8294d373eb5d66cbd9",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un éléphant": {
+  "file": "fr-086-iso.mp3",
+  "spoken": "un éléphant",
+  "target": "un éléphant",
+  "sha256": "a09a1a665036b5f07090fd78288fdb4db85a0baf37d9cf3287d7516ff63db406",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un singe": {
+  "file": "fr-087-iso.mp3",
+  "spoken": "un singe",
+  "target": "un singe",
+  "sha256": "c392d1490e6ccbb64145da332d38794a0435c547333d46cac9303c275d0aa49b",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un zèbre": {
+  "file": "fr-088.mp3",
+  "spoken": "un zèbre",
+  "target": "un zèbre",
+  "sha256": "730589aca0c1282a43b3f45f6544be979b7ab0204c3832b0d9279f74ff7ca64e",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "grand": {
+  "file": "fr-089.mp3",
+  "spoken": "grand",
+  "target": "grand",
+  "sha256": "c2b7b285114b112b656b0ab263f388b7a5822f8eb4740d3e234acc2eefde705c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "petit": {
+  "file": "fr-090-iso.mp3",
+  "spoken": "petit",
+  "target": "petit",
+  "sha256": "7cc72ed6dcb214aa04c72ca3a648c4ac6cc455836c0cd61c393b77951610d95d",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "L’éléphant est grand.": {
+  "file": "fr-091-iso.mp3",
+  "spoken": "L’éléphant est grand.",
+  "target": "L’éléphant est grand.",
+  "sha256": "24de83fc427f25187d907b22e321d961a46897293faed01bee5cb7cf6d08a909",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "sauter": {
+  "file": "fr-092-iso.mp3",
+  "spoken": "sauter",
+  "target": "sauter",
+  "sha256": "dae999b7f4ff4cd028e79e840d1d88233c17ec1eb4ac766d58bddfb4337cd5d4",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "courir": {
+  "file": "fr-093.mp3",
+  "spoken": "courir",
+  "target": "courir",
+  "sha256": "24f04ded0e47caf3f0f43cbfffb938723fa8eb35a6596b0d60741fb3ec618bae",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "nager": {
+  "file": "fr-094-iso.mp3",
+  "spoken": "nager",
+  "target": "nager",
+  "sha256": "fd6ef0ad131b86e2ee14c7d873f6847d20de0dae188b756ef681011f8996c37f",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "danser": {
+  "file": "fr-095-iso.mp3",
+  "spoken": "danser",
+  "target": "danser",
+  "sha256": "abcfe62144a44ff163c941c49e43c6b4f540a9bc9c910b3a23be6f01e7ec19af",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "chanter": {
+  "file": "fr-096-iso.mp3",
+  "spoken": "chanter",
+  "target": "chanter",
+  "sha256": "58bd8540350886f4bf96e4bed233f2f64a6156f3dc81a1eaf0e6d1167deee72e",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "marcher": {
+  "file": "fr-097.mp3",
+  "spoken": "marcher",
+  "target": "marcher",
+  "sha256": "f1c37e5bc0746f96e72ca560a26b914be8b37774dd6d6464a9530b7bc7a259d7",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je peux sauter.": {
+  "file": "fr-098.mp3",
+  "spoken": "Je peux sauter.",
+  "target": "Je peux sauter.",
+  "sha256": "d572a3f79108073e2bee311251af26e58056e104ba47fb44878c1071a11eec47",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une pomme": {
+  "file": "fr-099-iso.mp3",
+  "spoken": "une pomme",
+  "target": "une pomme",
+  "sha256": "91ad8eb03938b28b8db837aa1125b819937226927c3713b0a550c5eabb79d8af",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une banane": {
+  "file": "fr-100-iso.mp3",
+  "spoken": "une banane",
+  "target": "une banane",
+  "sha256": "51388313a0f6835990fa07f08d374d601da532938683173d8b6e37dd1b0c6b53",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une orange": {
+  "file": "fr-101.mp3",
+  "spoken": "une orange",
+  "target": "une orange",
+  "sha256": "7dc552477a8d30c1c94d97b9a6a8275c40fee2bbbf01f44317c4e15b16456bbb",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le pain": {
+  "file": "fr-102.mp3",
+  "spoken": "le pain",
+  "target": "le pain",
+  "sha256": "b796bb01a6a485099dc161322d9c5ac3431d4dd36abe379b5f6bdc24145a8ce7",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le fromage": {
+  "file": "fr-103.mp3",
+  "spoken": "le fromage",
+  "target": "le fromage",
+  "sha256": "d958fe1fc31dc5923b9114ee97f9ca616d1cc20575deb6e6c597d583366782af",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le riz": {
+  "file": "fr-104-iso.mp3",
+  "spoken": "le riz",
+  "target": "le riz",
+  "sha256": "22ba68a2f007825623cfcefb2fe7987d07fc858d7c897f5249e34db45c5c5a44",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "J’aime les pommes.": {
+  "file": "fr-105.mp3",
+  "spoken": "J’aime les pommes.",
+  "target": "J’aime les pommes.",
+  "sha256": "c5cb8f96dec55cd38ae26bae7517badac877ecaf97b2180f3f0904a3916869aa",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "de l’eau": {
+  "file": "fr-106.mp3",
+  "spoken": "de l’eau",
+  "target": "de l’eau",
+  "sha256": "465f8ff8951782e6d0cbd1c86cf258edb17ea0193f52d0afcdcc9ce32a102b5e",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "du lait": {
+  "file": "fr-107.mp3",
+  "spoken": "du lait",
+  "target": "du lait",
+  "sha256": "fe31728752aae232e2283c8e0505506e8fa02f07b5f16df5d271b3758b858e09",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "du jus": {
+  "file": "fr-108-iso.mp3",
+  "spoken": "du jus",
+  "target": "du jus",
+  "sha256": "3c151de8f249c039375a41a945372bbfcf9a06a6a5976fb013d1325bcb622713",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un verre": {
+  "file": "fr-109.mp3",
+  "spoken": "un verre",
+  "target": "un verre",
+  "sha256": "21aa89eaeff48ffa8917e9a782cc788b804242cd51ee0ff395e8f202f0656f08",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "s’il te plaît": {
+  "file": "fr-110.mp3",
+  "spoken": "s’il te plaît",
+  "target": "s’il te plaît",
+  "sha256": "4f32f6665db0ac1608559139cdecbf9bf67030e3a35ba4944874c24f7992bbd8",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "De l’eau, s’il te plaît.": {
+  "file": "fr-111.mp3",
+  "spoken": "De l’eau, s’il te plaît.",
+  "target": "De l’eau, s’il te plaît.",
+  "sha256": "23b839ee57c38ec47289976b2944298bf97b0a06e4c21005e2a21bed5faaa715",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "l’école": {
+  "file": "fr-112.mp3",
+  "spoken": "l’école",
+  "target": "l’école",
+  "sha256": "4c4085435f45f6bb846d66767d036d150e3ecb9e278b61b6081f6ba64d223bb7",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le parc": {
+  "file": "fr-113.mp3",
+  "spoken": "le parc",
+  "target": "le parc",
+  "sha256": "efb3e837ec29a7f8bd6443bdb633a7826ef0cdcb4d30293bc1b66304f972d679",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la bibliothèque": {
+  "file": "fr-114.mp3",
+  "spoken": "la bibliothèque",
+  "target": "la bibliothèque",
+  "sha256": "ce06bfd1158c9282dcdba595b6943db64545329abdf4ddde277dcab052039dc3",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "l’hôpital": {
+  "file": "fr-115.mp3",
+  "spoken": "l’hôpital",
+  "target": "l’hôpital",
+  "sha256": "d4df7615bd4e9ae630afbf3c008007d5dfb363aad166ba36a682648c7827b94a",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le magasin": {
+  "file": "fr-116.mp3",
+  "spoken": "le magasin",
+  "target": "le magasin",
+  "sha256": "312f000cc37f0192d2f26f5bdf9e6f50ab62fa14d0ecb3cdc2624b4b6b50ea4f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la gare": {
+  "file": "fr-117.mp3",
+  "spoken": "la gare",
+  "target": "la gare",
+  "sha256": "d28be286f07a7b578e995c92781e42839a2b48540994459132486cf52646b305",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je vais au parc.": {
+  "file": "fr-118-iso.mp3",
+  "spoken": "Je vais au parc.",
+  "target": "Je vais au parc.",
+  "sha256": "d1e7138f22499e162aaa890cfeb68f1510086d64cd3a7c91aef8e7a4025d7b1d",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le bus": {
+  "file": "fr-119.mp3",
+  "spoken": "le bus",
+  "target": "le bus",
+  "sha256": "ff5ef663892bc226924b659ea4e5677fdf7182d4814a50565fcf076491152d8c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "la voiture": {
+  "file": "fr-120.mp3",
+  "spoken": "la voiture",
+  "target": "la voiture",
+  "sha256": "a4d1556a7b92db5d18bf923082ae03333c8e9fc7ee5af2e9312891c2d26a4815",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le vélo": {
+  "file": "fr-121.mp3",
+  "spoken": "le vélo",
+  "target": "le vélo",
+  "sha256": "abe5f268b627d4b549ca81cecb79fb8f3b030ba7ba6916ef712594e801628d8d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le train": {
+  "file": "fr-122.mp3",
+  "spoken": "le train",
+  "target": "le train",
+  "sha256": "4ca58b49c5d746ab83fb3681acc407310cecbf94dfb6ebac9a8e1145e34d4ae0",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "le bateau": {
+  "file": "fr-123.mp3",
+  "spoken": "le bateau",
+  "target": "le bateau",
+  "sha256": "baa9940629fa7f4d2380dfd1cce7740d0a360c3606d5447963071fdf3f0b330d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "à pied": {
+  "file": "fr-124.mp3",
+  "spoken": "à pied",
+  "target": "à pied",
+  "sha256": "ae5e0a9338d211ce3876c46834ffeb7143d27be29d4d58635064b4a0e581a08f",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je vais à vélo.": {
+  "file": "fr-125.mp3",
+  "spoken": "Je vais à vélo.",
+  "target": "Je vais à vélo.",
+  "sha256": "f8ddc31bde339cc5ed3dead6a43d19755d131e5eeda4dd29706345ae17122346",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un chapeau": {
+  "file": "fr-126-iso.mp3",
+  "spoken": "un chapeau",
+  "target": "un chapeau",
+  "sha256": "1ee872bdd97a965a20b032b5996de9e827ae87b0d798401d2c9c95f3c00c4a01",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un manteau": {
+  "file": "fr-127-iso.mp3",
+  "spoken": "un manteau",
+  "target": "un manteau",
+  "sha256": "99e0f13aec06127185e6024e05cccba2f9b188da4db50492945e6c0f2400d41a",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une chemise": {
+  "file": "fr-128.mp3",
+  "spoken": "une chemise",
+  "target": "une chemise",
+  "sha256": "a3945b44e8bf6f2105e07664fa9d07020a96e41815b3ef8d556df60e0ce6cad7",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "un pantalon": {
+  "file": "fr-129.mp3",
+  "spoken": "un pantalon",
+  "target": "un pantalon",
+  "sha256": "828d33212b2785f533a84db1e684f20eb8fa780feecd36670711052d84ebfb1d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "des chaussures": {
+  "file": "fr-130.mp3",
+  "spoken": "des chaussures",
+  "target": "des chaussures",
+  "sha256": "12aef808acc80c5d7adafebe3ce66148178d2e27df10507beedb17b9c2c31e87",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une robe": {
+  "file": "fr-131.mp3",
+  "spoken": "une robe",
+  "target": "une robe",
+  "sha256": "d8cbf8862d390efc402bcb0c35444286b7d8a6f7afd0e69de9e58efcf913c199",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je porte un chapeau.": {
+  "file": "fr-132.mp3",
+  "spoken": "Je porte un chapeau.",
+  "target": "Je porte un chapeau.",
+  "sha256": "f2fb372b7f4bd60d93babc73aad0dc4e0c18a0f3d023ed235fec6caa1a7d1290",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il fait beau.": {
+  "file": "fr-133.mp3",
+  "spoken": "Il fait beau.",
+  "target": "Il fait beau.",
+  "sha256": "e3ad734aaf784a1dac46e6cb9feb11a5c03fb2f0cbd4868f84c226f166450d9a",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il pleut.": {
+  "file": "fr-134.mp3",
+  "spoken": "Il pleut.",
+  "target": "Il pleut.",
+  "sha256": "22bacdf2686a6258bec2c7d93907d59d18ccfb941ea964599e15caa041ccd6de",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il y a du vent.": {
+  "file": "fr-135.mp3",
+  "spoken": "Il y a du vent.",
+  "target": "Il y a du vent.",
+  "sha256": "d01ec96015d097522f7ad5b22f9b9013d36c5dc33ccbaa60b76e2eecba3f1604",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il y a des nuages.": {
+  "file": "fr-136.mp3",
+  "spoken": "Il y a des nuages.",
+  "target": "Il y a des nuages.",
+  "sha256": "11a3d27af9adec991995ac8043a790095fddc2bdc2eb365a8e57fa313e6456c4",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il fait chaud.": {
+  "file": "fr-137.mp3",
+  "spoken": "Il fait chaud.",
+  "target": "Il fait chaud.",
+  "sha256": "e1f10beb290a4592b6229b373dbfd6338413681c24d35a0c066668b25e428726",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il fait froid.": {
+  "file": "fr-138.mp3",
+  "spoken": "Il fait froid.",
+  "target": "Il fait froid.",
+  "sha256": "a54843246cc32e03b0982e24eedfd009446141356f314eb31ea0b4461d400b9d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "une heure": {
+  "file": "fr-139.mp3",
+  "spoken": "une heure",
+  "target": "une heure",
+  "sha256": "956bcd78162f70dc0d408726ebe101d4fe2e03127812d0fa11e21cdedc0e4d79",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "deux heures": {
+  "file": "fr-140.mp3",
+  "spoken": "deux heures",
+  "target": "deux heures",
+  "sha256": "303ab29f630682e60a17e5fc2be8f9ee6b0a442abd7c14779c535d60d1b61f86",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "trois heures": {
+  "file": "fr-141.mp3",
+  "spoken": "trois heures",
+  "target": "trois heures",
+  "sha256": "55f484d869b63f0eb297b51fb678828236fa6031406e5863c16cd450339bacbf",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "quatre heures": {
+  "file": "fr-142-iso.mp3",
+  "spoken": "quatre heures",
+  "target": "quatre heures",
+  "sha256": "ea10862f4c46f647813924206eb05544830c6af3f28c1b8f9402b4da07329392",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "cinq heures": {
+  "file": "fr-143-iso.mp3",
+  "spoken": "cinq heures",
+  "target": "cinq heures",
+  "sha256": "ac706d2aa22729a66ece8867e811b83bb9241d27af2c841bba6ee3f82fc2a4eb",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "six heures": {
+  "file": "fr-144-iso.mp3",
+  "spoken": "six heures",
+  "target": "six heures",
+  "sha256": "221c052482dd91683387043dcc16c06259f06ecb8c30d9d02ba96066aaf23893",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Il est trois heures.": {
+  "file": "fr-145.mp3",
+  "spoken": "Il est trois heures.",
+  "target": "Il est trois heures.",
+  "sha256": "6ce71c523041ce8b7f997f5185f6796f9147532b761a045c8004cd368fdf8df4",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "lundi": {
+  "file": "fr-146.mp3",
+  "spoken": "lundi",
+  "target": "lundi",
+  "sha256": "d1ac5e7c13c899db388140f5af8d66e3804f71f9c21cb44838eaf3d48147196c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "mardi": {
+  "file": "fr-147-iso.mp3",
+  "spoken": "mardi",
+  "target": "mardi",
+  "sha256": "ff4ef9cab2aa73f96f5d2472445edadf17d743b204ff6aa09626f1295a3efc93",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "mercredi": {
+  "file": "fr-148-iso.mp3",
+  "spoken": "mercredi",
+  "target": "mercredi",
+  "sha256": "0729382f44bef6cac9ac493b16268bac89073288b7371e980d09f145b3542948",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "jeudi": {
+  "file": "fr-149-iso.mp3",
+  "spoken": "jeudi",
+  "target": "jeudi",
+  "sha256": "26991e781d4ec1d18252c45f4297834c6a65ec49c0985475ad4e40779d948578",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "vendredi": {
+  "file": "fr-150-iso.mp3",
+  "spoken": "vendredi",
+  "target": "vendredi",
+  "sha256": "788c9685d5a9730d285dddd10348a6b6058b3c0bdcbf236f9708c46abae32cb7",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "samedi": {
+  "file": "fr-151.mp3",
+  "spoken": "samedi",
+  "target": "samedi",
+  "sha256": "735fc6ec69e92a9a248fd6bf8b5753be52b4816ff4ac5c0aa5e6f5463d1cfeae",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "dimanche": {
+  "file": "fr-152.mp3",
+  "spoken": "dimanche",
+  "target": "dimanche",
+  "sha256": "301c16489a268347734cff1000d809da2b4fa7777ba91eb687cf68f035e409a1",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Aujourd’hui, c’est lundi.": {
+  "file": "fr-153.mp3",
+  "spoken": "Aujourd’hui, c’est lundi.",
+  "target": "Aujourd’hui, c’est lundi.",
+  "sha256": "422d91e7fd91b16ae6477fa3dc727372ad6a77a7719f7440f84abd5de4eb5400",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je me réveille.": {
+  "file": "fr-154.mp3",
+  "spoken": "Je me réveille.",
+  "target": "Je me réveille.",
+  "sha256": "53098a951f6747f02886d2d1863a81fe77448408f55fcbaf9f20b25e7f2b815b",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je me lave.": {
+  "file": "fr-155.mp3",
+  "spoken": "Je me lave.",
+  "target": "Je me lave.",
+  "sha256": "96173a23b1a30403886d5dd7a1f204f9fdd9a9f85e28bbef4b40c77598df5b1a",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je prends mon petit-déjeuner.": {
+  "file": "fr-156-iso.mp3",
+  "spoken": "Je prends mon petit-déjeuner.",
+  "target": "Je prends mon petit-déjeuner.",
+  "sha256": "74d0cf5e3225417e94fdb1802303699be9c884448da3bd54a1d1647d9993d753",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je vais à l’école.": {
+  "file": "fr-157.mp3",
+  "spoken": "Je vais à l’école.",
+  "target": "Je vais à l’école.",
+  "sha256": "efe213ca33806c315c85a8226b6d4dacd298fe4fdbcf2dccb95e80c428fb4bba",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je joue.": {
+  "file": "fr-158.mp3",
+  "spoken": "Je joue.",
+  "target": "Je joue.",
+  "sha256": "7977748a4caaa54d48e07933b2eb58a253ee81ffed583a0bf5a620f69a03287c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je me couche.": {
+  "file": "fr-159.mp3",
+  "spoken": "Je me couche.",
+  "target": "Je me couche.",
+  "sha256": "367bf1d14efd30c1e2fa783b431b170bc8ec000e6428c8569fb29008e16cd02c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je suis contente.": {
+  "file": "fr-160-iso.mp3",
+  "spoken": "Je suis contente.",
+  "target": "Je suis contente.",
+  "sha256": "791d8fa393ce967b03806504d548d13a4f40b5e62dff17678895ff5b42732d70",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je suis triste.": {
+  "file": "fr-161.mp3",
+  "spoken": "Je suis triste.",
+  "target": "Je suis triste.",
+  "sha256": "8352b26affdd4aca008aa6741a003ec50ea392c94d83687c7a8aaa52ebba2a70",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "J’ai faim.": {
+  "file": "fr-162.mp3",
+  "spoken": "J’ai faim.",
+  "target": "J’ai faim.",
+  "sha256": "8645f7c48d8afe9873f3990938f8d8b6aa05c776c825176de136dafd3cf07fd0",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "J’ai soif.": {
+  "file": "fr-163.mp3",
+  "spoken": "J’ai soif.",
+  "target": "J’ai soif.",
+  "sha256": "83d9cd0468e17d4a9013b99617b0c7b9857c5a34187b273d56ce3ca6ce36cf0b",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Je suis fatiguée.": {
+  "file": "fr-164.mp3",
+  "spoken": "Je suis fatiguée.",
+  "target": "Je suis fatiguée.",
+  "sha256": "16f37af9626242c3e1e65075e428a378a6134f0c60019e15fe63f4fb0eafb1f7",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "J’ai besoin d’aide.": {
+  "file": "fr-165-iso.mp3",
+  "spoken": "J’ai besoin d’aide.",
+  "target": "J’ai besoin d’aide.",
+  "sha256": "f35134de9ba51a6e0cf9432bce7ce84415759afcf7d3637b7f1e88f4f88d5098",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "dessiner": {
+  "file": "fr-166-iso.mp3",
+  "spoken": "dessiner",
+  "target": "dessiner",
+  "sha256": "dfe56523c708bcc087ca663ae9e1d96d84376c207ebffece41937c2023f81fc2",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "lire": {
+  "file": "fr-167.mp3",
+  "spoken": "lire",
+  "target": "lire",
+  "sha256": "24f2797444f69a4e237544d02bac57451aa8735d2b77ef8d1d243f51e433915d",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "jouer au ballon": {
+  "file": "fr-168.mp3",
+  "spoken": "jouer au ballon",
+  "target": "jouer au ballon",
+  "sha256": "6e0a3669cdfef660d8505878a87bfcfe7099b634a75d4117bff0643e47b93f95",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "faire du vélo": {
+  "file": "fr-169.mp3",
+  "spoken": "faire du vélo",
+  "target": "faire du vélo",
+  "sha256": "d4894de7d014d1fa1dfa834a1e32c8a3ab43210519666e75b01b46801e0b15ff",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "écouter de la musique": {
+  "file": "fr-170-iso.mp3",
+  "spoken": "écouter de la musique",
+  "target": "écouter de la musique",
+  "sha256": "ae6160a0b99675bd5fb30a51d056d96aabdc97a97eb091d36e0b1d41db02a70d",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "Tu veux jouer ?": {
+  "file": "fr-171.mp3",
+  "spoken": "Tu veux jouer ?",
+  "target": "Tu veux jouer ?",
+  "sha256": "f514da6f5ee6ca1a2fd38198d275fb57a1822b5c8711783b990f7dcaaf6e4c4c",
+  "verification": "normalized transcript match",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "onze": {
+  "file": "fr-172-iso.mp3",
+  "spoken": "onze",
+  "target": "onze",
+  "sha256": "9e04fcdbb562e1026d7b66263fcb9e3168388933989c21140c508f460824f9b7",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "douze": {
+  "file": "fr-173-iso.mp3",
+  "spoken": "douze",
+  "target": "douze",
+  "sha256": "09f5b9a4c08ca1bdb688363baf5b96e35c610f7f298a8aafe06ae8fe033e7208",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "treize": {
+  "file": "fr-174-iso.mp3",
+  "spoken": "treize",
+  "target": "treize",
+  "sha256": "bc92aa934836d55523f8a42f27c4990bf0ffa7598dc91fd5a98e76976fad387d",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "quatorze": {
+  "file": "fr-175-iso.mp3",
+  "spoken": "quatorze",
+  "target": "quatorze",
+  "sha256": "f402688f1bbb5b58fc6bf76b6408e3daf619718196df30ea850404c7c20f382a",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "quinze": {
+  "file": "fr-176-iso.mp3",
+  "spoken": "quinze",
+  "target": "quinze",
+  "sha256": "dc5e7d62e4d82b9f63c097244750de16c5b4b1f7b8d2964e1261f62a28d6bb38",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "seize": {
+  "file": "fr-177-iso.mp3",
+  "spoken": "seize",
+  "target": "seize",
+  "sha256": "df9d1459bbc06818fbca1f4ba288db72c8bd0c0a4452059d8408f3431c2b4b95",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "dix-sept": {
+  "file": "fr-178-iso.mp3",
+  "spoken": "dix-sept",
+  "target": "dix-sept",
+  "sha256": "b2e87c9337596af55ad84121f5e6ce55fd0aac00065255c1be937c0b632ba53f",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "dix-huit": {
+  "file": "fr-179-iso.mp3",
+  "spoken": "dix-huit",
+  "target": "dix-huit",
+  "sha256": "682f50cc966c6a401b2059a64dd378fb89957b07484b8895caf92b2a71c0dadc",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "dix-neuf": {
+  "file": "fr-180-iso.mp3",
+  "spoken": "dix-neuf",
+  "target": "dix-neuf",
+  "sha256": "0699e1a765bce7136f38cf7095f59b6a539f28e4aacc10aae829d5a8c19f1bcf",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "vingt": {
+  "file": "fr-181-iso.mp3",
+  "spoken": "vingt",
+  "target": "vingt",
+  "sha256": "92c3bf30b2bda058c2d85a5fb8214e32bc463803761dfe5350fb8c0228401bd2",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "J’ai vingt crayons.": {
+  "file": "fr-182-iso.mp3",
+  "spoken": "J’ai vingt crayons.",
+  "target": "J’ai vingt crayons.",
+  "sha256": "cae0f31cec0f5372c8126d7937c5727c7e5bbbc6a88170b35d74d86c575e00fa",
+  "verification": "regenerated as the isolated target (no carrier words) with Piper fr_FR-siwis-medium; NOT transcript-checked or heard by a person",
+  "voice": "fr_FR-siwis-medium",
+  "synthetic": true
+ },
+ "letter:A": {
+  "target": "A",
+  "spoken": "a",
+  "file": "fr-letter-a-iso2.mp3",
+  "sha256": "ee0454ed6cbdff94d39576364f6e535a5637e35e2e14523f3daa2f85c040b3fc",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:B": {
+  "target": "B",
+  "spoken": "bé",
+  "file": "fr-letter-b-iso2.mp3",
+  "sha256": "15cc09dbbaa4effa1059d0b3670b603767deb8c4a92b29aec75d0c1d079aa4a2",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:C": {
+  "target": "C",
+  "spoken": "cé",
+  "file": "fr-letter-c-iso2.mp3",
+  "sha256": "d78be2dba37a85eb39a52715cb0c9178ba65c77b6ba644aba457b7e8db9b9ebe",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:D": {
+  "target": "D",
+  "spoken": "dé",
+  "file": "fr-letter-d-iso2.mp3",
+  "sha256": "38cfd6a0a74adc674f5a4123d312ba08e82e3b09fd8208103278c43288e2afe6",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:E": {
+  "target": "E",
+  "spoken": "e",
+  "file": "fr-letter-e-iso2.mp3",
+  "sha256": "e70771b647e0d117f48e514efdb1b01ce0e6f760a61ce910e5fa2aaf74a424dd",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:F": {
+  "target": "F",
+  "spoken": "effe",
+  "file": "fr-letter-f-iso2.mp3",
+  "sha256": "24a7ec06dc0734c91d63e8d1df3a6aa63cb8ec36e70c2bddb3595b905be6e5f1",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:G": {
+  "target": "G",
+  "spoken": "gé",
+  "file": "fr-letter-g-iso2.mp3",
+  "sha256": "a7c98999d451901517489f9609d56b80a7af18d1a98c98ba481b9602df8e62e7",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:H": {
+  "target": "H",
+  "spoken": "ache",
+  "file": "fr-letter-h-iso2.mp3",
+  "sha256": "99201dbd66438950a405c098d5307fe0d12e92b6f84bb661fc0cadaae916c1e6",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:I": {
+  "target": "I",
+  "spoken": "i",
+  "file": "fr-letter-i-iso2.mp3",
+  "sha256": "b8bac52935559715208343da8aefc1fec5a3d3135489a64ebea73dc1a60e8b03",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:J": {
+  "target": "J",
+  "spoken": "ji",
+  "file": "fr-letter-j-iso2.mp3",
+  "sha256": "418f88ab04888e302846f1fbc00caf7ddd94422f6caba77bb76cfb96e2145d3e",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:K": {
+  "target": "K",
+  "spoken": "ka",
+  "file": "fr-letter-k2-iso2.mp3",
+  "sha256": "352f6bccaf7ee4da8fe2ca9d309d96425f680b9b1e749c331ad3a7ed767bd8ff",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:L": {
+  "target": "L",
+  "spoken": "elle",
+  "file": "fr-letter-l-iso2.mp3",
+  "sha256": "246a18661b4d02486df26414b85b8552a993939acf5fc306776d228467840b00",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:M": {
+  "target": "M",
+  "spoken": "emme",
+  "file": "fr-letter-m-iso2.mp3",
+  "sha256": "084638c571b156f90277797ae65229fc543bdfee0912ae26d7eb65773d82a5ae",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:N": {
+  "target": "N",
+  "spoken": "enne",
+  "file": "fr-letter-n-iso2.mp3",
+  "sha256": "46abfa4d2dec76c227d03c58efd9a984a52268243048669883e786ced3f840c7",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:O": {
+  "target": "O",
+  "spoken": "o",
+  "file": "fr-letter-o-iso2.mp3",
+  "sha256": "6751ac96bfdc963668b47f77fc917f5949d3d32d247c60d966bb2b0219eaa499",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:P": {
+  "target": "P",
+  "spoken": "pé",
+  "file": "fr-letter-p-iso2.mp3",
+  "sha256": "81ff3d59f60772470b5f8598e6b4491345c9c11dd592d90b4d484e5f851a5ae4",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:Q": {
+  "target": "Q",
+  "spoken": "ku",
+  "file": "fr-letter-q-iso2.mp3",
+  "sha256": "20fd5e0fda6d74ee3e764e6b3569259b046e209e4812387d17059bc342403dff",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:R": {
+  "target": "R",
+  "spoken": "erre",
+  "file": "fr-letter-r-iso2.mp3",
+  "sha256": "d025ea1ff546c2540ed0c2d7d03ddfcb4db2ffd4db44434368f39c002d13d851",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:S": {
+  "target": "S",
+  "spoken": "esse",
+  "file": "fr-letter-s-iso2.mp3",
+  "sha256": "f51c17581c4b797962a0aed025fd990feb0fcbb4d3b7673bcf4db0f7179d085e",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:T": {
+  "target": "T",
+  "spoken": "té",
+  "file": "fr-letter-t-iso2.mp3",
+  "sha256": "f929337a9efa4bb3b172c64f56a1a71bf03564a694fa3f8c953b29d693bd4164",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:U": {
+  "target": "U",
+  "spoken": "u",
+  "file": "fr-letter-u-iso2.mp3",
+  "sha256": "44e85d9bf194dcf95b51f8b84f17dacdde8de496b9b60246c0f98e7365c946f2",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:V": {
+  "target": "V",
+  "spoken": "vé",
+  "file": "fr-letter-v-iso2.mp3",
+  "sha256": "9b7d66b732d9505ab90b3336a76e792d96910d30606308832a168efa89ad8c27",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:W": {
+  "target": "W",
+  "spoken": "double vé",
+  "file": "fr-letter-w-iso2.mp3",
+  "sha256": "d95dd3b4fa58c497b0202c38ce60076c70cd22c20b9a9ce0137790375dd52ebf",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:X": {
+  "target": "X",
+  "spoken": "iks",
+  "file": "fr-letter-x-iso2.mp3",
+  "sha256": "d50b8390c65587b6ff3b788ecba095d97d348643d4cb7368ba998444cffee588",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:Y": {
+  "target": "Y",
+  "spoken": "i grec",
+  "file": "fr-letter-y-iso2.mp3",
+  "sha256": "dcffa5bca2f1e4959cb87eb73cebbb25f6e58f00f310e4aeb0f5870621828f58",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "letter:Z": {
+  "target": "Z",
+  "spoken": "zède",
+  "file": "fr-letter-z-iso2.mp3",
+  "sha256": "e209af3ef37f40c9f0ff3c9676994d5883ee24d750c58109cb43ebba9ae7389b",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "regenerated as the isolated target (no added words) with Piper; NOT transcript-checked or heard by a person"
+ },
+ "arbre": {
+  "target": "arbre",
+  "spoken": "arbre",
+  "file": "fr-alpha-a.mp3",
+  "sha256": "32cf5696f624dbf77edd42a72915e7c926db3add43a777036a440c1c8d153228",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "ballon": {
+  "target": "ballon",
+  "spoken": "ballon",
+  "file": "fr-alpha-b.mp3",
+  "sha256": "3440534f8bcc500f7b9c19b126b15012e785d4056dcd402fb74484930ec17f00",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "chat": {
+  "target": "chat",
+  "spoken": "chat",
+  "file": "fr-alpha-c.mp3",
+  "sha256": "142022f3da7dfeb95e09ff41a3ce01926598607fcda21eba6f0cc77c625f82e3",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "dauphin": {
+  "target": "dauphin",
+  "spoken": "dauphin",
+  "file": "fr-alpha-d.mp3",
+  "sha256": "880922544f276b6eb4c719a6cb7a33f6d8860b5e75171bf38515206614ef1896",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "éléphant": {
+  "target": "éléphant",
+  "spoken": "éléphant",
+  "file": "fr-alpha-e.mp3",
+  "sha256": "e30d85fa560d8590dffbc838fe2d53b9e1fdf0f7646037b5a5a5179a43426089",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "fromage": {
+  "target": "fromage",
+  "spoken": "fromage",
+  "file": "fr-alpha-f.mp3",
+  "sha256": "8354fa0d92058e561b29840a52d43f1974755b24d4dda639c6c39d0cc1c6fb05",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "girafe": {
+  "target": "girafe",
+  "spoken": "girafe",
+  "file": "fr-alpha-g.mp3",
+  "sha256": "1ca1986ac1ba58501ef5cdc63cc237f4d020110b3be6a48f3c09922a87aeda7d",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "hibou": {
+  "target": "hibou",
+  "spoken": "hibou",
+  "file": "fr-alpha-h.mp3",
+  "sha256": "74e784cd85aa6d695b739d5b685c51f5d3aad84e2f66183e94d04d3e5971b474",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "igloo": {
+  "target": "igloo",
+  "spoken": "igloo",
+  "file": "fr-alpha-i.mp3",
+  "sha256": "16048cc4e696d78d4d909cb1ce6f2c60bfb71f20a315abb1ca54a2fbf7e07cf9",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "jus": {
+  "target": "jus",
+  "spoken": "jus",
+  "file": "fr-alpha-j.mp3",
+  "sha256": "117b7ccacc734038d5e6ad0ee736917fa6e6c6a9de77b5312e98087130303e64",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "kiwi": {
+  "target": "kiwi",
+  "spoken": "kiwi",
+  "file": "fr-alpha-k.mp3",
+  "sha256": "08b28f7014e4071205ebe77058672e5b81136e4a656084b5c386456e36223107",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "lion": {
+  "target": "lion",
+  "spoken": "lion",
+  "file": "fr-alpha-l.mp3",
+  "sha256": "eaae5bddd3201360c3e868d6e105ead46439988fdbf1438879c5539bd018bbc9",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "maison": {
+  "target": "maison",
+  "spoken": "maison",
+  "file": "fr-alpha-m.mp3",
+  "sha256": "e0e34ea6e4e550463445e2e0d44acf2669e21ff8666ae5539da3278152af1018",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "nuage": {
+  "target": "nuage",
+  "spoken": "nuage",
+  "file": "fr-alpha-n.mp3",
+  "sha256": "6c009c6044103cc41ae246fa4e81f6caf76f2c41a1cc9fa38296eed14bbdc881",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "poisson": {
+  "target": "poisson",
+  "spoken": "poisson",
+  "file": "fr-alpha-p.mp3",
+  "sha256": "40b671ab3232659b8714564bb396d176c8d7b8eae7499f4f07a0638762ea80c0",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "quille": {
+  "target": "quille",
+  "spoken": "quille",
+  "file": "fr-alpha-q.mp3",
+  "sha256": "6b28ed39e5e4b631c874492090ed8014fa3add4e0d85b5eb8870c6b76fd50b41",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "renard": {
+  "target": "renard",
+  "spoken": "renard",
+  "file": "fr-alpha-r.mp3",
+  "sha256": "89c573cc7fbca995ee9cc187fdcdf791c8a632ea32d2ba9a96ce42e6f89560f1",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "soleil": {
+  "target": "soleil",
+  "spoken": "soleil",
+  "file": "fr-alpha-s.mp3",
+  "sha256": "65ff9b19f4227ffcef9fb60ae53ab3c6487e83594bd44100c23284b15629218f",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "tortue": {
+  "target": "tortue",
+  "spoken": "tortue",
+  "file": "fr-alpha-t.mp3",
+  "sha256": "e501279d43cb48126081a8befd952600eded5e6ad95ae2ae0279d3f32434b248",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "usine": {
+  "target": "usine",
+  "spoken": "usine",
+  "file": "fr-alpha-u.mp3",
+  "sha256": "4394b191eac886eb7e33a5e26356a0fcf63ede42eb94518e6fbba2b1d34a9cb2",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "vélo": {
+  "target": "vélo",
+  "spoken": "vélo",
+  "file": "fr-alpha-v.mp3",
+  "sha256": "bcca12352b0014b83d5a976ee9476c553f7d83d65279b6d3705d71213af36fd1",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "wagon": {
+  "target": "wagon",
+  "spoken": "wagon",
+  "file": "fr-alpha-w.mp3",
+  "sha256": "4b0faa1bef6a5e6caf8bf32e30298cd96d06b1d4dc3d4b2a4837061108e768ec",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "xylophone": {
+  "target": "xylophone",
+  "spoken": "xylophone",
+  "file": "fr-alpha-x.mp3",
+  "sha256": "c36551ad56ebe80d8e144923c9985def6617196e295743b278c232af74be9f38",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "yaourt": {
+  "target": "yaourt",
+  "spoken": "yaourt",
+  "file": "fr-alpha-y.mp3",
+  "sha256": "e3ddc5130741927a687c080c52d509d458f2ba3482320c13bb340047b1e9e34f",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ },
+ "zèbre": {
+  "target": "zèbre",
+  "spoken": "zèbre",
+  "file": "fr-alpha-z.mp3",
+  "sha256": "f27065e2994a7825aa36b4cb537e40b3a7e8d44d7ed712a6c9f1d8238d0eb920",
+  "synthetic": true,
+  "voice": "fr_FR-siwis-medium",
+  "verification": "listened review, matching French target"
+ }
+}

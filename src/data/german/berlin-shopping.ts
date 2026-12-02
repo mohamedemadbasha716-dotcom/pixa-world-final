@@ -59,7 +59,7 @@ const GROUP_1_GESCHAEFTE: ShoppingItem[] = [
     id: 'shop-3',
     de: 'Die Buchhandlung',
     deBase: 'Buchhandlung',
-    ar: 'مكتبة',
+    ar: 'محل بيع كتب',
     artikel: 'die',
     plural: 'die Buchhandlungen',
     emoji: '📚',

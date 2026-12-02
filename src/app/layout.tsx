@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import ProgressSaveNotice from "@/components/ProgressSaveNotice";
+import MigrateOnLoad from "@/components/MigrateOnLoad";
 import AdminInit from "@/components/AdminInit";
 import GlobalReturnFix from "./components/GlobalReturnFix";
 import AddToHomeScreen from "@/app/components/AddToHomeScreen"; // 🆕 استيراد بوب أب الإضافة للشاشة
@@ -17,13 +19,26 @@ const geistMono = Geist_Mono({
 
 // 🆕 إعدادات الميتا داتا الجديدة اللي بتعرف الموبايل إن ده أبلكيشن (PWA)
 export const metadata: Metadata = {
-  title: "Pixa World - تعلم الألمانية",
-  description: "تطبيق تفاعلي لتعلم اللغة الألمانية بطريقة ممتعة",
+  title: "بيكسا ورلد | تعلم اللغات",
+  description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
+  openGraph: {
+    title: "بيكسا ورلد | تعلم اللغات",
+    description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
+    type: "website",
+    locale: "ar",
+    url: "https://pixa-world.vercel.app",
+    siteName: "بيكسا ورلد",
+  },
+  twitter: {
+    card: "summary",
+    title: "بيكسا ورلد | تعلم اللغات",
+    description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
+  },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Pixa World",
+    title: "بيكسا ورلد | تعلم اللغات",
   },
   icons: {
     icon: [
@@ -60,7 +75,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <AdminInit /> {/* هيشتغل في كل الصفحات */}
+        <AdminInit /><MigrateOnLoad /><ProgressSaveNotice /> {/* هيشتغل في كل الصفحات */}
         <GlobalReturnFix /> {/* يظبط كل الدروس تلقائي - يرجع لنفس الخريطة */}
         
         {children}

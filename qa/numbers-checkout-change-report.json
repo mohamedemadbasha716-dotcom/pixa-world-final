@@ -1,0 +1,13 @@
+{
+  "previous": "adventure-52702bdd37feb07bff9fbd980a21c9f9ba7f3458dcadf50e977f9bcbbb67d0b9",
+  "new": "adventure-14c1991348cbbf887dad24a9bdaa6c69bb55e54b6fa0d908f324de2a0906e8d4",
+  "changedPinnedSources": [
+    "src/app/english-identity/Numbers.tsx"
+  ],
+  "checkoutOutsideExercisePin": true,
+  "allOther273SourceHashesUnchanged": true,
+  "assetsVerified": 329,
+  "helloLessonSourceUnchanged": "5f3779493a4d8d62f9add5e8375b0fd987ff547577fd36f2476580884284cd75",
+  "parentPageUnchanged": "1d1a0c9489e58d213fbd42d9decdb3888000e59b579786fa0716857b23281092",
+  "speechControllerUnchanged": "bf26fb896ccd235e3a517a89d1b4b99af574b9c25b78c3887e3c731f74441e4c"
+}

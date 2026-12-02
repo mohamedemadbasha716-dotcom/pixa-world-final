@@ -2,21 +2,58 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'edge';
 
+// Per-instance burst cap. Edge instances are ephemeral, so this limits bursts per
+// instance; it is not a global quota. Cross-site use is blocked by the fetch-site
+// check below and by the absence of any CORS grant.
+const WINDOW_MS = 60_000;
+const MAX_PER_WINDOW = 30;
+const hits = new Map<string, { count: number; reset: number }>();
+
+function limited(ip: string): boolean {
+  const now = Date.now();
+  const entry = hits.get(ip);
+  if (!entry || entry.reset < now) {
+    hits.set(ip, { count: 1, reset: now + WINDOW_MS });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > MAX_PER_WINDOW;
+}
+
+const AUDIO_HEADERS: Record<string, string> = {
+  'Content-Type': 'audio/mpeg',
+  'Cache-Control': 'public, max-age=31536000, immutable',
+};
+
 export async function GET(req: NextRequest) {
+  // Same-origin only. Our pages (fetch and media elements) send Sec-Fetch-Site:
+  // same-origin; direct navigation sends none. Cross-site embeds are refused.
+  const secFetchSite = req.headers.get('sec-fetch-site');
+  if (secFetchSite && secFetchSite !== 'same-origin' && secFetchSite !== 'none') {
+    return NextResponse.json({ error: 'forbidden' }, { status: 403 });
+  }
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+  if (limited(ip)) {
+    return NextResponse.json({ error: 'rate_limited' }, { status: 429 });
+  }
+
   const { searchParams } = new URL(req.url);
   const text = searchParams.get('text');
-  
+
   if (!text) {
     return NextResponse.json({ error: 'No text' }, { status: 400 });
   }
-  
+  if (text.length > 200) {
+    return NextResponse.json({ error: 'Text too long' }, { status: 400 });
+  }
+
   const encodedText = encodeURIComponent(text);
-  
+
   // 🎯 StreamElements - Brian (راجل واضح جداً)
   // Brian صوت راجل ألماني/إنجليزي رجولي وواضح
   try {
     const url = `https://api.streamelements.com/kappa/v2/speech?voice=Hans&text=${encodedText}`;
-    
+
     const response = await fetch(url, {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
@@ -24,22 +61,15 @@ export async function GET(req: NextRequest) {
         'Referer': 'https://streamelements.com/',
       },
     });
-    
+
     if (response.ok) {
       const buffer = await response.arrayBuffer();
-      return new NextResponse(buffer, {
-        status: 200,
-        headers: {
-          'Content-Type': 'audio/mpeg',
-          'Cache-Control': 'public, max-age=31536000, immutable',
-          'Access-Control-Allow-Origin': '*',
-        },
-      });
+      return new NextResponse(buffer, { status: 200, headers: AUDIO_HEADERS });
     }
   } catch (e) {
     console.error('Hans failed:', e);
   }
-  
+
   // Fallback: TikTok TTS - de_002 (راجل ألماني)
   try {
     const response = await fetch('https://tiktok-tts.weilnet.workers.dev/api/generation', {
@@ -50,7 +80,7 @@ export async function GET(req: NextRequest) {
         voice: 'de_002',
       }),
     });
-    
+
     if (response.ok) {
       const data = await response.json();
       if (data.data) {
@@ -59,20 +89,13 @@ export async function GET(req: NextRequest) {
         for (let i = 0; i < binaryString.length; i++) {
           bytes[i] = binaryString.charCodeAt(i);
         }
-        
-        return new NextResponse(bytes, {
-          status: 200,
-          headers: {
-            'Content-Type': 'audio/mpeg',
-            'Cache-Control': 'public, max-age=31536000, immutable',
-            'Access-Control-Allow-Origin': '*',
-          },
-        });
+
+        return new NextResponse(bytes, { status: 200, headers: AUDIO_HEADERS });
       }
     }
   } catch (e) {
     console.error('TikTok failed:', e);
   }
-  
+
   return NextResponse.json({ error: 'All TTS failed' }, { status: 500 });
 }

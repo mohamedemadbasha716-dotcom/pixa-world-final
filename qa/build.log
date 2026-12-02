@@ -1,0 +1,168 @@
+▲ Next.js 16.4.6 (webpack)
+✓ Running next.config.ts took 19ms
+
+⚠ The "middleware" file convention is deprecated. Please use "proxy" instead.
+
+  To migrate automatically, run:
+  npx @next/codemod@canary middleware-to-proxy .
+
+  Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+✓ Compiled successfully in 14.6s
+  Running TypeScript ...
+  Finished TypeScript in 7.3s ...
+  Collecting page data using 1 worker ...
+⚠ The Edge Runtime is deprecated. You can use the "nodejs" runtime instead. Learn more: https://nextjs.org/docs/messages/edge-runtime-deprecated
+⚠ Using edge runtime on a page currently disables static generation for that page
+  Generating static pages using 1 worker (0/119) ...
+  Generating static pages using 1 worker (29/119) 
+  Generating static pages using 1 worker (59/119) 
+  Generating static pages using 1 worker (89/119) 
+✓ Generating static pages using 1 worker (119/119) in 2.1s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ○ /admin
+├ ƒ /api/adventure/attempt
+├ ƒ /api/adventure/bootstrap
+├ ƒ /api/adventure/progress
+├ ƒ /api/english-adventure/[resource]
+├ ƒ /api/english-adventure/assets/[...file]
+├ ƒ /api/english-adventure/attempt
+├ ƒ /api/english-adventure/bootstrap
+├ ƒ /api/english-adventure/identity-art/[name]
+├ ƒ /api/english-adventure/identity-audio
+├ ƒ /api/english-adventure/identity-catalog
+├ ƒ /api/english-adventure/owner
+├ ƒ /api/english-identity/asset/[name]
+├ ƒ /api/english-identity/audio
+├ ƒ /api/geo
+├ ƒ /api/language-adventure/[language]
+├ ƒ /api/language-adventure/art/[language]/[name]
+├ ƒ /api/language-adventure/assets/[...file]
+├ ƒ /api/language-adventure/bootstrap
+├ ƒ /api/trial/english/[resource]
+├ ƒ /api/trial/english/assets/[...file]
+├ ƒ /api/trial/english/bootstrap
+├ ƒ /api/trial/english/identity-art/[name]
+├ ƒ /api/trial/english/identity-audio
+├ ƒ /api/trial/english/identity-catalog
+├ ƒ /api/trial/languages/[language]
+├ ƒ /api/trial/languages/art/[language]/[name]
+├ ƒ /api/trial/languages/assets/[...file]
+├ ƒ /api/tts
+├ ○ /character-and-map
+├ ○ /checkout
+├ ○ /coming-soon
+├ ○ /english-adventure
+├ ○ /english-character-and-map
+├ ○ /english-entry
+├ ƒ /english-identity
+├ ○ /english-numbers-lesson
+├ ○ /english-phonics-lesson
+├ ○ /german-berlin-test
+├ ○ /german-body-lesson
+├ ○ /german-castle-lesson
+├ ○ /german-conversation-lesson
+├ ○ /german-countries-lesson
+├ ○ /german-directions-lesson
+├ ○ /german-family
+├ ○ /german-feelings-lesson
+├ ○ /german-final-a1-test
+├ ○ /german-final-test
+├ ○ /german-food
+├ ○ /german-forest
+├ ○ /german-frank-test
+├ ○ /german-frankfurt-lesson
+├ ○ /german-health-lesson
+├ ○ /german-holidays-lesson
+├ ○ /german-house
+├ ○ /german-lake-lesson
+├ ○ /german-letter-lesson
+├ ○ /german-number-lesson
+├ ○ /german-places-lesson
+├ ○ /german-pronouns-lesson
+├ ○ /german-questions-lesson
+├ ○ /german-school
+├ ○ /german-shopping-lesson
+├ ○ /german-sports-lesson
+├ ○ /german-time
+├ ○ /german-toys
+├ ○ /german-transport-lesson
+├ ○ /german-verbs-lesson
+├ ○ /language-adventure
+├ ○ /language-adventure/chinese
+├ ○ /language-adventure/italian
+├ ○ /language-adventure/japanese
+├ ○ /language-adventure/russian
+├ ○ /language-adventure/turkish
+├ ƒ /levels/[levelId]
+├ ○ /login
+├ ○ /parents
+├ ○ /plans
+├ ○ /pricing
+├ ƒ /pricing/[country]
+├ ○ /privacy
+├ ○ /review
+├ ○ /session-migrate
+├ ○ /signup
+├ ○ /spanish-alhambra-test
+├ ○ /spanish-alphabet-lesson
+├ ○ /spanish-animals-lesson
+├ ○ /spanish-art-lesson
+├ ○ /spanish-arte-lesson
+├ ○ /spanish-body-lesson
+├ ○ /spanish-character-and-map
+├ ○ /spanish-clothes-lesson
+├ ○ /spanish-colors-lesson
+├ ○ /spanish-communication-lesson
+├ ○ /spanish-consuegra-test
+├ ○ /spanish-countries-lesson
+├ ○ /spanish-deporte-lesson
+├ ○ /spanish-entertainment-lesson
+├ ○ /spanish-family-lesson
+├ ○ /spanish-faro-test
+├ ○ /spanish-feelings-lesson
+├ ○ /spanish-fiestas-lesson
+├ ○ /spanish-food-lesson
+├ ○ /spanish-fruits-lesson
+├ ○ /spanish-games-lesson
+├ ○ /spanish-greetings-lesson
+├ ○ /spanish-health-lesson
+├ ○ /spanish-hispano-lesson
+├ ○ /spanish-house-lesson
+├ ○ /spanish-lectura-lesson
+├ ○ /spanish-medioambiente-lesson
+├ ○ /spanish-nature-lesson
+├ ○ /spanish-numbers-lesson
+├ ○ /spanish-palacio-final-test
+├ ○ /spanish-places-lesson
+├ ○ /spanish-recipes-lesson
+├ ○ /spanish-sagrada-test
+├ ○ /spanish-school-lesson
+├ ○ /spanish-shopping-lesson
+├ ○ /spanish-sports-lesson
+├ ○ /spanish-time-lesson
+├ ○ /spanish-transport-lesson
+├ ○ /spanish-vacaciones-lesson
+├ ○ /spanish-verbs-irregular-lesson
+├ ○ /spanish-verbs-regular-lesson
+├ ○ /terms
+├ ○ /trial
+├ ƒ /trial/english
+├ ○ /trial/languages
+├ ○ /trial/languages/chinese
+├ ○ /trial/languages/italian
+├ ○ /trial/languages/japanese
+├ ○ /trial/languages/russian
+└ ○ /trial/languages/turkish
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

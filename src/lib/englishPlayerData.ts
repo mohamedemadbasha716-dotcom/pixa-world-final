@@ -1,5 +1,9 @@
 // src/lib/englishPlayerData.ts
 
+import { currentAccountId, isPlatformOwner, activeSubscription } from './accountAccess';
+import { supabase } from './supabase';
+import { getLessonProgress } from './playerData';
+
 export const TOTAL_ENGLISH_MAPS = 5;
 
 // المعالم لكل خريطة إنجليزية
@@ -50,15 +54,39 @@ export async function saveEnglishPlayer(name: string, type: string) {
   return { hero_name: name, hero_type: type };
 }
 
+// محطات الخريطة الست تحوّل إلى درسين فعليين فقط (london-phonics ثم london-numbers).
+// التقدم الحقيقي من صفوف lesson_progress الخاصة بالحساب يُقرأ للمحطتين 1 و2 فقط.
+// المحطات 3 إلى 6 أماكن مؤقتة لا درس لها: لا تقدم ولا إكمال لها (لا نخترع إكمالًا).
+const STATION_TO_REAL_LESSON: Record<string, string> = {
+  'big-ben': 'london-phonics',
+  'london-eye': 'london-numbers',
+};
+
 export async function getAllEnglishProgress(): Promise<EnglishLessonProgress[]> {
-  // حالياً هنرجع تقدم فاضي لحد ما تربط الداتابيز
-  return [];
+  const out: EnglishLessonProgress[] = [];
+  for (const [station, real] of Object.entries(STATION_TO_REAL_LESSON)) {
+    const p = await getLessonProgress(real);
+    if (p) out.push({ lesson_id: station, completed: !!p.completed, stars: p.stars ?? 0, score: 0 });
+  }
+  return out;
 }
 
 export async function isEnglishMapCompleted(mapNumber: number) {
   return false;
 }
 
+// حالة الخطة الحقيقية: المالك يفتح كل شيء، المشترك الفعّال بتسلسل، وغير ذلك أول درس فقط.
+// (كانت قيمة تجريبية مفتوحة للجميع.) فشل القراءة = أقل صلاحية، لا أكثر.
 export async function getUserPlanStatus() {
-  return { isPremium: true, isSuperAdmin: true, isLoggedIn: true }; // كله مفتوح للتجربة
+  try {
+    const userId = await currentAccountId();
+    if (!userId) return { isPremium: false, isSuperAdmin: false, isLoggedIn: false };
+    const owner = await isPlatformOwner();
+    if (owner) return { isPremium: true, isSuperAdmin: true, isLoggedIn: true };
+    // أي صف اشتراك صالح يكفي (نفس منطق خريطة الألماني، وقاعدة القاعدة pixa_sub_active)، لا آخر صف فقط
+    const { data } = await supabase.from('subscriptions').select('*').eq('user_id', userId).eq('is_active', true);
+    return { isPremium: (data || []).some(row => activeSubscription(row as any)), isSuperAdmin: false, isLoggedIn: true };
+  } catch {
+    return { isPremium: false, isSuperAdmin: false, isLoggedIn: false };
+  }
 }

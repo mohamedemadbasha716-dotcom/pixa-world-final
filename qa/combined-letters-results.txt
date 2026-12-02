@@ -1,0 +1,9 @@
+PASS wrong letter is server-rejected and does not advance
+PASS correct letter advances on server reply
+PASS word graded by server
+PASS skip offered when mic unavailable
+PASS speech skip -> technical-skip (no credit) and advances
+PASS recognised speech success -> target word answer, server-graded correct, no technical-skip
+PASS after reload resume stage is C:letter (cannot skip ahead; wrong D rejected)
+[{"answer":"en-alpha:A:speech","a":"","outcome":"technical-skip","correct":false,"advanced":true},{"answer":"en-alpha:B:letter","a":"B","correct":true,"advanced":true},{"answer":"en-alpha:B:word","a":"Ball","correct":true,"advanced":true},{"answer":"en-alpha:B:speech","a":"Ball","correct":true,"advanced":true},{"begin":"hello","index":6},{"answer":"en-alpha:C:letter","a":"D","correct":false,"advanced":false}]
+7 passed, 0 failed

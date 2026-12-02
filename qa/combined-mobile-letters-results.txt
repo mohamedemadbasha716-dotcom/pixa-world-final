@@ -1,0 +1,8 @@
+PASS mobile: wrong letter tap is local (original UX), no server write, no advance
+PASS mobile: correct letter tap advances on server reply
+PASS mobile: word tiles graded by server
+→ | ← | عودة |  |  | الخريطة | نجوم | طاقة | 3تلميح
+PASS mobile: speech skip -> technical-skip, advances
+PASS mobile: after reload wrong tap on B stage does nothing server-side
+PASS mobile: reload resumes at server cursor B:letter (A not replayed), correct B advances
+6 passed, 0 failed

@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
@@ -17,7 +20,7 @@ import {
 
 import { speakSpanishWord, speakSpanishSentence } from '@/lib/audio/spanishSpeech';
 import { playCoinSound, playBuzzSound } from '@/lib/audio/sounds';
-import { getSpanishLessonProgress, saveSpanishLessonProgress } from '@/lib/spanishPlayerData';
+import { getSpanishLessonProgress as getSpanishLessonProgressUnscoped, saveSpanishLessonProgress as saveSpanishLessonProgressUnscoped } from '@/lib/spanishPlayerData';
 
 import ToroBull from '@/app/components/lesson/ToroBull';
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
@@ -274,6 +277,9 @@ function Stepper({ currentStep, totalSteps, isMobile, color }: {
 }
 
 function SpanishGreetingsLessonInner() {
+  const saveSpanishLessonProgress = useProgressSave(saveSpanishLessonProgressUnscoped);
+  const getSpanishLessonProgress = useProgressRead(getSpanishLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   
@@ -290,9 +296,9 @@ function SpanishGreetingsLessonInner() {
   const [greetingChoices, setGreetingChoices] = useState<SpanishGreeting[]>([]);
   const [wrongChoice, setWrongChoice] = useState<string | null>(null);
 
-  const [points, setPoints] = useState(1250);
-  const [streak, setStreak] = useState(7);
-  const [gems, setGems] = useState(35);
+  const [points, setPoints] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [gems, setGems] = useState(0);
   const [hints] = useState(3);
   const [correctInGroup, setCorrectInGroup] = useState(0);
 
@@ -328,14 +334,16 @@ function SpanishGreetingsLessonInner() {
     setTimeout(() => { setToroMood('idle'); setToroMessage(null); }, 2500);
   };
 
-  const triggerCorrect = (cx: number, cy: number) => {
-    playCoinSound();
-    setPoints(p => p + 10);
-    setStreak(s => s + 1);
-    setCorrectInGroup(c => c + 1);
-    setConfettiPos({ x: cx, y: cy });
-    setConfettiTrigger(t => t + 1);
-    handleToroReact('happy');
+  const triggerCorrect = (cx: number, cy: number, skipped = false) => {
+    if (!skipped) {
+      playCoinSound();
+      setPoints(p => p + 10);
+      setStreak(s => s + 1);
+      setCorrectInGroup(c => c + 1);
+      setConfettiPos({ x: cx, y: cy });
+      setConfettiTrigger(t => t + 1);
+      handleToroReact('happy');
+    }
     
     setTimeout(() => {
       if (phase === 'listen') { setPhase('write'); setInput(''); setStatus('idle'); }
@@ -377,6 +385,10 @@ function SpanishGreetingsLessonInner() {
 
   const handleSpeakDone = () => {
     triggerCorrect(window.innerWidth/2, window.innerHeight/2);
+  };
+
+  const handleSpeakSkip = () => {
+    triggerCorrect(window.innerWidth/2, window.innerHeight/2, true);
   };
 
   const playConversation = () => {
@@ -484,7 +496,7 @@ function SpanishGreetingsLessonInner() {
                       style={{ background: 'linear-gradient(to right, #DC2626, #FFD700)' }}
                       animate={{ width: `${(greetingIdx / 5) * 100}%` }} />
                   </div>
-                  <span className="font-black text-white">4</span>
+                  <span className="font-black text-white">1</span>
                 </div>
               </div>
               <div className="w-12 h-12 rounded-full border-2 border-yellow-400 overflow-hidden bg-red-600 shadow-[0_0_15px_rgba(255,215,0,0.5)]">
@@ -698,28 +710,14 @@ function SpanishGreetingsLessonInner() {
                   <span className="text-sm">شغل المحادثة كاملة</span>
                 </motion.button>
 
-                <motion.button 
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                  onClick={handleSpeakDone}
-                  className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center border-4"
-                  style={{
-                    background: `linear-gradient(135deg, ${greeting.gradient[0]}, ${greeting.gradient[1]})`,
-                    borderColor: 'rgba(255,255,255,0.3)',
-                    boxShadow: `0 0 50px ${greeting.color}66`,
-                  }}
-                >
-                  <Mic size={isMobile ? 40 : 50} className="text-white" />
-                </motion.button>
+                <SpeechAttempt target={greeting.word} locale="es-ES" onSuccess={handleSpeakDone} onSkip={handleSpeakSkip}/>
 
                 <button onClick={() => speakSpanishWord(greeting.word)}
                   className="flex items-center gap-2 px-5 py-2 rounded-xl bg-white/5 border border-white/15 text-white/70 hover:bg-white/10 text-sm font-bold">
                   <Volume2 size={14} /> اسمع النطق
                 </button>
 
-                <button onClick={handleSpeakDone}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-white/40 hover:text-white text-sm font-bold">
-                  <SkipForward size={14} /> تخطي
-                </button>
+                
               </div>
             </motion.div>
           )}
@@ -784,8 +782,8 @@ function SpanishGreetingsLessonInner() {
                 ))}
               </div>
               <button 
-                onClick={() => { 
-                  saveSpanishLessonProgress(LESSON_ID, 3, true);
+                onClick={async () => {
+                  if (!await saveSpanishLessonProgress(LESSON_ID, 3, true)) return;
                   router.push('/spanish-character-and-map'); 
                 }}
                 className="px-10 py-4 rounded-2xl font-black text-xl text-white"

@@ -372,16 +372,13 @@ export default function EnglishCharacterAndMapPage() {
     const loadUserStatus = async () => {
       const status = await getUserPlanStatus();
       setUserStatus({ ...status, loaded: true });
+      if (status.isSuperAdmin && new URLSearchParams(window.location.search).get("debug") === "1") { setDebugMode(true); setStep("map"); }
     };
     
     loadPlayer();
     loadUserStatus();
 
     const params = new URLSearchParams(window.location.search);
-    if (params.get('debug') === '1') {
-      setDebugMode(true);
-      setStep('map');
-    }
     if (params.get('from') === 'lesson') setStep('map');
   }, []);
 
@@ -435,7 +432,6 @@ export default function EnglishCharacterAndMapPage() {
   }
 
   function isLocked(lesson: number) {
-    if (debugMode) return false;
     if (!userStatus.loaded) return lesson !== 1;
     if (userStatus.isSuperAdmin) return false;
     if (userStatus.isPremium) return lesson > unlockedLessonInMap;
@@ -868,7 +864,7 @@ export default function EnglishCharacterAndMapPage() {
               <div className="text-right">
                 <div className="text-white/50 font-bold" style={{ fontSize: 'clamp(8px, 0.9vw, 11px)' }}>تقدمك</div>
                 <div className="font-black text-[#58CC02] whitespace-nowrap" style={{ fontSize: 'clamp(11px, 1.3vw, 14px)' }}>
-                  {LANDMARKS.filter(l => l.lesson < unlockedLessonInMap).length} / {LANDMARKS.length}
+                  {(progressMap['big-ben']?.completed ? 1 : 0) + (progressMap['london-eye']?.completed ? 1 : 0)} / 2 دروس
                 </div>
               </div>
               <div style={{ fontSize: 'clamp(14px, 1.6vw, 20px)' }}>🗺️</div>
@@ -1098,6 +1094,8 @@ export default function EnglishCharacterAndMapPage() {
                     borderBottom: `4px solid ${selectedLandmark.color}66` 
                   }}>
                   {(() => {
+                    // المحطات 3 إلى 6 أماكن مؤقتة: لا درس جديد لها، تفتح أحد الدرسين الموجودين للتدريب
+                    if (selectedLandmark.lesson >= 3) return 'تدريب تاني على درس موجود 🔁 (مفيش درس جديد لسه)';
                     const lessonData = progressMap[selectedLandmark.id];
                     if (!lessonData) return 'ابدأ المغامرة! 🚀';
                     if (lessonData.completed) return 'العب تاني 🔄';

@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
@@ -19,7 +22,7 @@ import {
 
 import { speakSpanishNumber, speakSpanishWord } from '@/lib/audio/spanishSpeech';
 import { playCoinSound, playBuzzSound } from '@/lib/audio/sounds';
-import { getSpanishLessonProgress, saveSpanishLessonProgress } from '@/lib/spanishPlayerData';
+import { getSpanishLessonProgress as getSpanishLessonProgressUnscoped, saveSpanishLessonProgress as saveSpanishLessonProgressUnscoped } from '@/lib/spanishPlayerData';
 
 import ToroBull from '@/app/components/lesson/ToroBull';
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
@@ -46,6 +49,8 @@ function useIsMobile(breakpoint: number = 1024): boolean {
 
 // 🎴 Number Card - البطاقة الفخمة (زي درس الأرقام الألماني)
 function NumberCard({ numberData, size = 280 }: { numberData: SpanishNumber; size?: number }) {
+  const [imageFailed, setImageFailed] = useState(false);
+  useEffect(() => { setImageFailed(false); }, [numberData.imageName]);
   return (
     <motion.div
       animate={{ y: [0, -8, 0], rotate: [-1, 1, -1] }}
@@ -100,21 +105,11 @@ function NumberCard({ numberData, size = 280 }: { numberData: SpanishNumber; siz
             transition={{ duration: 3, repeat: Infinity }}
             className="relative"
           >
-            <img 
-              src={`/spanish/card-image/numbers/${numberData.imageName}.webp`}
-              alt={numberData.word}
-              className="object-contain"
-              style={{ 
-                width: size * 0.7, 
-                height: size * 0.7,
-                filter: `drop-shadow(0 10px 25px ${numberData.color}aa)`,
-              }}
-              onError={(e) => {
-                const target = e.target as HTMLImageElement;
-                target.style.display = 'none';
-                target.parentElement!.innerHTML += `<div style="font-size:${size*0.5}px;text-shadow:0 0 30px ${numberData.color};font-weight:900;color:white;">${numberData.digit}</div>`;
-              }}
-            />
+            {imageFailed ? (
+              <div style={{ width: size * 0.7, height: size * 0.7, display: 'grid', placeItems: 'center', fontSize: size * 0.5, textShadow: `0 0 30px ${numberData.color}`, fontWeight: 900, color: 'white' }} aria-label={numberData.word}>{numberData.digit}</div>
+            ) : (
+              <img src={`/spanish/card-image/numbers/${numberData.imageName}.webp`} alt={numberData.word} className="object-contain" style={{ width: size * 0.7, height: size * 0.7, filter: `drop-shadow(0 10px 25px ${numberData.color}aa)` }} onError={() => setImageFailed(true)} />
+            )}
           </motion.div>
         </div>
 
@@ -199,6 +194,9 @@ function Stepper({ currentStep, totalSteps, isMobile, color }: {
 
 // 🎯 Main Component
 function SpanishNumbersLessonInner() {
+  const saveSpanishLessonProgress = useProgressSave(saveSpanishLessonProgressUnscoped);
+  const getSpanishLessonProgress = useProgressRead(getSpanishLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   
@@ -216,9 +214,9 @@ function SpanishNumbersLessonInner() {
   const [wrongChoice, setWrongChoice] = useState<string | null>(null);
 
   // Stats
-  const [points, setPoints] = useState(1250);
-  const [streak, setStreak] = useState(7);
-  const [gems, setGems] = useState(35);
+  const [points, setPoints] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [gems, setGems] = useState(0);
   const [hints] = useState(3);
   const [correctInGroup, setCorrectInGroup] = useState(0);
 
@@ -254,14 +252,16 @@ function SpanishNumbersLessonInner() {
     setTimeout(() => { setToroMood('idle'); setToroMessage(null); }, 2500);
   };
 
-  const triggerCorrect = (cx: number, cy: number) => {
-    playCoinSound();
-    setPoints(p => p + 10);
-    setStreak(s => s + 1);
-    setCorrectInGroup(c => c + 1);
-    setConfettiPos({ x: cx, y: cy });
-    setConfettiTrigger(t => t + 1);
-    handleToroReact('happy');
+  const triggerCorrect = (cx: number, cy: number, skipped = false) => {
+    if (!skipped) {
+      playCoinSound();
+      setPoints(p => p + 10);
+      setStreak(s => s + 1);
+      setCorrectInGroup(c => c + 1);
+      setConfettiPos({ x: cx, y: cy });
+      setConfettiTrigger(t => t + 1);
+      handleToroReact('happy');
+    }
     
     setTimeout(() => {
       if (phase === 'listen') { setPhase('write'); setInput(''); setStatus('idle'); }
@@ -303,6 +303,10 @@ function SpanishNumbersLessonInner() {
 
   const handleSpeakDone = () => {
     triggerCorrect(window.innerWidth/2, window.innerHeight/2);
+  };
+
+  const handleSpeakSkip = () => {
+    triggerCorrect(window.innerWidth/2, window.innerHeight/2, true);
   };
 
   if (isLoading) {
@@ -409,7 +413,7 @@ function SpanishNumbersLessonInner() {
                       style={{ background: 'linear-gradient(to right, #DC2626, #FFD700)' }}
                       animate={{ width: `${(numberIdx / 5) * 100}%` }} />
                   </div>
-                  <span className="font-black text-white">4</span>
+                  <span className="font-black text-white">1</span>
                 </div>
               </div>
               <div className="w-12 h-12 rounded-full border-2 border-yellow-400 overflow-hidden bg-red-600 shadow-[0_0_15px_rgba(255,215,0,0.5)]">
@@ -573,28 +577,14 @@ function SpanishNumbersLessonInner() {
 
                 <NumberCard numberData={numberData} size={isMobile ? 160 : 200} />
 
-                <motion.button 
-                  whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                  onClick={handleSpeakDone}
-                  className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center border-4"
-                  style={{
-                    background: `linear-gradient(135deg, ${numberData.gradient[0]}, ${numberData.gradient[1]})`,
-                    borderColor: 'rgba(255,255,255,0.3)',
-                    boxShadow: `0 0 50px ${numberData.color}66`,
-                  }}
-                >
-                  <Mic size={isMobile ? 40 : 50} className="text-white" />
-                </motion.button>
+                <SpeechAttempt target={numberData.word} locale="es-ES" onSuccess={handleSpeakDone} onSkip={handleSpeakSkip}/>
 
                 <button onClick={() => speakSpanishWord(numberData.word)}
                   className="flex items-center gap-2 px-5 py-2 rounded-xl bg-white/5 border border-white/15 text-white/70 hover:bg-white/10 text-sm font-bold">
                   <Volume2 size={14} /> اسمع النطق
                 </button>
 
-                <button onClick={handleSpeakDone}
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl text-white/40 hover:text-white text-sm font-bold">
-                  <SkipForward size={14} /> تخطي
-                </button>
+                
               </div>
             </motion.div>
           )}
@@ -641,8 +631,8 @@ function SpanishNumbersLessonInner() {
                 ))}
               </div>
               <button 
-                onClick={() => { 
-                  saveSpanishLessonProgress(LESSON_ID, 3, true);
+                onClick={async () => {
+                  if (!await saveSpanishLessonProgress(LESSON_ID, 3, true)) return;
                   router.push('/spanish-character-and-map'); 
                 }}
                 className="px-10 py-4 rounded-2xl font-black text-xl text-white"

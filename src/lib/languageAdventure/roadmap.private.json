@@ -1,0 +1,37 @@
+{
+  "status": "private curriculum preparation, not routed or published",
+  "audience": "children aged 6-11 with Arabic support",
+  "scope": "five maps per language, five lessons per map; review inside lesson five",
+  "access": "future owner-only temporary no-save preview; no subscriber launch or account changes",
+  "pedagogy": {
+    "claims": "introductory practice only, no accreditation or proficiency certificate",
+    "language": "original target-language sentences, not word-for-word English translation",
+    "audio": "exact recorded phrase provenance, full disclosed carriers where used, no device-only completion claim",
+    "microphone": "optional browser text recognition after consent, not pronunciation assessment",
+    "privacy": "fictional story names and ages; no child personal data required"
+  },
+  "fr": {
+    "title": "Les îles des découvertes",
+    "locale": "fr-FR",
+    "maps": [
+      {"id":"bonjour","name":"جزيرة اللقاء","lessons":["الحروف وأسماء الحروف والتحية","الأعداد من صفر لعشرة والعمر في قصة","الأسرة والأصدقاء","الألوان والأشياء","الجسم ومهمة التعارف"]},
+      {"id":"maison","name":"بيت الاكتشاف","lessons":["غرف البيت","الأثاث مع un وune","حقيبة المدرسة","dans وsur وsous","أوامر الفصل ومراجعة البيت"]},
+      {"id":"jardin","name":"حديقة الأصدقاء","lessons":["الحيوانات الأليفة","حيوانات الحديقة ووصف بسيط","أفعال الحركة مع je peux","نزهة الطعام مع j’aime","طلب مشروب بلطف ومهمة الحديقة"]},
+      {"id":"ville","name":"مدينة الرحلات","lessons":["أماكن المدينة","وسائل المواصلات","الملابس مع je porte","الطقس اليوم","الساعات الكاملة ومهمة الرحلة"]},
+      {"id":"fete","name":"مهرجان الحكايات","lessons":["الأيام ومواعيد المهرجان","روتين شخصية واحدة","المشاعر والاحتياجات","الهوايات والدعوة للعب","الأعداد حتى عشرين ومهمة الحفل"]}
+    ],
+    "language_checks":["teach letter names separately from sounds","preserve accents and apostrophes","teach noun articles with vocabulary","avoid confusing tu/vous/register","do not infer grammatical gender from English"]
+  },
+  "it": {
+    "title": "Le isole delle scoperte",
+    "locale": "it-IT",
+    "maps": [
+      {"id":"ciao","name":"جزيرة اللقاء","lessons":["الأبجدية الإيطالية والتحية","الأعداد والعمر في قصة","الأسرة والأصدقاء","الألوان والأشياء","الجسم ومهمة التعارف"]},
+      {"id":"casa","name":"بيت الاكتشاف","lessons":["غرف البيت","الأثاث والأدوات مع أدوات التعريف","حقيبة المدرسة","dentro وsopra وsotto","أوامر الفصل ومراجعة البيت"]},
+      {"id":"giardino","name":"حديقة الأصدقاء","lessons":["الحيوانات الأليفة","حيوانات الحديقة ووصف بسيط","أفعال الحركة مع posso","نزهة الطعام مع mi piace","طلب مشروب بلطف ومهمة الحديقة"]},
+      {"id":"citta","name":"مدينة الرحلات","lessons":["أماكن المدينة","وسائل المواصلات","الملابس مع indosso","الطقس اليوم","الساعات الكاملة ومهمة الرحلة"]},
+      {"id":"festa","name":"مهرجان الحكايات","lessons":["الأيام ومواعيد المهرجان","روتين شخصية واحدة","المشاعر والاحتياجات","الهوايات والدعوة للعب","الأعداد حتى عشرين ومهمة الحفل"]}
+    ],
+    "language_checks":["verify 21-letter core alphabet and imported letters before authoring","teach letter names separately from phonemes","preserve accents and apostrophes","teach articles and noun gender","do not reuse French or English word order without review"]
+  }
+}

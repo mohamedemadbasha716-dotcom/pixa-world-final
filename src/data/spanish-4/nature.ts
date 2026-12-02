@@ -265,10 +265,10 @@ export const SPANISH_NATURE_ITEMS: SpanishNatureItem[] = [
   {
     id: 'lince',
     word: 'el lince',
-    wordAr: 'الفهد',
+    wordAr: 'الوشق',
     emoji: '🐆',
     sentenceEs: 'El lince corre rápido',
-    sentenceAr: 'الفهد بيجري بسرعة',
+    sentenceAr: 'الوشق بيجري بسرعة',
     sentenceWords: ['El', 'lince', 'corre', 'rápido'],
     category: 'Animales',
     categoryAr: 'الحيوانات',

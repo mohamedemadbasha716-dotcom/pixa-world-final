@@ -1,0 +1,214 @@
+PASS 175 plans, seven languages, 25 each
+PASS en:hello all stages server graded
+PASS en:numbers all stages server graded
+PASS en:family all stages server graded
+PASS en:colours all stages server graded
+PASS en:body all stages server graded
+PASS en:home-rooms all stages server graded
+PASS en:home-furniture all stages server graded
+PASS en:school-tools all stages server graded
+PASS en:positions all stages server graded
+PASS en:classroom-mission all stages server graded
+PASS en:garden-pets all stages server graded
+PASS en:garden-wildlife all stages server graded
+PASS en:garden-actions all stages server graded
+PASS en:garden-picnic all stages server graded
+PASS en:garden-cafe all stages server graded
+PASS en:town-places all stages server graded
+PASS en:town-transport all stages server graded
+PASS en:town-clothes all stages server graded
+PASS en:town-weather all stages server graded
+PASS en:town-clock all stages server graded
+PASS en:festival-days all stages server graded
+PASS en:festival-routine all stages server graded
+PASS en:festival-feelings all stages server graded
+PASS en:festival-hobbies all stages server graded
+PASS en:festival-birthday all stages server graded
+PASS fr:salut all stages server graded
+PASS fr:nombres all stages server graded
+PASS fr:famille all stages server graded
+PASS fr:couleurs all stages server graded
+PASS fr:corps all stages server graded
+PASS fr:pieces all stages server graded
+PASS fr:meubles all stages server graded
+PASS fr:cartable all stages server graded
+PASS fr:positions all stages server graded
+PASS fr:classe all stages server graded
+PASS fr:animaux all stages server graded
+PASS fr:safari all stages server graded
+PASS fr:actions all stages server graded
+PASS fr:pique-nique all stages server graded
+PASS fr:boissons all stages server graded
+PASS fr:lieux all stages server graded
+PASS fr:transport all stages server graded
+PASS fr:vetements all stages server graded
+PASS fr:meteo all stages server graded
+PASS fr:heures all stages server graded
+PASS fr:jours all stages server graded
+PASS fr:routine all stages server graded
+PASS fr:besoins all stages server graded
+PASS fr:loisirs all stages server graded
+PASS fr:finale all stages server graded
+PASS it:ciao all stages server graded
+PASS it:numeri all stages server graded
+PASS it:famiglia all stages server graded
+PASS it:colori all stages server graded
+PASS it:corpo all stages server graded
+PASS it:stanze all stages server graded
+PASS it:mobili all stages server graded
+PASS it:zaino all stages server graded
+PASS it:posizioni all stages server graded
+PASS it:classe-it all stages server graded
+PASS it:animali all stages server graded
+PASS it:safari-it all stages server graded
+PASS it:azioni all stages server graded
+PASS it:merenda all stages server graded
+PASS it:bevande all stages server graded
+PASS it:luoghi all stages server graded
+PASS it:trasporti all stages server graded
+PASS it:vestiti all stages server graded
+PASS it:tempo all stages server graded
+PASS it:ore all stages server graded
+PASS it:giorni all stages server graded
+PASS it:giornata all stages server graded
+PASS it:emozioni all stages server graded
+PASS it:hobby all stages server graded
+PASS it:festa-it all stages server graded
+PASS ru:privet all stages server graded
+PASS ru:chisla all stages server graded
+PASS ru:semya all stages server graded
+PASS ru:tsveta all stages server graded
+PASS ru:telo all stages server graded
+PASS ru:komnaty all stages server graded
+PASS ru:mebel all stages server graded
+PASS ru:ryukzak all stages server graded
+PASS ru:mesto all stages server graded
+PASS ru:klass all stages server graded
+PASS ru:zhivotnye all stages server graded
+PASS ru:safari-ru all stages server graded
+PASS ru:deystviya all stages server graded
+PASS ru:eda all stages server graded
+PASS ru:napitki all stages server graded
+PASS ru:gorod all stages server graded
+PASS ru:transport-ru all stages server graded
+PASS ru:odezhda all stages server graded
+PASS ru:pogoda all stages server graded
+PASS ru:vremya all stages server graded
+PASS ru:dni all stages server graded
+PASS ru:den all stages server graded
+PASS ru:chuvstva all stages server graded
+PASS ru:uvlecheniya all stages server graded
+PASS ru:prazdnik all stages server graded
+PASS zh:nihao all stages server graded
+PASS zh:shuzi all stages server graded
+PASS zh:jiating all stages server graded
+PASS zh:yanse all stages server graded
+PASS zh:shenti all stages server graded
+PASS zh:fangjian all stages server graded
+PASS zh:jiaju all stages server graded
+PASS zh:shubao all stages server graded
+PASS zh:weizhi all stages server graded
+PASS zh:ketang all stages server graded
+PASS zh:dongwu all stages server graded
+PASS zh:safari-zh all stages server graded
+PASS zh:dongzuo all stages server graded
+PASS zh:shiwu all stages server graded
+PASS zh:yinliao all stages server graded
+PASS zh:chengshi all stages server graded
+PASS zh:jiaotong all stages server graded
+PASS zh:yifu all stages server graded
+PASS zh:tianqi all stages server graded
+PASS zh:shijian all stages server graded
+PASS zh:xingqi all stages server graded
+PASS zh:yitian all stages server graded
+PASS zh:ganjue all stages server graded
+PASS zh:aihao all stages server graded
+PASS zh:qingzhu all stages server graded
+PASS ja:aisatsu all stages server graded
+PASS ja:kazu all stages server graded
+PASS ja:kazoku all stages server graded
+PASS ja:iro all stages server graded
+PASS ja:karada all stages server graded
+PASS ja:ie all stages server graded
+PASS ja:kagu all stages server graded
+PASS ja:gakko all stages server graded
+PASS ja:basho all stages server graded
+PASS ja:kyoshitsu all stages server graded
+PASS ja:dobutsu all stages server graded
+PASS ja:safari-ja all stages server graded
+PASS ja:ugoki all stages server graded
+PASS ja:tabemono all stages server graded
+PASS ja:nomimono all stages server graded
+PASS ja:machi all stages server graded
+PASS ja:norimono all stages server graded
+PASS ja:fuku all stages server graded
+PASS ja:tenki all stages server graded
+PASS ja:jikan all stages server graded
+PASS ja:yobi all stages server graded
+PASS ja:ichinichi all stages server graded
+PASS ja:kimochi all stages server graded
+PASS ja:shumi all stages server graded
+PASS ja:matsuri all stages server graded
+PASS tr:merhaba all stages server graded
+PASS tr:sayilar all stages server graded
+PASS tr:aile all stages server graded
+PASS tr:renkler all stages server graded
+PASS tr:vucut all stages server graded
+PASS tr:ev all stages server graded
+PASS tr:mobilya all stages server graded
+PASS tr:canta all stages server graded
+PASS tr:yer all stages server graded
+PASS tr:sinif all stages server graded
+PASS tr:hayvanlar all stages server graded
+PASS tr:safari-tr all stages server graded
+PASS tr:hareket all stages server graded
+PASS tr:yiyecek all stages server graded
+PASS tr:icecek all stages server graded
+PASS tr:sehir all stages server graded
+PASS tr:ulasim all stages server graded
+PASS tr:kiyafet all stages server graded
+PASS tr:hava all stages server graded
+PASS tr:saat all stages server graded
+PASS tr:gunler all stages server graded
+PASS tr:gun all stages server graded
+PASS tr:duygular all stages server graded
+PASS tr:hobi all stages server graded
+PASS tr:kutlama all stages server graded
+PASS wrong answer retries without advancing
+PASS task skip/out of sequence denied
+PASS technical skip denied on non speech
+PASS technical skip advances speech with no correct credit
+PASS stale version denied
+PASS Turkish dotted I remains distinct
+TOTAL 182 PASS 6288 stages adventure-14c1991348cbbf887dad24a9bdaa6c69bb55e54b6fa0d908f324de2a0906e8d4
+PASS body failed review terminal and review-only score
+PASS classroom-mission failed review terminal and review-only score
+PASS garden-cafe failed review terminal and review-only score
+PASS town-clock failed review terminal and review-only score
+PASS festival-birthday failed review terminal and review-only score
+PASS fr unique ordered stage identifiers
+PASS fr final alphabet search leads to word practice
+PASS fr numbers two groups end before vocabulary
+PASS fr browser speech match and technical skip are distinct
+PASS it unique ordered stage identifiers
+PASS it final alphabet search leads to word practice
+PASS it numbers two groups end before vocabulary
+PASS it browser speech match and technical skip are distinct
+PASS ru unique ordered stage identifiers
+PASS ru final alphabet search leads to word practice
+PASS ru numbers two groups end before vocabulary
+PASS ru browser speech match and technical skip are distinct
+PASS zh unique ordered stage identifiers
+PASS zh final alphabet search leads to word practice
+PASS zh numbers two groups end before vocabulary
+PASS zh browser speech match and technical skip are distinct
+PASS ja unique ordered stage identifiers
+PASS ja final alphabet search leads to word practice
+PASS ja numbers two groups end before vocabulary
+PASS ja browser speech match and technical skip are distinct
+PASS tr unique ordered stage identifiers
+PASS tr final alphabet search leads to word practice
+PASS tr numbers two groups end before vocabulary
+PASS tr browser speech match and technical skip are distinct
+PASS en-alpha:Y:word bounded yo-yo variants
+PASS en-alpha:Y:speech bounded yo-yo variants

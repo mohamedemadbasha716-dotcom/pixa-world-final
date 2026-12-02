@@ -1,5 +1,5 @@
 import 'server-only';
-// Original authored map2 content. Not routed or published yet.
+// Original map2 content used by the authenticated private practice route.
 const choose=(id,prompt,ar,answer,options,extra={})=>({id,type:'choice',prompt,ar,answer,options,...extra});
 const hear=(id,spoken,answer,options)=>choose(id,'Listen and choose.','اسمع، واختار الإجابة.',answer,options,{spoken,listening:true});
 const arrange=(id,ar,words,answer)=>({id,type:'order',prompt:'Put the words in order.',ar,words,answer});
@@ -23,7 +23,7 @@ hear('hf5','window','window',['door','chair','window']),
 scene('hf6','Find the door.','اختار الباب.','door',['bed','chair','table','sofa','door','window'],'furniture'),
 choose('hf7','Which word means أريكة?','هنقعد نقرا قصة على الأريكة. اسمها إيه؟','sofa',['table','sofa','window']),
 choose('hf8','Omar says: This is a bed. What is he showing?','عمر قال: This is a bed. اختار معنى bed.','سرير',['كرسي','سرير','باب'])]},
-{id:'school-tools',name:'حقيبة المستكشف',en:'Pack the school bag',color:'#e7a876',x:49,y:36,goal:'تتعرف على أدوات المدرسة وتختار المطلوب للحقيبة.',vocab:[['bag','حقيبة'],['book','كتاب'],['pencil','قلم رصاص'],['pen','قلم'],['ruler','مسطرة'],['eraser','ممحاة'],['I have got a book.','معي كتاب.']],tasks:[
+{id:'school-tools',name:'حقيبة المستكشف',en:'Pack the school bag',color:'#e7a876',x:49,y:36,goal:'تتعرف على أدوات المدرسة وتختار المطلوب للحقيبة.',vocab:[['bag','حقيبة'],['book','كتاب'],['pencil','قلم رصاص'],['pen','قلم'],['ruler','مسطرة'],['eraser','ممحاة'],['I have got a book.','معي كتاب.'],['Have you got a book?','هل معك كتاب؟'],['Yes, I have.','أيوه، معايا.']],tasks:[
 {id:'st1',type:'pack',prompt:'Pack the book and the pencil.',ar:'حط الكتاب وقلم الرصاص في الحقيبة.',answer:'book|pencil',items:['book','pencil','ruler','eraser'],required:2},
 hear('st2','ruler','ruler',['pencil','ruler','eraser']),
 choose('st3','Which word means ممحاة?','لو عايز تمسح خط قلم الرصاص، تختار إيه؟','eraser',['book','eraser','bag']),
@@ -41,7 +41,7 @@ arrange('po4','رتّب السؤال: الكرة فين؟',['ball?','is','Where'
 hear('po6','in','in',['under','on','in']),
 arrange('po7','رتّب الجملة: إنها تحت الطاولة.',['the','under','It','table.','is'],'It is under the table.'),
 choose('po8','The ball is in the bag. Where is the ball?','الكرة داخل الحقيبة. اختار معنى in.','داخل',['على','داخل','تحت'])]},
-{id:'classroom-mission',name:'يوم المدرسة',en:'Ready for class',color:'#91c7e8',x:89,y:14,goal:'تفهم أوامر فصل بسيطة وتراجع البيت والمدرسة.',vocab:[['teacher','معلّم أو معلّمة'],['school','مدرسة'],['classroom','فصل'],['Open your book.','افتح كتابك.'],['Close your book.','اقفل كتابك.'],['Listen, please.','اسمع، من فضلك.']],tasks:[
+{id:'classroom-mission',name:'يوم المدرسة',en:'Ready for class',color:'#91c7e8',x:89,y:14,goal:'تفهم أوامر فصل بسيطة وتراجع البيت والمدرسة.',vocab:[['teacher','معلّم أو معلّمة'],['school','مدرسة'],['classroom','فصل'],['Open your book.','افتح كتابك.'],['Close your book.','اقفل كتابك.'],['Listen, please.','اسمع، من فضلك.'],['Here you are.','اتفضل.']],tasks:[
 choose('cm1','Nora is going to school. Who teaches the class?','في القصة، مين بيعلّم الفصل؟','teacher',['baby','teacher','chair']),
 hear('cm2','Open your book.','افتح الكتاب',['اقفل الكتاب','افتح الكتاب','جهّز الحقيبة']),
 arrange('cm3','رتّب الأمر: افتح كتابك.',['book.','Open','your'],'Open your book.'),

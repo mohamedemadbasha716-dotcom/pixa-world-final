@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, useRef, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
@@ -22,7 +25,7 @@ import {
 
 import { speakSpanishWord } from '@/lib/audio/spanishSpeech';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
-import { getSpanishLessonProgress, saveSpanishLessonProgress } from '@/lib/spanishPlayerData';
+import { getSpanishLessonProgress as getSpanishLessonProgressUnscoped, saveSpanishLessonProgress as saveSpanishLessonProgressUnscoped } from '@/lib/spanishPlayerData';
 
 import ToroBull from '@/app/components/lesson/ToroBull';
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
@@ -214,6 +217,9 @@ function StarsDisplay({ stars, animated = true, size = 50 }: { stars: 0 | 1 | 2 
 }
 
 function SpanishFaroTestInner() {
+  const saveSpanishLessonProgress = useProgressSave(saveSpanishLessonProgressUnscoped);
+  const getSpanishLessonProgress = useProgressRead(getSpanishLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   
@@ -234,9 +240,9 @@ function SpanishFaroTestInner() {
   const [toroMood, setToroMood] = useState<ToroMood>('idle');
   const [toroMessage, setToroMessage] = useState<ToroMessage | null>(null);
 
-  const [points, setPoints] = useState(1250);
-  const [streak, setStreak] = useState(7);
-  const [gems, setGems] = useState(35);
+  const [points, setPoints] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [gems, setGems] = useState(0);
 
   const currentRound = SPANISH_TEST_ROUNDS[currentRoundIdx];
   const currentQuestion = currentRound?.questions[currentQuestionIdx];
@@ -386,9 +392,9 @@ function SpanishFaroTestInner() {
   };
 
   // 💾 حفظ النتيجة النهائية
-  const saveAndExit = () => {
+  const saveAndExit = async () => {
     const finalStars = calculateTestStars(correctAnswers, TOTAL_TEST_QUESTIONS);
-    saveSpanishLessonProgress(LESSON_ID, finalStars, finalStars > 0);
+    if (!await saveSpanishLessonProgress(LESSON_ID, finalStars, finalStars > 0)) return;
     router.push('/spanish-character-and-map');
   };
 
@@ -744,7 +750,7 @@ function SpanishFaroTestInner() {
                       <div className="w-full space-y-3">
                         <GhostInput 
                           value={input} 
-                          onChange={(v) => { setInput(v); setStatus('idle'); }} 
+                          onChange={(v) => { setInput(v); }}
                           onEnter={handleWriteCheck}
                           ghostText={currentQuestion.word} 
                           color={currentQuestion.color} 
@@ -808,21 +814,9 @@ function SpanishFaroTestInner() {
                         <Volume2 size={16} /> اسمع النطق الصحيح
                       </motion.button>
 
-                      <motion.button 
-                        whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
-                        onClick={handleSpeakDone}
-                        disabled={status !== 'idle'}
-                        className="w-28 h-28 md:w-36 md:h-36 rounded-full flex items-center justify-center border-4 disabled:opacity-50"
-                        style={{
-                          background: `linear-gradient(135deg, ${currentQuestion.gradient[0]}, ${currentQuestion.gradient[1]})`,
-                          borderColor: 'rgba(255,255,255,0.3)',
-                          boxShadow: `0 0 50px ${currentQuestion.color}66`,
-                        }}
-                      >
-                        <Mic size={isMobile ? 45 : 55} className="text-white" />
-                      </motion.button>
+                      <SpeechAttempt target={currentQuestion.word} locale="es-ES" onSuccess={handleSpeakDone} onSkip={goToNextQuestion}/>
 
-                      <p className="text-[10px] text-white/50 text-center">اضغط بعد ما تنطق الكلمة</p>
+                      <p className="text-[10px] text-white/50 text-center">اضغط المايك وقول الكلمة.</p>
                     </>
                   )}
                 </div>

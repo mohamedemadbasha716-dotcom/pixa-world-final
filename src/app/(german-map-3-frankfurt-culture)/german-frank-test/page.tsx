@@ -1,4 +1,6 @@
 'use client';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 import { useState, useEffect, useRef } from 'react';
 import { Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,7 +9,7 @@ import {
   Download, Share2, ChevronRight, Clock, Target, Mic
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { saveLessonProgress, getLessonProgress, getPlayer } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped, getPlayer } from '@/lib/playerData';
 
 import KarlEagle from '@/app/components/lesson/KarlEagle';
 import GhostInput from '@/app/components/lesson/GhostInput';
@@ -141,7 +143,7 @@ function IntroScreen({ onStart, heroName }: { onStart: () => void; heroName: str
           >
             <p className="text-yellow-200 text-sm font-bold flex items-center justify-center gap-2">
               <Award size={18} />
-              لو نجحت هتاخد شهادة A1 معتمدة! 🎓
+              لو نجحت هتاخد شهادة إتمام تدريب Pixa، وليست شهادة لغة معتمدة. 🎓
             </p>
           </motion.div>
 
@@ -710,7 +712,7 @@ function ResultsScreen({ score, total, onShowCertificate, onRetry, onHome }: {
           className="text-white/70 text-lg mb-8"
         >
           {passed 
-            ? 'أنت رسمياً مستوى A1 في الألمانية! 🇩🇪' 
+            ? 'أكملت اختبار فرانكفورت التدريبي بنجاح! 🇩🇪'
             : 'قريب جداً من النجاح. خد نفس وحاول تاني!'}
         </motion.p>
 
@@ -817,8 +819,8 @@ function CertificateScreen({ heroName, score, total, onHome }: {
     if (navigator.share) {
       try {
         await navigator.share({
-          title: 'شهادة A1 - بيكسا وورلد',
-          text: `حصلت على شهادة A1 في الألمانية من Pixa World! 🎓`,
+          title: 'شهادة إتمام تدريب - بيكسا وورلد',
+          text: `أكملت اختبار فرانكفورت التدريبي داخل Pixa World! شهادة إتمام داخل التطبيق، وليست شهادة لغة معتمدة. 🎓`,
         });
       } catch {}
     } else {
@@ -895,7 +897,7 @@ function CertificateScreen({ heroName, score, total, onHome }: {
             >
               Zertifikat
             </motion.div>
-            <div className="text-xs md:text-sm font-bold text-amber-800">شهادة إتمام</div>
+            <div className="text-xs md:text-sm font-bold text-amber-800">شهادة إتمام تدريب، غير معتمدة لغويًا</div>
           </div>
 
           <div>
@@ -931,7 +933,7 @@ function CertificateScreen({ heroName, score, total, onHome }: {
               transition={{ delay: 1.7 }}
               className="text-amber-800 text-xs md:text-sm leading-relaxed max-w-md mx-auto"
             >
-              لإكماله بنجاح اختبار اللغة الألمانية - المستوى الأول
+              لإكماله اختبار فرانكفورت التدريبي داخل Pixa بنجاح
             </motion.div>
 
             <motion.div
@@ -945,7 +947,7 @@ function CertificateScreen({ heroName, score, total, onHome }: {
               }}
             >
               <div className="text-white font-black text-lg md:text-2xl">
-                A1 · Anfänger
+                A1 · Übungstest
               </div>
             </motion.div>
           </div>
@@ -1031,6 +1033,9 @@ function CertificateScreen({ heroName, score, total, onHome }: {
 // 🎯 المكون الرئيسي
 // ═══════════════════════════════════════
 function GermanFrankTestInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   
@@ -1077,8 +1082,9 @@ function GermanFrankTestInner() {
     setPhase('testing');
   };
 
-  const handleShowCertificate = () => setPhase('certificate');
-  const handleHome = () => router.push('/character-and-map?from=lesson&map=3');
+  const persistResult = () => saveLessonProgress(LESSON_ID, Math.round(score / TOTAL_TEST_POINTS * 100) >= PASSING_SCORE ? 3 : 1, Math.round(score / TOTAL_TEST_POINTS * 100) >= PASSING_SCORE);
+  const handleShowCertificate = async () => { if (!await persistResult()) return; setPhase('certificate'); };
+  const handleHome = async () => { if ((phase === 'results' || phase === 'certificate') && !await persistResult()) return; router.push('/character-and-map?from=lesson&map=3'); };
 
   const question = FINAL_TEST_QUESTIONS[currentQuestion];
 

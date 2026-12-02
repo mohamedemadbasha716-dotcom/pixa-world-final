@@ -1,0 +1,27 @@
+# French synthetic voice
+
+Bundled audio generated locally with Piper 1.8.0 and fr_FR-siwis-medium. Voice/model dataset attribution: SIWIS French Speech Synthesis Database, University of Edinburgh and University of Geneva, CC BY 4.0. Model reference: https://huggingface.co/rhasspy/piper-voices/raw/main/fr/fr_FR/siwis/medium/MODEL_CARD . License: https://creativecommons.org/licenses/by/4.0/ . Model fine-tuned from Hi-Fi TTS reader 92 (Cori Samuel), as its model card states. Hi-Fi TTS source: https://www.openslr.org/109/ . Files are synthetic, not a native-speaker recording or pronunciation assessment. Some short targets use a disclosed full carrier sentence, stored separately from the learning target. Manifest records actual spoken text and transcript-check level. Transcription is not a human accent/pronunciation certification. Numbers and homophones can have different transcript spellings.
+
+# Italian synthetic voice
+
+Italian audio generated locally with Piper 1.8.0 and it_IT-paola-medium. The Paola model card lists the OHF Voice dataset under CC0, and identifies fine-tuning from Hi-Fi TTS reader 92, Cori Samuel. Model card: https://huggingface.co/rhasspy/piper-voices/raw/main/it/it_IT/paola/medium/MODEL_CARD . Dataset: https://github.com/OHF-Voice/voice-datasets . CC0: https://creativecommons.org/publicdomain/zero/1.0/ . Base dataset: https://www.openslr.org/109/ . Audio is synthetic, not a native-speaker recording or pronunciation assessment. Letter clips say explicit Italian letter names. The isolated targets rana and web use full disclosed carrier sentences after listening review found the isolated form unclear. All lesson phrases and alphabet clips were listened to in sequence and transcript-checked; this is not a human accent certification.
+
+# Russian synthetic voice
+
+Russian audio generated locally with Piper 1.8.0 and ru_RU-dmitri-medium, 22,050 Hz. The model card lists the OHF Voice dataset under CC0 and fine-tuning from Hi-Fi TTS reader 92, Cori Samuel. Model card: https://huggingface.co/rhasspy/piper-voices/blob/main/ru/ru_RU/dmitri/medium/MODEL_CARD . Dataset: https://github.com/OHF-Voice/voice-datasets . CC0: https://creativecommons.org/publicdomain/zero/1.0/ . Base dataset: https://www.openslr.org/109/ . Audio is synthetic, not a native-speaker recording or pronunciation assessment. All lesson phrases and letter names were sequence-listened and transcript-checked. Five short targets use disclosed carriers: петь, енот, ёж, игла, конь. The first alphabet example uses автобус after repeated audio review rejected the original watermelon word. The final manifest contains 235 distinct clips. Transcript checks are not native-speaker accent certification.
+
+# Mandarin Chinese synthetic voice
+
+204 Mandarin clips generated locally with Kokoro 0.9.4, Kokoro-82M v1.0, voice zf_xiaobei. Weights and code are Apache 2.0: https://huggingface.co/hexgrad/Kokoro-82M and https://github.com/hexgrad/kokoro/ . G2P: https://github.com/hexgrad/misaki . The model card credits Koniwa tnc (less than one hour, CC BY 3.0) and SIWIS (less than eleven hours, CC BY 4.0) in its training data. SIWIS: University of Edinburgh / University of Geneva. Their respective attribution notices are retained here; license references: https://creativecommons.org/licenses/by/3.0/ and https://creativecommons.org/licenses/by/4.0/ . These outputs are synthetic rather than samples of the original training recordings.
+
+All clips browser-decoded/played and sequence-listened/transcript-checked. Twenty unclear isolated examples were replaced with visibly disclosed carrier sentences, including 您好 as 老师，您好！您好！ after the first carrier was ambiguous. Not native-speaker pronunciation certification. Full actual spoken text, hashes and duration are in zh-manifest.json. A Huayan Piper voice was evaluated but never used in the product because its dataset license was UNKNOWN. No runtime remote TTS call.
+
+## Japanese preview
+
+Kokoro-82M, jf_alpha Japanese synthetic voice, 24kHz. Model: https://huggingface.co/hexgrad/Kokoro-82M, Apache-2.0. Engine: https://github.com/hexgrad/kokoro/. Japanese pronunciation frontend: https://github.com/hexgrad/misaki, with pyopenjtalk and UniDic. The model repository credits Koniwa and its training sources. All 235 targets and actual spoken text are in ja-manifest.json; 20 carrier sentences are disclosed. This preview is practice, not a pronunciation evaluation or a native-teacher certification.
+
+## Turkish preview
+
+202 Turkish clips generated locally with FreyaTTS-small 0.1.0, Leyla voice, 48kHz. Code https://github.com/freyavoiceai/FreyaTTS at 146d36c1cb6660646be57d31339db4eed9315de3; model https://huggingface.co/freyavoice/freya-tts revision d124e07493615208f58bdd21d432736849ee4230. Apache-2.0 code and weights. Frozen AudioVAE2 decoder, OpenBMB, Apache-2.0. The full Apache license is retained as FREYA-LICENSE.txt. The runtime loader was adjusted locally for memory-efficient CPU loading; no model weights were changed. No remote runtime TTS.
+
+161 short or unclear isolated targets use visibly disclosed carrier text. The manifest records actual speech text, hashes and durations. Whole-set sequence listening/transcription checks plus focused rechecks informed repairs; decoding alone was not treated as quality approval. Synthetic clips are supported reading/listening practice, not audio-only assessment or native-teacher certification. Turkish-teacher and child-user validation remain outside this review.

@@ -1,3 +1,4 @@
+import { normalizeProgressRows } from './lessonAliases';
 import { supabase } from './supabase';
 import { activeSubscription } from './accountAccess';
 
@@ -88,7 +89,7 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
   const { data: allProgress } = await progressQuery;
   const { data: subscription } = await subscriptionQuery.order('created_at', { ascending: false }).limit(1).single();
 
-  const progressList = allProgress || [];
+  const progressList = normalizeProgressRows(allProgress || []);
 
   const germanProgress = progressList.filter(p => !p.lesson_id.startsWith('es-'));
   const spanishProgress = progressList.filter(p => p.lesson_id.startsWith('es-'));

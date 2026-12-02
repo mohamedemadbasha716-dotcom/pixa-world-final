@@ -1,5 +1,5 @@
 import 'server-only';
-// Private original curriculum draft. Scene/clock/route games require integration.
+// Original curriculum used by the authenticated private practice route.
 const c=(id,prompt,ar,answer,options)=>({id,type:'choice',prompt,ar,answer,options});
 const h=(id,spoken,answer,options)=>({...c(id,'Listen and choose.','اسمع، واختار.',answer,options),spoken,listening:true});
 const o=(id,ar,words,answer)=>({id,type:'order',prompt:'Put the words in order.',ar,words,answer});
@@ -42,7 +42,7 @@ scene('tw5','Find the cloudy scene.','اختار السماء المليانة �
 h('tw6','hot','hot',['cold','hot','rainy']),
 c('tw7','Which word is the opposite of hot?','اختار عكس حار.','cold',['cold','sunny','windy']),
 c('tw8','The sky is sunny in the picture story. Choose the sentence.','اختار جملة: الجو مشمس.','It is sunny.',['It is rainy.','It is sunny.','It is a bus.'])]},
-{id:'town-clock',name:'موعد الرحلة',en:'Time to go',color:'#cfb486',x:88,y:13,goal:'تقرأ الساعة الكاملة وتراجع رحلة المدينة.',vocab:[['eleven','أحد عشر'],['twelve','اثنا عشر'],["What time is it?",'كم الساعة؟'],["It is three o'clock.",'الساعة الثالثة.'],["It is eight o'clock.",'الساعة الثامنة.']],tasks:[
+{id:'town-clock',name:'موعد الرحلة',en:'Time to go',color:'#cfb486',x:88,y:13,goal:'تقرأ الساعة الكاملة وتراجع رحلة المدينة.',vocab:[['eleven','أحد عشر'],['twelve','اثنا عشر'],["What time is it?",'كم الساعة؟'],["It is three o'clock.",'الساعة الثالثة.'],["It is eight o'clock.",'الساعة الثامنة.'],['Thank you.','شكرًا.'],['You are welcome.','العفو.']],tasks:[
 clock('tk1',3),h('tk2','eleven','11',['10','11','12']),
 o('tk3','رتّب السؤال: الساعة كام؟',['it?','time','What','is'],'What time is it?'),
 clock('tk4',8),h('tk5','twelve','12',['10','11','12']),

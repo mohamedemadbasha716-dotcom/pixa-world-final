@@ -1,0 +1,44 @@
+[
+  {
+    "language": "fr",
+    "kind": "error",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "error",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "error",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "error",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "error",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "error",
+    "stage": "number:1:listen",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  }
+]

@@ -1,6 +1,7 @@
 'use client';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {supabase} from '@/lib/supabase';
+import BookOrbit from './components/BookOrbit';
 import { useState, useEffect, useRef } from 'react';
 import {
   Sparkles, ArrowRight, Sparkle, Globe, Target,
@@ -55,8 +56,8 @@ const BOOKS_DATA = [
     students: '1,890',
     flag: '🇷🇺',
     desc: 'لغة الفضاء والعلوم',
-    route: '/coming-soon?lang=russian',
-    available: false,
+    route: '/language-adventure/russian',
+    available: true,
     langCode: 'ru'
   },
   {
@@ -67,8 +68,8 @@ const BOOKS_DATA = [
     students: '2,750',
     flag: '🇯🇵',
     desc: 'لغة التكنولوجيا والأنمي',
-    route: '/coming-soon?lang=japanese',
-    available: false,
+    route: '/language-adventure/japanese',
+    available: true,
     langCode: 'ja'
   },
   {
@@ -79,61 +80,22 @@ const BOOKS_DATA = [
     students: '4,100',
     flag: '🇨🇳',
     desc: 'لغة اقتصاد المستقبل',
-    route: '/coming-soon?lang=chinese',
-    available: false,
+    route: '/language-adventure/chinese',
+    available: true,
     langCode: 'zh'
   },
+  {id:7,title:'اللغة الفرنسية',color:'#6D85F5',img:'/books/french-book.webp',students:'',flag:'🇫🇷',desc:'رحلة كلمات وقصص في فرنسا',route:'/language-adventure',available:true,langCode:'fr'},
+  {id:8,title:'اللغة الإيطالية',color:'#53AE89',img:'/books/italian-book.webp',students:'',flag:'🇮🇹',desc:'رحلة كلمات وقصص في إيطاليا',route:'/language-adventure/italian',available:true,langCode:'it'},
+  {id:9,title:'اللغة التركية',color:'#EF6678',img:'/books/turkish-book.webp',students:'',flag:'🇹🇷',desc:'رحلة كلمات وقصص في تركيا',route:'/language-adventure/turkish',available:true,langCode:'tr'},
 ];
 
 const MARKETING_MESSAGES = [
-  {
-    icon: Brain,
-    color: '#FF4D6D',
-    title: 'السن الذهبي للتعلم (6-11 سنة)',
-    desc: 'في السن ده، عقل طفلكم بيمتص اللغات زي الإسفنج. منهجنا مصمم يستغل الفترة دي بأسلوب ألعاب تفاعلي يخلي طفلكم يتعلم وهو مستمتع — مش مجبر.',
-    stat: '95%',
-    statLabel: 'نسبة الاستيعاب'
-  },
-  {
-    icon: Globe,
-    color: '#4CC9F0',
-    title: 'لغات المستقبل اللي مش في المدارس',
-    desc: 'تأسيس طفلكم في الألمانية والصينية واليابانية بيديله ميزة تنافسية عالمية، وبيوسع مداركه العقلية من صغره في لغات اقتصاد المستقبل.',
-    stat: '5',
-    statLabel: 'لغات متاحة'
-  },
-  {
-    icon: Gamepad2,
-    color: '#9D4EDD',
-    title: 'التعلم عن طريق اللعب والمغامرة',
-    desc: 'كل درس هو مغامرة مثيرة! طفلكم يجمع نقاط ويفتح عوالم جديدة ويتنافس مع أصحابه. التعلم عندنا مش واجب، ده لعبة مفضلة!',
-    stat: '50+',
-    statLabel: 'لعبة تعليمية'
-  },
-  {
-    icon: Shield,
-    color: '#06D6A0',
-    title: 'بيئة آمنة 100% للأطفال',
-    desc: 'المنصة مصممة خصيصاً للأطفال بدون إعلانات أو محتوى غير مناسب. تقدروا تتابعوا تقدم أطفالكم بتقارير أسبوعية مفصلة.',
-    stat: '100%',
-    statLabel: 'بيئة آمنة'
-  },
-  {
-    icon: Trophy,
-    color: '#FFD700',
-    title: 'نظام مكافآت يحفز الاستمرار',
-    desc: 'شهادات رقمية، أوسمة بطل اللغات، وترتيب أبطال أسبوعي. طفلكم هيحس بالإنجاز في كل خطوة وهيحب يتعلم أكتر وأكتر!',
-    stat: '10K+',
-    statLabel: 'بطل مسجل'
-  },
-  {
-    icon: Rocket,
-    color: '#FF6B35',
-    title: 'منهج علمي معتمد ومُجرّب',
-    desc: 'المنهج مبني على أبحاث علمية في تعليم اللغات للأطفال ومراجع من خبراء لغويين عالميين. كل مرحلة مصممة بعناية لتحقيق أقصى استفادة.',
-    stat: '12',
-    statLabel: 'مرحلة تعليمية'
-  },
+ {icon:Brain,color:'#FF4D6D',title:'ممارسة تناسب الأطفال',desc:'كلمات وجمل قصيرة بدعم عربي، مع فرصة للتكرار والمحاولة من جديد. نطوّر التجربة للأطفال من 6 إلى 11 سنة.',stat:'خطوة',statLabel:'بعد خطوة'},
+ {icon:Globe,color:'#4CC9F0',title:'اختار رحلة اللغة',desc:'كل كتاب يوضح رحلته وحالته. بعض اللغات متاحة، وبعض الرحلات ما زال قيد التجربة أو الإعداد.',stat:'لغات',statLabel:'ورحلات مختلفة'},
+ {icon:Gamepad2,color:'#9D4EDD',title:'كلمات وصور وتفاعل',desc:'تختار بطاقات وتكوّن كلمات وجملًا وتجرب أنشطة تعليمية. تقدر تعيد المحاولة وترجع للكلمات.',stat:'جرّب',statLabel:'وكرر براحتك'},
+ {icon:Shield,color:'#06D6A0',title:'شارك طفلك التجربة',desc:'اختاروا الدرس سوا، واسمعوا واقرؤوا الكلمات. إشراف ولي الأمر مهم، خصوصًا عند استخدام الميكروفون الاختياري.',stat:'معًا',statLabel:'في رحلة التعلم'},
+ {icon:Trophy,color:'#FFD700',title:'تقدّم واضح داخل اللعبة',desc:'أنشطة قصيرة وتغذية راجعة بعد المحاولة. حفظ التقدم والمكافآت يختلف حسب المسار، ومعاينات المالك لا تحفظ التقدم.',stat:'حاول',statLabel:'واتعلم من الرد'},
+ {icon:Rocket,color:'#FF6B35',title:'محتوى تمهيدي قيد التطوير',desc:'نراجع الكلمات والجمل والأنشطة ونختبر استخدامها. الممارسة ليست شهادة مستوى أو اعتمادًا أكاديميًا.',stat:'تعلّم',statLabel:'بالتجربة والمراجعة'},
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -149,7 +111,7 @@ const HOW_IT_WORKS_STEPS = [
     icon: Languages,
     color: '#4CC9F0',
     title: 'اختار اللغة',
-    desc: 'اختار من 5 لغات عالمية نادرة اللغة اللي عايز تأسس فيها طفلك',
+    desc: 'افتح مكتبة اللغات واختار الكتاب المناسب، مع ملاحظة حالة كل رحلة',
     emoji: '🌍',
     step: 2
   },
@@ -165,7 +127,7 @@ const HOW_IT_WORKS_STEPS = [
     icon: Trophy,
     color: '#FFD700',
     title: 'يتقدم ويتفوق',
-    desc: 'يجمع نقاط ويفتح مستويات جديدة ويحصل على شهادات وأوسمة تحفزه يكمل',
+    desc: 'يكمل أنشطة ويراجع الكلمات. الحفظ والمكافآت يختلفوا حسب المسار',
     emoji: '🏆',
     step: 4
   },
@@ -173,7 +135,13 @@ const HOW_IT_WORKS_STEPS = [
 
 const FLOATING_EMOJIS = ['🌟', '🎮', '🚀', '🎯', '✨', '🏆'];
 
+// Stable decoration coordinates prevent server/client hydration mismatches.
+function particleValue(index:number,salt:number){const x=Math.sin((index+1)*(salt+11)*12.9898)*43758.5453;return x-Math.floor(x)}
 function FloatingParticles() {
+  const reduced=useReducedMotion();
+  const [mounted,setMounted]=useState(false);
+  useEffect(()=>setMounted(true),[]);
+  if(!mounted||reduced)return null;
   return (
     <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
       <div className="absolute inset-0" style={{
@@ -196,8 +164,8 @@ function FloatingParticles() {
           key={`bubble-${i}`}
           className="absolute rounded-full"
           style={{
-            width: 200 + Math.random() * 200,
-            height: 200 + Math.random() * 200,
+            width: 200 + particleValue(i,1) * 200,
+            height: 200 + particleValue(i,2) * 200,
             background: `radial-gradient(circle, ${['#FF4D6D', '#4CC9F0', '#9D4EDD', '#FFD700', '#FF6B35', '#06D6A0'][i]}20 0%, transparent 70%)`,
             left: `${(i * 18) % 100}%`,
             top: `${(i * 25) % 100}%`,
@@ -221,23 +189,23 @@ function FloatingParticles() {
           key={`particle-${i}`}
           className="absolute rounded-full"
           style={{
-            width: Math.random() * 4 + 2,
-            height: Math.random() * 4 + 2,
-            background: ['#FF4D6D', '#4CC9F0', '#9D4EDD', '#FFD700', '#FF6B35', '#06D6A0', '#ffffff'][Math.floor(Math.random() * 7)],
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
-            boxShadow: `0 0 ${Math.random() * 10 + 5}px currentColor`,
+            width: particleValue(i,3) * 4 + 2,
+            height: particleValue(i,4) * 4 + 2,
+            background: ['#FF4D6D', '#4CC9F0', '#9D4EDD', '#FFD700', '#FF6B35', '#06D6A0', '#ffffff'][Math.floor(particleValue(i,5) * 7)],
+            left: `${particleValue(i,6) * 100}%`,
+            top: `${particleValue(i,7) * 100}%`,
+            boxShadow: `0 0 ${particleValue(i,8) * 10 + 5}px currentColor`,
           }}
           animate={{
             y: [0, -40, 0],
-            x: [0, Math.random() * 30 - 15, 0],
+            x: [0, particleValue(i,9) * 30 - 15, 0],
             opacity: [0.2, 0.8, 0.2],
             scale: [1, 1.8, 1],
           }}
           transition={{
-            duration: Math.random() * 6 + 4,
+            duration: particleValue(i,10) * 6 + 4,
             repeat: Infinity,
-            delay: Math.random() * 3,
+            delay: particleValue(i,11) * 3,
           }}
         />
       ))}
@@ -247,11 +215,11 @@ function FloatingParticles() {
           key={`shape-${i}`}
           className="absolute rounded-full border-2 hidden md:block"
           style={{
-            width: 60 + Math.random() * 80,
-            height: 60 + Math.random() * 80,
+            width: 60 + particleValue(i,12) * 80,
+            height: 60 + particleValue(i,13) * 80,
             borderColor: ['#FF4D6D', '#4CC9F0', '#9D4EDD', '#FFD700'][i % 4] + '30',
-            left: `${Math.random() * 90}%`,
-            top: `${Math.random() * 90}%`,
+            left: `${particleValue(i,14) * 90}%`,
+            top: `${particleValue(i,15) * 90}%`,
           }}
           animate={{
             rotate: [0, 360],
@@ -271,8 +239,8 @@ function FloatingParticles() {
           key={`sparkle-${i}`}
           className="absolute"
           style={{
-            left: `${Math.random() * 100}%`,
-            top: `${Math.random() * 100}%`,
+            left: `${particleValue(i,16) * 100}%`,
+            top: `${particleValue(i,17) * 100}%`,
           }}
           animate={{
             scale: [0, 1.5, 0],
@@ -282,7 +250,7 @@ function FloatingParticles() {
           transition={{
             duration: 2,
             repeat: Infinity,
-            delay: Math.random() * 5,
+            delay: particleValue(i,18) * 5,
             ease: 'easeInOut',
           }}
         >
@@ -294,32 +262,18 @@ function FloatingParticles() {
 }
 
 export default function PixiHomePage() {
+  const reduced=useReducedMotion();
   const [ownerPreview,setOwnerPreview]=useState(false);
-  const books=BOOKS_DATA.map(book=>ownerPreview&&book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة · معاينة المالك بلا حفظ'}:book);
+  const books=[...BOOKS_DATA,{id:7,title:'اللغة الفرنسية',color:'#3b6cbe',img:'/books/french-book.webp',students:'',flag:'🇫🇷',desc:'جزر لوسيان',route:'/language-adventure',available:true,langCode:'fr'},{id:8,title:'اللغة الإيطالية',color:'#55785f',img:'/books/italian-book.webp',students:'',flag:'🇮🇹',desc:'رحلة إليو في إيطاليا',route:'/language-adventure/italian',available:true,langCode:'it'},{id:9,title:'اللغة التركية',color:'#a54d3e',img:'/books/turkish-book.webp',students:'',flag:'🇹🇷',desc:'رحلة دنيز في تركيا',route:'/language-adventure/turkish',available:true,langCode:'tr'}].map(book=>book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة'}:book.langCode==='ru'?{...book,route:'/language-adventure/russian',available:true,desc:'رحلة مير في روسيا'}:book.langCode==='zh'?{...book,route:'/language-adventure/chinese',available:true,desc:'رحلة لان في الصين'}:book.langCode==='ja'?{...book,route:'/language-adventure/japanese',available:true,desc:'رحلة هيكاري في اليابان'}:book);
+
   useEffect(()=>{let active=true,version=0;const check=async()=>{const run=++version;setOwnerPreview(false);const {data}=await supabase.auth.getSession();if(!data.session)return;try{const response=await fetch('/api/english-adventure/owner',{headers:{Authorization:'Bearer '+data.session.access_token},cache:'no-store'});if(active&&run===version&&response.ok)setOwnerPreview(true);}catch{}};void check();const {data}=supabase.auth.onAuthStateChange(()=>{void check()});return()=>{active=false;version++;data.subscription.unsubscribe()};},[]);
-  const [activeBook, setActiveBook] = useState<number | null>(null);
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentTestimonial((p) => (p + 1) % 5);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const testimonials = [
-    { name: 'سارة أحمد', role: 'أم لطفلين', text: 'أطفالي بقوا يحبوا يتعلموا لغات! المنصة حولت التعلم للعبة مسلية وبقوا يطلبوا يفتحوها كل يوم', avatar: '👩', rating: 5 },
-    { name: 'محمد علي', role: 'أب لثلاثة أطفال', text: 'ابني بقى ينطق كلمات يابانية صح بعد 3 شهور بس! المنهج فعلاً مختلف ومبني صح', avatar: '👨', rating: 5 },
-    { name: 'نورا خالد', role: 'معلمة لغات', text: 'كمعلمة لغات بشهد إن المنهج ده من أفضل اللي شفتها للأطفال. التدرج والتفاعل فيه ممتاز', avatar: '👩‍🏫', rating: 5 },
-    { name: 'أحمد حسن', role: 'أب لطفلة', text: 'بنتي عمرها 7 سنين وبقت تقول كلمات ألمانية! الموضوع بالنسبالها لعبة مش درس', avatar: '👨', rating: 5 },
-    { name: 'منى سعيد', role: 'أم لثلاث بنات', text: 'أخيراً لقيت حاجة تعليمية آمنة ومفيدة لبناتي. البيئة نضيفة والمحتوى ممتاز', avatar: '👩', rating: 5 },
-  ];
+  useEffect(()=>{if(reduced){videoRef.current?.pause();setIsPlaying(false)}},[reduced]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#1a1a3e] via-[#2d1b4e] to-[#1e1b4b] text-white font-sans overflow-x-hidden selection:bg-[#FF4D6D] selection:text-white relative" dir="rtl">
+    <MotionConfig reducedMotion="user"><div className="min-h-screen bg-gradient-to-br from-[#1a1a3e] via-[#2d1b4e] to-[#1e1b4b] text-white font-sans overflow-x-hidden selection:bg-[#FF4D6D] selection:text-white relative" dir="rtl">
       <FloatingParticles />
 
       {/* ═══════════════════════════════════════════════════════════ */}
@@ -585,10 +539,10 @@ export default function PixiHomePage() {
           className="flex flex-wrap justify-center gap-4 md:gap-8 pt-6"
         >
           {[
-            { icon: Languages, value: '5 لغات', label: 'عالمية نادرة', color: '#4CC9F0' },
-            { icon: Gamepad2, value: '50+', label: 'لعبة تعليمية', color: '#9D4EDD' },
-            { icon: Shield, value: '100%', label: 'بيئة آمنة', color: '#06D6A0' },
-            { icon: Star, value: '4.9 ⭐', label: 'تقييم الأهالي', color: '#FFD700' },
+            { icon: Languages, value: 'لغات', label: 'اختار كتاب الرحلة', color: '#4CC9F0' },
+            { icon: Gamepad2, value: 'أنشطة', label: 'للمحاولة والتكرار', color: '#9D4EDD' },
+            { icon: Shield, value: 'مع طفلك', label: 'شارك التجربة', color: '#06D6A0' },
+            { icon: Star, value: 'خطوة بخطوة', label: 'ممارسة تمهيدية', color: '#FFD700' },
           ].map((stat, i) => (
             <motion.div
               key={i}
@@ -648,195 +602,13 @@ export default function PixiHomePage() {
             اختار لغة طفلك
           </div>
           <h2 className="text-3xl md:text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white via-pink-100 to-purple-100">
-            5 لغات عالمية في انتظار طفلكم
+            مكتبة لغات لمغامرة طفلكم
           </h2>
-          <p className="text-gray-300 text-sm">اضغط على أي كتاب وابدأ رحلة طفلك التعليمية</p>{ownerPreview&&<div className="rounded-xl border border-amber-200/40 bg-amber-100/10 p-4 text-sm leading-7"><p>حساب المالك: كتاب الإنجليزي يفتح المغامرة الجديدة الخاصة، من غير حفظ تقدم أو نقاط. بقية المتعلمين يظل مسارهم الحالي كما هو.</p><a href="/english-character-and-map" className="underline">فتح الإنجليزي القديم</a></div>}
+          <p className="text-gray-300 text-sm">اختار اللغة من مدار الكتب، وبعدها افتح كتاب الرحلة</p>{ownerPreview&&<div className="rounded-xl border border-amber-200/40 bg-amber-100/10 p-4 text-sm leading-7"><p>حساب المالك يفتح مراجعة كل الدروس بدون تغيير بيانات الطلاب. حساب المتعلم يحفظ التقدم ويفتح المحطات بالترتيب.</p><a href="/english-character-and-map" className="underline">فتح الإنجليزي القديم</a></div>}
         </motion.div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-8 md:gap-6 pt-10">
-          {books.map((book, index) => (
-            <motion.div
-              key={book.id}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1, type: 'spring' }}
-              className="relative group cursor-pointer flex flex-col items-center"
-              onHoverStart={() => setActiveBook(book.id)}
-              onHoverEnd={() => setActiveBook(null)}
-              onClick={() => window.location.href = book.route}
-            >
-              <motion.div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full pointer-events-none"
-                style={{
-                  backgroundColor: book.color,
-                  width: '180px',
-                  height: '220px',
-                  filter: 'blur(60px)',
-                }}
-                animate={{
-                  opacity: activeBook === book.id ? 0.55 : 0,
-                  scale: activeBook === book.id ? 1.3 : 0.6,
-                }}
-                transition={{ duration: 0.5 }}
-              />
+        <BookOrbit books={books}/>
 
-              <motion.div
-                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[60%] rounded-full pointer-events-none"
-                style={{
-                  backgroundColor: book.color,
-                  width: '120px',
-                  height: '160px',
-                  filter: 'blur(35px)',
-                }}
-                animate={{
-                  opacity: activeBook === book.id ? 0.75 : 0,
-                  scale: activeBook === book.id ? 1.1 : 0.5,
-                }}
-                transition={{ duration: 0.4 }}
-              />
-
-              <AnimatePresence>
-                {activeBook === book.id && (
-                  <>
-                    {[...Array(8)].map((_, i) => (
-                      <motion.div
-                        key={i}
-                        className="absolute top-1/2 left-1/2 w-1.5 h-1.5 rounded-full pointer-events-none"
-                        style={{ backgroundColor: book.color, boxShadow: `0 0 10px ${book.color}` }}
-                        initial={{ x: 0, y: 0, opacity: 0 }}
-                        animate={{
-                          x: Math.cos((i * Math.PI) / 4) * 80,
-                          y: Math.sin((i * Math.PI) / 4) * 80,
-                          opacity: [0, 1, 0],
-                        }}
-                        exit={{ opacity: 0 }}
-                        transition={{
-                          duration: 1.5,
-                          repeat: Infinity,
-                          delay: i * 0.1,
-                        }}
-                      />
-                    ))}
-                  </>
-                )}
-              </AnimatePresence>
-
-              <motion.div
-                className="relative w-full h-56 flex items-center justify-center mb-5 z-10"
-                animate={{ y: activeBook === book.id ? -15 : 0 }}
-                transition={{ type: 'spring', stiffness: 300, damping: 20 }}
-              >
-                <motion.img
-                  src={book.img}
-                  alt={book.title}
-                  className="max-w-[150px] max-h-full object-contain"
-                  style={{
-                    filter: activeBook === book.id
-                      ? `drop-shadow(0 0 25px ${book.color}) drop-shadow(0 15px 30px rgba(0,0,0,0.6))`
-                      : 'drop-shadow(0 15px 30px rgba(0,0,0,0.5))',
-                    opacity: book.available ? 1 : 0.85,
-                  }}
-                  animate={{
-                    rotate: activeBook === book.id ? [0, -4, 4, -2, 0] : 0,
-                    scale: activeBook === book.id ? 1.15 : 1,
-                  }}
-                  transition={{ duration: 0.6 }}
-                />
-
-                <motion.div
-                  className="absolute -top-2 right-1/2 translate-x-1/2 z-20"
-                  animate={{
-                    opacity: activeBook === book.id ? 1 : 0,
-                    y: activeBook === book.id ? 0 : -10,
-                  }}
-                >
-                  <div
-                    className="px-3 py-1 rounded-full backdrop-blur-md flex items-center gap-1.5 border"
-                    style={{
-                      backgroundColor: book.color + '30',
-                      borderColor: book.color + '60',
-                    }}
-                  >
-                    <Users size={10} style={{ color: book.color }} />
-                    <span className="text-[10px] font-black" style={{ color: book.color }}>
-                      {book.students}
-                    </span>
-                  </div>
-                </motion.div>
-              </motion.div>
-
-              <motion.div
-                className="text-center space-y-2 relative z-10"
-                animate={{ y: activeBook === book.id ? -10 : 0 }}
-              >
-                <motion.div
-                  className="text-3xl mb-1"
-                  animate={{
-                    scale: activeBook === book.id ? 1.3 : 1,
-                    rotate: activeBook === book.id ? [0, 15, -15, 0] : 0,
-                  }}
-                  transition={{ duration: 0.5 }}
-                >
-                  {book.flag}
-                </motion.div>
-
-                <motion.h3
-                  className="text-sm font-black transition-colors duration-300"
-                  style={{
-                    color: activeBook === book.id ? book.color : '#ffffff',
-                    textShadow: activeBook === book.id ? `0 0 20px ${book.color}80` : 'none',
-                  }}
-                >
-                  {book.title}
-                </motion.h3>
-
-                <motion.p
-                  className="text-[10px] text-gray-300 font-medium px-2"
-                  animate={{ opacity: activeBook === book.id ? 1 : 0.7 }}
-                >
-                  {book.desc}
-                </motion.p>
-
-                <motion.div
-                  className="overflow-hidden pt-2"
-                  animate={{
-                    height: activeBook === book.id ? 40 : 0,
-                    opacity: activeBook === book.id ? 1 : 0,
-                  }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <motion.button
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="px-4 py-2 rounded-xl text-[11px] font-black flex items-center justify-center gap-1.5 mx-auto"
-                    style={{
-                      background: book.available
-                        ? `linear-gradient(135deg, ${book.color}, ${book.color}dd)`
-                        : 'linear-gradient(135deg, #6b7280, #4b5563)',
-                      color: '#fff',
-                      boxShadow: book.available
-                        ? `0 8px 20px ${book.color}50`
-                        : '0 8px 20px rgba(107, 114, 128, 0.4)',
-                    }}
-                  >
-                    {book.available ? (
-                      <>
-                        <Sparkles size={12} />
-                        ابدأ التعلم
-                      </>
-                    ) : (
-                      <>
-                        <span>🔔</span>
-                        اعرف موعد النزول
-                      </>
-                    )}
-                  </motion.button>
-                </motion.div>
-              </motion.div>
-            </motion.div>
-          ))}
-        </div>
       </section>
 
       {/* ═══════════════════════════════════════════════════════════ */}
@@ -855,7 +627,8 @@ export default function PixiHomePage() {
           <video
             ref={videoRef}
             src="/videos/cover-video.mp4"
-            autoPlay
+            autoPlay={!reduced}
+            preload="metadata"
             loop
             muted={isMuted}
             playsInline
@@ -1034,22 +807,22 @@ export default function PixiHomePage() {
               أنت الموجه.. <br /> وطفلك هو البطل!
             </h2>
             <p className="text-gray-300 text-sm md:text-base font-medium leading-relaxed">
-              عارفين إنك مشغول، عشان كده عملنالك لوحة تحكم خاصة بيك تتابع منها مستوى طفلك، وتعرف الكلمات اللي اتعلمها، والوقت اللي قضاه على المنصة.
+              ابدأوا بدرس قصير، واسأل طفلك عن الكلمات اللي شافها وسمعها. تقدروا تعيدوا النشاط وترجعوا للكلمات في أي وقت.
             </p>
             
             <div className="space-y-4 pt-2">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#4CC9F0]/20 flex items-center justify-center"><LineChart className="text-[#4CC9F0]" size={18} /></div>
                 <div>
-                  <h4 className="text-white font-black text-sm">تقارير ذكية أسبوعية</h4>
-                  <p className="text-gray-400 text-xs font-bold">بنوصلك تقرير بمستوى طفلك ونقاط قوته.</p>
+                  <h4 className="text-white font-black text-sm">مراجعة الكلمات معًا</h4>
+                  <p className="text-gray-400 text-xs font-bold">اسأل طفلك يشرح لك كلمة أو يختار صورة مناسبة.</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#9D4EDD]/20 flex items-center justify-center"><MonitorSmartphone className="text-[#9D4EDD]" size={18} /></div>
                 <div>
-                  <h4 className="text-white font-black text-sm">متوافق مع التابلت والآيباد</h4>
-                  <p className="text-gray-400 text-xs font-bold">شغال على كل الأجهزة اللي طفلك بيحبها بأعلى جودة.</p>
+                  <h4 className="text-white font-black text-sm">من المتصفح</h4>
+                  <p className="text-gray-400 text-xs font-bold">استخدم الماوس أو اللمس. أداء الصوت والحركة قد يختلف حسب الجهاز.</p>
                 </div>
               </div>
             </div>
@@ -1067,7 +840,7 @@ export default function PixiHomePage() {
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF4D6D] to-[#9D4EDD] p-0.5"><img src="/characters/boy-3d.webp" alt="Avatar" className="w-full h-full object-cover rounded-full bg-black" /></div>
-                  <div><div className="text-xs font-black text-white">عمر محمد</div><div className="text-[9px] text-[#06D6A0] font-bold">بطل الأسبوع 🏆</div></div>
+                  <div><div className="text-xs font-black text-white">عمر محمد</div><div className="text-[9px] text-[#06D6A0] font-bold">شخصية توضيحية، مش نتيجة حقيقية</div></div>
                 </div>
                 <div className="text-right"><div className="text-xs font-black text-white">اللغة الألمانية</div><div className="text-[10px] text-gray-400">المستوى 2</div></div>
               </div>
@@ -1077,7 +850,7 @@ export default function PixiHomePage() {
                   <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[85%] h-full bg-[#06D6A0] rounded-full" /></div>
                 </div>
                 <div>
-                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>دقة النطق 🎤</span><span>92%</span></div>
+                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>مثال لشريط التقدم</span><span>92%</span></div>
                   <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[92%] h-full bg-[#4CC9F0] rounded-full" /></div>
                 </div>
               </div>
@@ -1167,72 +940,6 @@ export default function PixiHomePage() {
       </section>
 
       {/* ═══════════════════════════════════════════════════════════ */}
-      {/* 7. آراء الأهالي */}
-      {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="w-full max-w-4xl mx-auto px-6 mb-24 z-10 relative">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center space-y-4 mb-12"
-        >
-          <div className="inline-flex items-center gap-2 bg-[#FFD700]/20 border border-[#FFD700]/30 px-4 py-1.5 rounded-full text-xs font-bold text-[#fde047] backdrop-blur-sm">
-            <Heart size={14} />
-            آراء الأهالي
-          </div>
-          <h2 className="text-3xl md:text-4xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white via-pink-100 to-purple-100">
-            إيه رأي أهالي الأبطال؟
-          </h2>
-          <p className="text-gray-300 text-sm">
-            أكتر من <span className="text-[#FFD700] font-black">10,000 أم وأب</span> وثقوا في PIXA WORLD
-          </p>
-        </motion.div>
-
-        <div className="relative h-[220px]">
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={currentTestimonial}
-              initial={{ opacity: 0, x: 50, scale: 0.95 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={{ opacity: 0, x: -50, scale: 0.95 }}
-              transition={{ duration: 0.5 }}
-              className="absolute inset-0 flex items-center justify-center"
-            >
-              <div className="w-full max-w-xl mx-auto p-8 rounded-3xl bg-gradient-to-b from-white/[0.08] to-white/[0.03] border border-white/[0.15] text-center space-y-4 backdrop-blur-md shadow-2xl">
-                <div className="text-4xl">{testimonials[currentTestimonial].avatar}</div>
-                <p className="text-white/90 text-base font-medium leading-relaxed">
-                  &quot;{testimonials[currentTestimonial].text}&quot;
-                </p>
-                <div>
-                  <div className="font-black text-sm text-white">{testimonials[currentTestimonial].name}</div>
-                  <div className="text-[11px] text-gray-300">{testimonials[currentTestimonial].role}</div>
-                </div>
-                <div className="flex justify-center gap-1">
-                  {[1, 2, 3, 4, 5].map((s) => (
-                    <Star key={s} size={14} fill="#FFD700" className="text-[#FFD700]" style={{ filter: 'drop-shadow(0 0 4px gold)' }} />
-                  ))}
-                </div>
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        <div className="flex justify-center gap-2 mt-6">
-          {testimonials.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setCurrentTestimonial(i)}
-              className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                i === currentTestimonial
-                  ? 'bg-[#FF4D6D] w-8 shadow-lg shadow-[#FF4D6D]/50'
-                  : 'bg-white/30 hover:bg-white/50'
-              }`}
-            />
-          ))}
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════════════════════ */}
       {/* 8. CTA Section */}
       {/* ═══════════════════════════════════════════════════════════ */}
       <section className="w-full max-w-4xl mx-auto px-6 mb-24 z-10 relative">
@@ -1269,7 +976,7 @@ export default function PixiHomePage() {
               {[
                 '✅ مجاني تماماً للبداية',
                 '✅ بدون بطاقة ائتمان',
-                '✅ نتائج من أول أسبوع',
+                '✅ جرّب مع طفلك خطوة بخطوة',
               ].map((point, i) => (
                 <span key={i} className="bg-white/15 px-4 py-2 rounded-full backdrop-blur-sm">
                   {point}
@@ -1324,27 +1031,27 @@ export default function PixiHomePage() {
           {[
             {
               q: 'المنصة مناسبة لأي عمر؟',
-              a: 'المنصة مصممة للأطفال من سن 6 لـ 11 سنة — السن الذهبي لتعلم اللغات. المنهج متدرج ويتناسب مع كل فئة عمرية.',
+              a: 'نطوّر التجربة للأطفال من 6 إلى 11 سنة، بدعم عربي. جرّب الدرس مع طفلك وحدد إذا كانت القراءة والتعليمات مناسبة له.',
               color: '#FF4D6D'
             },
             {
               q: 'هل المنصة مجانية؟',
-              a: 'أيوا! تقدروا تبدأوا مجاناً تماماً وطفلكم يجرب المحتوى. فيه خطط مدفوعة للمميزات المتقدمة بأسعار مناسبة جداً.',
+              a: 'راجع صفحة الخطط وحالة المحتوى قبل أي اشتراك. بعض الرحلات معاينات خاصة وليست متاحة لكل الحسابات.',
               color: '#4CC9F0'
             },
             {
               q: 'إزاي طفلي هيتعلم نطق صح؟',
-              a: 'كل كلمة وجملة في المنصة مسجلة بصوت ناطقين أصليين. طفلكم يسمع النطق الصحيح ويقدر يكرره ويتدرب عليه.',
+              a: 'في الرحلات الجديدة تسجيلات صوت اصطناعي، وبعض العبارات لها صوت جهاز أو بديل قراءة. تدريب المايك اختياري، وليس تقييمًا موثّقًا للنطق.',
               color: '#9D4EDD'
             },
             {
               q: 'المنصة آمنة لأطفالنا؟',
-              a: 'طبعاً! المنصة مصممة 100% للأطفال بدون أي إعلانات أو محتوى غير مناسب. وتقدروا تتابعوا تقدم طفلكم بتقارير مفصلة.',
+              a: 'شارك طفلك الاستخدام وراجع إعدادات الجهاز. المايك اختياري ويحتاج موافقة، وقد يعالج المتصفح الصوت بخدمته. معاينات المالك لا تحفظ التقدم.',
               color: '#06D6A0'
             },
             {
-              q: 'لغات نادرة ليه مش إنجليزي؟',
-              a: 'الإنجليزي متوفر في كل مكان. إحنا بنأسس طفلكم في لغات المستقبل اللي هتديله ميزة تنافسية حقيقية زي الألماني والصيني والياباني.',
+              q: 'هل يوجد إنجليزي؟',
+              a: 'نعم، يوجد كتاب إنجليزي بجانب كتب اللغات الأخرى. افتح مكتبة اللغات لمعرفة المسارات المتاحة لحسابك.',
               color: '#FFD700'
             },
           ].map((faq, i) => (
@@ -1388,7 +1095,7 @@ export default function PixiHomePage() {
                 <span className="text-xl font-black" dir="ltr">PIXA WORLD</span>
               </div>
               <p className="text-gray-300 text-sm leading-relaxed max-w-sm">
-                أول منصة عربية تفاعلية لتأسيس الأطفال من 6–11 سنة في لغات المستقبل النادرة. 5 لغات عالمية بأسلوب ألعاب مبتكر يحببهم في التعلم.
+                مغامرات لغات بدعم عربي للأطفال من 6 إلى 11 سنة. كلمات وصور وأنشطة للممارسة، مع رحلات متاحة وأخرى قيد التجربة.
               </p>
               <div className="flex gap-3">
                 {['🐦', '📘', '📸', '🎵'].map((icon, i) => (
@@ -1485,6 +1192,6 @@ export default function PixiHomePage() {
         </div>
       </motion.div>
       
-    </div>
+    </div></MotionConfig>
   );
       }

@@ -17,7 +17,7 @@ export const LETTERS: Letter[] = [
   // 🌊 المجموعة 1
   { letter: 'A', word: 'Ast',     wordAr: 'فرع شجرة',    emoji: '🌿', color: '#8B4513', gradient: ['#A0522D', '#6B3410'] },
   { letter: 'B', word: 'Boot',    wordAr: 'قارب',        emoji: '⛵', color: '#DC143C', gradient: ['#FF6B6B', '#DC143C'] },
-  { letter: 'C', word: 'Chef',    wordAr: 'كابتن',       emoji: '👨‍✈️', color: '#4169E1', gradient: ['#5B8DEE', '#3B5FCC'] },
+  { letter: 'C', word: 'Chef',    wordAr: 'مدير / رئيس العمل', emoji: '👨‍💼', color: '#4169E1', gradient: ['#5B8DEE', '#3B5FCC'] },
   { letter: 'D', word: 'Dose',    wordAr: 'علبة',        emoji: '🥫', color: '#FF6347', gradient: ['#FF7F50', '#E5533D'] },
   { letter: 'E', word: 'Ente',    wordAr: 'بطة',         emoji: '🦆', color: '#FFD700', gradient: ['#FFE55C', '#F5C842'] },
   { letter: 'Ä', word: 'Äpfel',   wordAr: 'تفاح',        emoji: '🍎', color: '#DC143C', gradient: ['#FF4444', '#B22222'] },

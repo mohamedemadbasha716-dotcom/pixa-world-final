@@ -32,13 +32,8 @@ function LoginContent() {
       return;
     }
 
-    if(searchParams.get('next')==='english-entry'){router.push('/english-entry');return;}
-    if(searchParams.get('next')==='english-preview'){router.push('/english-adventure?practice=1&map=1');return;}
-    if (planType === 'paid') {
-      router.push('/pricing');
-    } else {
-      router.push('/character-and-map');
-    }
+    // Always return to language selection after successful authentication.
+    router.replace('/');
   };
 
   return (

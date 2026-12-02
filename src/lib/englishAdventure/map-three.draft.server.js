@@ -1,12 +1,12 @@
 import 'server-only';
-// Original private curriculum draft. Not routed or published.
+// Original curriculum used by the authenticated private practice route.
 const choice=(id,prompt,ar,answer,options)=>({id,type:'choice',prompt,ar,answer,options});
 const hear=(id,spoken,answer,options)=>({...choice(id,'Listen and choose.','اسمع، واختار الإجابة.',answer,options),spoken,listening:true});
 const order=(id,ar,words,answer)=>({id,type:'order',prompt:'Put the words in order.',ar,words,answer});
 const pet=(id,prompt,ar,answer,targets)=>({id,type:'scene',scene:'animals',prompt,ar,answer,targets});
 const tray=(id,prompt,ar,answer,items)=>({id,type:'pack',prompt,ar,answer:answer.sort().join('|'),items,required:answer.length,container:'picnic'});
 export const mapThree={id:'living-garden',name:'الحديقة الحيّة',en:'The Living Garden',description:'ساعد الأسد يرحّب بالحيوانات ويجهّز نزهة لأصحاب الحديقة.',lessons:[
-{id:'garden-pets',name:'أصدقاء الحديقة',en:'Meet the pets',color:'#94cb9b',x:12,y:69,goal:'تتعرف على حيوانات أليفة وتصفها بكلمات من الخريطة الأولى.',vocab:[['cat','قطة'],['dog','كلب'],['fish','سمكة'],['bird','عصفور'],['rabbit','أرنب'],['It is a cat.','إنها قطة.']],tasks:[
+{id:'garden-pets',name:'أصدقاء الحديقة',en:'Meet the pets',color:'#94cb9b',x:12,y:69,goal:'تتعرف على حيوانات أليفة وتصفها بكلمات من الخريطة الأولى.',vocab:[['cat','قطة'],['dog','كلب'],['fish','سمكة'],['bird','عصفور'],['rabbit','أرنب'],['It is a cat.','إنها قطة.'],['brown','بني']],tasks:[
 pet('gp1','Find the rabbit.','اختار الأرنب اللي هيزور الحديقة.','rabbit',['cat','dog','rabbit','fish']),
 hear('gp2','cat','cat',['cat','dog','fish']),
 pet('gp3','Find the bird.','اختار العصفور.','bird',['rabbit','fish','bird','dog']),
@@ -24,7 +24,7 @@ order('gw5','رتّب الجملة: الأسد كبير.',['big.','lion','The','
 hear('gw6','monkey','monkey',['lion','monkey','zebra']),
 pet('gw7','Find the lion.','اختار الأسد، دليل الرحلة.','lion',['lion','elephant','giraffe','zebra']),
 choice('gw8','Which word means صغير?','اختار الكلمة اللي معناها صغير.','small',['big','small','green'])]},
-{id:'garden-actions',name:'مسرح أقدر أعمل',en:'I can do it',color:'#83c9d1',x:38,y:42,goal:'تفهم أفعال حركة بسيطة وتكوّن جملة باستخدام can.',vocab:[['run','يجري'],['jump','يقفز'],['swim','يسبح'],['fly','يطير'],['walk','يمشي'],['I can jump.','أستطيع القفز.'],['I cannot fly.','لا أستطيع الطيران.']],tasks:[
+{id:'garden-actions',name:'مسرح أقدر أعمل',en:'I can do it',color:'#83c9d1',x:38,y:42,goal:'تفهم أفعال حركة بسيطة وتكوّن جملة باستخدام can.',vocab:[['run','يجري'],['jump','يقفز'],['swim','يسبح'],['fly','يطير'],['walk','يمشي'],['I can jump.','أستطيع القفز.'],['I cannot fly.','لا أستطيع الطيران.'],['Can you jump?','هل تستطيع القفز؟'],['Yes, I can.','أيوه، أقدر.']],tasks:[
 choice('ga1','A fish can swim. Choose the action.','سمكة القصة بتسبح. اختار الفعل.','swim',['swim','fly','run']),
 hear('ga2','jump','jump',['walk','jump','swim']),
 order('ga3','رتّب الجملة: أستطيع الجري.',['run.','can','I'],'I can run.'),
@@ -33,7 +33,7 @@ hear('ga5','I can swim.','I can swim.',['I can run.','I can swim.','I cannot fly
 order('ga6','رتّب الجملة: لا أستطيع الطيران.',['fly.','I','cannot'],'I cannot fly.'),
 choice('ga7','Can you jump? Choose the yes answer.','ده حوار خيالي. اختار رد الموافقة.','Yes, I can.',['Yes, I can.','No, I cannot.','I am seven.']),
 choice('ga8','Which word means يمشي?','اختار معنى يمشي.','walk',['run','walk','swim'])]},
-{id:'garden-picnic',name:'سلة النزهة',en:'Pack a picnic',color:'#e9a77a',x:67,y:34,goal:'تسمّي أطعمة وتفهم تفضيلًا في حوار خيالي.',vocab:[['apple','تفاحة'],['banana','موزة'],['orange','برتقالة'],['bread','خبز'],['cheese','جبن'],['rice','أرز'],['I like apples.','أحب التفاح.'],['I do not like rice.','لا أحب الأرز.']],tasks:[
+{id:'garden-picnic',name:'سلة النزهة',en:'Pack a picnic',color:'#e9a77a',x:67,y:34,goal:'تسمّي أطعمة وتفهم تفضيلًا في حوار خيالي.',vocab:[['apple','تفاحة'],['banana','موزة'],['orange','برتقالة'],['bread','خبز'],['cheese','جبن'],['rice','أرز'],['I like apples.','أحب التفاح.'],['I do not like rice.','لا أحب الأرز.'],['Does she like bananas?','هل هي بتحب الموز؟'],['No, she does not.','لا، هي مش بتحبه.']],tasks:[
 tray('gf1','Pack the apple and the banana.','حط التفاحة والموزة في سلة النزهة.',['apple','banana'],['apple','banana','bread','rice']),
 hear('gf2','cheese','cheese',['bread','cheese','orange']),
 order('gf3','رتّب الجملة: أحب التفاح.',['apples.','I','like'],'I like apples.'),

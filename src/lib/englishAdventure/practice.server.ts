@@ -1,6 +1,6 @@
 import 'server-only';
 /** Owner-only UI review. No progress, attempts, rewards or account writes. */
-export function ownerPracticeApp(source:string){
+export function ownerPracticeApp(source:string,member=false){
  const original="async function api(path,body){const response=";
  if(!source.includes(original))throw new Error('practice_ui_version_mismatch');
  const replacement=`const practiceAttempts=new Map();let practiceSequence=0;
@@ -14,7 +14,7 @@ async function api(path,body){
   const reviewCount=state.lesson.tasks.filter(t=>t.review).length;return {correct,index:a.index,revision:a.revision,score:a.score,finished:a.index===state.lesson.tasks.length,complete:a.index===state.lesson.tasks.length&&(!reviewCount||a.score>=Math.ceil(reviewCount*.8))};
  }
  const response=`;
- let app=source.replace(original,replacement);
+ let app=member?source:source.replace(original,replacement);
  app="import {createEnglishDeviceAudio} from './device-audio?practice=1';\n"+app;
  // Carrier recordings preserve the target while disclosing every extra spoken word.
  app=app.replace("import {audioFiles} from './audio';","import {audioFiles,audioPhrases} from './audio';");
@@ -25,13 +25,14 @@ const deviceAudio=createEnglishDeviceAudio({synthesis:window.speechSynthesis,Utt
  app=app.replace('function stopAudio(){audioGeneration++;', 'function stopAudio(){deviceDone=null;deviceAudio.stop();audioGeneration++;');
  app=app.replace("if(!path){notice('الصوت مش جاهز','العبارة دي لسه مفيش لها تسجيل. استخدم بديل القراءة لو متاح.');return false}","if(!path){stopAudio();const generation=audioGeneration;deviceDone=()=>{if(generation===audioGeneration)onDone?.()};const started=deviceAudio.start(text,{letter:/^[A-Z]$/.test(text)});const status=$('#audio-status');if(status)status.textContent='بنستخدم صوت الجهاز الإنجليزي. صوته وجودته حسب الجهاز، مش التسجيل الثابت.';return started}");
  app=app.replace("main.querySelectorAll('[data-say]').forEach", "main.querySelectorAll('[data-say]').forEach(b=>{if(!audioFiles[b.dataset.say]){const icon=b.querySelector('.speaker');if(icon)icon.textContent='صوت الجهاز';}});main.querySelectorAll('[data-say]').forEach");
- app=app.replace('function heading(){', "document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});window.addEventListener('pagehide',stopAudio);function heading(){");
+ app=app.replace('function heading(){', "window.addEventListener('pixa-stop-practice-audio',stopAudio);document.addEventListener('visibilitychange',()=>{if(document.hidden)stopAudio()});window.addEventListener('pagehide',stopAudio);function heading(){");
  app=app.replaceAll('تسجيلات إنجليزية مولّدة ومرفقة بالمحتوى.','التسجيلات الجاهزة مرفقة بالمحتوى. العبارات الناقصة بتستخدم صوت الجهاز الإنجليزي، وجودته وتوفره حسب الجهاز.');
 
  app=app.replace('function renderTask(){', "function renderTask(){const activeTaskControl=document.activeElement;const focusData=activeTaskControl?.closest('.play-area')?Object.entries(activeTaskControl.dataset).find(([k])=>k!=='value'):null;");
  app=app.replace("$('#next')&&($('#next').onclick", "if(focusData&&!state.feedback){const [key,value]=focusData;main.querySelectorAll('.play-area button').forEach(b=>{if(b.dataset[key]===value&&!b.disabled)b.focus({preventScroll:true})});}$('#next')&&($('#next').onclick");
 
 
+  if(!member){
  app=app.replace("main.querySelectorAll('[data-lesson]').forEach", "const mapNav=document.createElement('nav');mapNav.className='practice-map-nav';mapNav.setAttribute('aria-label','خرائط الإنجليزية الخمس');mapNav.innerHTML='<p>اختار عالم الاستكشاف</p><div>'+['\\u062c\\u0632\\u064a\\u0631\\u0629 \\u0627\\u0644\\u0628\\u062f\\u0627\\u064a\\u0627\\u062a', '\\u0628\\u064a\\u062a \\u0627\\u0644\\u0627\\u0643\\u062a\\u0634\\u0627\\u0641\\u0627\\u062a', '\\u0627\\u0644\\u062d\\u062f\\u064a\\u0642\\u0629 \\u0627\\u0644\\u062d\\u064a\\u0629', '\\u0645\\u062f\\u064a\\u0646\\u0629 \\u0627\\u0644\\u0631\\u062d\\u0644\\u0627\\u062a', '\\u0645\\u0647\\u0631\\u062c\\u0627\\u0646 \\u0627\\u0644\\u062d\\u0643\\u0627\\u064a\\u0627\\u062a'].map((name,i)=>'<a href=\"/api/english-adventure/play?practice=1&map='+(i+1)+'\" target=\"_self\" aria-current=\"'+((new URLSearchParams(location.search).get('map')||'1')===String(i+1)?'page':'false')+'\">'+(i+1)+' · '+name+'</a>').join('')+'</div>';main.querySelector('.map-intro').after(mapNav);main.querySelectorAll('[data-lesson]').forEach");
 
  app=app.replace("'/api/english-adventure/'+path,{", "'/api/english-adventure/'+path+(path.includes('?')?'&':'?')+'practice=1',{");
@@ -47,5 +48,6 @@ const deviceAudio=createEnglishDeviceAudio({synthesis:window.speechSynthesis,Utt
  app=app.replaceAll('تقدم المحطة مش محفوظ لسه','خروج من المعاينة المؤقتة').replaceAll('المحطة بتتحفظ لما تكمّلها. تقدر تكمّل دلوقتي أو ترجع للخريطة من الزر اللي تحت.','المعاينة مش بتتحفظ. تقدر تكمّل دلوقتي أو ترجع للخريطة من الزر اللي تحت.');
  app=app.replace("$('.brand').onclick", "const banner=document.createElement('aside');banner.id='practice-banner';banner.setAttribute('role','status');banner.style.cssText='position:relative;flex:none;background:#f0c678;color:#11192f;padding:12px 16px;text-align:center;font:bold 14px/1.7 Arial';banner.textContent='معاينة خاصة للأدمن: الألعاب والشكل والصوت فقط. مفيش حفظ أو نقاط أو مكافآت. إعادة تحميل الصفحة بتبدأ جلسة جديدة.';document.body.prepend(banner);\n$('.brand').onclick");
  app=app.replaceAll('النجاح من ٨ إجابات مستقلة من ١٠ في التحدّي.','النتيجة للتجربة فقط، ومش بتتحسب في الحساب.');
+  }
  return app;
 }

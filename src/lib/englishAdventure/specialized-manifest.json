@@ -1,0 +1,2534 @@
+{
+  "version": 1,
+  "note": "Specialized English React phases. Letters stages first (104), then numbers (40). Stage order = component order. index fields are relative to each component block. Not yet a pin input until owner regenerates the catalog.",
+  "letters": {
+    "groups": [
+      [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      [
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      [
+        "K",
+        "L",
+        "M",
+        "N",
+        "O"
+      ],
+      [
+        "P",
+        "Q",
+        "R",
+        "S",
+        "T"
+      ],
+      [
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y",
+        "Z"
+      ]
+    ],
+    "words": {
+      "A": "Apple",
+      "B": "Ball",
+      "C": "Cat",
+      "D": "Dog",
+      "E": "Egg",
+      "F": "Fish",
+      "G": "Goat",
+      "H": "Hat",
+      "I": "Iguana",
+      "J": "Juice",
+      "K": "Kite",
+      "L": "Lion",
+      "M": "Monkey",
+      "N": "Nest",
+      "O": "Orange",
+      "P": "Pencil",
+      "Q": "Queen",
+      "R": "Rabbit",
+      "S": "Sun",
+      "T": "Tiger",
+      "U": "Umbrella",
+      "V": "Violin",
+      "W": "Watch",
+      "X": "Xylophone",
+      "Y": "Yo-yo",
+      "Z": "Zebra"
+    }
+  },
+  "numbers": {
+    "words": {
+      "1": "One",
+      "2": "Two",
+      "3": "Three",
+      "4": "Four",
+      "5": "Five",
+      "6": "Six",
+      "7": "Seven",
+      "8": "Eight",
+      "9": "Nine",
+      "10": "Ten"
+    }
+  },
+  "stages": [
+    {
+      "id": "en-alpha:A:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "A",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:A:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Apple",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:A:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Apple",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:A:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Apple",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:B:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "B",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:B:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Ball",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:B:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Ball",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:B:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Ball",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:C:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "C",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:C:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Cat",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:C:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Cat",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:C:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Cat",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:D:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "D",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:D:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Dog",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:D:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Dog",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:D:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Dog",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:E:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "E",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:E:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Egg",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:E:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Egg",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:E:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Egg",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:A:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "A",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:B:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "B",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:C:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "C",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:D:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "D",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:E:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "E",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:F:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "F",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:F:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Fish",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:F:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Fish",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:F:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Fish",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:G:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "G",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:G:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Goat",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:G:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Goat",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:G:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Goat",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:H:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "H",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:H:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Hat",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:H:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Hat",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:H:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Hat",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:I:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "I",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:I:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Iguana",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:I:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Iguana",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:I:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Iguana",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:J:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "J",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:J:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Juice",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:J:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Juice",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:J:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Juice",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:F:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "F",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:G:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "G",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:H:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "H",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:I:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "I",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:J:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "J",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:K:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "K",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:K:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Kite",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:K:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Kite",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:K:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Kite",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:L:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "L",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:L:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Lion",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:L:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Lion",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:L:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Lion",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:M:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "M",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:M:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Monkey",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:M:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Monkey",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:M:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Monkey",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:N:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "N",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:N:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Nest",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:N:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Nest",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:N:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Nest",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:O:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "O",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:O:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Orange",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:O:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Orange",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:O:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Orange",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:K:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "K",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:L:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "L",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:M:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "M",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:N:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "N",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:O:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "O",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:P:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "P",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:P:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Pencil",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:P:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Pencil",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:P:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Pencil",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:Q:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "Q",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Q:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Queen",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Q:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Queen",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:Q:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Queen",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:R:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "R",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:R:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Rabbit",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:R:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Rabbit",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:R:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Rabbit",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:S:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "S",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:S:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Sun",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:S:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Sun",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:S:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Sun",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:T:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "T",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:T:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Tiger",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:T:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Tiger",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:T:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Tiger",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:P:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "P",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Q:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "Q",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:R:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "R",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:S:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "S",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:T:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "T",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:U:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "U",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:U:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Umbrella",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:U:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Umbrella",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:U:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Umbrella",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:V:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "V",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:V:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Violin",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:V:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Violin",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:V:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Violin",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:W:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "W",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:W:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Watch",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:W:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Watch",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:W:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Watch",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:X:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "X",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:X:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Xylophone",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:X:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Xylophone",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:X:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Xylophone",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:Y:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "Y",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Y:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Yo-yo",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Y:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Yo-yo",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:Y:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Yo-yo",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:Z:letter",
+      "component": "letters",
+      "kind": "en-alpha-letter",
+      "expected": "Z",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Z:word",
+      "component": "letters",
+      "kind": "en-alpha-word",
+      "expected": "Zebra",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Z:speech",
+      "component": "letters",
+      "kind": "speech",
+      "expected": "Zebra",
+      "caseInsensitive": true,
+      "technicalSkip": true
+    },
+    {
+      "id": "en-alpha:Z:use",
+      "component": "letters",
+      "kind": "word-use",
+      "expected": "Zebra",
+      "caseInsensitive": true,
+      "technicalSkip": false
+    },
+    {
+      "id": "en-alpha:U:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "U",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:V:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "V",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:W:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "W",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:X:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "X",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Y:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "Y",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-alpha:Z:find",
+      "component": "letters",
+      "kind": "en-alpha-find",
+      "expected": "Z",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:1:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "1"
+    },
+    {
+      "id": "en-number:1:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "One",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:1:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "One",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:1:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "One",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:2:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "2"
+    },
+    {
+      "id": "en-number:2:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Two",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:2:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Two",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:2:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Two",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:3:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "3"
+    },
+    {
+      "id": "en-number:3:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Three",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:3:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Three",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:3:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Three",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:4:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "4"
+    },
+    {
+      "id": "en-number:4:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Four",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:4:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Four",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:4:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Four",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:5:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "5"
+    },
+    {
+      "id": "en-number:5:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Five",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:5:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Five",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:5:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Five",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:1:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "1"
+    },
+    {
+      "id": "en-number:2:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "2"
+    },
+    {
+      "id": "en-number:3:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "3"
+    },
+    {
+      "id": "en-number:4:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "4"
+    },
+    {
+      "id": "en-number:5:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "5"
+    },
+    {
+      "id": "en-number:6:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "6"
+    },
+    {
+      "id": "en-number:6:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Six",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:6:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Six",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:6:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Six",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:7:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "7"
+    },
+    {
+      "id": "en-number:7:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Seven",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:7:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Seven",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:7:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Seven",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:8:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "8"
+    },
+    {
+      "id": "en-number:8:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Eight",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:8:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Eight",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:8:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Eight",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:9:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "9"
+    },
+    {
+      "id": "en-number:9:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Nine",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:9:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Nine",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:9:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Nine",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:10:listen",
+      "component": "numbers",
+      "kind": "en-number-listen",
+      "expected": "10"
+    },
+    {
+      "id": "en-number:10:write",
+      "component": "numbers",
+      "kind": "en-number-write",
+      "expected": "Ten",
+      "caseInsensitive": true
+    },
+    {
+      "id": "en-number:10:speech",
+      "component": "numbers",
+      "kind": "speech",
+      "expected": "Ten",
+      "technicalSkip": true
+    },
+    {
+      "id": "en-number:10:use",
+      "component": "numbers",
+      "kind": "word-use",
+      "expected": "Ten",
+      "technicalSkip": false
+    },
+    {
+      "id": "en-number:6:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "6"
+    },
+    {
+      "id": "en-number:7:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "7"
+    },
+    {
+      "id": "en-number:8:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "8"
+    },
+    {
+      "id": "en-number:9:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "9"
+    },
+    {
+      "id": "en-number:10:find",
+      "component": "numbers",
+      "kind": "en-number-find",
+      "expected": "10"
+    }
+  ],
+  "resume": [
+    {
+      "index": 0,
+      "id": "en-alpha:A:letter",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 0,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 1,
+      "id": "en-alpha:A:word",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 0,
+      "phase": "learn-word"
+    },
+    {
+      "index": 2,
+      "id": "en-alpha:A:speech",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 0,
+      "phase": "speak-word"
+    },
+    {
+      "index": 3,
+      "id": "en-alpha:B:letter",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 1,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 4,
+      "id": "en-alpha:B:word",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 1,
+      "phase": "learn-word"
+    },
+    {
+      "index": 5,
+      "id": "en-alpha:B:speech",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 1,
+      "phase": "speak-word"
+    },
+    {
+      "index": 6,
+      "id": "en-alpha:C:letter",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 2,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 7,
+      "id": "en-alpha:C:word",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 2,
+      "phase": "learn-word"
+    },
+    {
+      "index": 8,
+      "id": "en-alpha:C:speech",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 2,
+      "phase": "speak-word"
+    },
+    {
+      "index": 9,
+      "id": "en-alpha:D:letter",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 3,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 10,
+      "id": "en-alpha:D:word",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 3,
+      "phase": "learn-word"
+    },
+    {
+      "index": 11,
+      "id": "en-alpha:D:speech",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 3,
+      "phase": "speak-word"
+    },
+    {
+      "index": 12,
+      "id": "en-alpha:E:letter",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 4,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 13,
+      "id": "en-alpha:E:word",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 4,
+      "phase": "learn-word"
+    },
+    {
+      "index": 14,
+      "id": "en-alpha:E:speech",
+      "component": "letters",
+      "group": 0,
+      "letterIdx": 4,
+      "phase": "speak-word"
+    },
+    {
+      "index": 15,
+      "id": "en-alpha:A:find",
+      "component": "letters",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 0
+    },
+    {
+      "index": 16,
+      "id": "en-alpha:B:find",
+      "component": "letters",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 1
+    },
+    {
+      "index": 17,
+      "id": "en-alpha:C:find",
+      "component": "letters",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 2
+    },
+    {
+      "index": 18,
+      "id": "en-alpha:D:find",
+      "component": "letters",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 3
+    },
+    {
+      "index": 19,
+      "id": "en-alpha:E:find",
+      "component": "letters",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 4
+    },
+    {
+      "index": 20,
+      "id": "en-alpha:F:letter",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 0,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 21,
+      "id": "en-alpha:F:word",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 0,
+      "phase": "learn-word"
+    },
+    {
+      "index": 22,
+      "id": "en-alpha:F:speech",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 0,
+      "phase": "speak-word"
+    },
+    {
+      "index": 23,
+      "id": "en-alpha:G:letter",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 1,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 24,
+      "id": "en-alpha:G:word",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 1,
+      "phase": "learn-word"
+    },
+    {
+      "index": 25,
+      "id": "en-alpha:G:speech",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 1,
+      "phase": "speak-word"
+    },
+    {
+      "index": 26,
+      "id": "en-alpha:H:letter",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 2,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 27,
+      "id": "en-alpha:H:word",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 2,
+      "phase": "learn-word"
+    },
+    {
+      "index": 28,
+      "id": "en-alpha:H:speech",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 2,
+      "phase": "speak-word"
+    },
+    {
+      "index": 29,
+      "id": "en-alpha:I:letter",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 3,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 30,
+      "id": "en-alpha:I:word",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 3,
+      "phase": "learn-word"
+    },
+    {
+      "index": 31,
+      "id": "en-alpha:I:speech",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 3,
+      "phase": "speak-word"
+    },
+    {
+      "index": 32,
+      "id": "en-alpha:J:letter",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 4,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 33,
+      "id": "en-alpha:J:word",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 4,
+      "phase": "learn-word"
+    },
+    {
+      "index": 34,
+      "id": "en-alpha:J:speech",
+      "component": "letters",
+      "group": 1,
+      "letterIdx": 4,
+      "phase": "speak-word"
+    },
+    {
+      "index": 35,
+      "id": "en-alpha:F:find",
+      "component": "letters",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 0
+    },
+    {
+      "index": 36,
+      "id": "en-alpha:G:find",
+      "component": "letters",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 1
+    },
+    {
+      "index": 37,
+      "id": "en-alpha:H:find",
+      "component": "letters",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 2
+    },
+    {
+      "index": 38,
+      "id": "en-alpha:I:find",
+      "component": "letters",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 3
+    },
+    {
+      "index": 39,
+      "id": "en-alpha:J:find",
+      "component": "letters",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 4
+    },
+    {
+      "index": 40,
+      "id": "en-alpha:K:letter",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 0,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 41,
+      "id": "en-alpha:K:word",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 0,
+      "phase": "learn-word"
+    },
+    {
+      "index": 42,
+      "id": "en-alpha:K:speech",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 0,
+      "phase": "speak-word"
+    },
+    {
+      "index": 43,
+      "id": "en-alpha:L:letter",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 1,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 44,
+      "id": "en-alpha:L:word",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 1,
+      "phase": "learn-word"
+    },
+    {
+      "index": 45,
+      "id": "en-alpha:L:speech",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 1,
+      "phase": "speak-word"
+    },
+    {
+      "index": 46,
+      "id": "en-alpha:M:letter",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 2,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 47,
+      "id": "en-alpha:M:word",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 2,
+      "phase": "learn-word"
+    },
+    {
+      "index": 48,
+      "id": "en-alpha:M:speech",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 2,
+      "phase": "speak-word"
+    },
+    {
+      "index": 49,
+      "id": "en-alpha:N:letter",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 3,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 50,
+      "id": "en-alpha:N:word",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 3,
+      "phase": "learn-word"
+    },
+    {
+      "index": 51,
+      "id": "en-alpha:N:speech",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 3,
+      "phase": "speak-word"
+    },
+    {
+      "index": 52,
+      "id": "en-alpha:O:letter",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 4,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 53,
+      "id": "en-alpha:O:word",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 4,
+      "phase": "learn-word"
+    },
+    {
+      "index": 54,
+      "id": "en-alpha:O:speech",
+      "component": "letters",
+      "group": 2,
+      "letterIdx": 4,
+      "phase": "speak-word"
+    },
+    {
+      "index": 55,
+      "id": "en-alpha:K:find",
+      "component": "letters",
+      "group": 2,
+      "phase": "test",
+      "testIdx": 0
+    },
+    {
+      "index": 56,
+      "id": "en-alpha:L:find",
+      "component": "letters",
+      "group": 2,
+      "phase": "test",
+      "testIdx": 1
+    },
+    {
+      "index": 57,
+      "id": "en-alpha:M:find",
+      "component": "letters",
+      "group": 2,
+      "phase": "test",
+      "testIdx": 2
+    },
+    {
+      "index": 58,
+      "id": "en-alpha:N:find",
+      "component": "letters",
+      "group": 2,
+      "phase": "test",
+      "testIdx": 3
+    },
+    {
+      "index": 59,
+      "id": "en-alpha:O:find",
+      "component": "letters",
+      "group": 2,
+      "phase": "test",
+      "testIdx": 4
+    },
+    {
+      "index": 60,
+      "id": "en-alpha:P:letter",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 0,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 61,
+      "id": "en-alpha:P:word",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 0,
+      "phase": "learn-word"
+    },
+    {
+      "index": 62,
+      "id": "en-alpha:P:speech",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 0,
+      "phase": "speak-word"
+    },
+    {
+      "index": 63,
+      "id": "en-alpha:Q:letter",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 1,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 64,
+      "id": "en-alpha:Q:word",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 1,
+      "phase": "learn-word"
+    },
+    {
+      "index": 65,
+      "id": "en-alpha:Q:speech",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 1,
+      "phase": "speak-word"
+    },
+    {
+      "index": 66,
+      "id": "en-alpha:R:letter",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 2,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 67,
+      "id": "en-alpha:R:word",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 2,
+      "phase": "learn-word"
+    },
+    {
+      "index": 68,
+      "id": "en-alpha:R:speech",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 2,
+      "phase": "speak-word"
+    },
+    {
+      "index": 69,
+      "id": "en-alpha:S:letter",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 3,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 70,
+      "id": "en-alpha:S:word",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 3,
+      "phase": "learn-word"
+    },
+    {
+      "index": 71,
+      "id": "en-alpha:S:speech",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 3,
+      "phase": "speak-word"
+    },
+    {
+      "index": 72,
+      "id": "en-alpha:T:letter",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 4,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 73,
+      "id": "en-alpha:T:word",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 4,
+      "phase": "learn-word"
+    },
+    {
+      "index": 74,
+      "id": "en-alpha:T:speech",
+      "component": "letters",
+      "group": 3,
+      "letterIdx": 4,
+      "phase": "speak-word"
+    },
+    {
+      "index": 75,
+      "id": "en-alpha:P:find",
+      "component": "letters",
+      "group": 3,
+      "phase": "test",
+      "testIdx": 0
+    },
+    {
+      "index": 76,
+      "id": "en-alpha:Q:find",
+      "component": "letters",
+      "group": 3,
+      "phase": "test",
+      "testIdx": 1
+    },
+    {
+      "index": 77,
+      "id": "en-alpha:R:find",
+      "component": "letters",
+      "group": 3,
+      "phase": "test",
+      "testIdx": 2
+    },
+    {
+      "index": 78,
+      "id": "en-alpha:S:find",
+      "component": "letters",
+      "group": 3,
+      "phase": "test",
+      "testIdx": 3
+    },
+    {
+      "index": 79,
+      "id": "en-alpha:T:find",
+      "component": "letters",
+      "group": 3,
+      "phase": "test",
+      "testIdx": 4
+    },
+    {
+      "index": 80,
+      "id": "en-alpha:U:letter",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 0,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 81,
+      "id": "en-alpha:U:word",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 0,
+      "phase": "learn-word"
+    },
+    {
+      "index": 82,
+      "id": "en-alpha:U:speech",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 0,
+      "phase": "speak-word"
+    },
+    {
+      "index": 83,
+      "id": "en-alpha:V:letter",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 1,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 84,
+      "id": "en-alpha:V:word",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 1,
+      "phase": "learn-word"
+    },
+    {
+      "index": 85,
+      "id": "en-alpha:V:speech",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 1,
+      "phase": "speak-word"
+    },
+    {
+      "index": 86,
+      "id": "en-alpha:W:letter",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 2,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 87,
+      "id": "en-alpha:W:word",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 2,
+      "phase": "learn-word"
+    },
+    {
+      "index": 88,
+      "id": "en-alpha:W:speech",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 2,
+      "phase": "speak-word"
+    },
+    {
+      "index": 89,
+      "id": "en-alpha:X:letter",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 3,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 90,
+      "id": "en-alpha:X:word",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 3,
+      "phase": "learn-word"
+    },
+    {
+      "index": 91,
+      "id": "en-alpha:X:speech",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 3,
+      "phase": "speak-word"
+    },
+    {
+      "index": 92,
+      "id": "en-alpha:Y:letter",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 4,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 93,
+      "id": "en-alpha:Y:word",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 4,
+      "phase": "learn-word"
+    },
+    {
+      "index": 94,
+      "id": "en-alpha:Y:speech",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 4,
+      "phase": "speak-word"
+    },
+    {
+      "index": 95,
+      "id": "en-alpha:Z:letter",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 5,
+      "phase": "learn-letter"
+    },
+    {
+      "index": 96,
+      "id": "en-alpha:Z:word",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 5,
+      "phase": "learn-word"
+    },
+    {
+      "index": 97,
+      "id": "en-alpha:Z:speech",
+      "component": "letters",
+      "group": 4,
+      "letterIdx": 5,
+      "phase": "speak-word"
+    },
+    {
+      "index": 98,
+      "id": "en-alpha:U:find",
+      "component": "letters",
+      "group": 4,
+      "phase": "test",
+      "testIdx": 0
+    },
+    {
+      "index": 99,
+      "id": "en-alpha:V:find",
+      "component": "letters",
+      "group": 4,
+      "phase": "test",
+      "testIdx": 1
+    },
+    {
+      "index": 100,
+      "id": "en-alpha:W:find",
+      "component": "letters",
+      "group": 4,
+      "phase": "test",
+      "testIdx": 2
+    },
+    {
+      "index": 101,
+      "id": "en-alpha:X:find",
+      "component": "letters",
+      "group": 4,
+      "phase": "test",
+      "testIdx": 3
+    },
+    {
+      "index": 102,
+      "id": "en-alpha:Y:find",
+      "component": "letters",
+      "group": 4,
+      "phase": "test",
+      "testIdx": 4
+    },
+    {
+      "index": 103,
+      "id": "en-alpha:Z:find",
+      "component": "letters",
+      "group": 4,
+      "phase": "test",
+      "testIdx": 5
+    },
+    {
+      "index": 0,
+      "id": "en-number:1:listen",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 0,
+      "phase": "listen"
+    },
+    {
+      "index": 1,
+      "id": "en-number:1:write",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 0,
+      "phase": "write"
+    },
+    {
+      "index": 2,
+      "id": "en-number:1:speech",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 0,
+      "phase": "speak"
+    },
+    {
+      "index": 3,
+      "id": "en-number:2:listen",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 1,
+      "phase": "listen"
+    },
+    {
+      "index": 4,
+      "id": "en-number:2:write",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 1,
+      "phase": "write"
+    },
+    {
+      "index": 5,
+      "id": "en-number:2:speech",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 1,
+      "phase": "speak"
+    },
+    {
+      "index": 6,
+      "id": "en-number:3:listen",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 2,
+      "phase": "listen"
+    },
+    {
+      "index": 7,
+      "id": "en-number:3:write",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 2,
+      "phase": "write"
+    },
+    {
+      "index": 8,
+      "id": "en-number:3:speech",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 2,
+      "phase": "speak"
+    },
+    {
+      "index": 9,
+      "id": "en-number:4:listen",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 3,
+      "phase": "listen"
+    },
+    {
+      "index": 10,
+      "id": "en-number:4:write",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 3,
+      "phase": "write"
+    },
+    {
+      "index": 11,
+      "id": "en-number:4:speech",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 3,
+      "phase": "speak"
+    },
+    {
+      "index": 12,
+      "id": "en-number:5:listen",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 4,
+      "phase": "listen"
+    },
+    {
+      "index": 13,
+      "id": "en-number:5:write",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 4,
+      "phase": "write"
+    },
+    {
+      "index": 14,
+      "id": "en-number:5:speech",
+      "component": "numbers",
+      "group": 0,
+      "numIdx": 4,
+      "phase": "speak"
+    },
+    {
+      "index": 15,
+      "id": "en-number:1:find",
+      "component": "numbers",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 0
+    },
+    {
+      "index": 16,
+      "id": "en-number:2:find",
+      "component": "numbers",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 1
+    },
+    {
+      "index": 17,
+      "id": "en-number:3:find",
+      "component": "numbers",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 2
+    },
+    {
+      "index": 18,
+      "id": "en-number:4:find",
+      "component": "numbers",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 3
+    },
+    {
+      "index": 19,
+      "id": "en-number:5:find",
+      "component": "numbers",
+      "group": 0,
+      "phase": "test",
+      "testIdx": 4
+    },
+    {
+      "index": 20,
+      "id": "en-number:6:listen",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 0,
+      "phase": "listen"
+    },
+    {
+      "index": 21,
+      "id": "en-number:6:write",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 0,
+      "phase": "write"
+    },
+    {
+      "index": 22,
+      "id": "en-number:6:speech",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 0,
+      "phase": "speak"
+    },
+    {
+      "index": 23,
+      "id": "en-number:7:listen",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 1,
+      "phase": "listen"
+    },
+    {
+      "index": 24,
+      "id": "en-number:7:write",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 1,
+      "phase": "write"
+    },
+    {
+      "index": 25,
+      "id": "en-number:7:speech",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 1,
+      "phase": "speak"
+    },
+    {
+      "index": 26,
+      "id": "en-number:8:listen",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 2,
+      "phase": "listen"
+    },
+    {
+      "index": 27,
+      "id": "en-number:8:write",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 2,
+      "phase": "write"
+    },
+    {
+      "index": 28,
+      "id": "en-number:8:speech",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 2,
+      "phase": "speak"
+    },
+    {
+      "index": 29,
+      "id": "en-number:9:listen",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 3,
+      "phase": "listen"
+    },
+    {
+      "index": 30,
+      "id": "en-number:9:write",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 3,
+      "phase": "write"
+    },
+    {
+      "index": 31,
+      "id": "en-number:9:speech",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 3,
+      "phase": "speak"
+    },
+    {
+      "index": 32,
+      "id": "en-number:10:listen",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 4,
+      "phase": "listen"
+    },
+    {
+      "index": 33,
+      "id": "en-number:10:write",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 4,
+      "phase": "write"
+    },
+    {
+      "index": 34,
+      "id": "en-number:10:speech",
+      "component": "numbers",
+      "group": 1,
+      "numIdx": 4,
+      "phase": "speak"
+    },
+    {
+      "index": 35,
+      "id": "en-number:6:find",
+      "component": "numbers",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 0
+    },
+    {
+      "index": 36,
+      "id": "en-number:7:find",
+      "component": "numbers",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 1
+    },
+    {
+      "index": 37,
+      "id": "en-number:8:find",
+      "component": "numbers",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 2
+    },
+    {
+      "index": 38,
+      "id": "en-number:9:find",
+      "component": "numbers",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 3
+    },
+    {
+      "index": 39,
+      "id": "en-number:10:find",
+      "component": "numbers",
+      "group": 1,
+      "phase": "test",
+      "testIdx": 4
+    }
+  ]
+}

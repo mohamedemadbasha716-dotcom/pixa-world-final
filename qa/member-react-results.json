@@ -1,0 +1,212 @@
+[
+  {
+    "language": "fr",
+    "kind": "symbol",
+    "stage": "alpha:0:symbol",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "fr",
+    "kind": "word",
+    "stage": "word:0:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "fr",
+    "kind": "search",
+    "stage": "alpha:search:0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "fr",
+    "kind": "speech",
+    "stage": "sentence:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "fr",
+    "kind": "activity",
+    "stage": "salut-0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "symbol",
+    "stage": "alpha:0:symbol",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "word",
+    "stage": "word:0:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "search",
+    "stage": "alpha:search:0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "speech",
+    "stage": "sentence:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "it",
+    "kind": "activity",
+    "stage": "ciao-0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "symbol",
+    "stage": "alpha:0:symbol",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "word",
+    "stage": "word:0:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "search",
+    "stage": "alpha:search:0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "speech",
+    "stage": "sentence:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ru",
+    "kind": "activity",
+    "stage": "privet-0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "symbol",
+    "stage": "alpha:0:symbol",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "word",
+    "stage": "word:0:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "search",
+    "stage": "alpha:search:0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "speech",
+    "stage": "sentence:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "zh",
+    "kind": "activity",
+    "stage": "nihao-0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "symbol",
+    "stage": "alpha:0:symbol",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "word",
+    "stage": "word:0:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "search",
+    "stage": "alpha:search:0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "speech",
+    "stage": "sentence:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "ja",
+    "kind": "activity",
+    "stage": "aisatsu-0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "symbol",
+    "stage": "alpha:0:symbol",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "word",
+    "stage": "word:0:write",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "search",
+    "stage": "alpha:search:0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "speech",
+    "stage": "sentence:speech",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  },
+  {
+    "language": "tr",
+    "kind": "activity",
+    "stage": "merhaba-0",
+    "pass": true,
+    "method": "real route/components, local auth stub and mocked persistence contract, not live DB"
+  }
+]

@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
+import { lessonIdForRoute } from '@/lib/lessonRouteMap';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Share, Plus, Download, Smartphone, Monitor } from 'lucide-react';
 
@@ -28,12 +30,17 @@ function getPlatform(): 'ios' | 'android' | 'desktop' {
 }
 
 export default function AddToHomeScreen() {
+  const pathname = usePathname();
+  const lessonReviewFlow=['/language-adventure','/english-adventure','/english-entry','/books','/review'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'));
+  const protectedFlow = lessonReviewFlow || ['/login', '/signup', '/register', '/session-migrate'].includes(pathname) || lessonIdForRoute(pathname) !== null;
   const [show, setShow] = useState(false);
   const [platform, setPlatform] = useState<'ios' | 'android' | 'desktop'>('desktop');
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [step, setStep] = useState<'main' | 'guide'>('main');
 
   useEffect(() => {
+    setShow(false);
+    if (protectedFlow) return;
     if (isStandalone()) {
       localStorage.setItem(STORAGE_KEY, '1');
       return;
@@ -55,13 +62,13 @@ export default function AddToHomeScreen() {
     };
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
 
-    const t = setTimeout(() => setShow(true), 2000);
+    // Installation help opens only after an explicit click.
 
     return () => {
-      clearTimeout(t);
+
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
     };
-  }, []);
+  }, [pathname, protectedFlow]);
 
   const markDone = () => {
     localStorage.setItem(STORAGE_KEY, '1');
@@ -90,8 +97,10 @@ export default function AddToHomeScreen() {
   };
 
   return (
+    <>
+    {!show && pathname === "/" && <div style={{background:"#100d23",padding:"20px",textAlign:"center"}}><button onClick={()=>{setPlatform(getPlatform());setShow(true)}} style={{border:"1px solid #b796e566",borderRadius:16,padding:"12px 20px",color:"#fff",background:"#35205c"}}>تثبيت Pixa World على الجهاز</button></div>}
     <AnimatePresence>
-      {show && (
+      {show && !protectedFlow && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -124,6 +133,7 @@ export default function AddToHomeScreen() {
             >
               <button
                 onClick={dismiss}
+                aria-label="إغلاق تعليمات التثبيت"
                 className="absolute top-3 left-3 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70"
               >
                 <X size={16} />
@@ -374,5 +384,6 @@ export default function AddToHomeScreen() {
         </motion.div>
       )}
     </AnimatePresence>
+    </>
   );
 }

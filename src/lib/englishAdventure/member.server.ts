@@ -1,0 +1,73 @@
+import 'server-only';
+import {withTeaching} from './teaching.server';
+import {advancedMaps,advancedApp,advancedStyles,illustratedMapStyles} from './advanced.server';
+import {mapOneLessons,mapOneApp,mapOneStyles} from './mapOne.server';
+import {mapTwoApp,mapTwoStyles,mapTwoCurriculum} from './mapTwo.server';
+
+/** Saved-progress (member) variant of the English iframe. Same curated apps as the owner preview,
+ * without the preview-only no-save rewrites. All grading and progress live in the shared server plan. */
+export const MAP_IDS=['1','2','3','4','5'] as const;
+export type MapId=typeof MAP_IDS[number];
+export function isMapId(value:string):value is MapId{return (MAP_IDS as readonly string[]).includes(value)}
+export function mapLessons(mapId:MapId):any[]{
+ const base:any[]=mapId==='1'?mapOneLessons:mapId==='2'?mapTwoCurriculum.lessons:advancedMaps[mapId].lessons;
+ return base.map(withTeaching);
+}
+/** The lesson payload a signed-in learner may see: no answers. */
+export function publicLesson<T extends {tasks:any[]}>(lesson:T){return {...lesson,tasks:lesson.tasks.map(({answer,...task}:any)=>task)}}
+export function mapSummary(){return MAP_IDS.map(id=>({id,lessons:mapLessons(id).map((l:any)=>l.id as string)}))}
+
+const memberNavigationStyles='\n.practice-map-nav{display:block!important;direction:rtl;padding:18px 24px;background:#15353d}.practice-map-nav p{display:block;width:100%;margin:0 0 12px;color:#e9d4a5}.practice-map-nav>div{display:flex;width:100%;flex-wrap:wrap;gap:10px}.practice-map-nav a,.practice-map-nav span.map-locked{display:block;text-decoration:none;color:#fff0c9;border:1px solid #92b9b6;padding:12px 15px;min-height:44px;border-radius:12px;font:bold 14px Arial;background:#224854}.practice-map-nav a[aria-current=page]{background:#edc779;color:#173b43;border-color:#ffe3a1}.practice-map-nav span.map-locked{opacity:.6;border-style:dashed}.sentence-track .word:disabled{visibility:visible;opacity:1}.game-world.solved .play-area button:disabled{opacity:1}';
+// Card design for member task cards: German reference card (purple glass, white answer choices, green verify). Colours only; each task's own layout and art are untouched.
+const memberCardStyles=`
+.game-world{background:linear-gradient(135deg,rgba(30,20,80,.95),rgba(20,15,60,.98));border:2px solid rgba(139,92,246,.4);border-radius:32px;box-shadow:0 20px 60px rgba(76,29,149,.45),inset 0 2px 20px rgba(255,255,255,.06)}
+.game-question{background:rgba(255,255,255,.04)}
+.game-question .eyebrow{display:inline-block;background:#fff;color:#1e1b4b;border-radius:999px;padding:4px 14px;font-weight:bold}
+.answer{background:#fff;color:#1e1b4b;border:2px solid #fff;border-bottom:4px solid #c4b5fd;border-radius:18px}
+.primary,.feedback .primary{background:linear-gradient(#58cc02,#4aa802);color:#fff;border:1px solid #7ee02a;border-radius:16px;box-shadow:0 4px 0 #3b8a02}
+.feedback{background:rgba(20,15,60,.92);border-top:1px solid rgba(255,255,255,.18)}
+.feedback.success{background:rgba(22,101,52,.45)}
+.scene-choice{background:#fff!important;color:#1e1b4b!important;border:2px solid #fff!important;border-bottom:4px solid #c4b5fd!important}
+.vocab,.lion-guide,.map-progress{background:rgba(30,20,80,.9)!important;border:1px solid rgba(139,92,246,.4)!important;color:#fff}
+.vocab small,.lion-guide p,.lion-guide small{color:#e9e1ff!important}
+.word{background:#fff!important;color:#1e1b4b!important;border-color:#fff!important;border-bottom-color:#c4b5fd!important}
+.word.placed{background:#dcfce7!important}
+.body-target{background:rgba(30,20,80,.92)!important;border-color:#c4b5fd!important;color:#fff!important}
+.discovery-card{background:linear-gradient(135deg,rgba(30,20,80,.95),rgba(20,15,60,.98))!important;border-color:rgba(139,92,246,.4)!important}
+@media(max-width:700px){.game-world{background:rgba(20,15,55,.55);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);border:1px solid rgba(255,255,255,.2);border-radius:24px}}
+`;
+export function memberStyles(mapId:MapId){
+ let css='';
+ if(mapId==='2')css=mapTwoStyles;
+ else if(mapId==='1')css=mapTwoStyles+mapOneStyles+illustratedMapStyles('1');
+ else css=advancedStyles+illustratedMapStyles(mapId);
+ return css+memberNavigationStyles+memberCardStyles;
+}
+
+const MAP_NAMES=['جزيرة البدايات','بيت الاكتشافات','الحديقة الحية','مدينة الرحلات','مهرجان الحكايات'];
+
+function must(app:string,from:string,to:string){if(!app.includes(from))throw new Error('member_ui_version_mismatch');return app.replace(from,to)}
+
+export function memberApp(source:string,mapId:MapId){
+ let app=mapId==='1'?mapOneApp(source,true):mapId==='2'?mapTwoApp(source,true):advancedApp(source,mapId,true);
+ // Module and asset URLs: owner preview flags are not used by learners.
+ app=app.replaceAll('practice=1&map=','map=').replaceAll('?practice=1','');
+ // Unlocking comes from the server's allowed list, not from local completion.
+ app=app.replaceAll("!initial.admin&&lessons.slice(0,i).some(p=>!saved.done.includes(p.id))","!(initial.allowed||[]).includes(l.id)");
+ app=must(app,"if(!initial.admin&&allLessons.slice(0,ix).some(l=>!saved.done.includes(l.id))){","if(!(initial.allowed||[]).includes(id)){");
+ // Start: resume from the server cursor, never from local state. Specialized phases run in their own screens.
+ app=must(app,"attempt=await api('attempt',{action:'begin',lessonId:l.id});serverResult=null;renderTask()",
+  "attempt=await api('attempt',{action:'begin',lessonId:l.id});serverResult=null;{const all=(typeof fullLesson!=='undefined'?fullLesson:l);const stage=attempt.stage||null;if(stage&&String(stage).startsWith('en-alpha:')){location.href='/english-adventure?flow=letters&map='+MAP_ID;return}if(stage&&String(stage).startsWith('en-number:')){location.href='/english-adventure?flow=numbers&map='+MAP_ID;return}const here=l.tasks.findIndex(t=>t.id===stage);if(stage&&here<0){const target=all.tasks.find(t=>t.id===stage),ch=target&&all.chapters?.find(c=>c.taskIds.includes(target.id));if(ch){overview(id,ch.id);notice('كمّل من مكانك','الفصل ده هو اللي جاي في رحلتك. المحطة بتتفتح بالترتيب.')}else notice('الرحلة محتاجة تتفتح من الأول','ارجع للخريطة وابدأ المحطة تاني.');return}if(!stage){renderMap();notice('المحطة خلصت','ارجع للخريطة وكمّل المحطة اللي بعدها، أو العب المحطة تاني.');return}state.index=here}renderTask()");
+ // After the last task of a chapter, continue to the next chapter until the server says the lesson is done.
+ app=must(app,"if(state.index>=l.tasks.length)finish();else {renderTask();heading()}","if(state.index>=l.tasks.length)afterTasks();else {renderTask();heading()}");
+ app=must(app,"function finish(){","async function afterTasks(){const l=state.lesson;const done=serverResult?.complete===true;try{const b=await api('bootstrap');initial.allowed=b.allowed||[];saved.done=b.completed||[]}catch{}if(!done&&serverResult?.stage){const nextId=serverResult.stage;const lesson=await api('lesson?id='+encodeURIComponent(l.id)).catch(()=>null);const ch=lesson?.chapters?.find(c=>c.taskIds.includes(nextId));if(ch&&!l.tasks.some(t=>t.id===nextId)){overview(l.id,ch.id);return}}finish()}\nfunction finish(){");
+ app="const MAP_ID='"+mapId+"';\n"+app;
+ // Server-confirmed save: the iframe never marks a lesson complete locally.
+ app=app.replace("if(passed&&!saved.done.includes(l.id))saved.done.push(l.id);","");
+ // Map switcher for learners: only maps the server has opened are links.
+ const names=JSON.stringify(MAP_NAMES);
+ app=must(app,"main.querySelectorAll('[data-lesson]').forEach","{const mapNav=document.createElement('nav');mapNav.className='practice-map-nav';mapNav.setAttribute('aria-label','خرائط الإنجليزية الخمس');const open=new Set((initial.maps||[]).filter(m=>m.open).map(m=>m.id));mapNav.innerHTML='<p>اختار عالم الاستكشاف</p><div>'+"+names+".map((name,i)=>{const id=String(i+1);return open.has(id)?'<a href=\"/api/english-adventure/play?map='+id+'\" target=\"_self\" aria-current=\"'+(id===MAP_ID?'page':'false')+'\">'+name+'</a>':'<span class=\"map-locked\" role=\"link\" aria-disabled=\"true\">'+name+' · مقفولة</span>'}).join('')+'</div>';main.querySelector('.map-intro').before(mapNav)}main.querySelectorAll('[data-lesson]').forEach");
+ // Wording: progress is saved for learners.
+ app=app.replaceAll('دي معاينة خاصة للأدمن من غير حفظ أو مكافآت.','التقدّم بيتحفظ على حسابك بعد اكتمال كل محطة.').replaceAll('دي معاينة خاصة للخريطة الثانية، مش تسليم المنهج كله.','').replaceAll('باقي خرائط الإنجليزية والفرنسية والإيطالية مش موجودة في الإصدار ده.','');
+ return app;
+}

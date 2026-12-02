@@ -1,9 +1,11 @@
 'use client';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Volume2, Star, Check, X, Trophy, RotateCcw, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { saveLessonProgress, getLessonProgress } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped } from '@/lib/playerData';
 
 // 🎯 المكونات المشتركة
 import KarlEagle from '@/app/components/lesson/KarlEagle';
@@ -632,6 +634,9 @@ function FailScreen({ onRetry }: { onRetry: () => void }) {
 type Phase = 'learn-word' | 'quiz' | 'grammar' | 'group-success' | 'group-fail' | 'all-done';
 
 export default function GermanFamilyPage() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const [groupIdx, setGroupIdx] = useState(0);
   const [itemIdx, setItemIdx] = useState(0);
@@ -702,6 +707,7 @@ export default function GermanFamilyPage() {
 
   // 🎯 حساب التقييم من 3
   const calculateRating = (starsCount: number): number => {
+    if (starsCount <= 0) return 0;
     const totalPossibleStars = totalItemsAll * 2;
     const progressRatio = starsCount / totalPossibleStars;
     if (progressRatio >= 0.67) return 3;
@@ -971,7 +977,7 @@ export default function GermanFamilyPage() {
               <motion.button initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }}
                 whileHover={{ scale: 1.04 }} whileTap={{ scale: 0.96 }}
                 onClick={async () => {
-                  await saveLessonProgress(LESSON_ID, 3, true);
+                  if (!await saveLessonProgress(LESSON_ID, 3, true)) return;
                   router.push('/character-and-map?from=lesson');
                 }}
                 className="flex items-center gap-2 px-12 py-5 rounded-2xl font-black text-lg text-white"

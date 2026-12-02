@@ -1,0 +1,2 @@
+# Teaching card art attribution
+Emoji-style pictures on the English per-word teaching cards are Twemoji graphics (twitter/twemoji, @twemoji/svg 15.0.0), copyright Twitter, Inc and other contributors, licensed CC-BY 4.0 (graphics). https://creativecommons.org/licenses/by/4.0/ . Graphics are inlined unmodified apart from whitespace trimming. Other pictures are the existing Pixa illustrated assets and small original SVG drawings.

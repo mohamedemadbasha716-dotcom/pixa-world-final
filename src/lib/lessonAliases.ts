@@ -7,6 +7,7 @@
 // المحفوظة قديمًا مقروءة، وتُحفظ الصفوف الجديدة بالمعرف القانوني.
 
 export const LESSON_ID_ALIASES: Record<string, string> = {
+  'es-horreos-animals': 'es-somiedo-animals',
   // 🇩🇪 الخريطة الألمانية 1
   'german-forest': 'center',
   'german-family': 'berlin',
@@ -71,4 +72,23 @@ export function normalizeProgressRows<T extends ProgressRowLike>(rows: T[]): T[]
     });
   }
   return [...byId.values()];
+}
+
+/**
+ * عدد الدروس المفتوحة داخل خريطة بحسب التسلسل العالمي للغة:
+ * أول درس غير مكتمل في الترتيب الكامل يُفتح، وكل ما بعده يقفل،
+ * فلا يُفتح أول درس في خريطة متقدمة قبل إنهاء ما سبقه.
+ */
+export function unlockedCountInOrder(
+  fullOrder: string[],
+  currentMapLessons: string[],
+  rows: ProgressRowLike[]
+): number {
+  const done = new Set(rows.filter((r) => r.completed).map((r) => canonicalLessonId(r.lesson_id)));
+  const firstIncomplete = fullOrder.findIndex((id) => !done.has(id));
+  const boundary = firstIncomplete === -1 ? fullOrder.length : firstIncomplete + 1;
+  return currentMapLessons.filter((id) => {
+    const idx = fullOrder.indexOf(canonicalLessonId(id));
+    return idx !== -1 && idx < boundary;
+  }).length;
 }

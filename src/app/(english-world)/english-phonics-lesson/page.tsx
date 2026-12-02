@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, useRef, useMemo, useCallback, RefObject } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -10,9 +13,8 @@ import {
   Mic, SkipForward
 } from 'lucide-react';
 
-import { speakWord } from '@/lib/audio/speech';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
-import { getLessonProgress, saveLessonProgress } from '@/lib/playerData';
+import { getLessonProgress as getLessonProgressUnscoped, saveLessonProgress as saveLessonProgressUnscoped } from '@/lib/playerData';
 
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
@@ -37,7 +39,7 @@ export interface EnglishLetterGroup {
   letters: EnglishLetter[];
 }
 
-export const ENGLISH_LETTER_GROUPS: EnglishLetterGroup[] = [
+const ENGLISH_LETTER_GROUPS: EnglishLetterGroup[] = [
   {
     id: 1,
     title: "Group 1: A - E",
@@ -112,7 +114,7 @@ export interface LondonMapData {
   height: number;
 }
 
-export function getLondonMapImage(isMobile: boolean): LondonMapData {
+function getLondonMapImage(isMobile: boolean): LondonMapData {
   if (isMobile) {
     return { src: '/images/en-objects-mob.webp', width: 941, height: 1672 };
   }
@@ -292,18 +294,18 @@ const LONDON_OBJECTS_MOBILE: Record<string, Polygon[]> = {
 };
 
 // دالة جلب إحداثيات العناصر (تم دمج البيانات بنجاح ✅)
-export function getLondonObjects(isMobile: boolean): Record<string, Polygon[]> {
+function getLondonObjects(isMobile: boolean): Record<string, Polygon[]> {
   return isMobile ? LONDON_OBJECTS_MOBILE : LONDON_OBJECTS_DESKTOP;
 }
 
-export function hitTest(x: number, y: number, shapes: Polygon[]): boolean {
+function hitTest(x: number, y: number, shapes: Polygon[]): boolean {
   for (const poly of shapes) {
     if (isPointInPolygon(x, y, poly)) return true;
   }
   return false;
 }
 
-export function isPointInPolygon(x: number, y: number, polygon: Polygon): boolean {
+function isPointInPolygon(x: number, y: number, polygon: Polygon): boolean {
   let inside = false;
   for (let i = 0, j = polygon.length - 2; i < polygon.length; i += 2) {
     const xi = polygon[i], yi = polygon[i + 1];
@@ -315,7 +317,7 @@ export function isPointInPolygon(x: number, y: number, polygon: Polygon): boolea
   return inside;
 }
 
-export function polygonToSvgPoints(poly: Polygon): string {
+function polygonToSvgPoints(poly: Polygon): string {
   const pts = [];
   for (let i = 0; i < poly.length; i += 2) {
     pts.push(`${poly[i]},${poly[i + 1]}`);
@@ -323,7 +325,7 @@ export function polygonToSvgPoints(poly: Polygon): string {
   return pts.join(' ');
 }
 
-export function getPolygonBounds(poly: Polygon) {
+function getPolygonBounds(poly: Polygon) {
   let minX = 100, maxX = 0, minY = 100, maxY = 0;
   for (let i = 0; i < poly.length; i += 2) {
     const x = poly[i]; const y = poly[i + 1];
@@ -331,6 +333,15 @@ export function getPolygonBounds(poly: Polygon) {
     if (y < minY) minY = y; if (y > maxY) maxY = y;
   }
   return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+}
+
+function speakWord(word: string) {
+  if (typeof window === 'undefined' || !window.speechSynthesis) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.9;
+  window.speechSynthesis.speak(utterance);
 }
 
 function speakLetter(letter: string) {
@@ -432,7 +443,7 @@ function generateLetterChoicesLocal(correctLetter: string, count: number = 3): s
 
 function ScreenBackground({ isMobile, activeColor, phase }: { isMobile: boolean; activeColor: string; phase?: string }) {
   if (isMobile) {
-    const bgImage = phase === 'test' ? '/images/en-objects-mob.webp' : '/images/london-streets-mob.webp';
+    const bgImage = phase === 'test' ? '/images/en-objects-mob.webp' : '/english/maps/en-map1-mob.webp';
     return (
       <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
         <img src={bgImage} alt="bg" className="absolute inset-0 w-full h-full object-cover opacity-25" />
@@ -441,7 +452,7 @@ function ScreenBackground({ isMobile, activeColor, phase }: { isMobile: boolean;
     );
   }
 
-  const pcBgImage = phase === 'test' ? '/images/en-objects-pc.webp' : '/images/london-streets-pc.webp';
+  const pcBgImage = phase === 'test' ? '/images/en-objects-pc.webp' : '/english/maps/en-map1-pc.webp';
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
       <img src={pcBgImage} alt="bg" className="absolute inset-0 w-full h-full object-cover opacity-20" />
@@ -712,7 +723,7 @@ function GlassCard({ children, className = '', accentColor = '#9D4EDD', isMobile
         style={{ background: 'rgba(20,15,55,0.45)', backdropFilter: 'blur(30px) saturate(180%)', WebkitBackdropFilter: 'blur(30px) saturate(180%)', border: '2px solid rgba(255,255,255,0.2)', boxShadow: `0 20px 60px rgba(0,0,0,0.5), 0 0 50px ${accentColor}33, inset 0 1px 0 rgba(255,255,255,0.25), inset 0 -1px 0 rgba(0,0,0,0.2)`, ...(style || {}) }}>
         {useBgImage && (
           <>
-            <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.webp')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5 }} />
+            <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.png')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.5 }} />
             <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ background: `linear-gradient(180deg, rgba(20,15,55,0.65) 0%, rgba(15,10,45,0.75) 100%)` }} />
           </>
         )}
@@ -737,7 +748,7 @@ function LetterBox({ letterData, size, useBgImage = false }: { letterData: Engli
       style={{ width: size, height: size, background: 'linear-gradient(145deg, rgba(35,25,85,0.9), rgba(20,15,55,0.95))', border: `2px solid ${letterData.color}99`, boxShadow: `0 10px 30px ${letterData.color}77, inset 0 1px 0 ${letterData.color}66` }}>
       {useBgImage && (
         <>
-          <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.webp')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
+          <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ backgroundImage: `url('/card-image/card-mob.png')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
           <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]" style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}55, ${letterData.gradient[1]}66)` }} />
         </>
       )}
@@ -825,7 +836,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
             transition={status === 'correct' ? { duration: 0.5, times: [0, 0.5, 1] } : { duration: 4, repeat: Infinity, ease: 'easeInOut' }}
             className="relative rounded-[1.2rem] flex items-center justify-center select-none flex-shrink-0 overflow-hidden"
             style={{ width: 85, height: 85, background: 'linear-gradient(145deg, rgba(35,25,85,0.9), rgba(20,15,55,0.95))', border: `2px solid ${letterData.color}99`, boxShadow: status === 'correct' ? `0 10px 35px ${letterData.color}, 0 0 50px ${letterData.color}aa, inset 0 1px 0 ${letterData.color}` : `0 8px 25px ${letterData.color}77, inset 0 1px 0 ${letterData.color}66` }}>
-            <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ backgroundImage: `url('/card-image/card-mob.webp')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
+            <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ backgroundImage: `url('/card-image/card-mob.png')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
             <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}55, ${letterData.gradient[1]}66)` }} />
             <span className="font-black relative z-10"
               style={{ fontSize: '3.5rem', background: `linear-gradient(180deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', filter: `drop-shadow(0 3px 12px ${letterData.color}cc)`, lineHeight: 1 }}>
@@ -984,154 +995,7 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
 function SpeakingPractice({ letterData, isMobile, onSuccess, onSkip }: {
   letterData: EnglishLetter; isMobile: boolean;
   onSuccess: (clientX: number, clientY: number) => void; onSkip: () => void;
-}) {
-  const [isListening, setIsListening] = useState(false);
-  const [transcript, setTranscript] = useState('');
-  const [status, setStatus] = useState<'idle' | 'listening' | 'success' | 'try-again' | 'error'>('idle');
-  const [attempts, setAttempts] = useState(0);
-  const [supported, setSupported] = useState(true);
-
-  const recognitionRef = useRef<any>(null);
-  const micButtonRef = useRef<HTMLButtonElement>(null);
-  const safetyTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-
-  const target = letterData.word;
-  const targetAr = letterData.wordAr;
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const SpeechRecognition =
-      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRecognition) { setSupported(false); return; }
-
-    const recognition = new SpeechRecognition();
-    recognition.lang = 'en-US';
-    recognition.continuous = false;
-    recognition.interimResults = false;
-    recognitionRef.current = recognition;
-
-    return () => {
-      if (safetyTimeoutRef.current) clearTimeout(safetyTimeoutRef.current);
-    };
-  }, []);
-
-  const handleStart = () => {
-    if (!recognitionRef.current || isListening) return;
-
-    setTranscript(''); setStatus('listening'); setIsListening(true);
-
-    safetyTimeoutRef.current = setTimeout(() => {
-      if (isListening) {
-        recognitionRef.current.stop();
-        setStatus('try-again');
-        setIsListening(false);
-      }
-    }, 6000);
-
-    recognitionRef.current.onresult = (event: any) => {
-      const resultText = event.results[0][0].transcript.toLowerCase().trim();
-      setTranscript(resultText);
-      setIsListening(false);
-
-      if (resultText.includes(target.toLowerCase()) || target.toLowerCase().includes(resultText) || resultText[0] === target.toLowerCase()[0]) {
-        setStatus('success');
-        let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-        if (micButtonRef.current) {
-          const rect = micButtonRef.current.getBoundingClientRect();
-          cx = rect.left + rect.width / 2; cy = rect.top + rect.height / 2;
-        }
-        setTimeout(() => onSuccess(cx, cy), 1200);
-      } else {
-        setStatus('try-again');
-        setAttempts(a => a + 1);
-      }
-    };
-
-    recognitionRef.current.onerror = () => {
-      setIsListening(false);
-      setStatus('try-again');
-      setAttempts(a => a + 1);
-    };
-
-    recognitionRef.current.onend = () => {
-      setIsListening(false);
-    };
-
-    try {
-      recognitionRef.current.start();
-    } catch {
-      setIsListening(false);
-      setStatus('error');
-    }
-  };
-
-  if (!supported) {
-    return (
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="w-full max-w-md mx-auto">
-        <GlassCard className="p-6 text-center" accentColor={letterData.color} isMobile={isMobile}>
-          <div className="text-5xl mb-3">😅</div>
-          <h3 className="text-lg font-black text-white mb-2">Speech is not supported</h3>
-          <p className="text-white/60 text-sm mb-4">Please try using Google Chrome or Microsoft Edge</p>
-          <button onClick={onSkip} className="px-8 py-3 rounded-2xl font-black text-white"
-            style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})` }}>
-            Skip Lesson ⏭️
-          </button>
-        </GlassCard>
-      </motion.div>
-    );
-  }
-
-  return (
-    <motion.div key={`speak-word-${target}`}
-      initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }}
-      className="w-full flex items-center justify-center">
-
-      <GlassCard className={`mx-auto ${isMobile ? 'w-full max-w-[340px] p-3' : 'w-full max-w-md p-5'}`}
-        accentColor={letterData.color} isMobile={isMobile} useBgImage={isMobile}>
-        <div className={`flex flex-col items-center ${isMobile ? 'gap-2' : 'gap-3'}`}>
-          <div className="flex items-center gap-2">
-            <div className={isMobile ? 'text-2xl' : 'text-3xl'}>🎤</div>
-            <div className="text-center">
-              <h3 className={`font-black text-white leading-tight ${isMobile ? 'text-sm' : 'text-lg'}`}>انطق الكلمة</h3>
-              <p className={`text-white/60 font-bold ${isMobile ? 'text-[9px]' : 'text-xs'}`}>Speak clearly into your mic</p>
-            </div>
-          </div>
-
-          <div className={`w-full rounded-xl border-2 text-center backdrop-blur-md ${isMobile ? 'p-2' : 'p-3'}`}
-            style={{ background: `linear-gradient(135deg, ${letterData.color}22, ${letterData.color}08)`, borderColor: `${letterData.color}55` }}>
-            <div className="flex items-center justify-center gap-2 mb-0.5">
-              <span className={isMobile ? 'text-xl' : 'text-2xl'}>{letterData.emoji}</span>
-              <p className={`font-black text-white ${isMobile ? 'text-lg' : 'text-2xl'}`} dir="ltr">{target}</p>
-            </div>
-            <p className={`font-bold ${isMobile ? 'text-[10px]' : 'text-xs'}`} style={{ color: letterData.color }}>{targetAr}</p>
-          </div>
-
-          <motion.button ref={micButtonRef}
-            whileHover={!isListening ? { scale: 1.05 } : {}}
-            whileTap={{ scale: 0.95 }}
-            onClick={handleStart}
-            className={`rounded-full flex items-center justify-center ${isMobile ? 'w-14 h-14' : 'w-16 h-16'}`}
-            style={{
-              background: isListening ? 'linear-gradient(135deg, #FF4444, #C70039)' : `linear-gradient(135deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`,
-              boxShadow: isListening ? '0 0 20px rgba(255,68,68,0.6)' : `0 8px 25px ${letterData.color}66`
-            }}>
-            <Mic className="text-white" size={24} />
-          </motion.button>
-
-          {isListening && <p className="text-red-400 font-bold text-xs animate-pulse">Listening... بسمعك</p>}
-          {status === 'success' && <p className="text-green-400 font-bold text-xs">Excellent! ممتاز 🎉</p>}
-          {status === 'try-again' && <p className="text-yellow-400 font-bold text-xs">Try again, speak louder!</p>}
-
-          {(attempts >= 1 || status === 'try-again') && (
-            <button onClick={onSkip} className="mt-2 text-white/60 hover:text-white underline text-xs font-bold transition-all">
-              تخطي هذا الحرف ⏭️
-            </button>
-          )}
-        </div>
-      </GlassCard>
-    </motion.div>
-  );
-}
+}) { return <SpeechAttempt target={letterData.word} locale="en-US" onSuccess={()=>onSuccess(window.innerWidth/2,window.innerHeight/2)} onSkip={onSkip}/>; }
 
 function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inputRef }: {
   letterData: EnglishLetter; input: string; status: 'idle' | 'correct' | 'wrong';
@@ -1940,6 +1804,9 @@ function FailScreen({ onRetry }: { onRetry: () => void }) {
 type Phase = 'learn-letter' | 'learn-word' | 'speak-word' | 'test' | 'group-success' | 'group-fail' | 'all-done';
 
 function EnglishLetterLessonPageInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const searchParams = useSearchParams();
   const isMobile = useIsMobile();
@@ -2146,7 +2013,7 @@ function EnglishLetterLessonPageInner() {
                   </p>
                 </div>
                 <motion.button onClick={async () => {
-                    await saveLessonProgress(LESSON_ID, 3, true);
+                    if (!await saveLessonProgress(LESSON_ID, 3, true)) return;
                     router.push('/english-character-and-map?from=lesson&map=1');
                   }}
                   className="flex items-center gap-2 px-6 md:px-8 py-3 md:py-4 rounded-2xl font-black text-base md:text-lg text-white"

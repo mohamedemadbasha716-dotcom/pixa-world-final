@@ -1,0 +1,12 @@
+{
+  "local-contract-only": [],
+  "if(false)": [],
+  "configuration_unavailable": [
+    "src/lib/englishAdventure/server.ts"
+  ],
+  "owner_preview_unavailable": [
+    "src/app/api/language-adventure/[language]/route.ts",
+    "src/app/api/language-adventure/bootstrap/route.ts",
+    "src/app/api/trial/languages/[language]/route.ts"
+  ]
+}

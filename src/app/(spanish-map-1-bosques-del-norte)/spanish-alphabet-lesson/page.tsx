@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, useRef, useMemo, useCallback, RefObject } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
@@ -22,7 +25,7 @@ import {
 
 import { speakSpanishLetter, speakSpanishWord } from '@/lib/audio/spanishSpeech';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
-import { getSpanishLessonProgress, saveSpanishLessonProgress } from '@/lib/spanishPlayerData';
+import { getSpanishLessonProgress as getSpanishLessonProgressUnscoped, saveSpanishLessonProgress as saveSpanishLessonProgressUnscoped } from '@/lib/spanishPlayerData';
 
 import ToroBull from '@/app/components/lesson/ToroBull';
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
@@ -108,7 +111,7 @@ type GameStats = {
 
 function useGameStats() {
   const [stats, setStats] = useState<GameStats>({
-    points: 1250, streak: 7, gems: 35, level: 4, energy: 5, hints: 3,
+    points: 0, streak: 0, gems: 0, level: 1, energy: 5, hints: 3,
     levelProgress: 0,
   });
   const addPoints = (n: number) => setStats(s => ({ ...s, points: s.points + n }));
@@ -145,7 +148,10 @@ function similarityScore(a: string, b: string): number {
     .replace(/ñ/g, 'n').trim();
   const nA = normalize(a), nB = normalize(b);
   if (nA === nB) return 1.0;
-  if (nA.includes(nB) || nB.includes(nA)) return 0.8;
+  // تطابق بحدود الكلمة فقط: مقطع صغير من الكلمة أو كلمة أطول تحتوي الهدف ما تنجّحش لوحدها
+  const wordsA = nA.split(/\s+/).filter(Boolean);
+  const wordsB = nB.split(/\s+/).filter(Boolean);
+  if (wordsA.includes(nB) || wordsB.includes(nA)) return 0.9;
   const dist = levenshteinDistance(nA, nB);
   return 1 - (dist / Math.max(nA.length, nB.length));
 }
@@ -1217,166 +1223,7 @@ function WritePhase({ letterData, onDone, onToroReact, onCombo, onCorrect, isMob
 function SpeakPhase({ letterData, isMobile, onSuccess, onSkip }: {
   letterData: SpanishLetter; isMobile: boolean;
   onSuccess: (cx: number, cy: number) => void; onSkip: () => void;
-}) {
-  const [isListening, setIsListening] = useState(false);
-  const [transcript, setTranscript] = useState('');
-  const [status, setStatus] = useState<'idle' | 'listening' | 'success' | 'try-again' | 'error'>('idle');
-  const [attempts, setAttempts] = useState(0);
-  const [supported, setSupported] = useState(true);
-  const recognitionRef = useRef<any>(null);
-  const micButtonRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const SpeechRec = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SpeechRec) { setSupported(false); return; }
-    const recognition = new SpeechRec();
-    recognition.lang = 'es-ES';
-    recognition.continuous = false;
-    recognition.maxAlternatives = 3;
-
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      const results = event.results[0];
-      let bestMatch = '', bestScore = 0;
-      for (let i = 0; i < (results as any).length; i++) {
-        const text = (results as any)[i].transcript.toLowerCase().trim();
-        const score = similarityScore(text, letterData.word.toLowerCase());
-        if (score > bestScore) { bestScore = score; bestMatch = text; }
-      }
-      setTranscript(bestMatch);
-      setIsListening(false);
-      if (bestScore >= 0.65) {
-        setStatus('success'); playCoinSound();
-        let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-        if (micButtonRef.current) {
-          const rect = micButtonRef.current.getBoundingClientRect();
-          cx = rect.left + rect.width / 2; cy = rect.top + rect.height / 2;
-        }
-        setTimeout(() => onSuccess(cx, cy), 1500);
-      } else {
-        setStatus('try-again'); playBuzzSound();
-        setAttempts(a => a + 1);
-      }
-    };
-    recognition.onerror = (event: any) => {
-      setIsListening(false);
-      if (event.error === 'not-allowed') setStatus('error');
-      else if (event.error !== 'no-speech') { setStatus('try-again'); setAttempts(a => a + 1); }
-      else setStatus('idle');
-    };
-    recognition.onend = () => setIsListening(false);
-    recognitionRef.current = recognition;
-  }, [letterData.word, onSuccess]);
-
-  const handleStart = () => {
-    if (!recognitionRef.current || isListening) return;
-    setTranscript(''); setStatus('listening'); setIsListening(true);
-    try { recognitionRef.current.start(); } catch { setIsListening(false); setStatus('error'); }
-  };
-
-  if (!supported) {
-    return (
-      <GlassCard className="p-6 text-center max-w-md mx-auto" accentColor={letterData.color} isMobile={isMobile}>
-        <div className="text-5xl mb-3">😅</div>
-        <h3 className="text-lg font-black text-white mb-2">المتصفح مش بيدعم النطق</h3>
-        <button onClick={onSkip} className="px-8 py-3 rounded-2xl font-black text-white mt-3"
-          style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})` }}>
-          تخطي ⏭️
-        </button>
-      </GlassCard>
-    );
-  }
-
-  return (
-    <motion.div initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 28 }} className="w-full max-w-2xl mx-auto">
-      <GlassCard className={`mx-auto ${isMobile ? 'p-3 max-w-md' : 'p-6 max-w-xl'}`} 
-        accentColor={letterData.color} isMobile={isMobile} useBgImage={isMobile}>
-        <div className={`flex flex-col items-center ${isMobile ? 'gap-2.5' : 'gap-4'}`}>
-          <motion.div initial={{ scale: 0 }} animate={{ scale: [0, 1.2, 1] }}
-            className={isMobile ? 'text-4xl' : 'text-5xl'}>🎤</motion.div>
-
-          <div className="text-center">
-            <h3 className={`font-black text-white ${isMobile ? 'text-base' : 'text-2xl'}`}>
-              انطق الكلمة بصوت واضح
-            </h3>
-            <p className={`text-white/60 font-bold ${isMobile ? 'text-[10px] mt-1' : 'text-sm mt-2'}`}>
-              اضغط على المايك واتكلم بوضوح
-            </p>
-          </div>
-
-          <div className={`w-full rounded-2xl border-2 text-center backdrop-blur-md ${isMobile ? 'p-2.5' : 'p-4'}`}
-            style={{
-              background: `linear-gradient(135deg, ${letterData.color}22, ${letterData.color}08)`,
-              borderColor: `${letterData.color}55`,
-            }}>
-            <div className="flex items-center justify-center gap-2 mb-1">
-              <span className={isMobile ? 'text-2xl' : 'text-3xl'}>{letterData.emoji}</span>
-              <p className={`font-black text-white ${isMobile ? 'text-xl' : 'text-3xl'}`}
-                style={{ textShadow: `0 0 20px ${letterData.color}88`, direction: 'ltr' }}>
-                {letterData.word}
-              </p>
-            </div>
-            <p className={`font-bold ${isMobile ? 'text-xs' : 'text-sm'}`} style={{ color: letterData.color }}>
-              {letterData.wordAr}
-            </p>
-            <button onClick={() => speakSpanishWord(letterData.word)}
-              className={`inline-flex items-center gap-1.5 mt-2 rounded-xl border border-white/20 bg-white/5 text-white/70 hover:bg-white/10 font-bold ${isMobile ? 'px-3 py-1 text-[10px]' : 'px-4 py-2 text-xs'}`}>
-              <Volume2 size={isMobile ? 11 : 13} /> اسمع النطق الصح
-            </button>
-          </div>
-
-          <motion.button ref={micButtonRef}
-            whileHover={!isListening ? { scale: 1.05 } : {}}
-            whileTap={!isListening ? { scale: 0.95 } : {}}
-            onClick={handleStart}
-            disabled={isListening || status === 'success'}
-            className={`relative rounded-full flex items-center justify-center ${isMobile ? 'w-20 h-20' : 'w-28 h-28'}`}
-            style={{
-              background: status === 'success' ? 'linear-gradient(135deg, #58CC02, #096A02)'
-                : isListening ? 'linear-gradient(135deg, #FF4444, #C70039)'
-                : `linear-gradient(135deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`,
-              boxShadow: isListening ? '0 0 60px rgba(255,68,68,0.6)' : `0 10px 40px ${letterData.color}66`,
-            }}>
-            {isListening && [0, 0.3, 0.6].map((delay, i) => (
-              <motion.div key={i} className="absolute inset-0 rounded-full border-4"
-                style={{ borderColor: '#FF4444' }}
-                initial={{ scale: 1, opacity: 0.8 }} animate={{ scale: 1.6, opacity: 0 }}
-                transition={{ duration: 1.5, delay, repeat: Infinity, ease: 'easeOut' }} />
-            ))}
-            {status === 'success' ? <Check size={isMobile ? 36 : 48} className="text-white" strokeWidth={3} />
-              : <Mic size={isMobile ? 36 : 48} className="text-white" />}
-          </motion.button>
-
-          <AnimatePresence mode="wait">
-            {transcript && (
-              <motion.div key="transcript" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                className="text-center">
-                <p className={`text-white/40 font-bold mb-1 ${isMobile ? 'text-[10px]' : 'text-xs'}`}>سمعتك بتقول:</p>
-                <p className={`font-black text-white ${isMobile ? 'text-sm' : 'text-base'}`} style={{ direction: 'ltr' }}>
-                  "{transcript}"
-                </p>
-              </motion.div>
-            )}
-            {status === 'listening' && <motion.p key="lst" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="font-black text-red-400 text-sm">🎙️ بسمعك دلوقتي...</motion.p>}
-            {status === 'success' && <motion.p key="suc" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="font-black text-green-400 text-base">✅ نطق ممتاز! 🌟</motion.p>}
-            {status === 'try-again' && <motion.p key="try" initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-              className="font-black text-yellow-400 text-sm">😊 قريب! حاول تاني</motion.p>}
-          </AnimatePresence>
-
-          {(attempts >= 2 || status === 'error') && (
-            <motion.button onClick={onSkip} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-              className="flex items-center gap-2 px-6 py-3 rounded-2xl font-bold text-white/70 border border-white/15 bg-white/5 hover:bg-white/10">
-              <SkipForward size={16} /> تخطي وكمل
-            </motion.button>
-          )}
-        </div>
-      </GlassCard>
-    </motion.div>
-  );
-}
+}) { return <SpeechAttempt visual={<span style={{fontSize:64}}>{letterData.emoji}</span>} target={letterData.word} locale="es-ES" onSuccess={()=>onSuccess(window.innerWidth/2,window.innerHeight/2)} onSkip={onSkip}/>; }
 
 // 🎉 Group Success Screen
 function GroupSuccessScreen({ groupTitle, onNext }: { groupTitle: string; onNext: () => void }) {
@@ -1439,6 +1286,9 @@ function AllDoneScreen({ onMap }: { onMap: () => void }) {
 
 // 🎯 Main Component
 function SpanishAlphabetLessonInner() {
+  const saveSpanishLessonProgress = useProgressSave(saveSpanishLessonProgressUnscoped);
+  const getSpanishLessonProgress = useProgressRead(getSpanishLessonProgressUnscoped);
+
   const router = useRouter();
   const searchParams = useSearchParams();
   const isMobile = useIsMobile();
@@ -1538,6 +1388,7 @@ function SpanishAlphabetLessonInner() {
   };
 
   const calculateRating = (s: number): number => {
+    if (s <= 0) return 0;
     const total = SPANISH_LETTERS.length * 3;
     const ratio = s / total;
     if (ratio >= 0.67) return 3;
@@ -1550,6 +1401,11 @@ function SpanishAlphabetLessonInner() {
     saveSpanishLessonProgress(LESSON_ID, rating, false, {
       current_group: g, current_letter: l, current_phase: p,
     });
+  };
+
+  const returnToMap = async () => {
+    if (phase === 'all-done' && !await saveSpanishLessonProgress(LESSON_ID, 3, true)) return;
+    router.push('/spanish-character-and-map');
   };
 
   const handleListenDone = () => { setPhase('write'); savePosition(groupIdx, letterIdx, 'write'); };
@@ -1591,7 +1447,7 @@ function SpanishAlphabetLessonInner() {
 
       <TopHUD stats={stats} level={stats.level} 
         currentStep={letterIdx} totalSteps={group?.letters.length || 9}
-        onHome={() => router.push('/spanish-character-and-map')} isMobile={isMobile} />
+        onHome={returnToMap} isMobile={isMobile} />
 
       <main className="relative z-10 min-h-screen flex items-center justify-center px-3 pt-20 md:pt-28 pb-24 md:pb-28">
         <AnimatePresence mode="wait">
@@ -1617,13 +1473,13 @@ function SpanishAlphabetLessonInner() {
             <GroupSuccessScreen key="success" groupTitle={group.titleEs} onNext={handleNextGroup} />
           )}
           {phase === 'all-done' && (
-            <AllDoneScreen key="done" onMap={() => router.push('/spanish-character-and-map')} />
+            <AllDoneScreen key="done" onMap={returnToMap} />
           )}
         </AnimatePresence>
       </main>
 
       <BottomHUD stats={stats} treasureState={treasureState}
-        onHint={() => {}} onMap={() => router.push('/spanish-character-and-map')} isMobile={isMobile} />
+        onHint={() => {}} onMap={returnToMap} isMobile={isMobile} />
 
       <ToroBull mood={toroMood} message={toroMessage} idleGlowColor={letterData?.color || '#DC2626'} />
       

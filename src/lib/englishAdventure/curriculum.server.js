@@ -6,7 +6,7 @@ const listen=(id,spoken,answer,options)=>choice(id,'Listen and choose.','اسم�
 const order=(id,prompt,ar,words,answer)=>({id,type:'order',prompt,ar,words,answer});
 const count=(id,n)=>({id,type:'load',prompt:`Load ${['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]} stars.`,ar:'حمّل العدد المطلوب من النجوم، ثم أرسل القطار.',answer:n});
 export const lessons=[
-{id:'hello',name:'ميناء اللقاء',en:'Hello, friend!',icon:'☀',color:'#e9b251',x:11,y:68,goal:'تحيّي صديقًا وتعرّف نفسك.',vocab:[['Hello!','أهلًا'],['Goodbye!','مع السلامة'],["What is your name?",'ما اسمك؟'],['My name is Nora.','اسمي نورا.'],['friend','صديق']],tasks:[
+{id:'hello',name:'ميناء اللقاء',en:'Hello, friend!',icon:'☀',color:'#e9b251',x:11,y:68,goal:'تحيّي صديقًا وتعرّف نفسك.',vocab:[['Hello!','أهلًا'],['Goodbye!','مع السلامة'],["What is your name?",'ما اسمك؟'],['My name is Nora.','اسمي نورا.'],['friend','صديق'],['Hi, Nora!','أهلًا يا نورا!']],tasks:[
 choice('h1','Nora arrives at the harbour. What do you say?','نورا وصلت الميناء. تحيّيها بإيه؟','Hello!',['Goodbye!','Hello!','Thank you!'],{scene:'wave'}),
 listen('h2','Hello!','Hello!',['Goodbye!','Hello!','My name is Nora.']),
 choice('h3','Nora is leaving. What do you say?','نورا هتمشي. تقول إيه؟','Goodbye!',['Hello!','Goodbye!','My name is Nora.'],{scene:'bye'}),

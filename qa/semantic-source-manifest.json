@@ -1,0 +1,1130 @@
+{
+  "version": "adventure-09116f57ab3baab26efa1e75c9ca070a084f66d48343c0846fbde7808b61e7c3",
+  "semanticHash": "09116f57ab3baab26efa1e75c9ca070a084f66d48343c0846fbde7808b61e7c3",
+  "sources": [
+    {
+      "path": "1-english-adventure-resources.json",
+      "sha256": "e2fa64f6e22510e2bb802424c662ec69426e92afd07f04aa534eff4c0202713a"
+    },
+    {
+      "path": "2-english-adventure-mechanics.json",
+      "sha256": "6ae66350bea96bea80827f7760f4097229814ac55ff3d291f71f65186ad7ce09"
+    },
+    {
+      "path": "3-english-adventure-art.json",
+      "sha256": "f1d97e4f40a7da3602229ba567eb67451e34d0bc4bb28ab90f1a9d45cd21151f"
+    },
+    {
+      "path": "4-english-adventure-audio.json",
+      "sha256": "f2dc493b1f70003617815f7d3c4ceca2e8025b72af2fb7dd9039064136734f4d"
+    },
+    {
+      "path": "5-2-english-adventure-resources.json",
+      "sha256": "c1880aa12ca3b43d66a25a7fadf0be568be852daaeef0d65ecb39f0f3d51cb78"
+    },
+    {
+      "path": "6-2-english-adventure-resources-2.json",
+      "sha256": "722f01bac101c8eae2afc5146e613f8777eef3f577435f93b29275db41a0ae71"
+    },
+    {
+      "path": "7-2-english-adventure-resources-3.json",
+      "sha256": "dfbbd911dcee2163b771dadbb24d88c6f02532309dca3d13218aa8ef6a611fd8"
+    },
+    {
+      "path": "src/app/(german-map-1-basics)/german-castle-lesson/page.tsx",
+      "sha256": "4244e81f5db86019d102281127925378c82cd7455c1a916ea8ce52010c360bd4"
+    },
+    {
+      "path": "src/app/(german-map-1-basics)/german-family/page.tsx",
+      "sha256": "151584d7994d59042fa46b581715bad89bdc391bb982967a8f7a1c88c972dacf"
+    },
+    {
+      "path": "src/app/(german-map-1-basics)/german-forest/page.tsx",
+      "sha256": "317649cc323bf50bb9dac824aa286b972d11633674cbc2cf220680dd8cc884bb"
+    },
+    {
+      "path": "src/app/(german-map-1-basics)/german-lake-lesson/page.tsx",
+      "sha256": "e626ab633468947e9cfd0dd81fc176a7272b9d174510784b40d64a710592a846"
+    },
+    {
+      "path": "src/app/(german-map-1-basics)/german-letter-lesson/page.tsx",
+      "sha256": "2c0365bbb5a8ef33fe5ce373eddaec0084055c908a1ac0e5bb01b3e7ad29e9db"
+    },
+    {
+      "path": "src/app/(german-map-1-basics)/german-number-lesson/page.tsx",
+      "sha256": "7237573ea544b38989cc1ac7626ab6882191b904ef1fde64fc397a83d80d8157"
+    },
+    {
+      "path": "src/app/(german-map-1-basics)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(german-map-2-daily-life)/german-final-test/page.tsx",
+      "sha256": "17d245cc865f073570bda05bc1e07639e781b11f2e1257f27f419cb63ee16aa7"
+    },
+    {
+      "path": "src/app/(german-map-2-daily-life)/german-food/page.tsx",
+      "sha256": "f6c322e50206d7557f7bb2c721a5ae8a22279a9fcb8c965b19231299a6b3e5f1"
+    },
+    {
+      "path": "src/app/(german-map-2-daily-life)/german-house/page.tsx",
+      "sha256": "6f06f63d8f7fba1d37288938ad1322f5fbeca66a4058d6ca83f9ea84beec6c25"
+    },
+    {
+      "path": "src/app/(german-map-2-daily-life)/german-school/page.tsx",
+      "sha256": "caff42e8c21e690d3dd071b235c3c832e55a9fe2e7d6ecbb0f0426f99441392a"
+    },
+    {
+      "path": "src/app/(german-map-2-daily-life)/german-time/page.tsx",
+      "sha256": "18f5c55e0e0efd9f5dfbff012b3ac66441e77d5e1ae56f1eddf2d49429ceb832"
+    },
+    {
+      "path": "src/app/(german-map-2-daily-life)/german-toys/page.tsx",
+      "sha256": "30b38301f5acbdca51d401fde76b7056c45e623b3c4aeb4fce9aeb9263a32f95"
+    },
+    {
+      "path": "src/app/(german-map-2-daily-life)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(german-map-3-frankfurt-culture)/german-body-lesson/page.tsx",
+      "sha256": "689dd18f116e80f9d344b307751329a3f892cc858d5bc0c7b73ab0341cfb04c9"
+    },
+    {
+      "path": "src/app/(german-map-3-frankfurt-culture)/german-feelings-lesson/page.tsx",
+      "sha256": "56ecf5c8b4e24dc430ff183ea4b639f190102295bf207098523417c3add1d562"
+    },
+    {
+      "path": "src/app/(german-map-3-frankfurt-culture)/german-frank-test/page.tsx",
+      "sha256": "591ecedec9584eab50ea0811b7d1c802d27316dc6d8593105777aa363b495d80"
+    },
+    {
+      "path": "src/app/(german-map-3-frankfurt-culture)/german-frankfurt-lesson/page.tsx",
+      "sha256": "e2c47d3fd5da26838da746143259e7bd482a42cd7174edd7e1e2be38b0658a17"
+    },
+    {
+      "path": "src/app/(german-map-3-frankfurt-culture)/german-health-lesson/page.tsx",
+      "sha256": "40d328d7178b9eabc207cc5b076553b0e12ca11b0b659c7726b1af012c5e73e3"
+    },
+    {
+      "path": "src/app/(german-map-3-frankfurt-culture)/german-sports-lesson/page.tsx",
+      "sha256": "fa0501dd7f52135cc116f2e3775d1aecc262593f881666c915694f2955646922"
+    },
+    {
+      "path": "src/app/(german-map-3-frankfurt-culture)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(german-map-4-berlin)/german-berlin-test/page.tsx",
+      "sha256": "a6960d2f13fb4a2e28f91cc19e4150520fe7e3425151a791f49d08247e63b2a7"
+    },
+    {
+      "path": "src/app/(german-map-4-berlin)/german-countries-lesson/page.tsx",
+      "sha256": "6eb3cc6ad8da7ebda826693b174f847cc3c4da15853d7676f42725529333eeb8"
+    },
+    {
+      "path": "src/app/(german-map-4-berlin)/german-directions-lesson/page.tsx",
+      "sha256": "e571780290b72f5242aee875302968e28e3e1837b900c4636a1418dad5fa5789"
+    },
+    {
+      "path": "src/app/(german-map-4-berlin)/german-places-lesson/page.tsx",
+      "sha256": "bc1eda519bcef6e59958f304c7b3558927deff16d3b8556003373a64b97364f2"
+    },
+    {
+      "path": "src/app/(german-map-4-berlin)/german-shopping-lesson/page.tsx",
+      "sha256": "68c7c9276ce0f8cd10fd76d2691df3af3b6db1ca6f283724906f0f904e52d720"
+    },
+    {
+      "path": "src/app/(german-map-4-berlin)/german-transport-lesson/page.tsx",
+      "sha256": "aa21c87cc9345ce9ba660c34a909406c3a0c960b0d3a180e9398143788bb54ac"
+    },
+    {
+      "path": "src/app/(german-map-4-berlin)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(german-map-5-culture)/german-conversation-lesson/page.tsx",
+      "sha256": "531bb60433e72ca06362018744bee2b189663055aac3db4420157e2060ede573"
+    },
+    {
+      "path": "src/app/(german-map-5-culture)/german-final-a1-test/page.tsx",
+      "sha256": "68f625cf24fc4a0c03b9b2cfd9f252f4aab2fd9dd11edf5acb4bced565b7aa6d"
+    },
+    {
+      "path": "src/app/(german-map-5-culture)/german-holidays-lesson/page.tsx",
+      "sha256": "fdc74d2701d567185f67005475e9be20e10923f2971a4a4a3913b3f59f16ddef"
+    },
+    {
+      "path": "src/app/(german-map-5-culture)/german-pronouns-lesson/page.tsx",
+      "sha256": "8fd069c90f9f2a4c9a6ba5a2c4865e72154e1857709c714cf89f108cb872ef56"
+    },
+    {
+      "path": "src/app/(german-map-5-culture)/german-questions-lesson/page.tsx",
+      "sha256": "8ec525522847a2ed97a9533d951faa440f9cfe743279cdc337130a800da8f693"
+    },
+    {
+      "path": "src/app/(german-map-5-culture)/german-verbs-lesson/page.tsx",
+      "sha256": "adf6b7e9eeade9b9d8d9a42b2db24379933507d14fcb0b68a63fdd2d586baf5f"
+    },
+    {
+      "path": "src/app/(german-map-5-culture)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-alphabet-lesson/page.tsx",
+      "sha256": "6d4bddac438ff3046c3e2b57bb3337b6a6b52acb12e7cb4301430a0438de4c64"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-animals-lesson/page.tsx",
+      "sha256": "d9040670d96095d36a5cb9e2695e599929bad428f854a660e6cad88afef82ff7"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-colors-lesson/page.tsx",
+      "sha256": "3ff63b2ed8fb6b85e83411f75203605fc4bf697f19e938f384013a896aecf9dd"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-family-lesson/page.tsx",
+      "sha256": "db4df7e63b6310c01dfa9ca6e914d331b40e68a8fb24df91300f3e4c7a028230"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-faro-test/page.tsx",
+      "sha256": "d5ee2669c5e367ec929998a62755c9cea2220ba764bc281e3cb261ef21198629"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-fruits-lesson/page.tsx",
+      "sha256": "b1e1b788d18c8077f6c8b9ba303200eb2807db8107bfc649f11bca270834e182"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-greetings-lesson/page.tsx",
+      "sha256": "294891e0079499b22a5344e2e99c8dab270abfc47d63a12671df56df816579b5"
+    },
+    {
+      "path": "src/app/(spanish-map-1-bosques-del-norte)/spanish-numbers-lesson/page.tsx",
+      "sha256": "14cba1c029f80ae04b54f5889e4b77e319d66616309039270890b38ac0a7f7ec"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-body-lesson/page.tsx",
+      "sha256": "be2e8b60c3303ba0d32728b2dbfd075b3268f3f3fcc38d3fc8c0f525d0edac58"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-clothes-lesson/page.tsx",
+      "sha256": "01d8b9da94c1b548bf9874edea7e3fe42bd86f3fe79880a3dd354ccac2d4c3d9"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-consuegra-test/page.tsx",
+      "sha256": "f5d1848457f0d89a775e12ae5b47a2f0d5b587ba383696b841db2135bebe5504"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-feelings-lesson/page.tsx",
+      "sha256": "4cf537e65df053bd4134642a0350d967ddfd406593416bc053fc9d18a5342ea1"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-food-lesson/page.tsx",
+      "sha256": "e0a4f067fab8743989f0eac7412d7030c411467514d45e17f20bd186dbca223c"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-games-lesson/page.tsx",
+      "sha256": "c57bfca6385872a66a348d0eb22d9a5c04a2d9abf81c2594ea4bf17a094a1c56"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-house-lesson/page.tsx",
+      "sha256": "ba2795aa0091843d0d7fca92ad6fa4a70f7e1effe33d90ed6d914adb389afedc"
+    },
+    {
+      "path": "src/app/(spanish-map-2-castillos-de-castilla)/spanish-school-lesson/page.tsx",
+      "sha256": "3cf8de96da0f5b10fbbe2581c86c0a2f30ad8701526d9a55ebff367a557ef23a"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-art-lesson/page.tsx",
+      "sha256": "821f0cda22c4150fcf3edce08f4caeefc6530ba1c5f2633b25f0babff0fbed55"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-countries-lesson/page.tsx",
+      "sha256": "82796d0cb88d1bcda571634a8f375dc6ceb94e2f4050f1da988ddbc2ff7c0be2"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-health-lesson/page.tsx",
+      "sha256": "5edb06d73beab3d74495de2ceb0e46fc166c9582f813ed336fe31ee5e1a5f8b9"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-sagrada-test/page.tsx",
+      "sha256": "dca7da5ed688fa39ecea02954b16260d073c24b1a0f080b5a4926270316cecad"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-shopping-lesson/page.tsx",
+      "sha256": "7348c266db04f8a8e4edf00ba28accbcfbc1ece10090a8ac99aa8a0eddc3f7e1"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-sports-lesson/page.tsx",
+      "sha256": "f8ddefe2feee92eaef13a6ba4670a080495da715a1e2089558c50b88c5dd5210"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-time-lesson/page.tsx",
+      "sha256": "1189003a8320922097039b83cb7024bfe5c644f8efa000e2733c1035c4a09f49"
+    },
+    {
+      "path": "src/app/(spanish-map-3-costas-mediterraneo)/spanish-transport-lesson/page.tsx",
+      "sha256": "bab9724f26687ff9378fa0345960e2e576c660549c7842d483b8c95591f80535"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-alhambra-test/page.tsx",
+      "sha256": "b06091fa7ac9780becacd3d09f3b6170239df257b6ff4005ed96bdf9b7a4ef9c"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-communication-lesson/page.tsx",
+      "sha256": "d221372b2aeb9c446433168bee74c6f43921fed42822314b24395d0f7c23c15d"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-entertainment-lesson/page.tsx",
+      "sha256": "efd5c429a8256c1bb9f6da72b14b70259900c4b6aa6ee26f1734fb7ac35782a8"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-nature-lesson/page.tsx",
+      "sha256": "f5331c75e8e8333920e3efb063f3903fc6648aba063fc49b21f587e896bfaf54"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-places-lesson/page.tsx",
+      "sha256": "1c7864007c302dea7e784e9629e6d7d70bf5daebf4a5aa439accd633dbf2ad7c"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-recipes-lesson/page.tsx",
+      "sha256": "bc7430e85fd2c1c98570e2fdd8dbeb57b4aa3bfbb4b142bec40aa8a577652868"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-verbs-irregular-lesson/page.tsx",
+      "sha256": "9a00f9e813897fbc9fc4e99d2346302deb9371d9937b3dbdcd4449683531536e"
+    },
+    {
+      "path": "src/app/(spanish-map-4-tierras-del-sur)/spanish-verbs-regular-lesson/page.tsx",
+      "sha256": "cba4ad85c32fe4b6dd3ee46ba2c457edf58924347cde6594c1b595378520d3d9"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/layout.tsx",
+      "sha256": "abf81d2b6ebd9bf3964ca6f5552501f57a196d1e105c753b7687599b9a07a07d"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-arte-lesson/page.tsx",
+      "sha256": "9474d420ca400c476c763b2d46ad55383afc872601e3115b58c72148f7df80a6"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-deporte-lesson/page.tsx",
+      "sha256": "523992d9c250148a39351e35d1d9ebe404c0ed98082184ac9f26b90601f6343a"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-fiestas-lesson/page.tsx",
+      "sha256": "05c1070e955b0269e9beaa8f26c9415c555aaa0f29b5501592c23387c8505044"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-hispano-lesson/page.tsx",
+      "sha256": "e93585bfbc1374fa163995b8b4306d64827c52845560367f8c9e55fd301fb226"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-lectura-lesson/page.tsx",
+      "sha256": "bf92bbe718c97105bc76371b3c89b0be79c50ef939d62d35f0b2c73f191f8d32"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-medioambiente-lesson/page.tsx",
+      "sha256": "12402be6b28a23dbd0574cb7ed2c0255716c7c47411069e5ef76789ebc070923"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-palacio-final-test/page.tsx",
+      "sha256": "eecd563f1cb07f1637831fb67809607d9ec6ddcae8fc624221c938d6fc88e230"
+    },
+    {
+      "path": "src/app/(spanish-map-5-islas-capital)/spanish-vacaciones-lesson/page.tsx",
+      "sha256": "b827eb59d415218ca2a48304098cbb15a54eb30ce4ac7e028744c81b66ea3daa"
+    },
+    {
+      "path": "src/app/api/adventure/attempt/route.ts",
+      "sha256": "07d418e184bf531be1473a7f593b8906f61376876423e7de4bb44c5191ecaac3"
+    },
+    {
+      "path": "src/app/api/adventure/bootstrap/route.ts",
+      "sha256": "a07605025685f1647e1f55ad654b9647e3c2eb74ad79dc70f1a18c48494aceb2"
+    },
+    {
+      "path": "src/app/api/adventure/progress/route.ts",
+      "sha256": "0c4c2ea91be26365adeb5bbf8eb9e0ab6e0044aefa64e6d4f6fb492d511fb8be"
+    },
+    {
+      "path": "src/app/api/english-adventure/[resource]/route.ts",
+      "sha256": "71c4b8842c1182a8bfd2a496b405172e89cd0adcf155b70cd741c96af626235b"
+    },
+    {
+      "path": "src/app/api/english-adventure/assets/[...file]/route.ts",
+      "sha256": "380586724c10251acf5ff141ccd3fd4ec60f5439b0b21bae63fb65e42bddac41"
+    },
+    {
+      "path": "src/app/api/english-adventure/attempt/route.ts",
+      "sha256": "d157c41697fc1410c518e6c74d805e55e6de8c9ceed5f143b3f44a21bbac09b6"
+    },
+    {
+      "path": "src/app/api/english-adventure/bootstrap/route.ts",
+      "sha256": "a60e5bb081c0c8ff910f6c7574d9bba0a810e56b1670f80d6ec437071cdd4783"
+    },
+    {
+      "path": "src/app/api/english-adventure/identity-art/[name]/route.ts",
+      "sha256": "1b6dbb0249c69e157804b7b98ab9898ef87ecfc7fb4726b3bc3b84d3efb9f66e"
+    },
+    {
+      "path": "src/app/api/english-adventure/identity-audio/route.ts",
+      "sha256": "6f49e50ec4dced902efc15d8f2b449db4676a128817feda54610f23ab624eac5"
+    },
+    {
+      "path": "src/app/api/english-adventure/identity-catalog/route.ts",
+      "sha256": "26a002597311cf96ffdce2b5ac715515fb82a1dd8eed6a54a5f1f14e36ff47aa"
+    },
+    {
+      "path": "src/app/api/english-adventure/owner/route.ts",
+      "sha256": "d6b6851fa497c8251712c23a11d702e847dcd3be107a143c43b89e422c13980c"
+    },
+    {
+      "path": "src/app/api/language-adventure/[language]/route.ts",
+      "sha256": "4016d94551167eaa9e8c1583cc8f96870cde22533391c64edba03de4b601ae7c"
+    },
+    {
+      "path": "src/app/api/language-adventure/art/[language]/[name]/route.ts",
+      "sha256": "536d5f910c27985a364e0ba90ff9161cbee029000cc74f6a09a8ef2ba3362f04"
+    },
+    {
+      "path": "src/app/api/language-adventure/assets/[...file]/route.ts",
+      "sha256": "b81235daa5988bc93a05cc84ad23bb0e6b70755ee25289ba6f0a1a0a6666eea0"
+    },
+    {
+      "path": "src/app/api/language-adventure/bootstrap/route.ts",
+      "sha256": "a7685716b122994c397b82679327c3b60bba5bec728956d43ab37a8a8fae5add"
+    },
+    {
+      "path": "src/app/books/page.tsx",
+      "sha256": "c8d6f0302ae8aff3cda64f20f49060f0b4764ed502225d27438a5b29ab51cfc0"
+    },
+    {
+      "path": "src/app/character-and-map/page.tsx",
+      "sha256": "a3bd7e3833365061caeeaa5a2c9e8f31862c2b2c760f486e3c3da12423439d88"
+    },
+    {
+      "path": "src/app/components/AddToHomeScreen.tsx",
+      "sha256": "1582a429e3e3379aa1bab3ef215619eaf60f1e4cd8add709f2ccda0e734ef1ce"
+    },
+    {
+      "path": "src/app/components/BookOrbit.tsx",
+      "sha256": "49f0afccbf551343e528eb459f25456c682ec80eb56828c954ec288ee2edf3d8"
+    },
+    {
+      "path": "src/app/components/GlobalReturnFix.tsx",
+      "sha256": "4b06a88dd24e3e316ff2dfb741b66740975fd822873cb48a1e10aca63c26aaa2"
+    },
+    {
+      "path": "src/app/english-adventure/page.tsx",
+      "sha256": "d333fa92eb05b553a0cb9b258b3c62b55d53b7d6af2f6ef66e7410e690d6389a"
+    },
+    {
+      "path": "src/app/english-entry/page.tsx",
+      "sha256": "2a1039e98ceb4fcc511d4e65fe14ebb9bb034cb669c38b8e8e79ac71b7a584ae"
+    },
+    {
+      "path": "src/app/english-identity/LegacySetup.tsx",
+      "sha256": "556eafa18cdff05a2a47bb2852fe1525f9ed389a420a341a90354dc432833881"
+    },
+    {
+      "path": "src/app/english-identity/LeoGuide.tsx",
+      "sha256": "ae969555af31ae680d4e8f278903ac5aad27a22ee00a57a4256f5e9ebbdd8a91"
+    },
+    {
+      "path": "src/app/english-identity/Lesson.tsx",
+      "sha256": "d6e43e190383f4e074af1e93caa447ebd8ba374096eb7bff3761ed55da51e46b"
+    },
+    {
+      "path": "src/app/english-identity/MapCanvas.tsx",
+      "sha256": "9435b5d2f6e82917f0e4d02e4063f90df81318df0c92100f61556001d91b18e8"
+    },
+    {
+      "path": "src/app/english-identity/Numbers.tsx",
+      "sha256": "f8732414fc1070e5acebfd793b42e392023119a6f609e8d0de1de81ad65d768e"
+    },
+    {
+      "path": "src/app/english-identity/OptionalSpeech.tsx",
+      "sha256": "ea2190d31aa1d63ca2a01ce5e57ee45d70195db08473a68f63feffdc6d4b38e5"
+    },
+    {
+      "path": "src/app/english-identity/PracticeLesson.tsx",
+      "sha256": "779195b746a33023a498b1ac0c3654ee0ac366d0ec402ae8a63f4740db620a40"
+    },
+    {
+      "path": "src/app/english-identity/ReturnMenu.tsx",
+      "sha256": "b72682062c05c40057fb1147386b339a04ec08100fe5783175bfa092a90acca2"
+    },
+    {
+      "path": "src/app/english-identity/Review.tsx",
+      "sha256": "b33443688ec158f66b944632422bfda2307cd6627a06eefc4e8a6216a0037ec1"
+    },
+    {
+      "path": "src/app/english-identity/audio.ts",
+      "sha256": "7c98707308b038074b6e6510fd11f19ce0af51c4c922b3be9eb7a586f700ef8f"
+    },
+    {
+      "path": "src/app/english-identity/page.tsx",
+      "sha256": "2e3371f8484307b291f0cea5d18a2e3cc0ea346ece278dfe71b8cf29e18646f4"
+    },
+    {
+      "path": "src/app/english-identity/places.ts",
+      "sha256": "d1303c1b04b9a8d60734618d8c22579bb1a403b19fa66474844279477aa85e58"
+    },
+    {
+      "path": "src/app/english-identity/settings.ts",
+      "sha256": "6e88dc8a49c61aead66629e5779c7cdfbd35a2805649b42a58260758437ad9b4"
+    },
+    {
+      "path": "src/app/english-identity/stageSync.tsx",
+      "sha256": "2ffc47b74938ea27970b2c586d4f52802aab8efe21b1836853dd2f49712654f7"
+    },
+    {
+      "path": "src/app/english-identity/useLegacyMapGestures.ts",
+      "sha256": "14d432d9f030822bb6e1a562f0434d37f17188d5ac4e3a67be9311c0b1ff5c6e"
+    },
+    {
+      "path": "src/app/language-adventure/AnswerInput.tsx",
+      "sha256": "a6191f2dfec86a18a489a04bb6a4cf962dee88ef6fbadf70f9cb9bcd75be4991"
+    },
+    {
+      "path": "src/app/language-adventure/AppliedUse.tsx",
+      "sha256": "b2ab7da704ed89e30769ef7d90ba30eadefbeeda0e7c5aa6f2f4fa3291132716"
+    },
+    {
+      "path": "src/app/language-adventure/FrenchAlphabet.tsx",
+      "sha256": "e9c493776f0bb267d8a00224e3cc2fc18d1056cf5417a4b88deac5debc3715cb"
+    },
+    {
+      "path": "src/app/language-adventure/FrenchGuide.tsx",
+      "sha256": "e9ea3d4c0936810fb6368df95b83832163d3987a5c17b95337a00ca1665352a3"
+    },
+    {
+      "path": "src/app/language-adventure/HUD.tsx",
+      "sha256": "7da8611ca9b5c3d16cc79586bc25f39210955e91adb20d22da526956634e94fa"
+    },
+    {
+      "path": "src/app/language-adventure/Numbers.tsx",
+      "sha256": "2b090b649e5c4766319d132f5b55c6ae12c13bfbb455de929bffd8a5ac5227b8"
+    },
+    {
+      "path": "src/app/language-adventure/OptionalSpeech.tsx",
+      "sha256": "869cd70d77183a8b2d4df7a0ca295f6b4ee88053ffb954621f64467083908a29"
+    },
+    {
+      "path": "src/app/language-adventure/SpatialGame.tsx",
+      "sha256": "3d7c55a0cc3f23c17eba676c6f6f24ad2973a52a5fe49e15abad74faa650be7b"
+    },
+    {
+      "path": "src/app/language-adventure/SpeechPractice.tsx",
+      "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+    },
+    {
+      "path": "src/app/language-adventure/WordPractice.tsx",
+      "sha256": "18e75f59be4319ed71fd1fc3a31fefdea0f7e1e4b33a263835423daf7dd46797"
+    },
+    {
+      "path": "src/app/language-adventure/WordSequence.tsx",
+      "sha256": "f4312d04be57b7fab41b523a5676aae8a2a9cfaa9c1be96648f187294169ef0a"
+    },
+    {
+      "path": "src/app/language-adventure/WordVisual.tsx",
+      "sha256": "f54c3cd31647756b0c583e56c5d448e8116db35ec29781ffcf72bc97b0b7dc8b"
+    },
+    {
+      "path": "src/app/language-adventure/alphabet.ts",
+      "sha256": "f9d51348a992d22214bb10d96ae27f8db54cb8b5897f6b2af1070cd06a29b904"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/ChineseAlphabet.tsx",
+      "sha256": "6a69e4ec7f4941a5e785166eb7fec7ec5009f26ef161742623247496e50a17b6"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/ChineseGuide.tsx",
+      "sha256": "27f9fe66d8e8de72395dc01772b4f49910417ec5b5991e4a8cb3e24ee2161aae"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/FoundationObject.tsx",
+      "sha256": "d9990a75193ee3540658e8b71262fe449416f705ee41246255da99cf413a8ae7"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/HUD.tsx",
+      "sha256": "a2a76679a76cf565383bb7a4550c2aa91eae45ae116a3ba42fb2b7500022a5d2"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/Numbers.tsx",
+      "sha256": "a3ee025808c2759a9054aa3e0e5966fb42a4eac8cf26c8e34973dd3878a3b279"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/OptionalSpeech.tsx",
+      "sha256": "fd790675f8aab4896501b6ea8da9e33df16de8a654315e0c13bdd27430352c8c"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/SpeechPractice.tsx",
+      "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/WordPractice.tsx",
+      "sha256": "2bfed28d7b64b5c485caad3fe7b5d4e308af0f7e560b8d5937946350fe760dae"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/WordVisual.tsx",
+      "sha256": "3bef10d7c375aebf778372466e7f0df000e9e9b9efb0b3eaa31932ff79f7de89"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/alphabet.ts",
+      "sha256": "f08a9abcd120661e4e0f0263a9762d76b5dc8e68ebd4683e1e8745ef80b56710"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/chineseAudio.ts",
+      "sha256": "03e71e71c95beb2e83ba0e119175031504c4e6042953a96163e78a8c20d0232a"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/engine.mjs",
+      "sha256": "b210dac42dcc516705cfdb990384cce5c8cf8d165dd7311de8d3d2884803c461"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/numbers.ts",
+      "sha256": "7d41d0cd22022b517c100455f3b63283ad6404609270673419533f38c4cb7081"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/page.tsx",
+      "sha256": "4d20bc9fa77e0c32968f72519ee1720cdd45f1bb46c0a40056bb9d522e91e9ae"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/places.ts",
+      "sha256": "12743a3b0de0105b2605fab6b21b856150aa146d3b2d79c4f071201607cc2c3d"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/semantic-map.json",
+      "sha256": "b82c058b894fdb412f0eb1c61f3b8e991e33b605713a4dac11cc3310075d3409"
+    },
+    {
+      "path": "src/app/language-adventure/chinese/settings.ts",
+      "sha256": "d53e7d54948f8e96d775975cd6b76365bf5eb9e1836f24e702ddbb7483ac1394"
+    },
+    {
+      "path": "src/app/language-adventure/frenchAudio.ts",
+      "sha256": "f82f3972070132601c714f684729317b4e6c6fc07e2bd6e9c06592c3055beddf"
+    },
+    {
+      "path": "src/app/language-adventure/italian/HUD.tsx",
+      "sha256": "fec4ca5142344beffa842036b1235ad56094b61cf36a9876ce2dc9d050c3df1c"
+    },
+    {
+      "path": "src/app/language-adventure/italian/ItalianAlphabet.tsx",
+      "sha256": "282226c991a0de0fdf6c7e7b821077f1e890b4028f80d1a41dc38c901605c9f2"
+    },
+    {
+      "path": "src/app/language-adventure/italian/ItalianGuide.tsx",
+      "sha256": "9ac877b3ce7293e8d9c1db990e9d3cfd525a0918b4abcba27627c0a5513cec4e"
+    },
+    {
+      "path": "src/app/language-adventure/italian/Numbers.tsx",
+      "sha256": "9e2b0b60ce0c47e3e2014c39e38c7faf3f74520a0a6fa502c3050f6b67aa1826"
+    },
+    {
+      "path": "src/app/language-adventure/italian/OptionalSpeech.tsx",
+      "sha256": "e80f4cf589bb00b7c34ecb5f0e09ef182416be553415f00071f9444536bf389e"
+    },
+    {
+      "path": "src/app/language-adventure/italian/WordPractice.tsx",
+      "sha256": "c00682e88f7b04127b27c9ae537ef61fd5a21f0f3eeb504b6f844ddf4d4be906"
+    },
+    {
+      "path": "src/app/language-adventure/italian/WordVisual.tsx",
+      "sha256": "5ec975fe8c9485d59713e0c682b38a711c11db5b7a5d0b1a3276fd35b07d4165"
+    },
+    {
+      "path": "src/app/language-adventure/italian/alphabet.ts",
+      "sha256": "bda8303085c4da564037c37eb6115edb5c1caf2e3f9976a219d080613029a436"
+    },
+    {
+      "path": "src/app/language-adventure/italian/italianAudio.ts",
+      "sha256": "493ec092fb0ddfa236fc07c17f27aeb9bf63e85658baf7684d116bd9fe18d4ea"
+    },
+    {
+      "path": "src/app/language-adventure/italian/numbers.ts",
+      "sha256": "f5b8a17d9809dfe690378ba72ebdbcbf5b5671ecb8ac4d9035d4d298e661624c"
+    },
+    {
+      "path": "src/app/language-adventure/italian/page.tsx",
+      "sha256": "c270f85db927c93e7c57d1e885be21a8c4298a513e45cc6aabc1b50c4a74218c"
+    },
+    {
+      "path": "src/app/language-adventure/italian/places.ts",
+      "sha256": "693db61791016d2b2272f2f96199be181ed23a11533189b67e774fd10d157f4a"
+    },
+    {
+      "path": "src/app/language-adventure/italian/semantic-map.json",
+      "sha256": "0aa8a340a3377a65a1e64e692a77fba7536d77360aeb4739a286aa27b19f879b"
+    },
+    {
+      "path": "src/app/language-adventure/italian/settings.ts",
+      "sha256": "5c4836ec00698ba17d51d7eb5c5dc620862d4d3f240cb9cfb9c34738c5000c19"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/FoundationObject.tsx",
+      "sha256": "bfbf09cb804781f18abf793596c58041dda3e841ab6d0b87596d17a593938b5c"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/HUD.tsx",
+      "sha256": "749905601d4055a8ba83978b6efb9c3b3fa1a0c6473dd31496809605f64991c2"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/JapaneseAlphabet.tsx",
+      "sha256": "ac6f9f8365da239511aaef831e2be6b41849705fc97db13507352d64c5f1477b"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/JapaneseGuide.tsx",
+      "sha256": "c709e75c5b04fab4824c8cff356c47b64541e25c8e746b1fdf86daaa67eb0641"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/Numbers.tsx",
+      "sha256": "ed7d14732e7874cb3c350be07b5100f6a8aae80c26f59c20610a1c25a68e4925"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/OptionalSpeech.tsx",
+      "sha256": "91c314cfc3f06eddba9a8603c3d88979958f0a50a443298bcf5d116ebc7d63ea"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/SpeechPractice.tsx",
+      "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/WordPractice.tsx",
+      "sha256": "7f4d7c991da244a992371e09804bcb1d97417a6b9f440d8adc128d88f8b7820c"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/WordVisual.tsx",
+      "sha256": "2ce635a5bbdb34ce070e31acbd2f35f8ca1d143d0cac2ac2ea1a7e3e31d6c6dc"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/alphabet.ts",
+      "sha256": "4dd00890cbe41e4ea696ad6818b69f3f47f1b84a1f949c911e173c89bbfba871"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/engine.mjs",
+      "sha256": "b210dac42dcc516705cfdb990384cce5c8cf8d165dd7311de8d3d2884803c461"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/japaneseAudio.ts",
+      "sha256": "bb7fc4b172371f8154d2e8354da1163e69d98e539b68b8ad9e35d0c63749e233"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/numbers.ts",
+      "sha256": "e6bd0d64123dc90cdf1cfafbd107624a4987e3634e2a6ccf5634c25d2588af42"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/page.tsx",
+      "sha256": "414e662cd9a75783d9639b8bbd13efa304e8d425c467add67e17b111ee39f922"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/places.ts",
+      "sha256": "71f5d63c9146f36b01fdb7f4954feb7f455726cf89413bbd3d60d2262c6407fc"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/semantic-map.json",
+      "sha256": "33604c580c52e686061d183890eb634bd44764c9fd1d04536e9cb7608176a6a6"
+    },
+    {
+      "path": "src/app/language-adventure/japanese/settings.ts",
+      "sha256": "49e3cad5ddea1ba4282e4a56faf85e1c21d3ca3e2deebca32cd33d0d18b8175b"
+    },
+    {
+      "path": "src/app/language-adventure/numbers.ts",
+      "sha256": "718eb4b28b07ec4a9a69702cb3e63a7eea96a0572597494b46863ef567f64113"
+    },
+    {
+      "path": "src/app/language-adventure/page.tsx",
+      "sha256": "0b7b658669a61c7b3e8ba1418bc5e3f10fd21b55770a1e655999a01e00cf3487"
+    },
+    {
+      "path": "src/app/language-adventure/places.ts",
+      "sha256": "2f4f80d34209076384e65e96694aa39ec2b25dc15a05135cb7550fde6d9be377"
+    },
+    {
+      "path": "src/app/language-adventure/russian/HUD.tsx",
+      "sha256": "df6fe2b510d8ff3ba82c48b7e7117c6514f6956362575f6f79c3cffddfcb1c89"
+    },
+    {
+      "path": "src/app/language-adventure/russian/Numbers.tsx",
+      "sha256": "e518aab049fd7a5fe63adde9804bd2acdc791926c22956f64efdaab726a5cd72"
+    },
+    {
+      "path": "src/app/language-adventure/russian/OptionalSpeech.tsx",
+      "sha256": "374f0087c48c75ec3f03447329143a79da8686e13a5f48eadeebe09e4db41156"
+    },
+    {
+      "path": "src/app/language-adventure/russian/RussianAlphabet.tsx",
+      "sha256": "f0097ee37f5b7e9fc0246fb59e9e9c30b5bffe4a6d4ff1f7406ba1cc28c33720"
+    },
+    {
+      "path": "src/app/language-adventure/russian/RussianGuide.tsx",
+      "sha256": "36d7bdecceff7d9931ff6282a4aba211fedcfe7753a0b40b73b1c851bc658783"
+    },
+    {
+      "path": "src/app/language-adventure/russian/WordPractice.tsx",
+      "sha256": "1aa8b4a9afc8f4158561d1fdd2faa618dada1eb050710c677423d934b3c55527"
+    },
+    {
+      "path": "src/app/language-adventure/russian/WordVisual.tsx",
+      "sha256": "00942480bb4e77021ca8826f9b430f05b4606c631a7af75b05bfdcee5c2ed418"
+    },
+    {
+      "path": "src/app/language-adventure/russian/alphabet.ts",
+      "sha256": "d05d91b632a024f4680094544aba8f509490b26d80d6fbb373da999740bffa50"
+    },
+    {
+      "path": "src/app/language-adventure/russian/numbers.ts",
+      "sha256": "a72f3adbbdeba178ff2e563bfb9e44eb312df076f590421548fc646d5b600fac"
+    },
+    {
+      "path": "src/app/language-adventure/russian/page.tsx",
+      "sha256": "4c8794ca974a5fe72714ddd7db00122467fae643efb5a03f9cdcce5a44e6db00"
+    },
+    {
+      "path": "src/app/language-adventure/russian/places.ts",
+      "sha256": "caddf0157ade3ac9056baae1a6b4f732de1a335e47bb6b36b76ab4e4ba521931"
+    },
+    {
+      "path": "src/app/language-adventure/russian/russianAudio.ts",
+      "sha256": "4cc53124f184e4fd8e5b9ac982716cab9a131a1f771da18dbc2e0003fe4e6b4d"
+    },
+    {
+      "path": "src/app/language-adventure/russian/semantic-map.json",
+      "sha256": "a9c75926590b7cee9ba77967271e0c7811aa7b65f8807baaa8b43206a13abe06"
+    },
+    {
+      "path": "src/app/language-adventure/russian/settings.ts",
+      "sha256": "f60a1e952196eefb14235e331c9f1e60cad135ff25eea29add3d58816bce1ea9"
+    },
+    {
+      "path": "src/app/language-adventure/selectionFeedback.ts",
+      "sha256": "618de6b068a61ecd0e6e2666786e906d4ac28ca923c02cb4899ee74a019a06c8"
+    },
+    {
+      "path": "src/app/language-adventure/settings.ts",
+      "sha256": "6170de373c72a168db701f141996c5242efc5052e9c90a41e59957f76b1f0b11"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/FoundationObject.tsx",
+      "sha256": "cc51e8c97c5bf30fc66c285fda3f1e432b123a04df68c484ae928a3121417bfc"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/HUD.tsx",
+      "sha256": "d8916c1866ebff2fea7842465418fec45a8b04c1121fd6ffdba02681cf10123f"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/Numbers.tsx",
+      "sha256": "23ddbd89d9456b263fb032e3df7f3b4c056c5ede860156381822291b6481b643"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/OptionalSpeech.tsx",
+      "sha256": "6dabad53ffb94dcf21a174c66f6902186fe00eaba70b57946d13c6825921eb4b"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/SpeechPractice.tsx",
+      "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/TurkishAlphabet.tsx",
+      "sha256": "4270b054706f11084d984605029e1d32defa5a438c04a4c7011d944143aff7fe"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/TurkishGuide.tsx",
+      "sha256": "965e0c2fe1beecddc07c422fe9e513c4aa51b52d20e29fe9cc536c9f651a1d0d"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/WordPractice.tsx",
+      "sha256": "4a7d34cfff6fc9ce371b23611c16d90bec239654b4b5d3f42391a91be97811ae"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/WordVisual.tsx",
+      "sha256": "02220ef27320ff84feda501107426ac71252af55e05790a17019598b33ed1889"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/alphabet.ts",
+      "sha256": "f1f7a1b36abe654d3f32e24532f6dee2d0472f05d0a65613d837e592925d5999"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/engine.mjs",
+      "sha256": "993a7f82909ca0b1cdd338f5a20db0aa8c4afd009f6baab813a191f985f51c29"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/numbers.ts",
+      "sha256": "47d53788bea4a764a3ff2cfa1038c492e1909aa908f627a7e3ab399ff70be0b6"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/page.tsx",
+      "sha256": "68cc026adb44539667401572a3dfc9acc4aec2c5227efa544fdecc01fb0a6837"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/places.ts",
+      "sha256": "77b315c46df21c14f98f07b25a6d8863e9ab04f82d9c44943a0cbd00f5e84e95"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/semantic-map.json",
+      "sha256": "8db9ec4aff15f04730ed1e2b4ac19cc14848233bb8556a370a944a475fb9b1d0"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/settings.ts",
+      "sha256": "f833580be5478637f616565c635b9cd5bb81b163dcede3357a5f7f7129215a3d"
+    },
+    {
+      "path": "src/app/language-adventure/turkish/turkishAudio.ts",
+      "sha256": "a56ea03c767ee0e929a2361a87b2ff93ece8eff07608993e28792143125966e0"
+    },
+    {
+      "path": "src/app/language-adventure/useAutoSymbol.ts",
+      "sha256": "8118617ef75deb5463e7e7d0e14f09941eb62e032ab32f9d96dc7099c45c880b"
+    },
+    {
+      "path": "src/app/language-adventure/world.css",
+      "sha256": "c9df8e13c746ed6614bcc7096a9a6a69a4fede7f380723b7155c5e694873d25c"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "sha256": "6323815f735294eeeec73b78cfc6a91bb8c95c127619dcade2919d38882182c2"
+    },
+    {
+      "path": "src/app/login/page.tsx",
+      "sha256": "648b35f995abb42d3583d1d3a4fc3be35a1db9790eb885be5ac231eaa4313b15"
+    },
+    {
+      "path": "src/app/page.tsx",
+      "sha256": "82e6fb9b9cc89fa06213e1c1bcbda351058f8ff8483ff6b4212e8169ccc93431"
+    },
+    {
+      "path": "src/app/review/page.tsx",
+      "sha256": "91190cc35181f2e54ae98b43d415625f5e72b82a6ff03b921c2cbc987143b731"
+    },
+    {
+      "path": "src/app/spanish-character-and-map/page.tsx",
+      "sha256": "597bdfbd511e235b7d31cd04c32f4714d25167daa38b431b22e86a943aac09c5"
+    },
+    {
+      "path": "src/components/SpeechAttempt.tsx",
+      "sha256": "ee60635cb0ddcc73667a2e548e3b0e03edcb07b99765f0015dfb2f2790c27d6c"
+    },
+    {
+      "path": "src/lib/adventure/client.tsx",
+      "sha256": "5e2387d9577c2e788c5b7e65c7496fb7b65227ec570f42eb5210798d56e4aba4"
+    },
+    {
+      "path": "src/lib/adventure/plan.ts",
+      "sha256": "8bfeede25387a0b61c7c6f69026c73775b7d6c91511fcb85e0e9c61c2bb4efb5"
+    },
+    {
+      "path": "src/lib/adventure/server.ts",
+      "sha256": "b7787abb240fa3443b4e4be51c4395ba9b7aa80b5362a627eaa6575793a55a4c"
+    },
+    {
+      "path": "src/lib/adventure/use-stage.ts",
+      "sha256": "b90691c4eb2ffaa1193f3bcda95710e44526498446d5c56eeeb380457ad4dc29"
+    },
+    {
+      "path": "src/lib/englishAdventure/access.ts",
+      "sha256": "8202bc0fa7e5a0897f56f657be9b82bbea03e1abeb78badcb0f902f8872084a9"
+    },
+    {
+      "path": "src/lib/englishAdventure/advanced.server.ts",
+      "sha256": "5e00d5f2e489e40a42694a954c0b1e0d4d612376fa94dc0039eceb10f9ca2ab7"
+    },
+    {
+      "path": "src/lib/englishAdventure/alphabet.draft.server.js",
+      "sha256": "0cfdf3fc4f56965fc5b73bb3cbb3510266e9ebb40d809543e75ea51e603cbf70"
+    },
+    {
+      "path": "src/lib/englishAdventure/audio.server.ts",
+      "sha256": "28ccd8e66b24197ffc6b39fd7405a064575f97d94a85d7b57785f86998c861aa"
+    },
+    {
+      "path": "src/lib/englishAdventure/client.ts",
+      "sha256": "65dfc32d44f6fd3602f9d55596e52fea137b4c9df808502ec586be2bc4abe014"
+    },
+    {
+      "path": "src/lib/englishAdventure/curriculum.server.js",
+      "sha256": "b278c85b41a0dc40d9567ac72d3bbc7dcbc3f3abea5d6ddbc3e899acad2a3997"
+    },
+    {
+      "path": "src/lib/englishAdventure/identityPractice.server.ts",
+      "sha256": "e478853cddf9c012595a1e6147943503916cbe9efbb935b08e4e79a33acdee40"
+    },
+    {
+      "path": "src/lib/englishAdventure/map-five.draft.server.js",
+      "sha256": "ddd9fd20b43fd7624e0f22724a301541f26e4fe4e8b53530b2ae7e8420497b82"
+    },
+    {
+      "path": "src/lib/englishAdventure/map-four.draft.server.js",
+      "sha256": "48f65d0d844fa3ddbc171c84c5af78739074c0964a6631c3d5828bdfc737843b"
+    },
+    {
+      "path": "src/lib/englishAdventure/map-three.draft.server.js",
+      "sha256": "1285118a928ab53962286e5f6a16812e1b7eeda9619da9a2811abdc567e71fcd"
+    },
+    {
+      "path": "src/lib/englishAdventure/map-two.draft.server.js",
+      "sha256": "5c50a8ab33f29f7a36e85ddc1e89f324b2a66ea1ad33a1c98bb02731bea0e975"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapOne.server.ts",
+      "sha256": "d694d2d53526639949a541eb893f656437cfc6309e43457cd55ba12f623597d6"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapTwo.server.ts",
+      "sha256": "ce1afedb989a44691096112bb931298fe3514455acdc78c2872d890607a50d48"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapTwo/deviceAudio.client.js",
+      "sha256": "f61b393219331c837463a739e56aa55b9f80530ec2f9de1982f7df49f7b5c11f"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapTwo/garden.client.js",
+      "sha256": "bbebdc482a3845dd5a26595723b812ce003b272335c76a46516a2229e2255cdd"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapTwo/journey.client.js",
+      "sha256": "8ce19dfc2a500dcf8dbdda71d26e09188079d4a866181bff0e066bb323947ee4"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapTwo/mechanics.client.js",
+      "sha256": "b93857f8ea89d746e492adb945f02fbf3a84939d5149a9499466f7e344302422"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapTwo/scenes.client.js",
+      "sha256": "ef1366a2fd41fa5d60eeda9274720672c9428314c72f35af51ec01de923a4d66"
+    },
+    {
+      "path": "src/lib/englishAdventure/mapTwo/speech.client.js",
+      "sha256": "17f7d6997d8dab2ca0e97ebd36d283a8ca043de92b62549103c25dcfda470cd0"
+    },
+    {
+      "path": "src/lib/englishAdventure/member.server.ts",
+      "sha256": "bd0ee80b1bfd6be8781c73e01b016f81bf44a0e68956b9242765fce7d2959b57"
+    },
+    {
+      "path": "src/lib/englishAdventure/navigation.server.ts",
+      "sha256": "3589619b6687b09cbb541be11b4d4565b0f373cdaf69d80d2271337bc8a31ed7"
+    },
+    {
+      "path": "src/lib/englishAdventure/practice.server.ts",
+      "sha256": "a76316c7ad447203eb90440e4d292a82dc9c670d3aa4f50f23f1c01d13b427d4"
+    },
+    {
+      "path": "src/lib/englishAdventure/resources.server.ts",
+      "sha256": "9f80b9f6dab2dfc71a7bde8e2f87ee33aef75e6524be386aef7862b214108ac0"
+    },
+    {
+      "path": "src/lib/englishAdventure/server.ts",
+      "sha256": "dc84a5ca4701580a76ce4133a2da5e2adb2d608fba1ada728a9a41d96392d801"
+    },
+    {
+      "path": "src/lib/englishAdventure/session.ts",
+      "sha256": "02319af01aa2bfa48636b25157d2c9175af46fe980887fbbf7a600d9b05f9f1d"
+    },
+    {
+      "path": "src/lib/englishAdventure/specialized-manifest.json",
+      "sha256": "2475486a837185e95424c6be6dac025fae3220c4995aef4d6e80dcc9abfd48b1"
+    },
+    {
+      "path": "src/lib/englishAdventure/teaching-data.ts",
+      "sha256": "3aad2a48200d66b047c8c472fe3a3025273fb18cead11a2129ead7e553f9c682"
+    },
+    {
+      "path": "src/lib/englishAdventure/teaching.server.ts",
+      "sha256": "77ca44e0ae261b0ca3374a0729a96fb59c2724ff0d1bfa17c98cffd81cfe2185"
+    },
+    {
+      "path": "src/lib/languageAdventure/chinese.mjs",
+      "sha256": "8135400ce46974e352a84872f724b52a8145eaee48526771455f8368c9c5a687"
+    },
+    {
+      "path": "src/lib/languageAdventure/chineseScenes.mjs",
+      "sha256": "d783398083f2ec1ec90d7e60f5e691b68c30a2248e0331d096dc5ab059d98b33"
+    },
+    {
+      "path": "src/lib/languageAdventure/engine.mjs",
+      "sha256": "ad7c41edf507841cf71110420f09bbb3c314c7437870f44fb778835bbcf449c4"
+    },
+    {
+      "path": "src/lib/languageAdventure/entitlement.server.ts",
+      "sha256": "ac8851a5464cf4b76cc8f6374d62fc42bcb48c3e080b1c78c55477c818142212"
+    },
+    {
+      "path": "src/lib/languageAdventure/french.mjs",
+      "sha256": "99d0bf7adba26129949b4218ab6b453d20a1074ef6c4f27b11a2152d25d9aabd"
+    },
+    {
+      "path": "src/lib/languageAdventure/frenchScenes.mjs",
+      "sha256": "c642699e01a2dd8e0d80864a13e4c3c47cac66e3fb21762a5922ec497de3185d"
+    },
+    {
+      "path": "src/lib/languageAdventure/italian.mjs",
+      "sha256": "ef823279f4d2cab731e81e1a635a360837487d679f5982d0e7e025cccfd79b7a"
+    },
+    {
+      "path": "src/lib/languageAdventure/italianScenes.mjs",
+      "sha256": "62eeda355517d122adb864d55fb8319af8c15f6318c08a1f64cf56dffc6d8177"
+    },
+    {
+      "path": "src/lib/languageAdventure/japanese.mjs",
+      "sha256": "f22bf8d4b0318f8c1458b81c6d88070c346825302fd3ff647efb5c3b7e938ec8"
+    },
+    {
+      "path": "src/lib/languageAdventure/japaneseScenes.mjs",
+      "sha256": "f8264144587781209e5f7926ace5f4b194cf4b2fd3b0dc461bf8024ae4ea363b"
+    },
+    {
+      "path": "src/lib/languageAdventure/member.server.ts",
+      "sha256": "7eb2231993b1c612a0380d47930a1c4a424dcc2d585e1be5d68a2c4c4e8180fc"
+    },
+    {
+      "path": "src/lib/languageAdventure/owner.server.ts",
+      "sha256": "550b9db9f9f266e678ef59e035ba24e1f6c662a1d21d44c8d20f06f7f4938c56"
+    },
+    {
+      "path": "src/lib/languageAdventure/roadmap.private.json",
+      "sha256": "24a50d7f3d1c746f8dfa48ac85755c5dd983550bdcf547783076714669beb005"
+    },
+    {
+      "path": "src/lib/languageAdventure/russian.mjs",
+      "sha256": "67c09fa94c899999f92e39fa8440dc65996df6bd39a9004c9cf77af3549734c5"
+    },
+    {
+      "path": "src/lib/languageAdventure/russianScenes.mjs",
+      "sha256": "8ea72d32f4931d95f963d7544dd4e33dc85d0b460ee09a72dab7505c12baf979"
+    },
+    {
+      "path": "src/lib/languageAdventure/turkish.mjs",
+      "sha256": "ec17ca2f87c9336f73c666e33204df048a6263921e02bfe529e27f6f60cb523d"
+    },
+    {
+      "path": "src/lib/languageAdventure/turkishScenes.mjs",
+      "sha256": "39e52ae218c4dabc9ba5ae1088561b8386423d5d9e53ae12e0723318e47de0d5"
+    },
+    {
+      "path": "src/lib/speechPractice.ts",
+      "sha256": "bf26fb896ccd235e3a517a89d1b4b99af574b9c25b78c3887e3c731f74441e4c"
+    },
+    {
+      "path": "src/middleware.ts",
+      "sha256": "686b1c9586364dc08e7f2e91fe5f12b56af0f16445bc3e7a88626d07f6fa5a93"
+    }
+  ]
+}

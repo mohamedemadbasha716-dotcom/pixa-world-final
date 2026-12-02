@@ -1,3 +1,6 @@
+import { progressClient } from './progressClient';
+import type { ProgressScope } from './progressScope';
+import { canonicalLessonId, equivalentLessonIds, normalizeProgressRows } from './lessonAliases';
 import { currentAccountId, isPlatformOwner, activeSubscription } from './accountAccess';
 import { supabase } from './supabase';
 import { getDeviceId } from './playerData';
@@ -127,18 +130,51 @@ export async function saveSpanishLessonProgress(
     current_group?: number;
     current_letter?: number;
     current_phase?: string;
-  }
+  },
+  scope?: ProgressScope
 ): Promise<SpanishLessonProgress | null> {
-  const userId = await currentAccountId();
-  if (!userId) return null;
+  if (!scope) return null;
+  const bound = await progressClient(scope);
+  if (!bound) return null;
+  const { client, userId } = bound;
   const deviceId = 'account_' + userId;
 
-  const { data: existing } = await supabase
+  lessonId = canonicalLessonId(lessonId);
+
+  // المسار الآمن: دالة قاعدة البيانات تفرض الصلاحية والتسلسل من الخادم.
+  // نرجع للكتابة المباشرة فقط إذا لم تكن الدالة منشورة بعد (توافق مرحلي أثناء النشر).
+  const { error: rpcError } = await client.rpc('pixa_save_lesson_progress', {
+    p_lesson: lessonId,
+    p_stars: stars,
+    p_completed: completed,
+    p_position: position ?? null,
+  });
+  if (!rpcError) {
+    if (!scope.isCurrent()) return null;
+    // A committed RPC is saved even when its optional readback is unavailable.
+    try {
+      const { data: rows, error } = await client.from('lesson_progress').select('*').eq('user_id', userId).in('lesson_id', equivalentLessonIds(lessonId));
+      if (!scope.isCurrent()) return null;
+      if (!error && rows?.length) return normalizeProgressRows<SpanishLessonProgress>(rows)[0];
+    } catch { if (!scope.isCurrent()) return null; }
+    return { lesson_id: lessonId, stars, completed, ...position } as SpanishLessonProgress;
+  }
+  if (!scope.isCurrent()) return null;
+  if (rpcError.code !== 'PGRST202') {
+    console.warn('⛔ رُفض حفظ التقدم عبر المسار الآمن:', rpcError.message);
+    return null;
+  }
+
+  const { data: priorRows, error: priorError } = await client
     .from('lesson_progress')
     .select('*')
     .eq('user_id', userId)
-    .eq('lesson_id', lessonId)
-    .order('created_at', { ascending: false }).limit(1).maybeSingle();
+    .in('lesson_id', equivalentLessonIds(lessonId));
+  if (priorError) return null;
+  const prior = normalizeProgressRows<SpanishLessonProgress>(priorRows || [])[0];
+  const existing = (priorRows as SpanishLessonProgress[] | null)?.find(row => row.lesson_id === lessonId);
+  stars = Math.max(stars, prior?.stars || 0);
+  completed = completed || !!prior?.completed;
 
   if (existing) {
     const newStars = Math.max(existing.stars, stars);
@@ -146,7 +182,7 @@ export async function saveSpanishLessonProgress(
     const updateData: any = {
       stars: newStars,
       completed: completed || existing.completed,
-      completed_at: completed ? new Date().toISOString() : existing.completed_at,
+      completed_at: completed ? (prior?.completed_at || new Date().toISOString()) : existing.completed_at,
       updated_at: new Date().toISOString(),
     };
 
@@ -156,7 +192,8 @@ export async function saveSpanishLessonProgress(
       if (position.current_phase !== undefined) updateData.current_phase = position.current_phase;
     }
 
-    const { data, error } = await supabase
+    if (!scope.isCurrent()) return null;
+    const { data, error } = await client
       .from('lesson_progress')
       .update(updateData)
       .eq('id', existing.id).eq('user_id', userId)
@@ -169,7 +206,7 @@ export async function saveSpanishLessonProgress(
       return null;
     }
     console.log(`✅ [ES] تم تحديث تقدم ${lessonId}:`, data);
-    return data;
+    return scope.isCurrent() ? data : null;
   }
 
   const insertData: any = {
@@ -178,7 +215,7 @@ export async function saveSpanishLessonProgress(
     lesson_id: lessonId,
     stars,
     completed,
-    completed_at: completed ? new Date().toISOString() : null,
+    completed_at: completed ? (prior?.completed_at || new Date().toISOString()) : null,
   };
 
   if (position) {
@@ -187,7 +224,8 @@ export async function saveSpanishLessonProgress(
     if (position.current_phase !== undefined) insertData.current_phase = position.current_phase;
   }
 
-  const { data, error } = await supabase
+  if (!scope.isCurrent()) return null;
+  const { data, error } = await client
     .from('lesson_progress')
     .insert(insertData)
     .select()
@@ -198,26 +236,27 @@ export async function saveSpanishLessonProgress(
     return null;
   }
   console.log(`✅ [ES] تم حفظ تقدم ${lessonId}:`, data);
-  return data;
+  return scope.isCurrent() ? data : null;
 }
 
 // ═══════════════════════════════════════
 // 📥 جلب تقدم درس أسباني واحد
 // ═══════════════════════════════════════
-export async function getSpanishLessonProgress(lessonId: string): Promise<SpanishLessonProgress | null> {
-  const userId = await currentAccountId();
+export async function getSpanishLessonProgress(lessonId: string, scope?: ProgressScope): Promise<SpanishLessonProgress | null> {
+  const bound = scope ? await progressClient(scope) : null;
+  if (scope && !bound) return null;
+  const userId = bound?.userId ?? await currentAccountId();
   if (!userId) return null;
+  const query = bound ? bound.client.from('lesson_progress') : supabase.from('lesson_progress');
   const deviceId = 'account_' + userId;
 
-  const { data, error } = await supabase
-    .from('lesson_progress')
+  const { data, error } = await query
     .select('*')
     .eq('user_id', userId)
-    .eq('lesson_id', lessonId)
-    .order('created_at', { ascending: false }).limit(1).maybeSingle();
+    .in('lesson_id', equivalentLessonIds(lessonId));
 
-  if (error) return null;
-  return data;
+  if ((scope && !scope.isCurrent()) || error || !data?.length) return null;
+  return normalizeProgressRows<SpanishLessonProgress>(data)[0];
 }
 
 // ═══════════════════════════════════════
@@ -239,21 +278,23 @@ export async function getAllSpanishProgress(): Promise<SpanishLessonProgress[]> 
     return [];
   }
 
-  return data || [];
+  return normalizeProgressRows<SpanishLessonProgress>(data || []);
 }
 
 // ═══════════════════════════════════════
 // 🔒 التحقق إذا كان درس أسباني مفتوح
 // ═══════════════════════════════════════
 export async function isSpanishLessonUnlocked(lessonId: string): Promise<boolean> {
-  const lessonIndex = ES_LESSON_ORDER.indexOf(lessonId);
+  const lessonIndex = ES_LESSON_ORDER.indexOf(canonicalLessonId(lessonId));
   if (lessonIndex === 0) return true;
   if (lessonIndex === -1) return false;
 
-  const previousLesson = ES_LESSON_ORDER[lessonIndex - 1];
-  const previousProgress = await getSpanishLessonProgress(previousLesson);
-  
-  return previousProgress?.completed === true;
+  // كل الدروس السابقة لازم تكون مكتملة (قاعدة البادئة الكاملة، زي الخريطة وقاعدة البيانات)
+  const allProgress = await getAllSpanishProgress();
+  const completed = new Set(
+    allProgress.filter(p => p.completed).map(p => p.lesson_id)
+  );
+  return ES_LESSON_ORDER.slice(0, lessonIndex).every(id => completed.has(id));
 }
 
 // ═══════════════════════════════════════

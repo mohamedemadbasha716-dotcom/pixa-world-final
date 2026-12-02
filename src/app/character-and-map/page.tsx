@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import useLegacyMapGestures from '../english-identity/useLegacyMapGestures';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Sparkles, Lock, Star, ChevronRight, X, Trophy, Map as MapIcon } from 'lucide-react';
 import { useRouter } from 'next/navigation';
@@ -20,6 +21,7 @@ import {
   TOTAL_MAPS,
   type LessonProgress 
 } from '@/lib/playerData';
+import { unlockedCountInOrder } from '@/lib/lessonAliases';
 
 // ═══════════════════════════════════════
 // 🎨 بيانات الخريطة 1 (الأساسيات)
@@ -213,7 +215,7 @@ const LANDMARKS_MAP_3 = [
     nameDe: 'Main Tower',
     emoji: '🏆',
     lesson: 6,
-    description: 'أعلى برج في فرانكفورت! هنا هتعمل اختبار نهائي وتاخد شهادة A1.',
+    description: 'أعلى برج في فرانكفورت! هنا هتعمل اختبار Pixa تدريبي لمهارات A1 وشهادة إتمام داخل التطبيق.',
     color: '#58CC02',
     route: '/german-frank-test',
   },
@@ -345,7 +347,7 @@ const LANDMARKS_MAP_5 = [
     nameDe: 'Goethe-Institut München',
     emoji: '🏛️',
     lesson: 6,
-    description: 'المعهد الرسمي لتعليم الألماني! هنا هتاخد شهادة A1 النهائية.',
+    description: 'محطة معهد جوته في الرحلة. اختبار Pixa مستقل وشهادة إتمام تدريب غير معتمدة، بلا انتماء أو اعتماد من المعهد.',
     color: '#FFD700',
     route: '/german-final-a1-test',
   },
@@ -509,7 +511,7 @@ const MAPS_DATA = {
     imageMobile: '/maps/map-mob-5.webp',
     titleAr: 'مدن الثقافة الألمانية',
     titleDe: 'Deutsche Kulturstädte',
-    description: 'المرحلة الخامسة والأخيرة: الضمائر، الأفعال، المحادثة وشهادة A1',
+    description: 'المرحلة الخامسة والأخيرة: الضمائر، الأفعال، المحادثة وشهادة إتمام تدريب Pixa',
   },
 };
 
@@ -605,6 +607,7 @@ function MapBrushTool({
   const [dataDesktop, setDataDesktop] = useState<Record<string, LandmarkData>>({});
   const [dataMobile, setDataMobile] = useState<Record<string, LandmarkData>>({});
   const mapRef = useRef<HTMLDivElement>(null);
+
 
   const currentData = viewMode === 'desktop' ? dataDesktop : dataMobile;
   const setCurrentData = viewMode === 'desktop' ? setDataDesktop : setDataMobile;
@@ -934,6 +937,7 @@ export default function CharacterAndMapPage() {
   const hasDragged = useRef(false);
   
   const mapRef = useRef<HTMLDivElement>(null);
+  useLegacyMapGestures(mapRef,step==='map'&&!debugMode,mapScale,mapPosition,setMapScale,setMapPosition,hasDragged);
 
   const currentMapData = MAPS_DATA[currentMap];
   const LANDMARKS = currentMapData.landmarks.map(landmark => {
@@ -1046,18 +1050,8 @@ export default function CharacterAndMapPage() {
       else if (currentMap === 4) currentMapLessons = LANDMARKS_MAP_4.map(l => l.id);
       else if (currentMap === 5) currentMapLessons = LANDMARKS_MAP_5.map(l => l.id);
 
-      // حساب أول درس غير منتهي لفتحه تلقائياً
-      let lastUnlocked = 1;
-      for (let i = 0; i < currentMapLessons.length; i++) {
-        const lessonId = currentMapLessons[i];
-        const progress = map[lessonId];
-        
-        if (progress?.completed) {
-          lastUnlocked = i + 2; // تخطي للدرس الذي يليه مباشرة بشكل فوري
-        } else {
-          break;
-        }
-      }
+      // التسلسل على ترتيب اللغة الكامل: درس في خريطة متقدمة لا يُفتح قبل إنهاء ما قبله
+      const lastUnlocked = unlockedCountInOrder(LESSON_ORDER, currentMapLessons, allProgress);
       
       // فتح تلقائي للمرحلة بالكامل للجميع أو حساب التقدم التدريجي بناء على الاشتراك
       setUnlockedLessonInMap(lastUnlocked);
@@ -1542,12 +1536,8 @@ export default function CharacterAndMapPage() {
       >
         <div 
           ref={mapRef}
+          data-legacy-map
           onClick={handleMapClickForDebug}
-          onMouseDown={!isMobileView ? handleMouseDown : undefined}
-          onMouseMove={!isMobileView ? handleMouseMove : undefined}
-          onMouseUp={!isMobileView ? handleMouseUp : undefined}
-          onMouseLeave={!isMobileView ? handleMouseUp : undefined}
-          onWheel={!isMobileView ? handleWheel : undefined}
           className="relative"
           style={{
             width: '100%',
@@ -1555,7 +1545,8 @@ export default function CharacterAndMapPage() {
             height: isMobileView ? 'calc(100vh - 64px)' : 'auto',
             aspectRatio: isMobileView ? 'auto' : '16 / 9',
             cursor: isMobileView ? 'default' : (debugMode ? 'crosshair' : (isDragging ? 'grabbing' : 'grab')),
-            transform: isMobileView ? 'none' : `scale(${mapScale}) translate(${mapPosition.x / mapScale}px, ${mapPosition.y / mapScale}px)`,
+            transform: `scale(${mapScale}) translate(${mapPosition.x / mapScale}px, ${mapPosition.y / mapScale}px)`,
+            touchAction:'none',userSelect:'none',
             transformOrigin: 'center center',
             transition: isDragging ? 'none' : 'transform 0.2s ease-out',
           }}
@@ -1655,6 +1646,7 @@ export default function CharacterAndMapPage() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: index * 0.15 }}
+                  data-map-landmark={landmark.id}
                   onClick={() => handleLandmarkClick(landmark)}
                   onMouseEnter={() => setHoveredLandmark(landmark)}
                   onMouseLeave={() => setHoveredLandmark(null)}
@@ -2020,7 +2012,7 @@ export default function CharacterAndMapPage() {
                         ? '"إنجاز رائع! يلا نطير لبرلين عاصمة ألمانيا الكبيرة! 🏙️"'
                         : mapCompletedFlag === 4
                         ? '"خلصنا برلين! يلا نطير لمدن الثقافة الألمانية والمرحلة الأخيرة! 🎓"'
-                        : '"إنجاز خرافي! أنت أصبحت متحدث ألماني محترف الآن وحاصل على شهادة A1! 🎓"'
+                        : '"إنجاز خرافي! أكملت أنشطة الرحلة وحصلت على شهادة إتمام تدريب Pixa داخل التطبيق! 🎓"'
                       }
                     </p>
                   </div>

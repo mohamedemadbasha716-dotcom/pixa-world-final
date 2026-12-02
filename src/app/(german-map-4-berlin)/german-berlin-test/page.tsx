@@ -1,4 +1,6 @@
 'use client';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
@@ -6,7 +8,7 @@ import {
   Award, Download, RotateCcw, ChevronRight,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { saveLessonProgress, getLessonProgress, getPlayer } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped, getPlayer } from '@/lib/playerData';
 
 import KarlEagle from '@/app/components/lesson/KarlEagle';
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
@@ -615,9 +617,9 @@ function CertificateScreen({ score, totalPossible, heroName, onRestart, onHome, 
                   WebkitBackgroundClip: 'text',
                   WebkitTextFillColor: 'transparent',
                 }}>
-                شهادة إتقان اللغة الألمانية
+                شهادة إتمام تدريب برلين
               </h1>
-              <p className="text-xs md:text-sm font-black text-gray-700">Zertifikat Deutsch A2</p>
+              <p className="text-xs md:text-sm font-black text-gray-700">Pixa · Deutsch A2-Übungstest</p>
               <div className="flex items-center justify-center gap-1 mt-2">
                 {[1, 2, 3, 4, 5].map(s => (
                   <Star key={s} size={isMobile ? 14 : 16}
@@ -635,7 +637,7 @@ function CertificateScreen({ score, totalPossible, heroName, onRestart, onHome, 
               <div>
                 <p className="text-xs text-gray-600 font-bold mb-1">تشهد منصة PIXA WORLD بأن:</p>
                 <h2 className="text-2xl md:text-3xl font-black text-gray-900">{heroName}</h2>
-                <p className="text-xs text-gray-600 font-bold mt-1">قد أتم بنجاح اختبار مرحلة برلين</p>
+                <p className="text-xs text-gray-600 font-bold mt-1">قد أتم اختبار مرحلة برلين التدريبي داخل Pixa. ليست شهادة لغة معتمدة.</p>
               </div>
 
               {/* Grade Box */}
@@ -671,7 +673,7 @@ function CertificateScreen({ score, totalPossible, heroName, onRestart, onHome, 
             <div>
               <div className="text-xs font-black text-yellow-400 mb-1">كارل النسر يقول:</div>
               <p className="text-sm text-white/90 font-bold leading-relaxed">
-                &ldquo;مبروك يا بطل! 🎉 خلصت مرحلة برلين وأصبحت تتكلم ألماني محترف. يلا بينا لمدن الثقافة! 🏛️&rdquo;
+                &ldquo;مبروك يا بطل! 🎉 أكملت أنشطة مرحلة برلين بنجاح. يلا بينا لمدن الثقافة! 🏛️&rdquo;
               </p>
             </div>
           </motion.div>
@@ -717,6 +719,9 @@ function CertificateScreen({ score, totalPossible, heroName, onRestart, onHome, 
 // 🏠 Main
 // ═══════════════════════════════════════
 function BerlinTestInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
 
@@ -786,7 +791,13 @@ function BerlinTestInner() {
     setShowResults(false);
   };
 
-  const goHome = () => router.push('/character-and-map?from=lesson&map=4');
+  const goHome = async () => {
+    if (showResults) {
+      const percentage = Math.round(score / TOTAL_TEST_POINTS * 100);
+      if (!await saveLessonProgress(LESSON_ID, percentage >= PASSING_SCORE ? 3 : percentage >= 40 ? 2 : 1, percentage >= PASSING_SCORE)) return;
+    }
+    router.push('/character-and-map?from=lesson&map=4');
+  };
 
   if (isLoading) return (
     <div className="min-h-screen flex items-center justify-center bg-[#07090D]">

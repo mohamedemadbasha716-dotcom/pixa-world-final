@@ -1,0 +1,1318 @@
+[
+  {
+    "path": "public/artwork-credits.html",
+    "sha256": "709cc807e5a735cb564c3942bc4c6a812e87b58303a755aa806bfa0f7b213024"
+  },
+  {
+    "path": "public/books/chinees.webp",
+    "sha256": "80d48ace5d4b2b26eaa1729e088ddae56cde72c997c240ecd80e2e7509cb1ba8"
+  },
+  {
+    "path": "public/books/english-book.webp",
+    "sha256": "5a725fff14636e12539c0be831de8be73c83c3e5f115cfb8e77cdb9e8b63abfc"
+  },
+  {
+    "path": "public/books/french-book.webp",
+    "sha256": "a9e76d836144d6c0be68784f294bcbafe33f8daee1339239f5866c21783106ef"
+  },
+  {
+    "path": "public/books/german.webp",
+    "sha256": "0ec582dc3fff7d36f17329aa2e939e0558bf41cd4603e8508120303ca31f5a7c"
+  },
+  {
+    "path": "public/books/italian-book.webp",
+    "sha256": "b7cc6d862b4893d61ce7ab3fc07ebe63464760ad10e858fe8af8c2f8d11ddc53"
+  },
+  {
+    "path": "public/books/japanese.webp",
+    "sha256": "d25953eef90f5cd2fe3c9b288924ec8fdde56af3f899793bf4bca060ffba0591"
+  },
+  {
+    "path": "public/books/pixicover.png",
+    "sha256": "e45de92645bb63ac6e5e97f9b5f1f8e947d80bcd1620c612dec21d5670b57a95"
+  },
+  {
+    "path": "public/books/russian.webp",
+    "sha256": "f65a0d389510a1b871e44994d869deb575b9c2c3fb988f9c22832c1dac771d09"
+  },
+  {
+    "path": "public/books/spain.webp",
+    "sha256": "59faf98bff3121b544f4e6f2461b5cac8faed6f526ab124e04983345293491de"
+  },
+  {
+    "path": "public/books/turkish-book.webp",
+    "sha256": "d362346bfa332dc65697e5692d1d1bd7f3ab338e949bbc70194afa1701affd56"
+  },
+  {
+    "path": "public/card-image/1.webp",
+    "sha256": "1feffd3d26abc7b5a2c2575d85798ea96f41fd09c6ab8c206d003da5469b53d1"
+  },
+  {
+    "path": "public/card-image/10.webp",
+    "sha256": "15910f7a7b9d5210bee7a0c1cd968e767ad56df6e7985f9af125294638f30e09"
+  },
+  {
+    "path": "public/card-image/2.webp",
+    "sha256": "839c38e4a012906e961062d525c8e480fc6345f24aa9afbdad869450da92043e"
+  },
+  {
+    "path": "public/card-image/3.webp",
+    "sha256": "d9068f0f52e1ba620da7486437a5410f7edcb0fa8419ab91da2289feb56803e2"
+  },
+  {
+    "path": "public/card-image/4.webp",
+    "sha256": "924857a6427afd2820c337a9d98cf887bf9daa6176155f24b40d91e12a3d73fc"
+  },
+  {
+    "path": "public/card-image/5.webp",
+    "sha256": "b171c6fe2087dcba74989e00ae2e83f1fee063fe3e9c47de381b28dc2dbb1f63"
+  },
+  {
+    "path": "public/card-image/6.webp",
+    "sha256": "2ad22a15adf5ab8f3deed5e10ecaffb1bf905e4e450f8ef9493480fa2ee98877"
+  },
+  {
+    "path": "public/card-image/7.webp",
+    "sha256": "a63b9837a68896d53a01ffd26a59e2696c275db35ef39faa5d8aada394e280af"
+  },
+  {
+    "path": "public/card-image/8.webp",
+    "sha256": "30a7b34f2d19e05e18dd2e63192e581294e46ff835d4d86a782d747d005a7ef2"
+  },
+  {
+    "path": "public/card-image/9.webp",
+    "sha256": "289f5bbe89fc060b2c66fd1160a6b3a78b4d697873eceb86b970203207427f39"
+  },
+  {
+    "path": "public/card-image/acht.webp",
+    "sha256": "f3a9e0589eee5ad1f654ddffd70d20a93d61a9af535d9aa181b45bcb3a555e9d"
+  },
+  {
+    "path": "public/card-image/body/1-kopf.webp",
+    "sha256": "d2dbf42d6543da0a082230c274d6213d28a989bf4f5658a0c34b997b350b3358"
+  },
+  {
+    "path": "public/card-image/body/10-hand.webp",
+    "sha256": "963010018e804b0fad285c2cecc32c31647b4cdd89e5020aa41730c6585134df"
+  },
+  {
+    "path": "public/card-image/body/11-finger.webp",
+    "sha256": "cb4fd771932d6bb956118a2ad31c801857db15e52c0ca99889d9074cd4550fe1"
+  },
+  {
+    "path": "public/card-image/body/12-bauch.webp",
+    "sha256": "0970ffcbdb6d5e457a68a71b67b5b04ef7e6936944cd569dec0c9e6608a49e27"
+  },
+  {
+    "path": "public/card-image/body/13-bein.webp",
+    "sha256": "b2776d117901561df99e2a934c59f0e5d24c40c28bc454a1979c67fb9f51dca3"
+  },
+  {
+    "path": "public/card-image/body/14-knie.webp",
+    "sha256": "03e96ee00dda8cb30ef306453ea9c3b6e7b07fff9fc2266a4fd23aa9c40dd71e"
+  },
+  {
+    "path": "public/card-image/body/15-fuss.webp",
+    "sha256": "602a142ae47635a8b3ec5c9d524aa53bde8c2bf0f1ed4f6d684e82e89da477ef"
+  },
+  {
+    "path": "public/card-image/body/2-auge.webp",
+    "sha256": "2dc9f7ed27dc8d62c1e08cc1c87641bd09c962cf606c3f3b67cf54d0e13ce352"
+  },
+  {
+    "path": "public/card-image/body/3-ohr.webp",
+    "sha256": "12818e518c508acbda417bad5bf18d64b8c9adaffa48d254442605a99d55742d"
+  },
+  {
+    "path": "public/card-image/body/4-nase.webp",
+    "sha256": "3bf6c1ff6f03c9af4876f0d7282810bb25a895ff75e7dca531dce9ca325eb87c"
+  },
+  {
+    "path": "public/card-image/body/5-mund.webp",
+    "sha256": "05f5839787c6dc3419e83b9c0f67f77ab0ded8398973a0e9054cfc760f458278"
+  },
+  {
+    "path": "public/card-image/body/6-zahn.webp",
+    "sha256": "9cf616045b43882331cd2448ae83d15f215e4e810e1023a2ce96a3677d01e799"
+  },
+  {
+    "path": "public/card-image/body/7-hals.webp",
+    "sha256": "84033d9e16f7faed820b62edd1c0b5631bccb063a96b64da56bc2ec2c0a9e02e"
+  },
+  {
+    "path": "public/card-image/body/8-schulter.webp",
+    "sha256": "b942bc6b503674209e949209857f29bcdf31923ccd5c5981b8635bc30dada571"
+  },
+  {
+    "path": "public/card-image/body/9-arm.webp",
+    "sha256": "13e4c9bbfb694c93399ce05c49a0a8cede60856773f49003ca00250304354dda"
+  },
+  {
+    "path": "public/card-image/card-mob.png",
+    "sha256": "c63c5a157f61aa31a956192a3e602b4eab748d52cfee69c4543143017c407a05"
+  },
+  {
+    "path": "public/card-image/card-pc.png",
+    "sha256": "c560ce9132467c2640ceb81c2c843341fa01b6c0ec1aa251093134729ec2af72"
+  },
+  {
+    "path": "public/card-image/cards-frame.png",
+    "sha256": "9a0c5ac64c04b7840381ce4d0e9cd3a6b29b4fdd98db44e395e778bd29fe368c"
+  },
+  {
+    "path": "public/card-image/dienstag.webp",
+    "sha256": "216ace4221add520523bebff56bcef43dde77e09bb9827ff245b0e4068eed7da"
+  },
+  {
+    "path": "public/card-image/donnerstag.webp",
+    "sha256": "994183d91e4468dd0356dc73081e97d24d54209edcd4e7731b965513a2f4c973"
+  },
+  {
+    "path": "public/card-image/drei.webp",
+    "sha256": "8690542058bf5453301d84b18cb429baa7a233f8e219121d2b7324e261b8b103"
+  },
+  {
+    "path": "public/card-image/eins.webp",
+    "sha256": "3d23c05cd73210da00686a4742d710fc6821f5aa222c06bec042fdb37579363d"
+  },
+  {
+    "path": "public/card-image/forest-animals-mob.webp",
+    "sha256": "f6a0b1559aa94b10feb56884ab307fdded5600e668022d7627c36e320c270e97"
+  },
+  {
+    "path": "public/card-image/forest-animals-pc.webp",
+    "sha256": "b551087e4861c0152378440cfc1c1efb819607227d17df69ab32d7fe4b7d46ca"
+  },
+  {
+    "path": "public/card-image/forest-colors-mob.webp",
+    "sha256": "6f925661078cb6fd19be28620eb1c92280ae1d99dbe1f67175683cc7342f5551"
+  },
+  {
+    "path": "public/card-image/forest-colors-pc.webp",
+    "sha256": "b539c4fd48f148383401d6d76bbd6de440de7774dcc9e69bc40efa80056d03a6"
+  },
+  {
+    "path": "public/card-image/forest-food-mob.webp",
+    "sha256": "6763ed5af0618c4c08be65741d67c5f3003c48fb85704386ec53116b11fc87a6"
+  },
+  {
+    "path": "public/card-image/forest-food-pc.webp",
+    "sha256": "436770e0f6e4febbbdbbb2b48ec60f8a61c6486d05b449799e4e3cd2e05b4998"
+  },
+  {
+    "path": "public/card-image/freitag.webp",
+    "sha256": "33b16a25391ba0ee768c0cefb4594144a0efefeec9cef4bac644f4ce591c0d12"
+  },
+  {
+    "path": "public/card-image/funf.webp",
+    "sha256": "9e6a91f2c04e324dce69c8e4ef9aeacbdfd0198e1fd70030d075ce4fa7e94a85"
+  },
+  {
+    "path": "public/card-image/lake-group1-mob.webp",
+    "sha256": "48c938a4b2918e588bbdac26f1af96bec813836b246b60dfff813ef50e32591c"
+  },
+  {
+    "path": "public/card-image/lake-group1-pc.webp",
+    "sha256": "2fa6c01ff2ea505baa6ec1095f5e03c39257f080a2767e46c4f6dfe179266f93"
+  },
+  {
+    "path": "public/card-image/lake-group2-mob.webp",
+    "sha256": "6012286194843255cd397e7fbabfab105ac84813b62888eb019f1a5251d83c4c"
+  },
+  {
+    "path": "public/card-image/lake-group2-pc.webp",
+    "sha256": "a9f01aa6785eb59aeaadd2422c3cf8b069bb36f74aac4b769ef09621d85d8472"
+  },
+  {
+    "path": "public/card-image/lake-group3-mob.webp",
+    "sha256": "e4dc9081ec47f722b7add8de40684a095856ec6d7e3a9a6f6b942ce51952451a"
+  },
+  {
+    "path": "public/card-image/lake-group3-pc.webp",
+    "sha256": "770dffb30cae0643ed4aadfdc91519496c3f762e07940f1b1cd84cd08766b981"
+  },
+  {
+    "path": "public/card-image/mittwoch.webp",
+    "sha256": "47c8e6c245b87e5661cac9b2a8750a429abc401023f3f16ebbc4685e134534f2"
+  },
+  {
+    "path": "public/card-image/montag.webp",
+    "sha256": "76c96c13a03ca904bdfcd34ed59e4b256646976a920d0828e37ad4d8e57f3101"
+  },
+  {
+    "path": "public/card-image/neun.webp",
+    "sha256": "d0ea10c5e487c2549c8ae2a9c0391b515ce3a8f10dc683b11b5fd793b012ab40"
+  },
+  {
+    "path": "public/card-image/numbers-group1-mob.webp",
+    "sha256": "1006e9c8db772417844961e69a9f4627fd82d1d258d54e08ddccfd67a81ddf65"
+  },
+  {
+    "path": "public/card-image/numbers-group1-pc.webp",
+    "sha256": "70eb6a7ab6188de67efe05f7649ccbcf07cf4f7b27279c4d5896f7ef812fbefd"
+  },
+  {
+    "path": "public/card-image/numbers-group2-mob.webp",
+    "sha256": "69b7760c2c0fb2fee8e24e5ed6132ab68cb6d4f6d28d1652008cdafc2e580af1"
+  },
+  {
+    "path": "public/card-image/numbers-group2-pc.webp",
+    "sha256": "68567cfa3fbee3e22b85b7a7323134f97bfb7ec648d2f007287189a56fb0f895"
+  },
+  {
+    "path": "public/card-image/numbers-group3-mob.webp",
+    "sha256": "23d9afdc456d7eb2e74f89d5d44ef988ed5356b68ec70b772af7ad9ce05fd830"
+  },
+  {
+    "path": "public/card-image/numbers-group3-pc.webp",
+    "sha256": "afdf19b374c08b9521292b8c909612a9c74e7462dca83713ea9db012fece5d45"
+  },
+  {
+    "path": "public/card-image/samstag.webp",
+    "sha256": "caa55e366f6cbcac53625752edd998035625fa1eb6daea7bcac1a378eb57fe68"
+  },
+  {
+    "path": "public/card-image/sechs.webp",
+    "sha256": "7926ac8808423b900b7330ceaa30022ed64d1cc0572b0dee5b50043dbee0869b"
+  },
+  {
+    "path": "public/card-image/sieben.webp",
+    "sha256": "dc6625ca757613f77ca306fc359a5c044555f6f66afb0391b41a95dfb2aca959"
+  },
+  {
+    "path": "public/card-image/sonntag.webp",
+    "sha256": "b9a20f960efb772dabcc469a7078d335e23b10c3abbd3ee19e12b76fd8180d0d"
+  },
+  {
+    "path": "public/card-image/vier.webp",
+    "sha256": "3b87f7d3149513cbb69e383a3d211e3d5114b65f27a06bce69d112fe2ff2ca56"
+  },
+  {
+    "path": "public/card-image/zehn.webp",
+    "sha256": "57f63d41c116569383c6bc312c212e72d3105aac8bd4270d113c41260ba57306"
+  },
+  {
+    "path": "public/card-image/zwei.webp",
+    "sha256": "869fe3bb431424cd2b89f7e6bfdd8769bc3f0da47aee9e1621b6acd7f7795598"
+  },
+  {
+    "path": "public/characters/boy-3d.webp",
+    "sha256": "1626622a527c6b7eefd0606e18fa5c70d56247d4bdb1d3bdd21cefe5b053b1f6"
+  },
+  {
+    "path": "public/characters/girl-3d.webp",
+    "sha256": "90b9ea39dcda78a92b9434059353a5d3a2ec60fd6217e842dbb3ec3ba3203c3e"
+  },
+  {
+    "path": "public/characters/karl-3d.webp",
+    "sha256": "e6b50e523666188200f469259344ffdea309ea3a7f0268bb8656e9022db59d04"
+  },
+  {
+    "path": "public/english/characters/leo-lion-3d.webp",
+    "sha256": "a768918c3380661dd35c8e8124d9efbffab525b492c253773fc6278c46a4ace8"
+  },
+  {
+    "path": "public/english/maps/en-map1-mob.webp",
+    "sha256": "6572f4222d26c9003a4ce4496e3b86bb5463393d4620f9f9faae137183175e6d"
+  },
+  {
+    "path": "public/english/maps/en-map1-pc.webp",
+    "sha256": "10e9675b945952af9f4cdc809c86d5c74a26f94205b3b41a42aa687273eb97cb"
+  },
+  {
+    "path": "public/file.svg",
+    "sha256": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+  },
+  {
+    "path": "public/globe.svg",
+    "sha256": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+  },
+  {
+    "path": "public/icons/icon-192.png",
+    "sha256": "5495675c9440900a05fb8089b86632fb8ad432c62f3e45b7ebaa92630e47c51a"
+  },
+  {
+    "path": "public/icons/icon-512.png",
+    "sha256": "5495675c9440900a05fb8089b86632fb8ad432c62f3e45b7ebaa92630e47c51a"
+  },
+  {
+    "path": "public/images/Hamburg-mob.webp",
+    "sha256": "8ea1c6064d4cf83ef916b8a4fa03b220629dee820e75fcfa34c686210da7e17e"
+  },
+  {
+    "path": "public/images/en-objects-mob.webp",
+    "sha256": "2f04cd29a72c83ad4e41d4bfe15a97d3d7d55cb200f638bb7a78b883cbacedcc"
+  },
+  {
+    "path": "public/images/en-objects-pc.webp",
+    "sha256": "e95f80a91926b44e383cf893c1ba1a822c2bd9a2f8013978ea3b8abab6f3b477"
+  },
+  {
+    "path": "public/images/forest-scene-mob.webp",
+    "sha256": "d233dd614e7e0bf06ca0ee22c1f52639a43d1ccb43325e3e026e3d9feef74b9b"
+  },
+  {
+    "path": "public/images/forest-scene-pc.webp",
+    "sha256": "6edf779ca6789cf2e48035d49827bf514c24c0e2bc53eea3f0b25c1b4fa37f68"
+  },
+  {
+    "path": "public/images/forest-scene.webp",
+    "sha256": "21d9fd45fa112a26f8db6c88dadf1b65bcea0c16acc6b76b89219aaea00c7f8a"
+  },
+  {
+    "path": "public/images/harbor-hamburg.webp",
+    "sha256": "94575f8e9e0211bae5c0291d66f60552c6d610333ac2c6427529a330899c1c7f"
+  },
+  {
+    "path": "public/images/learning/ball.svg",
+    "sha256": "0191a22de498d3456d2173869be6c1b11c9d06c2b5756873de8743e040b04670"
+  },
+  {
+    "path": "public/images/learning/cat.svg",
+    "sha256": "730e6c80b8933294f9a69ef6262cea06ae5c17d2c3ba958180e87203afd1ea27"
+  },
+  {
+    "path": "public/images/learning/harbor-manager-desktop.webp",
+    "sha256": "8be54e6326c0cc35f44975c901159fa0a4ad62bb2787be42199eb0a48c2272b0"
+  },
+  {
+    "path": "public/images/learning/harbor-manager-phone.webp",
+    "sha256": "1655f64b489948199fd90f0f0b80849e37066df3d4cba314263338478d028546"
+  },
+  {
+    "path": "public/images/learning/lynx.svg",
+    "sha256": "c99add03c5c02b46504fe741ff5c76e857872fb6f536104b64f40baa75a29fef"
+  },
+  {
+    "path": "public/images/learning/manager.svg",
+    "sha256": "52fc10fc618ca3c83bbf18e905b58b1f6af20cce0d8d68585e92100d8e930b32"
+  },
+  {
+    "path": "public/images/letter-g-mob.webp",
+    "sha256": "184a4cf6b56b01d07161f8689f0bd61938d61ec705fe4bb3159b4e396e2deb66"
+  },
+  {
+    "path": "public/images/letter-g-pc.webp",
+    "sha256": "9556219354d8588b49e3ece8fc9389834cfdd574c7bdf42477bdb1797ed86b75"
+  },
+  {
+    "path": "public/lesson-icon/eimer.svg",
+    "sha256": "6242b0484787bbbc85a8709a7ed95a93f902533a479cbb1ac887b2ec8e5cad99"
+  },
+  {
+    "path": "public/manifest.json",
+    "sha256": "7e4e1822448326539aa1b6f4f83f23e195469468525a1f28dd2c81e7b25b4960"
+  },
+  {
+    "path": "public/maps/german-map-2.webp",
+    "sha256": "04dd73bb86ef3329d2d019e1be0d986c469a888a7e670829c7a7b81b97c253c4"
+  },
+  {
+    "path": "public/maps/german-map.webp",
+    "sha256": "fb1d2d339a72894bc24e566ed9afcb5dea6760ded49f28271db1390ab5c9de3f"
+  },
+  {
+    "path": "public/maps/map-mob-3.webp",
+    "sha256": "75369a5a7a6935be4ae5b2b7c757cb74489d64ded842e0c7a9e551c117a81bff"
+  },
+  {
+    "path": "public/maps/map-mob-4.webp",
+    "sha256": "562f193530af54565e3dbbf92ff938793dba4b136275fdb1cc62f4475c36ed93"
+  },
+  {
+    "path": "public/maps/map-mob-5.webp",
+    "sha256": "781b7738c61f40f1b67fc9c3a2fdbae76d7aec3f5546ed993aecaddf555d30e2"
+  },
+  {
+    "path": "public/maps/map-mobile-2.webp",
+    "sha256": "7d71f0ede2ac13c41d0247b28f3fd8d2a1ed1f59d925923cac6cf719b3f29b88"
+  },
+  {
+    "path": "public/maps/map-mobile.webp",
+    "sha256": "2683702745652f5c29f874a9b37f0114c200cf8a2e0301d30faa0b4b27f280c4"
+  },
+  {
+    "path": "public/maps/map-pc-3.webp",
+    "sha256": "c054bffab21c4f07a001779a40c27b1ce1130c2974fd612051b2c97a9dfea14e"
+  },
+  {
+    "path": "public/maps/map-pc-4.webp",
+    "sha256": "18fe94f411eba927c054f11218adea292c17402794cb7d8f157fd767ba0b182c"
+  },
+  {
+    "path": "public/maps/map-pc-5.webp",
+    "sha256": "99e145e5805f672ebdb5a7743e7f528b5a64103e5bf2d9769da70dc06224434b"
+  },
+  {
+    "path": "public/maps/spanish-map-3-mob.webp",
+    "sha256": "ddd33463aee8ddcba830065e87834beb63fd2a14fdb1cf4ece2f86364bd00bbf"
+  },
+  {
+    "path": "public/maps/spanish-map-3-pc.webp",
+    "sha256": "8362da6b1ab59696def07358b8bbd113d0b9357c0080a5bf6ca68779c9a13cd7"
+  },
+  {
+    "path": "public/maps/spanish-map-4-mob.webp",
+    "sha256": "31c05c4877be8240f84139e98fc8410818765b921c2656a87e52ef695d8403d9"
+  },
+  {
+    "path": "public/maps/spanish-map-4-pc.webp",
+    "sha256": "c8b25c06a90914035a6c47ed422eb336231246d570c4ed367006a7060e00ec5b"
+  },
+  {
+    "path": "public/maps/spanish-map-5-mob.webp",
+    "sha256": "c8763828848a1da35bd2ffc6623459934c9cb16ae30167dd43452fa7ddb9f148"
+  },
+  {
+    "path": "public/maps/spanish-map-5-pc.webp",
+    "sha256": "db4384f7ece839fd25a48d5bf4ebf852293a0b41c47ed7a09e42fb7fb0564651"
+  },
+  {
+    "path": "public/next.svg",
+    "sha256": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+  },
+  {
+    "path": "public/spanish/characters/toro.webp",
+    "sha256": "d34cacd2e93be6f1fa825cd18a70ec4e7d5a5686f8066c9637f57839f1ebd55f"
+  },
+  {
+    "path": "public/spanish/maps/spanish-map-1-mob.webp",
+    "sha256": "c157f68475788e3252f0d97dd8417eae03bd271baffac8769c8e1e407a5000b3"
+  },
+  {
+    "path": "public/spanish/maps/spanish-map-1-pc.webp",
+    "sha256": "7faae69ead469de417973452ab192a79665b39730425f91dfe8110de0c894e09"
+  },
+  {
+    "path": "public/spanish/maps/spanish-map-2-mob.webp",
+    "sha256": "dff2f28b87b3f99e9f55bc2c244f01878281020ffc226ee379875764654b32f5"
+  },
+  {
+    "path": "public/spanish/maps/spanish-map-2-pc.webp",
+    "sha256": "b75c69869978af870c8504f2bb1fba2d2d0c10ca07e73578db240fbdff3169ef"
+  },
+  {
+    "path": "public/treasuer/HINT.svg",
+    "sha256": "5a92c7e15feeba9544e72624a316c75f0d388c82423852e942adbb2177f19cfa"
+  },
+  {
+    "path": "public/treasuer/closed.webp",
+    "sha256": "724db2dbe7cda7cf5540f1c97ff632a2fed0e7b10d8860ad91c29855f1b467db"
+  },
+  {
+    "path": "public/treasuer/energy.webp",
+    "sha256": "b7bdc0b207553848af98a69979e5e12f884d9e7fc42b281ced76e4ee295b90f0"
+  },
+  {
+    "path": "public/treasuer/half.webp",
+    "sha256": "00a7a73b6d765606c52d13a6fc1a363bde44f4203d91514e8bcff50edeb5d8b4"
+  },
+  {
+    "path": "public/treasuer/map-icon.webp",
+    "sha256": "694e86ba20a58046703c251091bc8b679898364fc58acf51a740db015f0162e5"
+  },
+  {
+    "path": "public/treasuer/opend.webp",
+    "sha256": "730ac373a1e38befbb3d873fa3064370a7c9bb9b73ef6b6baf6b9695f465f350"
+  },
+  {
+    "path": "public/treasuer/star.webp",
+    "sha256": "12a58a1c8feb02b92dc6e3bd99d0424bfd43bf8bd92cd71826a6e6357fd39f7d"
+  },
+  {
+    "path": "public/vercel.svg",
+    "sha256": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+  },
+  {
+    "path": "public/videos/cover-video.mp4",
+    "sha256": "4e909bfa0f40519cf4405fc81f8d1843e64e304a2f68244bbc2889e296f2187e"
+  },
+  {
+    "path": "public/videos/karl-intro.mp4",
+    "sha256": "96f7926a17baec25c2d51c870faee6c2ce0930aad6840a043fb8fd988b863d0e"
+  },
+  {
+    "path": "public/window.svg",
+    "sha256": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+  },
+  {
+    "path": "artwork-source/1-pixa-body-original-source.zip",
+    "sha256": "84c041390818867b40b33e8e7862afa3b3be7c966e33e0fed20e1d7c6510e619"
+  },
+  {
+    "path": "artwork-source/fr/actions-atlas.webp",
+    "sha256": "c8c60c67dba232d168d50a74efff7d0046a46f5c36e53bb84718dff80c13b9b9"
+  },
+  {
+    "path": "artwork-source/fr/alphabet-atlas.webp",
+    "sha256": "6bd0547ff02bc3a53ec86fd8f66579b2bfbcaebba7064058adfc7a9342f762f8"
+  },
+  {
+    "path": "artwork-source/fr/alphabet-objects.webp",
+    "sha256": "0a21753d5abf181d37be59c1d5120175f400ce55c9bb9257c001a1d935e276e1"
+  },
+  {
+    "path": "artwork-source/fr/extras-atlas.webp",
+    "sha256": "da0430a84fde724de05ddbd9d62e11280fb66c6de48406ff48c6a7ddf8268c64"
+  },
+  {
+    "path": "artwork-source/fr/guide-logo.webp",
+    "sha256": "5ae70b8ffcf9e5af0a1d7a1b7cd1e866a6aa3ca7db8f948b2796c7b9359536d8"
+  },
+  {
+    "path": "artwork-source/fr/guide.webp",
+    "sha256": "7eddb1062a4e5f69980e66cef68e9ccd8eca4c31a4fe941b1a11afbc38417943"
+  },
+  {
+    "path": "artwork-source/fr/home-atlas.webp",
+    "sha256": "62a28344f2b09af07f75be7bc7356847ac90716200af74053d23a0b84d3d866b"
+  },
+  {
+    "path": "artwork-source/fr/map-1-portrait.webp",
+    "sha256": "df4f7590f6824a54a316678d938229154981fba3b31fb41ab59778c77341d55c"
+  },
+  {
+    "path": "artwork-source/fr/map-1.webp",
+    "sha256": "4b5edd74c7beef1a59a1c53edd72d675a9e6629a1313493ac599e9ee6b113c1d"
+  },
+  {
+    "path": "artwork-source/fr/map-2-portrait.webp",
+    "sha256": "bbd48f10f362f6466b7bf5596bef2c4e9fb12d3a6c5174729baf789af2b70d20"
+  },
+  {
+    "path": "artwork-source/fr/map-2.webp",
+    "sha256": "09c25b58796b38eb726ee73c3ef549b4b4f050685f15501f62dd7adbc19c4edd"
+  },
+  {
+    "path": "artwork-source/fr/map-3-portrait.webp",
+    "sha256": "48c429bfa5cdfa6153eaa80be61ea097cef86b4ef7c6e0a6962a1fbdb83b28e3"
+  },
+  {
+    "path": "artwork-source/fr/map-3.webp",
+    "sha256": "30aa5eeb53ceffef85fbdeda89a7eb5fb2cd4bec06a242fcc0145b4b9f43ed2c"
+  },
+  {
+    "path": "artwork-source/fr/map-4-portrait.webp",
+    "sha256": "ba4b4766d5b20615752c65cfa8c7d9d246dd676f6a9e803d93c6858801e3fb93"
+  },
+  {
+    "path": "artwork-source/fr/map-4.webp",
+    "sha256": "cba9221d50e8e121e0ff38c94fa02c669c3075f13976350fbc31d312d414ee0f"
+  },
+  {
+    "path": "artwork-source/fr/map-5-portrait.webp",
+    "sha256": "291a9a1ee6154f863cf5a02f384d13b319b1fd70031e9d7e33d5491174b7ae82"
+  },
+  {
+    "path": "artwork-source/fr/map-5.webp",
+    "sha256": "f5b4293f92c85f401fef9510bfc43da7bce948181e1e2525f71226885baaf858"
+  },
+  {
+    "path": "artwork-source/fr/number-1.webp",
+    "sha256": "3d4af48317848bb219b87fcba0a2bd107e20eaa914c6d30969676292e4e9749b"
+  },
+  {
+    "path": "artwork-source/fr/number-10.webp",
+    "sha256": "bcd873f81e0452268dbd02f605ce921e3c5c415b1b78e458ec0ebd32585bbe99"
+  },
+  {
+    "path": "artwork-source/fr/number-2.webp",
+    "sha256": "0cf330997a88e43ac945f71c1a643da81839ddfea9defc2920f954e490a23da6"
+  },
+  {
+    "path": "artwork-source/fr/number-3.webp",
+    "sha256": "e486a45ecb81f5dcb73f197c21e098353d7f4ba73ab59b1ca94ce78d0419ec51"
+  },
+  {
+    "path": "artwork-source/fr/number-4.webp",
+    "sha256": "6cf9f05a51c579440538c4308071fc50dc94555b15ec4b7f5a2cdbba1a1c3a82"
+  },
+  {
+    "path": "artwork-source/fr/number-5.webp",
+    "sha256": "a0c3339c9e7d49a43b76ff0d6aca0217c321dc04375704ba114e07b39cb22455"
+  },
+  {
+    "path": "artwork-source/fr/number-6.webp",
+    "sha256": "bc149a06147f52bfd43812218d81444c852d1f30b1166d3804effde468ce3688"
+  },
+  {
+    "path": "artwork-source/fr/number-7.webp",
+    "sha256": "88bf3434e3185643fddfd8f095c89701539720ba5adb5f806e6525e838c69618"
+  },
+  {
+    "path": "artwork-source/fr/number-8.webp",
+    "sha256": "1c3d35dc24c3b9e698fa7c6d5e06003acea6a6bf582f070798e78e6c4685ab30"
+  },
+  {
+    "path": "artwork-source/fr/number-9.webp",
+    "sha256": "7e00687a4e3071219979f6242bdeda8fd84773aaa93528d66d444ffb511931a0"
+  },
+  {
+    "path": "artwork-source/fr/numbers-room.webp",
+    "sha256": "5ba18d1b4a098b80eb3cb11702e410ddd31aaa8fd5b6db3d061391762aa72174"
+  },
+  {
+    "path": "artwork-source/fr/people-atlas.webp",
+    "sha256": "125040a8a6c20f639bca530e98ed90b1dcc1fd900a474feaefb07846c2254f98"
+  },
+  {
+    "path": "artwork-source/fr/setting-family.webp",
+    "sha256": "d5b75f5463746541225a3e0242b7e955652f48b430bf63d4b3d52ed5b44987c0"
+  },
+  {
+    "path": "artwork-source/fr/setting-greetings.webp",
+    "sha256": "6efd4b289c16df7336edc3292e5b1dfc8b9bdeee8b30d186e1731aaa9a728771"
+  },
+  {
+    "path": "artwork-source/identity/leo-logo.webp",
+    "sha256": "fc20f308938fae03c36535ea217b4eff574ddaef5d6910c7a675ade016ea4742"
+  },
+  {
+    "path": "artwork-source/identity/leo.webp",
+    "sha256": "702ac906d17e8812d8bc1f683e4ac68b83cc4d1e9730a4759bf43f146673919c"
+  },
+  {
+    "path": "artwork-source/identity/lesson.webp",
+    "sha256": "4b9a1978b75bb9e7bea1cca21668cde677a75ac5b2d6f6d5fb8f1a0d90600b8b"
+  },
+  {
+    "path": "artwork-source/identity/map-1-portrait.webp",
+    "sha256": "dc325a2ee6958d15ef728e0cde93e6c2fe883e7cf9afe6a510de2a8db24281a1"
+  },
+  {
+    "path": "artwork-source/identity/map-2-portrait.webp",
+    "sha256": "993302d62f956a7b170c0459e77b0c93f302d9e4e2bae72ac730375f3108d46e"
+  },
+  {
+    "path": "artwork-source/identity/map-2.webp",
+    "sha256": "4434869ad5032ea3de260249bb29dff5998d14a5e91ed0304ec95bc5020dba08"
+  },
+  {
+    "path": "artwork-source/identity/map-3-portrait.webp",
+    "sha256": "4ce421da17fd917ce70389414915db8dd80208bca6331865aff76c6d5d5b4be9"
+  },
+  {
+    "path": "artwork-source/identity/map-3.webp",
+    "sha256": "a4c12773eff5b146eb334debf10bef56a0215f3f76ddb37800e2649c53335fb3"
+  },
+  {
+    "path": "artwork-source/identity/map-4-portrait.webp",
+    "sha256": "cc132291ebfba131b96ae01c8b30db3d7ace798f0fb69532adc223b89addb0f4"
+  },
+  {
+    "path": "artwork-source/identity/map-4.webp",
+    "sha256": "220321b7db81aa6cfe6b3c7c7a3a77478113a7d40883b1d2072959c8f2de64ce"
+  },
+  {
+    "path": "artwork-source/identity/map-5-portrait.webp",
+    "sha256": "bde368a6870f53aa9acfd45af3bd4ed65d269fa3e82440040655850af24c74ce"
+  },
+  {
+    "path": "artwork-source/identity/map-5.webp",
+    "sha256": "bd9762958369805238f53b55a7ae1a81ce22fea4022687d0bc03ca1aaa38eea9"
+  },
+  {
+    "path": "artwork-source/identity/map.webp",
+    "sha256": "c67b8af9b74660126057a701779a7167004b236cedbc93d5d70530aa1edbae1e"
+  },
+  {
+    "path": "artwork-source/identity/number-1.webp",
+    "sha256": "dc8cc48d6a4c1d149f13fd638564071ea5d545730084804a0e5b93d544cb34b1"
+  },
+  {
+    "path": "artwork-source/identity/number-10.webp",
+    "sha256": "528d7889f206b9bcdef4ffaec06f84ca554edab925634b83790c25bbaa91dfd9"
+  },
+  {
+    "path": "artwork-source/identity/number-2.webp",
+    "sha256": "a55afa4cc4f4feebdd33ad3c3587239664738c8d5afaaa89045bb6ecc0a69927"
+  },
+  {
+    "path": "artwork-source/identity/number-3.webp",
+    "sha256": "efe83334bc28419a1f708c0811bf985191d2ecb235dca2f5294251bbe5fc8284"
+  },
+  {
+    "path": "artwork-source/identity/number-4.webp",
+    "sha256": "4a7b534aafc45745672e9d8ece32995fda90ffee5c729446c905a8b7c142045d"
+  },
+  {
+    "path": "artwork-source/identity/number-5.webp",
+    "sha256": "3837177d5979f076c22a625ebb5f52bbffa9c76736d34710840cf77ad799de25"
+  },
+  {
+    "path": "artwork-source/identity/number-6.webp",
+    "sha256": "54d241dafa9173b6c1578c37bb317ae6d2b98c6aeaad77dff85f326cd6e24240"
+  },
+  {
+    "path": "artwork-source/identity/number-7.webp",
+    "sha256": "e4bbd69ab2d23fb3fb85ed2aef6a9a067b19927cfaf81a89d175c3f1fa900610"
+  },
+  {
+    "path": "artwork-source/identity/number-8.webp",
+    "sha256": "4ea631e910836f8c0cc54973b4ede2a422b2622357e9b1861ee73f76a5463b51"
+  },
+  {
+    "path": "artwork-source/identity/number-9.webp",
+    "sha256": "564fe428302c5ae832a2aff2c05ae63bf6b86dce105d9b5eca0a4d1e7c765b7a"
+  },
+  {
+    "path": "artwork-source/identity/numbers-room.webp",
+    "sha256": "fb63861746e34819b91e033ab489b5853f89fec5e41ff2e29e279f93ed601564"
+  },
+  {
+    "path": "artwork-source/identity/setting-art.webp",
+    "sha256": "d28590331e576fc9059083aa8bb41a32da19c7383518715c991323e7fbbd844c"
+  },
+  {
+    "path": "artwork-source/identity/setting-cafe.webp",
+    "sha256": "14a4a4ac3ca02d1649de90cc6b1dea01444c256f53786c1409c379ea18d8faf8"
+  },
+  {
+    "path": "artwork-source/identity/setting-family.webp",
+    "sha256": "f88987ebd66389f5eada34a9dbc1db5283d9a0845ac0e6913c6af08c8f5b9c1f"
+  },
+  {
+    "path": "artwork-source/identity/setting-festival.webp",
+    "sha256": "01fe6ea50a502b9cb7da56149bf53427113bbfff769a73bda3461c20546cbafd"
+  },
+  {
+    "path": "artwork-source/identity/setting-observatory.webp",
+    "sha256": "b72d5a691acc48d92957dba6c2b147c9b9c3567dd8a88d7d7bd9028c6c8da459"
+  },
+  {
+    "path": "artwork-source/identity/setting-planner.webp",
+    "sha256": "62108df480b466984ce38bc396c6ad2e075961f0c45840a0d25d8a85e0ddc049"
+  },
+  {
+    "path": "artwork-source/identity/setting-sanctuary.webp",
+    "sha256": "61799911a6a5069cbfde92db9797dd61c8050fedde2a6b27c72ebe2dcfd812bb"
+  },
+  {
+    "path": "artwork-source/identity/setting-stage.webp",
+    "sha256": "c6198d2dc1ff4c8d9e1845bd41d45ec2fd5ab88123feb4563524915a7bc60b36"
+  },
+  {
+    "path": "artwork-source/identity/setting-tailor.webp",
+    "sha256": "f9a15c3d67395a4c36b31564a8ba3c2bec6e8cd57f74609159fe89fd55755fca"
+  },
+  {
+    "path": "artwork-source/identity/setting-town.webp",
+    "sha256": "750bce9dfaab9a94657d1ce989f7169d4d61b1b51cec776b03d77766da5fca05"
+  },
+  {
+    "path": "artwork-source/it/alphabet-objects.webp",
+    "sha256": "c450e1fae11ce4ed105386181b64fb9d8d6dbcc7d18d26108bc9399fc2cc8408"
+  },
+  {
+    "path": "artwork-source/it/guide-logo.webp",
+    "sha256": "0b6637fc11d785db1a965db8312ffd3bfb4fa84d38b5512362c7ede2d90b0203"
+  },
+  {
+    "path": "artwork-source/it/guide.webp",
+    "sha256": "ca5a5337d927218f8486f391e8c9c435c63d00ab79ab6f13095e9811d9baf2fa"
+  },
+  {
+    "path": "artwork-source/it/lesson-room.webp",
+    "sha256": "b1cb690d94da04b685924643a2ba41b0caad5d6162fbbc703455c86df4dc15f1"
+  },
+  {
+    "path": "artwork-source/it/map-1-portrait.webp",
+    "sha256": "c3ae29327b5a7301fd7b238580f048964896dc61042937870a1e545f4fcc014e"
+  },
+  {
+    "path": "artwork-source/it/map-1.webp",
+    "sha256": "4143545ede0e68aae57e05185e88d95ed3cb41473fb8b69e6f9b55636fee691b"
+  },
+  {
+    "path": "artwork-source/it/map-2-portrait.webp",
+    "sha256": "ca19a16b0c3d4f579736912873a5e8b7c407d84650da4b57d8b8da9aa1953084"
+  },
+  {
+    "path": "artwork-source/it/map-2.webp",
+    "sha256": "ea6a544b84d16aaa8cd372deb27379b3b0a5a07773b40818e9d8d2615e1d93d5"
+  },
+  {
+    "path": "artwork-source/it/map-3-portrait.webp",
+    "sha256": "8de302e8328144664b5571fde0d8f0bde563a4ef009a43fb2cefb3f3fcfe659f"
+  },
+  {
+    "path": "artwork-source/it/map-3.webp",
+    "sha256": "4a8b3bbd3aa9d54ad682f5b07e08af1eb256e42b1543bec94f090c2eaa43e22a"
+  },
+  {
+    "path": "artwork-source/it/map-4-portrait.webp",
+    "sha256": "6dadd421e7c0d06ee7a51d025fe0cfab14b11b96fe7fcf389b9876de0010cd7a"
+  },
+  {
+    "path": "artwork-source/it/map-4.webp",
+    "sha256": "ac3bc1c4a24ab534dc8c794b48a498b20b5e3ce2f52acb1aacb76eae106c1642"
+  },
+  {
+    "path": "artwork-source/it/map-5-portrait.webp",
+    "sha256": "c3c7466c4ed4d48652cdd02c4e01f1ffaddd6502ae9448f9e992747493650293"
+  },
+  {
+    "path": "artwork-source/it/map-5.webp",
+    "sha256": "b9ca7d627d01251db96337fc4227828791a4cd6f44e80bdc737336f2dbebfa22"
+  },
+  {
+    "path": "artwork-source/it/number-1.webp",
+    "sha256": "fe2bdcdf5104fe92d4b0ecb572a6f85f4d67d248a3fd2412776049392d57cce9"
+  },
+  {
+    "path": "artwork-source/it/number-10.webp",
+    "sha256": "69e9e919c6d00dc7125660b72e09c503185d39336fd2d7beef2e0a80306be228"
+  },
+  {
+    "path": "artwork-source/it/number-2.webp",
+    "sha256": "a06740185cf0c8301f83f199b0ca58cdf55cccfc8f005d9c481569b03f957b23"
+  },
+  {
+    "path": "artwork-source/it/number-3.webp",
+    "sha256": "52d6fa9af476e26f83700912c643a51e72a1b22d02a7f883ba57af1958f8a5ed"
+  },
+  {
+    "path": "artwork-source/it/number-4.webp",
+    "sha256": "1632e8af1d52d98a5d0c857fafbc4555197c40aadadf2441837c86fdb4562d9f"
+  },
+  {
+    "path": "artwork-source/it/number-5.webp",
+    "sha256": "f2574dd794ca309946224898578ed4f3bc7dfd279d3792e5342102fe7b1164a7"
+  },
+  {
+    "path": "artwork-source/it/number-6.webp",
+    "sha256": "be450534bed07af4163eae9d4db95b7d0dfe5aa65946e4b3407ed9be2183d9d8"
+  },
+  {
+    "path": "artwork-source/it/number-7.webp",
+    "sha256": "4474bec72d6f7a71c68071c892af04eed5740fa3adca263b80db284dbcbb8101"
+  },
+  {
+    "path": "artwork-source/it/number-8.webp",
+    "sha256": "75adde047b38f0b89d6bdcdece4d2c9bb2c6b6cc01466965406149409624404f"
+  },
+  {
+    "path": "artwork-source/it/number-9.webp",
+    "sha256": "562f779579df971871abdcfd5c3c5b19aa4cb5efba6bdbaba12497437ad5b473"
+  },
+  {
+    "path": "artwork-source/ja/alphabet-objects.webp",
+    "sha256": "46afb9d61e1b844aba6b5cf1d3e7b91af551e3dba74fdab4a4407768580677c5"
+  },
+  {
+    "path": "artwork-source/ja/guide-logo.webp",
+    "sha256": "2886564ea6bd35a69cd1a60364916b35db434e77a8bd00a26b7a3ea17710d58a"
+  },
+  {
+    "path": "artwork-source/ja/guide.webp",
+    "sha256": "c83cd39d139c07c32e099d0cd86d9d1027cb62d0b747356093b8f27fa23412af"
+  },
+  {
+    "path": "artwork-source/ja/lesson-room.webp",
+    "sha256": "9a3601344460a5b3509a5442c9ffa0ddb5c9857bdf1bd2b698748dd5a0bdca1a"
+  },
+  {
+    "path": "artwork-source/ja/map-1-portrait.webp",
+    "sha256": "e43cda98e29bcbfc8df0b295eee85d1e717c6fe74436fbf9474ebfa2d3d0fd8e"
+  },
+  {
+    "path": "artwork-source/ja/map-1.webp",
+    "sha256": "5a5f224605ef4ec0dac49d5dd7f49649bc902d64df19fe7f2fa5ea444344f702"
+  },
+  {
+    "path": "artwork-source/ja/map-2-portrait.webp",
+    "sha256": "6809d693f23612d0cc091899119f750d2cbd0f4a0f0a492127079884c92f291e"
+  },
+  {
+    "path": "artwork-source/ja/map-2.webp",
+    "sha256": "1f104af6bfd5e82436d303e29a110747040b7a2969069f15549a412c499d53c7"
+  },
+  {
+    "path": "artwork-source/ja/map-3-portrait.webp",
+    "sha256": "a0175d4795e2842af2fc0ddf63a63b553c140f8ed85c098e69c14f07fcd7ccca"
+  },
+  {
+    "path": "artwork-source/ja/map-3.webp",
+    "sha256": "69fe188dad3e540ac626ad1b25e741fddf359463760361c9b10bce20127e1497"
+  },
+  {
+    "path": "artwork-source/ja/map-4-portrait.webp",
+    "sha256": "f951813348fc1580d6b482b85fc414134cc79c6bc1ee6aeb78c51600e75562cf"
+  },
+  {
+    "path": "artwork-source/ja/map-4.webp",
+    "sha256": "af220549ff0cabce87aacc6123e8a0b753dc014667ec352dc222bdc3aa6b8a7e"
+  },
+  {
+    "path": "artwork-source/ja/map-5-portrait.webp",
+    "sha256": "1dc5a473519784879f54ecf245eec01549e2f8e8378749c01247b5c9818eaca1"
+  },
+  {
+    "path": "artwork-source/ja/map-5.webp",
+    "sha256": "9ac1f4d6ae9785bb1505c2995e886352d1ff1389ae230ff665340271f1383082"
+  },
+  {
+    "path": "artwork-source/ja/number-1.webp",
+    "sha256": "2ba65648621d9bbfd44f93f9671d68bcd3a63c733736a22f11a08eef21180ad3"
+  },
+  {
+    "path": "artwork-source/ja/number-10.webp",
+    "sha256": "c3d57f060175c22c14bf6e0e5222fda1409d3bed00fb43699d2d1d3212b50620"
+  },
+  {
+    "path": "artwork-source/ja/number-2.webp",
+    "sha256": "005119f6651565a89cee3870db703cd15de5266a95fb3c286cb65e503263be31"
+  },
+  {
+    "path": "artwork-source/ja/number-3.webp",
+    "sha256": "754cacd6a75b6bb8c806a3534246a798ee4f3ac213415d5f69bbf1bcd952f012"
+  },
+  {
+    "path": "artwork-source/ja/number-4.webp",
+    "sha256": "8ccc3cee453acc1b00b489b6520aedf5eac15425452e3fcee4026c30c1d80c6a"
+  },
+  {
+    "path": "artwork-source/ja/number-5.webp",
+    "sha256": "dd1d9ad8d28789dc8a9fe946785c6768235d88fe96a3cb828dd08291ed7acde3"
+  },
+  {
+    "path": "artwork-source/ja/number-6.webp",
+    "sha256": "eabb0da3b6a78445b80a65dfcb0e00c72445cbb08f44dd596222e065d6f42aaf"
+  },
+  {
+    "path": "artwork-source/ja/number-7.webp",
+    "sha256": "64e183e1412ef2caddcc55e61d3018bfe64f595f1aa488e8186702e000e16ee0"
+  },
+  {
+    "path": "artwork-source/ja/number-8.webp",
+    "sha256": "dd1729c785074a2a22b468d39d0145d02ac965485cd85c4df76f055102a81478"
+  },
+  {
+    "path": "artwork-source/ja/number-9.webp",
+    "sha256": "203dadee187328ac1a439f07d0509c16e4f839a4e3ce57a9997793e8b7e5d7a8"
+  },
+  {
+    "path": "artwork-source/ru/alphabet-objects.webp",
+    "sha256": "c5061a075c4247d91622635602099b5f5620c8612b2fb0a5098960929d97fc74"
+  },
+  {
+    "path": "artwork-source/ru/bus.webp",
+    "sha256": "92a35676ffa1f2d791dd140d853c5d6d52796233ca41233ff390b373e561651e"
+  },
+  {
+    "path": "artwork-source/ru/guide-logo.webp",
+    "sha256": "35f62e8d5ef78c89054db5491f80c44a31dba92b33e62f87cab95005a11f5d37"
+  },
+  {
+    "path": "artwork-source/ru/guide.webp",
+    "sha256": "e30d7096218b8eaa14573a79270c6659e7fb89bf2090f0c399fa7e18ae0cbd8b"
+  },
+  {
+    "path": "artwork-source/ru/lesson-room.webp",
+    "sha256": "8a35991e276f4f616405d9517868fcb607b6ed5ff77d74bd142ae31b123bfcb2"
+  },
+  {
+    "path": "artwork-source/ru/map-1-portrait.webp",
+    "sha256": "b027e542b52a8b11e13efacebfa33d5c88e127edd5084ebc2412dd5457c1b6c0"
+  },
+  {
+    "path": "artwork-source/ru/map-1.webp",
+    "sha256": "7e57e5ea2f0e993fc43759fc42fd3c6228eac3683b1d44d31fd82d6ecd3f547b"
+  },
+  {
+    "path": "artwork-source/ru/map-2-portrait.webp",
+    "sha256": "969de07e25fdc4fb43ef3b55d567fac273b2381dd71949c06113aedaf93247fd"
+  },
+  {
+    "path": "artwork-source/ru/map-2.webp",
+    "sha256": "45ace4c0c172802193c4ecb3dd8eafb42a9372e2083741cc3992aae034c46636"
+  },
+  {
+    "path": "artwork-source/ru/map-3-portrait.webp",
+    "sha256": "2f73a6ca671507e79704fd77d121ed1978676c3071d838ef8275948d47e6de5a"
+  },
+  {
+    "path": "artwork-source/ru/map-3.webp",
+    "sha256": "31eed6dd7b23fd6a27c20f7a3f32c4367de4af7955f48e5132df268d824aecba"
+  },
+  {
+    "path": "artwork-source/ru/map-4-portrait.webp",
+    "sha256": "d9ecb90fda5ac030e2d385d80a788f64665947f545c1010b853422b4751e45ee"
+  },
+  {
+    "path": "artwork-source/ru/map-4.webp",
+    "sha256": "08a45a536e1b7558edf73ede3a9affd74b29ac5af27aa4f519073b52cebe9fc6"
+  },
+  {
+    "path": "artwork-source/ru/map-5-portrait.webp",
+    "sha256": "b0fd942b2f05ff90102f52d6760e88570762f61a02af8aa6c747fc2433c20c2b"
+  },
+  {
+    "path": "artwork-source/ru/map-5.webp",
+    "sha256": "1fba8860512220a4bf053f58011372d0dbf82739029b991a091d9a316cdcd3e0"
+  },
+  {
+    "path": "artwork-source/ru/number-1.webp",
+    "sha256": "6cd205b23746197bd3995b14ddeb8ac5efc0aeaab4eac7256971464935ad45f9"
+  },
+  {
+    "path": "artwork-source/ru/number-10.webp",
+    "sha256": "f3189dbd98d54ae837a2ac8697e089901236ebec66e677fd96539e24f4754008"
+  },
+  {
+    "path": "artwork-source/ru/number-2.webp",
+    "sha256": "ea57715a783d8c89da650867ff0ac5ab290810e5dbdb64d6fbc0dcb44b7113a3"
+  },
+  {
+    "path": "artwork-source/ru/number-3.webp",
+    "sha256": "cabb330f35d4baaea851377d2efd0ad3b287bc041ca80234531134d053e425b9"
+  },
+  {
+    "path": "artwork-source/ru/number-4.webp",
+    "sha256": "69cc90879261b326272e6b2e4108dfec81ff5f7e2ec3f0620123e3e5a5144f74"
+  },
+  {
+    "path": "artwork-source/ru/number-5.webp",
+    "sha256": "de8f573906f3dc5fe93134f615f5237514ba3cfc463941740aee1290fd13bbe3"
+  },
+  {
+    "path": "artwork-source/ru/number-6.webp",
+    "sha256": "7910b7ba1a37217c25634aeb185149beb11c0809944c5b62573725e82c13f9a7"
+  },
+  {
+    "path": "artwork-source/ru/number-7.webp",
+    "sha256": "093e8cb24e60c6f7000750f577614b52c4b26c5ab26fca9a807694043b13a5e0"
+  },
+  {
+    "path": "artwork-source/ru/number-8.webp",
+    "sha256": "3456802c2c9cae4fa5f8de3a56854235f9f0aac5acd29dcbf8fac8dce66b9378"
+  },
+  {
+    "path": "artwork-source/ru/number-9.webp",
+    "sha256": "41f38e695e3bef68f4db19d91073817415b25788a734f4e4cc16149ce71c0e8f"
+  },
+  {
+    "path": "artwork-source/tr/alphabet-objects.webp",
+    "sha256": "f54c55cad3e17cc38a2e1c386bfa307e49b53f8542921a64c0aa2abe9b87aece"
+  },
+  {
+    "path": "artwork-source/tr/guide-logo.webp",
+    "sha256": "a640d8a53326eaf8cb574c3eab1f70cb30f1444be481a795dbadf744ecae2d44"
+  },
+  {
+    "path": "artwork-source/tr/guide.webp",
+    "sha256": "c50f84504934ce67b23ef54bb32b2e316d980fc1ba3baa0b062832a3768fb680"
+  },
+  {
+    "path": "artwork-source/tr/lesson-room.webp",
+    "sha256": "4cd824d28f1522390771542123ea23283c43d7461a9b9eb0a888444350ca9943"
+  },
+  {
+    "path": "artwork-source/tr/map-1-portrait.webp",
+    "sha256": "06c0957dce6cfbd394097a12dabaf46fd3a50f6c725f72c8a4a02615dcbca6cd"
+  },
+  {
+    "path": "artwork-source/tr/map-1.webp",
+    "sha256": "ec08fe4906887b075f06aebda648f3f22d96c12a62b2a4b0a2ec14c8c0ad1a59"
+  },
+  {
+    "path": "artwork-source/tr/map-2-portrait.webp",
+    "sha256": "6b459590c7a4701432578cc4c869a2e5f438f6ab95b2da3ffe4a914719cb9919"
+  },
+  {
+    "path": "artwork-source/tr/map-2.webp",
+    "sha256": "61145b0216379dba92ecf167a48ede17e79c95b5c925b32e9e39a22d7a1cee81"
+  },
+  {
+    "path": "artwork-source/tr/map-3-portrait.webp",
+    "sha256": "c289d1401a708a066d3f96f58e56e134712148425ba318f39d42374f2bc3f2a4"
+  },
+  {
+    "path": "artwork-source/tr/map-3.webp",
+    "sha256": "b65b3c83589bb1620279dc3c94fb27f81d85fcd4dda7108520c7862ac46563a8"
+  },
+  {
+    "path": "artwork-source/tr/map-4-portrait.webp",
+    "sha256": "a463a092ba110d95a5040ef6bf7fa34ef2cdd69f7fd971ab9087ffbbd690e4b4"
+  },
+  {
+    "path": "artwork-source/tr/map-4.webp",
+    "sha256": "ab2378abb08c8b6e7a7dbd14cc2fea2d565a5378fb55d1311d87867da74395d4"
+  },
+  {
+    "path": "artwork-source/tr/map-5-portrait.webp",
+    "sha256": "888b9ea93cab99c69fc153a5625ccf5e941cff24b502261cc6216f84888b895e"
+  },
+  {
+    "path": "artwork-source/tr/map-5.webp",
+    "sha256": "836760a4499758af893b897804f4c1baf3e5e02cb626616e6a1b9d9fdb6089b0"
+  },
+  {
+    "path": "artwork-source/tr/number-1.webp",
+    "sha256": "df09737047e5733537ec35724cf671a9e94545b08a489b959038f84d6c4825a2"
+  },
+  {
+    "path": "artwork-source/tr/number-10.webp",
+    "sha256": "f3f89d364bf140121fd21f5f60a5bdc90ee898aa98b4d9cd046dece0f0dc2fe2"
+  },
+  {
+    "path": "artwork-source/tr/number-2.webp",
+    "sha256": "ea9f59df825e526010d20b469099e8212dadf5f68aea54ee415c67024a27b30f"
+  },
+  {
+    "path": "artwork-source/tr/number-3.webp",
+    "sha256": "0ef1ab5196bcd591c649a50acbb87aa468ee262b0a71daeaebabc2a28d888052"
+  },
+  {
+    "path": "artwork-source/tr/number-4.webp",
+    "sha256": "cbd4ccbb8c5e1397f83b1ad2808ace726018284837e61754b287f6004b40e853"
+  },
+  {
+    "path": "artwork-source/tr/number-5.webp",
+    "sha256": "0dfdbbb3e174924630ee5b9f3c14eea88eba8ba419cc5654cde26e58261e5661"
+  },
+  {
+    "path": "artwork-source/tr/number-6.webp",
+    "sha256": "787c4555ac0394bc51fc9e6f205ff937dc0caa5e54b970f46c1fa9abdadcb88a"
+  },
+  {
+    "path": "artwork-source/tr/number-7.webp",
+    "sha256": "f047e8efd70ff1332239df9b850133ae5c400e9dc661d873e528f2b202e8b070"
+  },
+  {
+    "path": "artwork-source/tr/number-8.webp",
+    "sha256": "f65127e8d280473eafea8bc93c3a4f09f900896acd664fb68f94c020cf7a1c37"
+  },
+  {
+    "path": "artwork-source/tr/number-9.webp",
+    "sha256": "b71f7a9501475bb21caf84e1c6b009ecf695ee061d8d0a3b69f71cc3cc0eeee1"
+  },
+  {
+    "path": "artwork-source/zh/alphabet-objects.webp",
+    "sha256": "0e2dc0df5e158430d2fed86558c1f62fa153d169c98d7eb097a639666475bda1"
+  },
+  {
+    "path": "artwork-source/zh/guide-logo.webp",
+    "sha256": "fa9206f2440806725bfe82f23fac9d96aac46f1c1ad76cf21a759bb707b4600e"
+  },
+  {
+    "path": "artwork-source/zh/guide.webp",
+    "sha256": "3db22a7b4e5eef0fde8efeed1c451d42933bc3eca2903b1dce94c86a487bde28"
+  },
+  {
+    "path": "artwork-source/zh/lesson-room.webp",
+    "sha256": "a03ad2515c2a581d098cfc9c3720b0cfed86dc8465f647ec520f40a349192392"
+  },
+  {
+    "path": "artwork-source/zh/map-1-portrait.webp",
+    "sha256": "de19948ddd8a0ed60d030a8166341b3d2e31d53df1f5e5171637adec6045ef7d"
+  },
+  {
+    "path": "artwork-source/zh/map-1.webp",
+    "sha256": "62cc5a495cfefa1b8ab5b5da5dde6295f2f049a0958a52ded4221cd651989d08"
+  },
+  {
+    "path": "artwork-source/zh/map-2-portrait.webp",
+    "sha256": "b75808e003e71a3484b91e6b596cbd75f8dda7bdbfef8710d8a591c084331592"
+  },
+  {
+    "path": "artwork-source/zh/map-2.webp",
+    "sha256": "cd5a1e3a4ea8d5d4e71e3d26ae4040f8b88de811a70cb86b8df89a5907a36088"
+  },
+  {
+    "path": "artwork-source/zh/map-3-portrait.webp",
+    "sha256": "c4223ef1d11eaee802ce5b59e2cb4312428df534243f05937750e31eedc0ea66"
+  },
+  {
+    "path": "artwork-source/zh/map-3.webp",
+    "sha256": "00938d108c3053001760d352810b0ac055fda05775273aa887510a56cd27c605"
+  },
+  {
+    "path": "artwork-source/zh/map-4-portrait.webp",
+    "sha256": "a11dfb09a8a04bcf9ccbaa17e233bbe51781f626b5f8658703eacccafac61883"
+  },
+  {
+    "path": "artwork-source/zh/map-4.webp",
+    "sha256": "b7689682b7ff6db3fb47b7ce16efec8bf281e1149d853330a13b1f512a9c418b"
+  },
+  {
+    "path": "artwork-source/zh/map-5-portrait.webp",
+    "sha256": "745b863e01ba0e6e1efa030a6f1fa8b5cf9d068201d098748f96f2446bd32bf5"
+  },
+  {
+    "path": "artwork-source/zh/map-5.webp",
+    "sha256": "6b03e2fe319c8ae5aae43e50ebdb6644317d6f0372129a0389662ef447c61b82"
+  },
+  {
+    "path": "artwork-source/zh/number-1.webp",
+    "sha256": "1cdebf2f2ecacea5c384d6132cc4f69cb6c845e2d23c0dfc479603260f189951"
+  },
+  {
+    "path": "artwork-source/zh/number-10.webp",
+    "sha256": "2991f5432f143e94bc2abe4e876853fa4346c2f3ca3565ba8614f6d912caaaef"
+  },
+  {
+    "path": "artwork-source/zh/number-2.webp",
+    "sha256": "c2daefeeaee584b09078a1782823f29b98b0db695f19c99a0aca0ceedcb34d20"
+  },
+  {
+    "path": "artwork-source/zh/number-3.webp",
+    "sha256": "5bcf699e7218a1da02dcb2250cf6e443d7d5a60fd89e15e83433205607c05343"
+  },
+  {
+    "path": "artwork-source/zh/number-4.webp",
+    "sha256": "744e4527ec7b288fcf49f6777c45df1461e3034b93035d7de9bf22cde60f9907"
+  },
+  {
+    "path": "artwork-source/zh/number-5.webp",
+    "sha256": "4594ddf2496dc8d884c4cb6ad8c98a662226419d7d18900dc90ce84be658340a"
+  },
+  {
+    "path": "artwork-source/zh/number-6.webp",
+    "sha256": "586c3a507d265860f4df8f389ea9e62eb84dbd046fb96554f0812e13c222bead"
+  },
+  {
+    "path": "artwork-source/zh/number-7.webp",
+    "sha256": "27e638c2dbe391c3b2c8c05144c87ffc0a77a1fa8e8569255cfc2011f0ec0c37"
+  },
+  {
+    "path": "artwork-source/zh/number-8.webp",
+    "sha256": "380bb7087954df5bd9ef0494062f09b7ba48ee324c74c60d630256544094fb74"
+  },
+  {
+    "path": "artwork-source/zh/number-9.webp",
+    "sha256": "510b430f696cb0e9e53dc1eaf2c5d47562ce4ce36d6d9a03af43d4aa1712c9d5"
+  },
+  {
+    "path": "artwork-source/zh/tree.webp",
+    "sha256": "29796e0fa8eee840c075e32b3423fd69e214aef3b5600eccdc5177d0e4bf4fa4"
+  },
+  {
+    "path": "1-english-adventure-resources.json",
+    "sha256": "e2fa64f6e22510e2bb802424c662ec69426e92afd07f04aa534eff4c0202713a"
+  },
+  {
+    "path": "2-english-adventure-mechanics.json",
+    "sha256": "6ae66350bea96bea80827f7760f4097229814ac55ff3d291f71f65186ad7ce09"
+  },
+  {
+    "path": "3-english-adventure-art.json",
+    "sha256": "f1d97e4f40a7da3602229ba567eb67451e34d0bc4bb28ab90f1a9d45cd21151f"
+  },
+  {
+    "path": "4-english-adventure-audio.json",
+    "sha256": "f2dc493b1f70003617815f7d3c4ceca2e8025b72af2fb7dd9039064136734f4d"
+  },
+  {
+    "path": "5-2-english-adventure-resources.json",
+    "sha256": "c1880aa12ca3b43d66a25a7fadf0be568be852daaeef0d65ecb39f0f3d51cb78"
+  },
+  {
+    "path": "6-2-english-adventure-resources-2.json",
+    "sha256": "722f01bac101c8eae2afc5146e613f8777eef3f577435f93b29275db41a0ae71"
+  },
+  {
+    "path": "7-2-english-adventure-resources-3.json",
+    "sha256": "dfbbd911dcee2163b771dadbb24d88c6f02532309dca3d13218aa8ef6a611fd8"
+  }
+]

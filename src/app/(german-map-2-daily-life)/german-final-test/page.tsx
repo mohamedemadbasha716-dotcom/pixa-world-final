@@ -1,4 +1,6 @@
 'use client';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,7 +9,7 @@ import {
   Award, Crown, Download, ArrowRight, Lock
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { saveLessonProgress, getLessonProgress } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped } from '@/lib/playerData';
 
 import KarlEagle from '@/app/components/lesson/KarlEagle';
 import GhostInput from '@/app/components/lesson/GhostInput';
@@ -218,7 +220,7 @@ function IntroPhase({ onStart, isMobile, totalStars }: {
           style={{ fontSize: isMobile ? '0.9rem' : '1.1rem' }}>
           أنت وصلت لـ <span className="text-yellow-300">قلعة المغامر</span>!
           <br />
-          اجتاز التحدي واحصل على شهادة A1 — المستوى 2
+          اجتاز تحدي Pixa التدريبي لمهارات A1 واحصل على شهادة إتمام داخل التطبيق
         </motion.p>
 
         {/* إحصائيات */}
@@ -1089,6 +1091,9 @@ function CertificateScreen({ results, totalStars, onContinue, isMobile }: {
 // 🎯 الصفحة الرئيسية
 // ═══════════════════════════════════════
 function GermanFinalTestInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   const [phase, setPhase] = useState<Phase>('intro');
@@ -1145,7 +1150,7 @@ function GermanFinalTestInner() {
     setKarlMood('celebrate');
     
     // حفظ التقدم
-    await saveLessonProgress(LESSON_ID, 3, true);
+    if (!await saveLessonProgress(LESSON_ID, 3, true)) return;
     
     setTimeout(() => setPhase('certificate'), 1500);
   };

@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,7 +10,7 @@ import {
   Mic, SkipForward
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { saveLessonProgress, getLessonProgress } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped } from '@/lib/playerData';
 
 import KarlEagle from '@/app/components/lesson/KarlEagle';
 import GhostInput from '@/app/components/lesson/GhostInput';
@@ -265,7 +268,7 @@ type GameStats = {
 
 function useGameStats() {
   const [stats, setStats] = useState<GameStats>({
-    points: 1250, streak: 7, gems: 35, level: 4, energy: 5, hints: 3, levelProgress: 0,
+    points: 0, streak: 0, gems: 0, level: 1, energy: 5, hints: 3, levelProgress: 0,
   });
   const addPoints = (n: number) => setStats(s => ({ ...s, points: s.points + n }));
   const incStreak = () => setStats(s => ({ ...s, streak: s.streak + 1 }));
@@ -1808,395 +1811,7 @@ function SpeakingPractice({ numData, isMobile, onSuccess, onSkip }: {
   isMobile: boolean;
   onSuccess: (clientX: number, clientY: number) => void;
   onSkip: () => void;
-}) {
-  const [isListening, setIsListening] = useState(false);
-  const [transcript, setTranscript] = useState('');
-  const [status, setStatus] = useState<'idle' | 'listening' | 'success' | 'try-again' | 'error'>('idle');
-  const [supported, setSupported] = useState(true);
-  const volumeLevel = 0;
-  const interimText = '';
-  const handleManualStop = () => { try { recognitionRef.current?.stop(); } catch {} };
-  const recognitionRef = useRef<any>(null);
-  const micButtonRef = useRef<HTMLButtonElement>(null);
-  const sessionRef = useRef(0);
-  const resolvedRef = useRef(false);
-  const safetyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const successRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const onSuccessRef = useRef(onSuccess);
-  onSuccessRef.current = onSuccess;
-  const targetWord = numData.de;
-
-  const clearTimers = () => {
-    if (safetyRef.current) clearTimeout(safetyRef.current);
-    if (successRef.current) clearTimeout(successRef.current);
-    safetyRef.current = null; successRef.current = null;
-  };
-
-  const cancelAttempt = () => {
-    sessionRef.current++;
-    resolvedRef.current = true;
-    clearTimers();
-    try { recognitionRef.current?.abort(); } catch {}
-    recognitionRef.current = null;
-  };
-
-  useEffect(() => {
-    const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    setSupported(!!Recognition);
-    setStatus('idle'); setTranscript(''); setIsListening(false);
-    return cancelAttempt;
-  }, [targetWord]);
-
-  const handleSkip = () => {
-    cancelAttempt();
-    setIsListening(false);
-    onSkip();
-  };
-
-  const handleStart = () => {
-    if (status === 'success') return;
-    if (isListening) {
-      try { recognitionRef.current?.stop(); } catch {}
-      return;
-    }
-    cancelAttempt();
-    const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!Recognition) { setSupported(false); return; }
-    const session = ++sessionRef.current;
-    resolvedRef.current = false;
-    const recognition = new Recognition();
-    recognitionRef.current = recognition;
-    recognition.lang = 'de-DE'; recognition.continuous = false;
-    recognition.interimResults = false; recognition.maxAlternatives = 1;
-    setTranscript(''); setStatus('listening'); setIsListening(true);
-    const active = () => session === sessionRef.current && !resolvedRef.current;
-    const finish = (result: 'success' | 'try-again' | 'error') => {
-      if (!active()) return;
-      resolvedRef.current = true; clearTimers();
-      setIsListening(false); setStatus(result);
-      try { recognition.abort(); } catch {}
-      if (result === 'success') {
-        playCoinSound();
-        const rect = micButtonRef.current?.getBoundingClientRect();
-        const cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-        const cy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
-        successRef.current = setTimeout(() => {
-          if (session === sessionRef.current) onSuccessRef.current(cx, cy);
-        }, 1500);
-      }
-    };
-    const normalize = (text: string) => text.normalize('NFC').toLocaleLowerCase('de-DE')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      if (!active()) return;
-      for (let i = 0; i < event.results.length; i++) {
-        const result = event.results[i];
-        if (!result.isFinal) continue;
-        const text = result[0]?.transcript?.trim() || '';
-        if (!text) continue;
-        setTranscript(text);
-        const words = ` ${normalize(text)} `;
-        if ([targetWord, String(numData.num)].some(target => words.includes(` ${normalize(target)} `))) { finish('success'); return; }
-      }
-    };
-    recognition.onerror = (event: any) => {
-      if (!active()) return;
-      finish(event.error === 'not-allowed' || event.error === 'permission-denied' ? 'error' : 'try-again');
-    };
-    recognition.onend = () => finish('try-again');
-    safetyRef.current = setTimeout(() => finish('try-again'), 6500);
-    try { recognition.start(); } catch { finish('error'); }
-  };
-
-  if (!supported) {
-    return (
-      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
-        className="w-full max-w-md mx-auto p-6 rounded-3xl border-2 text-center"
-        style={{ background: 'rgba(255,107,107,0.1)', borderColor: 'rgba(255,107,107,0.3)' }}>
-        <div className="text-5xl mb-3">😅</div>
-        <h3 className="text-xl font-black text-white mb-2">المتصفح بتاعك مش بيدعم النطق</h3>
-        <p className="text-white/60 text-sm mb-4">جرب تستخدم Chrome أو Edge</p>
-        <button aria-label="تخطّي التدريب بدون نقاط" disabled={status === 'success'} onClick={handleSkip}
-          className="px-8 py-3 rounded-2xl font-black text-white"
-          style={{ background: `linear-gradient(135deg, ${numData.gradient[0]}, ${numData.gradient[1]})` }}>
-          تخطي ⏭️
-        </button>
-      </motion.div>
-    );
-  }
-
-  const showSkipButton = true;
-  const showSoftSkip = false;
-
-  // ═════════ نسخة الموبايل ═════════
-  if (isMobile) {
-    return (
-      <motion.div 
-        key={`speak-${numData.num}`}
-        initial={{ opacity: 0, x: 60 }} 
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: -60 }}
-        transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-        className="w-full max-w-2xl mx-auto"
-      >
-        <div className="mx-auto rounded-[1.5rem] relative overflow-hidden p-3 max-w-md"
-          style={{
-            background: 'rgba(20,15,55,0.55)',
-            backdropFilter: 'blur(30px) saturate(180%)',
-            WebkitBackdropFilter: 'blur(30px) saturate(180%)',
-            border: '2px solid rgba(255,255,255,0.2)',
-            boxShadow: `0 20px 60px rgba(0,0,0,0.5), 0 0 50px ${numData.color}33`,
-          }}>
-          <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]"
-            style={{ background: `radial-gradient(ellipse at 50% 0%, ${numData.color}33, transparent 60%)` }} />
-          
-          <div className="relative z-10 flex flex-col items-center gap-2">
-            <div className="text-center">
-              <h3 className="font-black text-white text-base flex items-center justify-center gap-1.5">
-                <span>انطق الرقم</span>
-                <motion.span initial={{ scale: 0 }} animate={{ scale: [0, 1.2, 1] }} transition={{ duration: 0.5 }} className="text-xl">🎤</motion.span>
-              </h3>
-              <p className="text-white/60 font-bold text-[10px] mt-0.5">تدريب على النص المسموع، مش تقييم للنطق</p>
-            </div>
-
-            <HeroWordDisplay numData={numData} isMobile />
-
-            <button onClick={() => speakNumber(targetWord)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 transition-all font-bold px-4 py-1.5 text-xs">
-              <Volume2 size={12} /> اسمع الرقم
-            </button>
-
-            <motion.button
-              ref={micButtonRef}
-              whileHover={!isListening ? { scale: 1.05 } : {}}
-              whileTap={{ scale: 0.95 }}
-              aria-label={isListening ? 'إيقاف الاستماع' : 'ابدأ التدريب بالميكروفون'}
-                onClick={isListening ? handleManualStop : handleStart}
-              disabled={status === 'success'}
-              className="relative rounded-full flex items-center justify-center transition-all flex-shrink-0 w-16 h-16"
-              style={{
-                background: status === 'success' ? 'linear-gradient(135deg, #58CC02, #096A02)' :
-                  isListening ? 'linear-gradient(135deg, #FF4444, #C70039)' :
-                  `linear-gradient(135deg, ${numData.gradient[0]}, ${numData.gradient[1]})`,
-                boxShadow: isListening ? `0 0 ${20 + volumeLevel * 0.4}px rgba(255,68,68,${0.5 + volumeLevel / 200})` : `0 10px 40px ${numData.color}66`,
-              }}
-            >
-              {isListening && (
-                <>
-                  {[0, 0.3, 0.6].map((delay, i) => (
-                    <motion.div key={i} className="absolute inset-0 rounded-full border-4"
-                      style={{ borderColor: '#FF4444' }}
-                      initial={{ scale: 1, opacity: 0.8 }} animate={{ scale: 1.6, opacity: 0 }}
-                      transition={{ duration: 1.5, delay, repeat: Infinity, ease: 'easeOut' }} />
-                  ))}
-                  <div className="absolute inset-0 rounded-full border-2"
-                    style={{
-                      borderColor: `rgba(255,255,255,${0.3 + volumeLevel / 200})`,
-                      transform: `scale(${1 + volumeLevel / 150})`,
-                      transition: 'all 0.1s',
-                    }} />
-                </>
-              )}
-              {status === 'success' ? <Check size={30} className="text-white" strokeWidth={3} /> : <Mic size={30} className="text-white" />}
-            </motion.button>
-
-            {isListening && (<p className="text-[9px] text-white/50 font-bold">اضغط تاني للإيقاف</p>)}
-
-            <AnimatePresence mode="wait">
-              {interimText && isListening && (
-                <motion.div key="interim" initial={{ opacity: 0 }} animate={{ opacity: 0.6 }} exit={{ opacity: 0 }} className="text-center">
-                  <p className="text-white/60 font-bold text-[10px] italic" style={{ direction: 'ltr' }}>"{interimText}..."</p>
-                </motion.div>
-              )}
-              {transcript && !isListening && (
-                <motion.div key="transcript" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center">
-                  <p className="text-white/40 font-bold mb-0.5 text-[10px]">سمعتك بتقول:</p>
-                  <p className="font-black text-white text-sm" style={{ direction: 'ltr' }}>"{transcript}"</p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <AnimatePresence mode="wait">
-              {status === 'listening' && (<motion.p key="listening" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="font-black text-red-400 text-xs">🎙️ بسمعك... اتكلم بوضوح</motion.p>)}
-              {status === 'success' && (<motion.p key="success" initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }} className="font-black text-green-400 text-base">سمعت الكلمة المطلوبة ✅</motion.p>)}
-              {status === 'try-again' && (<motion.p key="try-again" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-black text-yellow-400 text-xs">الكلام المسموع مش مطابق، جرّب تاني</motion.p>)}
-              {status === 'error' && (<motion.p key="error" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-black text-red-400 text-xs">تعذّر تشغيل الميكروفون، جرّب تاني أو تخطّى بدون نقاط</motion.p>)}
-              {status === 'idle' && !isListening && (<motion.p key="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="font-bold text-white/40 text-[10px]">اضغط على المايك وابدأ تتكلم</motion.p>)}
-            </AnimatePresence>
-
-            {showSkipButton && (
-              <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="flex justify-center">
-                <button aria-label="تخطّي التدريب بدون نقاط" disabled={status === 'success'} onClick={handleSkip} className="flex items-center gap-1.5 px-4 py-1.5 rounded-xl font-black text-white border-2 transition-all text-[11px]"
-                  style={{
-                    background: 'linear-gradient(135deg, #4CC9F0, #7209B7)',
-                    borderColor: 'rgba(255,255,255,0.3)',
-                    boxShadow: '0 4px 15px rgba(76,201,240,0.4)'
-                  }}>
-                  <SkipForward size={13} /> تخطّي بدون نقاط ⏭️
-                </button>
-              </motion.div>
-            )}
-            {showSoftSkip && !showSkipButton && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.6 }} className="flex justify-center">
-                <button aria-label="تخطّي التدريب بدون نقاط" disabled={status === 'success'} onClick={handleSkip} className="text-white/50 hover:text-white/80 font-bold text-[10px] underline">
-                  تخطي هذا التمرين
-                </button>
-              </motion.div>
-            )}
-          </div>
-        </div>
-      </motion.div>
-    );
-  }
-
-  // ═════════ نسخة الكمبيوتر ═════════
-  return (
-    <motion.div 
-      key={`speak-${numData.num}`}
-      initial={{ opacity: 0, x: 60 }} 
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -60 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-      className="w-full max-w-5xl mx-auto"
-    >
-      <div className="grid lg:grid-cols-5 gap-8 items-center">
-        <div className="lg:col-span-3 flex flex-col items-center gap-4">
-          <HeroWordDisplay numData={numData} />
-        </div>
-
-        <div className="lg:col-span-2">
-          <div className="relative rounded-[1.8rem] p-6 overflow-hidden"
-            style={{
-              background: 'rgba(20,15,55,0.55)',
-              backdropFilter: 'blur(30px) saturate(180%)',
-              WebkitBackdropFilter: 'blur(30px) saturate(180%)',
-              border: '2px solid rgba(255,255,255,0.2)',
-              boxShadow: `0 20px 60px rgba(0,0,0,0.5), 0 0 50px ${numData.color}33`,
-            }}>
-            <div className="absolute inset-0 pointer-events-none rounded-[1.8rem]"
-              style={{ background: `radial-gradient(ellipse at 50% 0%, ${numData.color}33, transparent 60%)` }} />
-
-            <div className="relative z-10 flex flex-col items-center gap-4">
-              <div className="text-center w-full">
-                <div className="text-[10px] font-black uppercase tracking-widest mb-1.5" style={{ color: `${numData.color}cc` }}>
-                  Sprechen · النطق
-                </div>
-                <div className="text-2xl font-black text-white flex items-center gap-2 justify-center">
-                  <span>انطق الرقم</span>
-                  <motion.span initial={{ scale: 0 }} animate={{ scale: [0, 1.2, 1] }} transition={{ duration: 0.5 }} className="text-2xl">🎤</motion.span>
-                </div>
-                <div className="text-xs font-bold text-white/50 mt-1">تدريب على النص المسموع، مش تقييم للنطق</div>
-              </div>
-
-              <button onClick={() => speakNumber(targetWord)}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 transition-all font-bold px-4 py-2 text-xs">
-                <Volume2 size={14} /> اسمع الرقم
-              </button>
-
-              <motion.button
-                ref={micButtonRef}
-                whileHover={!isListening ? { scale: 1.05 } : {}}
-                whileTap={{ scale: 0.95 }}
-                aria-label={isListening ? 'إيقاف الاستماع' : 'ابدأ التدريب بالميكروفون'}
-                onClick={isListening ? handleManualStop : handleStart}
-                disabled={status === 'success'}
-                className="relative rounded-full flex items-center justify-center transition-all flex-shrink-0 w-24 h-24"
-                style={{
-                  background: status === 'success' ? 'linear-gradient(135deg, #58CC02, #096A02)' :
-                    isListening ? 'linear-gradient(135deg, #FF4444, #C70039)' :
-                    `linear-gradient(135deg, ${numData.gradient[0]}, ${numData.gradient[1]})`,
-                  boxShadow: isListening ? `0 0 ${30 + volumeLevel * 0.5}px rgba(255,68,68,${0.5 + volumeLevel / 200})` : `0 10px 40px ${numData.color}66`,
-                }}
-              >
-                {isListening && (
-                  <>
-                    {[0, 0.3, 0.6].map((delay, i) => (
-                      <motion.div key={i} className="absolute inset-0 rounded-full border-4"
-                        style={{ borderColor: '#FF4444' }}
-                        initial={{ scale: 1, opacity: 0.8 }} animate={{ scale: 1.6, opacity: 0 }}
-                        transition={{ duration: 1.5, delay, repeat: Infinity, ease: 'easeOut' }} />
-                    ))}
-                    <div className="absolute inset-0 rounded-full border-2"
-                      style={{
-                        borderColor: `rgba(255,255,255,${0.3 + volumeLevel / 200})`,
-                        transform: `scale(${1 + volumeLevel / 150})`,
-                        transition: 'all 0.1s',
-                      }} />
-                  </>
-                )}
-                {status === 'success' ? <Check size={42} className="text-white" strokeWidth={3} /> : <Mic size={42} className="text-white" />}
-              </motion.button>
-
-              {isListening && (<p className="text-[10px] text-white/50 font-bold">اضغط تاني للإيقاف</p>)}
-
-              <AnimatePresence mode="wait">
-                {interimText && isListening && (
-                  <motion.div key="interim" initial={{ opacity: 0 }} animate={{ opacity: 0.6 }} exit={{ opacity: 0 }} className="text-center">
-                    <p className="text-white/60 font-bold text-xs italic" style={{ direction: 'ltr' }}>"{interimText}..."</p>
-                  </motion.div>
-                )}
-                {transcript && !isListening && (
-                  <motion.div key="transcript" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                    className="text-center py-2 px-3 rounded-xl w-full"
-                    style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)' }}>
-                    <p className="text-white/40 font-bold mb-1 text-[11px]">سمعتك بتقول:</p>
-                    <p className="font-black text-white text-base" style={{ direction: 'ltr' }}>"{transcript}"</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <AnimatePresence mode="wait">
-                {status !== 'idle' && (
-                  <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                    className="flex items-center justify-center gap-2 font-black text-sm py-2.5 px-3 rounded-xl w-full"
-                    style={{
-                      background: status === 'success' ? 'rgba(34,197,94,0.18)' :
-                        status === 'listening' ? 'rgba(239,68,68,0.18)' :
-                        status === 'try-again' ? 'rgba(250,204,21,0.18)' :
-                        'rgba(239,68,68,0.18)',
-                      color: status === 'success' ? '#22c55e' :
-                        status === 'listening' ? '#ef4444' :
-                        status === 'try-again' ? '#facc15' :
-                        '#ef4444',
-                      border: `1px solid ${status === 'success' ? '#22c55e44' :
-                        status === 'listening' ? '#ef444444' :
-                        status === 'try-again' ? '#facc1544' :
-                        '#ef444444'}`,
-                    }}>
-                    {status === 'listening' && '🎙️ بسمعك... اتكلم بوضوح'}
-                    {status === 'success' && 'سمعت الكلمة المطلوبة ✅'}
-                    {status === 'try-again' && 'الكلام المسموع مش مطابق، جرّب تاني'}
-                    {status === 'error' && 'تعذّر تشغيل الميكروفون، جرّب تاني أو تخطّى بدون نقاط'}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {showSkipButton && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                  <button aria-label="تخطّي التدريب بدون نقاط" disabled={status === 'success'} onClick={handleSkip} className="flex items-center gap-2 px-5 py-2 rounded-2xl font-black text-white border-2 transition-all text-sm"
-                    style={{
-                      background: 'linear-gradient(135deg, #4CC9F0, #7209B7)',
-                      borderColor: 'rgba(255,255,255,0.3)',
-                      boxShadow: '0 6px 20px rgba(76,201,240,0.4)'
-                    }}>
-                    <SkipForward size={16} /> تخطّي بدون نقاط ⏭️
-                  </button>
-                </motion.div>
-              )}
-              {showSoftSkip && !showSkipButton && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 0.6 }}>
-                  <button aria-label="تخطّي التدريب بدون نقاط" disabled={status === 'success'} onClick={handleSkip} className="text-white/50 hover:text-white/80 font-bold text-xs underline">
-                    تخطي هذا التمرين
-                  </button>
-                </motion.div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+}) { return <SpeechAttempt target={numData.de} locale="de-DE" onSuccess={()=>onSuccess(window.innerWidth/2,window.innerHeight/2)} onSkip={onSkip}/>; }
 
 // ═══════════════════════════════════════
 // 🃏 ImageFlashCard
@@ -2703,6 +2318,9 @@ function MatchGame({ group, groupTitle, onComplete, onCorrect, onKarlReact, onCo
 // 🎯 الصفحة الرئيسية
 // ═══════════════════════════════════════
 function GermanNumberLessonInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   const isKeyboardOpen = useKeyboardOpen();
@@ -2848,6 +2466,7 @@ function GermanNumberLessonInner() {
   }, [addPoints, incStreak, addStar, addLevelProgress, addGems]);
 
   const calculateRating = (starsCount: number): number => {
+    if (starsCount <= 0) return 0;
     const totalPossibleStars = NUMBERS.length * 3;
     const progressRatio = starsCount / totalPossibleStars;
     if (progressRatio >= 0.67) return 3;
@@ -2893,7 +2512,7 @@ function GermanNumberLessonInner() {
       setTestSuccess(false); setCompletedNums(new Set()); setCorrectInGroup(0);
       savePosition(newGroupIdx, 0, 'listen');
     } else {
-      await saveLessonProgress(LESSON_ID, 3, true);
+      if (!await saveLessonProgress(LESSON_ID, 3, true)) return;
       router.push('/character-and-map?from=lesson');
     }
   };

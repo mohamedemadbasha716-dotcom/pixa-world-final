@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -8,7 +11,7 @@ import {
   ChevronRight, Zap,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { saveLessonProgress, getLessonProgress, getPlayer } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped, getPlayer } from '@/lib/playerData';
 
 import KarlEagle from '@/app/components/lesson/KarlEagle';
 import GhostInput from '@/app/components/lesson/GhostInput';
@@ -72,26 +75,6 @@ function normalizeGerman(s: string): string {
     .trim();
 }
 
-function levenshteinDistance(a: string, b: string): number {
-  const matrix: number[][] = [];
-  for (let i = 0; i <= b.length; i++) matrix[i] = [i];
-  for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
-  for (let i = 1; i <= b.length; i++) {
-    for (let j = 1; j <= a.length; j++) {
-      if (b[i - 1] === a[j - 1]) matrix[i][j] = matrix[i - 1][j - 1];
-      else matrix[i][j] = Math.min(matrix[i-1][j-1]+1, matrix[i][j-1]+1, matrix[i-1][j]+1);
-    }
-  }
-  return matrix[b.length][a.length];
-}
-
-function similarityScore(a: string, b: string): number {
-  const na = normalizeGerman(a), nb = normalizeGerman(b);
-  if (na === nb) return 1.0;
-  if (na.includes(nb) || nb.includes(na)) return 0.8;
-  return 1 - levenshteinDistance(na, nb) / Math.max(na.length, nb.length);
-}
-
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
   for (let i = a.length - 1; i > 0; i--) {
@@ -134,7 +117,7 @@ type GameStats = {
 
 function useGameStats() {
   const [stats, setStats] = useState<GameStats>({
-    points: 1800, streak: 20, gems: 75, level: 8, energy: 5, hints: 3, levelProgress: 0,
+    points: 0, streak: 0, gems: 0, level: 1, energy: 5, hints: 3, levelProgress: 0,
   });
   const addPoints = (n: number) => setStats(s => ({ ...s, points: s.points + n }));
   const incStreak = () => setStats(s => ({ ...s, streak: s.streak + 1 }));
@@ -500,13 +483,13 @@ function IntroScreen({ onStart, isMobile, heroName }: { onStart: () => void; isM
         <div>
           <h1 className={`font-black ${isMobile ? 'text-xl' : 'text-4xl'} text-transparent bg-clip-text bg-gradient-to-r from-yellow-300 via-yellow-500 to-orange-500 mb-2`}
             style={{ WebkitTextStroke: '0.5px rgba(0,0,0,0.3)' }}>
-            معهد جوته - اختبار A1
+            Pixa - اختبار تدريبي لمستوى A1
           </h1>
           <p className={`font-black ${isMobile ? 'text-sm' : 'text-lg'} text-white mb-1`} style={{ textShadow: '0 2px 4px rgba(0,0,0,0.9)' }}>
-            Goethe-Institut · Abschlussprüfung
+            Pixa · A1-Übungstest
           </p>
           <p className={`font-bold ${isMobile ? 'text-xs' : 'text-sm'} text-yellow-200`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>
-            الاختبار النهائي والحصول على شهادة A1 معتمدة
+            تدريب مستقل وشهادة إتمام داخل Pixa، وليست شهادة معتمدة
           </p>
         </div>
 
@@ -516,11 +499,11 @@ function IntroScreen({ onStart, isMobile, heroName }: { onStart: () => void; isM
             👋 مرحباً {heroName}!
           </div>
           <p className={`text-white ${isMobile ? 'text-xs' : 'text-sm'} font-bold leading-relaxed`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>
-            هذا هو الاختبار النهائي الشامل لمستوى A1.
+            هذا اختبار تدريبي مستقل لمهارات من مستوى A1 داخل Pixa.
             <br />
-            سيقيس مهاراتك في: الاستماع، الكتابة، النطق، والقواعد.
+            يدرّبك على الاستماع، والكتابة، والنطق، والقواعد.
             <br />
-            بعد النجاح، ستحصل على شهادة رسمية معتمدة! 🎓
+            بعد النجاح، تظهر لك شهادة إتمام تدريب داخل التطبيق. ليست شهادة لغة معتمدة، ولم يصدر هذا الاختبار أو يعتمد من Goethe-Institut.
           </p>
         </div>
 
@@ -529,7 +512,7 @@ function IntroScreen({ onStart, isMobile, heroName }: { onStart: () => void; isM
             { icon: <Target size={isMobile ? 16 : 22} />, label: 'الأسئلة', value: TOTAL_QUESTIONS.toString(), color: '#4CC9F0' },
             { icon: <Clock size={isMobile ? 16 : 22} />, label: 'الوقت', value: '60 ث/سؤال', color: '#F72585' },
             { icon: <TrendingUp size={isMobile ? 16 : 22} />, label: 'للنجاح', value: `${Math.round((PASS_SCORE/TOTAL_QUESTIONS)*100)}%`, color: '#58CC02' },
-            { icon: <Award size={isMobile ? 16 : 22} />, label: 'الشهادة', value: 'A1', color: '#FFD700' },
+            { icon: <Award size={isMobile ? 16 : 22} />, label: 'الشهادة', value: 'إتمام تدريب', color: '#FFD700' },
           ].map((stat, i) => (
             <motion.div key={i} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 * i }}
               className={`flex flex-col items-center gap-1 ${isMobile ? 'p-2' : 'p-3'} rounded-xl shadow-inner`}
@@ -795,142 +778,7 @@ function WriteQuestion({ question, onAnswer, isMobile }: {
 // ═══════════════════════════════════════
 function SpeakQuestion({ question, onAnswer, isMobile }: {
   question: A1TestQuestion; onAnswer: (isCorrect: boolean, cx: number, cy: number) => void; isMobile: boolean;
-}) {
-  const [isListening, setIsListening] = useState(false);
-  const [transcript, setTranscript] = useState('');
-  const [status, setStatus] = useState<'idle' | 'listening' | 'success' | 'try-again' | 'error'>('idle');
-  const [attempts, setAttempts] = useState(0);
-  const [supported, setSupported] = useState(true);
-  const [isLocked, setIsLocked] = useState(false);
-  const recognitionRef = useRef<any>(null);
-  const micRef = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    setIsLocked(false);
-    setTranscript('');
-    setStatus('idle');
-    setAttempts(0);
-  }, [question.id]);
-
-  useEffect(() => {
-    const SR = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!SR) { setSupported(false); return; }
-    const rec = new SR();
-    rec.lang = 'de-DE'; rec.continuous = false; rec.interimResults = false; rec.maxAlternatives = 3;
-    rec.onresult = (e: SpeechRecognitionEvent) => {
-      const res = e.results[0]; let best = '', bestS = 0;
-      for (let i = 0; i < (res as any).length; i++) {
-        const t = (res as any)[i].transcript.toLowerCase().trim();
-        const s = similarityScore(t, (question.expectedWord || '').toLowerCase());
-        if (s > bestS) { bestS = s; best = t; }
-      }
-      setTranscript(best); setIsListening(false);
-      if (bestS >= 0.6) {
-        setStatus('success'); setIsLocked(true); playCoinSound();
-        let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
-        if (micRef.current) { const r = micRef.current.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; }
-        setTimeout(() => onAnswer(true, cx, cy), 1800);
-      } else { 
-        setStatus('try-again'); playBuzzSound(); setAttempts(a => a + 1); 
-      }
-    };
-    rec.onerror = (e: any) => { 
-      setIsListening(false); 
-      if (e.error === 'not-allowed') setStatus('error'); 
-      else if (e.error !== 'no-speech') { setStatus('try-again'); setAttempts(a => a + 1); } 
-      else setStatus('idle'); 
-    };
-    rec.onend = () => setIsListening(false);
-    recognitionRef.current = rec;
-  }, [question.id, question.expectedWord, onAnswer]);
-
-  const handleStart = () => {
-    if (!recognitionRef.current || isListening || isLocked) return;
-    setTranscript(''); setStatus('listening'); setIsListening(true);
-    try { recognitionRef.current.start(); } catch { setIsListening(false); setStatus('error'); }
-  };
-
-  const handleSkip = () => {
-    setIsLocked(true);
-    setTimeout(() => onAnswer(false, window.innerWidth / 2, window.innerHeight / 2), 500);
-  };
-
-  if (!supported) return (
-    <div className={`w-full max-w-md mx-auto ${isMobile ? 'p-5' : 'p-8'} rounded-[2rem] border-2 text-center shadow-2xl`}
-      style={{ background: 'rgba(239,68,68,0.15)', borderColor: 'rgba(239,68,68,0.4)', backdropFilter: 'blur(20px)' }}>
-      <div className="text-5xl mb-3">😅</div>
-      <h3 className={`font-black text-white ${isMobile ? 'text-lg' : 'text-xl'} mb-2`} style={{ textShadow: '0 2px 4px rgba(0,0,0,0.9)' }}>المتصفح لا يدعم النطق</h3>
-      <button onClick={handleSkip} className={`w-full ${isMobile ? 'py-3 text-sm' : 'py-4 text-base'} rounded-2xl font-black text-white shadow-lg mt-4`}
-        style={{ background: `linear-gradient(135deg,${question.gradient[0]},${question.gradient[1]})` }}>تخطي ⏭️</button>
-    </div>
-  );
-
-  const micSize = isMobile ? 90 : 130;
-
-  return (
-    <div className="w-full flex flex-col items-center gap-4">
-      <HeroDisplay item={question} isMobile showWord />
-      
-      <div className={`w-full text-center bg-black/40 ${isMobile ? 'p-4' : 'p-6'} rounded-2xl border-2 border-white/15 shadow-inner`}>
-        <div className={`font-black text-cyan-300 mb-1 text-xs uppercase tracking-widest flex items-center justify-center gap-2`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>
-          <Mic size={14} /> Sprechen · بالمايكروفون
-        </div>
-        <h2 className={`font-black text-white ${isMobile ? 'text-xl' : 'text-3xl'} mb-1`} style={{ textShadow: '0 2px 6px rgba(0,0,0,0.9)' }}>{question.questionAr}</h2>
-        <p className={`font-bold ${isMobile ? 'text-xs' : 'text-sm'} text-yellow-200`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>اضغط على الميكروفون وانطق بوضوح</p>
-      </div>
-
-      <button onClick={() => speakGerman(question.expectedWord || '')}
-        className={`inline-flex items-center gap-2 rounded-full border-2 font-black px-5 py-2.5 shadow-lg transition-colors`}
-        style={{ borderColor: '#7DD3FC', background: 'rgba(6,182,212,0.25)', color: '#E0F2FE', textShadow: '0 1px 2px rgba(0,0,0,0.9)' }}>
-        <Volume2 size={16} /> اسمع النطق الصحيح أولاً
-      </button>
-
-      <motion.button ref={micRef} onClick={handleStart} disabled={isListening || isLocked}
-        whileHover={!isListening && !isLocked ? { scale: 1.05 } : {}}
-        whileTap={!isListening && !isLocked ? { scale: 0.95 } : {}}
-        className="relative rounded-full flex items-center justify-center flex-shrink-0 shadow-2xl mt-2"
-        style={{
-          width: micSize, height: micSize,
-          background: status === 'success' ? 'linear-gradient(135deg,#58CC02,#2A6A02)' : isListening ? 'linear-gradient(135deg,#EF4444,#991B1B)' : `linear-gradient(135deg,${question.gradient[0]},${question.gradient[1]})`,
-          border: `4px solid ${status === 'success' ? '#86EFAC' : isListening ? '#FCA5A5' : 'rgba(255,255,255,0.5)'}`,
-          boxShadow: `0 0 40px ${status === 'success' ? 'rgba(88,204,2,0.5)' : isListening ? 'rgba(239,68,68,0.6)' : `${question.color}66`}`,
-        }}>
-        {isListening && [0, .3, .6].map((d, i) => (
-          <motion.div key={i} className="absolute inset-0 rounded-full border-4" style={{ borderColor: '#EF4444' }}
-            initial={{ scale: 1, opacity: .8 }} animate={{ scale: 1.8, opacity: 0 }} transition={{ duration: 1.5, delay: d, repeat: Infinity }} />
-        ))}
-        {status === 'success' ? <Check size={isMobile ? 40 : 55} className="text-white drop-shadow-md" strokeWidth={3} /> : <Mic size={isMobile ? 40 : 55} className="text-white drop-shadow-md" />}
-      </motion.button>
-
-      <div className="min-h-[3.5rem] flex items-center justify-center w-full">
-        {transcript && <p className={`font-black text-white ${isMobile ? 'text-sm' : 'text-base'} text-center bg-black/50 px-4 py-2 rounded-xl border border-white/20`} dir="ltr" style={{ textShadow: '0 1px 2px rgba(0,0,0,0.9)' }}>&ldquo;{transcript}&rdquo;</p>}
-        {status === 'listening' && !transcript && <p className={`font-black text-red-300 ${isMobile ? 'text-sm' : 'text-base'} animate-pulse`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>🎙️ بسمعك...</p>}
-        {status === 'success' && !transcript && <p className={`font-black text-green-300 ${isMobile ? 'text-base' : 'text-lg'}`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>✅ نطق ممتاز!</p>}
-        {status === 'try-again' && !transcript && <p className={`font-black text-yellow-300 ${isMobile ? 'text-sm' : 'text-base'}`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>😊 قريب! حاول مرة أخرى</p>}
-        {status === 'error' && !transcript && <p className={`font-black text-red-300 ${isMobile ? 'text-sm' : 'text-base'}`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>❌ يرجى السماح للمايكروفون</p>}
-      </div>
-
-      {(attempts >= 2 || status === 'error') && !isLocked && (
-        <button onClick={handleSkip}
-          className={`flex items-center gap-2 rounded-2xl font-black text-white border-2 border-white/30 bg-white/10 px-6 py-3 ${isMobile ? 'text-xs' : 'text-sm'} shadow-lg hover:bg-white/20 transition-colors`}>
-          <SkipForward size={16} /> تخطي هذا السؤال
-        </button>
-      )}
-
-      <AnimatePresence>
-        {isLocked && status === 'success' && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
-            className={`w-full max-w-md ${isMobile ? 'p-3' : 'p-4'} rounded-xl shadow-inner border-2 text-center`}
-            style={{ background: 'linear-gradient(135deg, rgba(88,204,2,0.3), rgba(58,138,1,0.3))', borderColor: '#86EFAC' }}>
-            <div className={`font-black text-green-300 ${isMobile ? 'text-sm' : 'text-base'}`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>
-              ✅ {question.explanation}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  );
-}
+}) { return <SpeechAttempt target={question.expectedWord || ''} locale="de-DE" onSuccess={()=>onAnswer(true,window.innerWidth/2,window.innerHeight/2)} onSkip={()=>onAnswer(false,window.innerWidth/2,window.innerHeight/2)}/>; }
 
 // ═══════════════════════════════════════
 // 🎯 MatchQuestion (Drag & Drop)
@@ -1191,7 +1039,7 @@ function ResultsScreen({ score, total, sectionResults, onGetCertificate, onRetry
         </h2>
 
         <p className={`text-white font-bold ${isMobile ? 'text-sm' : 'text-lg'}`} style={{ textShadow: '0 1px 3px rgba(0,0,0,0.9)' }}>
-          {passed ? 'استحقيت شهادة A1 بجدارة! 🎓' : `تحتاج ${PASS_SCORE - score} إجابة صحيحة إضافية للنجاح`}
+          {passed ? 'أكملت اختبار Pixa التدريبي بنجاح! 🎓' : `تحتاج ${PASS_SCORE - score} إجابة صحيحة إضافية للنجاح`}
         </p>
 
         <div className={`w-full ${isMobile ? 'p-4' : 'p-6'} rounded-2xl border-2 shadow-inner`}
@@ -1254,7 +1102,7 @@ function ResultsScreen({ score, total, sectionResults, onGetCertificate, onRetry
               className={`w-full ${isMobile ? 'py-4 text-base' : 'py-5 text-xl'} rounded-2xl font-black text-white shadow-2xl border-2 border-yellow-300 flex items-center justify-center gap-2`}
               style={{ background: 'linear-gradient(135deg, #FFD700, #FF8C00, #EF4444)', textShadow: '0 2px 6px rgba(0,0,0,0.6)' }}>
               <Award size={isMobile ? 20 : 24} />
-              🎓 احصل على شهادة A1
+              🎓 اعرض شهادة إتمام التدريب
             </motion.button>
           ) : (
             <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={onRetry}
@@ -1285,7 +1133,7 @@ function CertificateScreen({ heroName, score, total, onBackToMap, isMobile }: {
     <motion.div initial={{ opacity: 0, scale: 0.9, rotateY: -20 }} animate={{ opacity: 1, scale: 1, rotateY: 0 }}
       className={`w-full ${isMobile ? 'max-w-[95%]' : 'max-w-3xl'} mx-auto`}>
       
-      <div className={`relative ${isMobile ? 'p-5' : 'p-10'} rounded-[2rem] shadow-2xl overflow-hidden print:shadow-none print:border-4`}
+      <div className={`pixa-print-certificate relative ${isMobile ? 'p-5' : 'p-10'} rounded-[2rem] shadow-2xl overflow-hidden print:shadow-none print:border-4`}
         style={{ 
           background: 'linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 50%, #FFFBEB 100%)',
           border: '8px double #B45309',
@@ -1302,10 +1150,10 @@ function CertificateScreen({ heroName, score, total, onBackToMap, isMobile }: {
           
           <div>
             <h1 className={`font-black ${isMobile ? 'text-xl' : 'text-3xl'} text-amber-900`}>
-              Goethe-Institut
+              Pixa
             </h1>
             <p className={`font-bold ${isMobile ? 'text-sm' : 'text-base'} text-amber-700 mt-1`}>
-              معهد جوته الألماني
+              شهادة إتمام تدريب داخل التطبيق
             </p>
           </div>
 
@@ -1313,13 +1161,13 @@ function CertificateScreen({ heroName, score, total, onBackToMap, isMobile }: {
 
           <div>
             <div className={`font-black ${isMobile ? 'text-xs' : 'text-sm'} text-amber-800 tracking-widest uppercase mb-1`}>
-              Zertifikat · شهادة
+              Teilnahmebescheinigung · إتمام تدريب
             </div>
             <h2 className={`font-black ${isMobile ? 'text-2xl' : 'text-4xl'} text-amber-900`}>
-              A1 Deutsch
+              Deutsch · A1-Übungstest
             </h2>
             <p className={`font-bold ${isMobile ? 'text-xs' : 'text-sm'} text-amber-700 mt-1`}>
-              اللغة الألمانية - المستوى A1
+              تدريب على مهارات من المستوى A1
             </p>
           </div>
 
@@ -1331,7 +1179,7 @@ function CertificateScreen({ heroName, score, total, onBackToMap, isMobile }: {
               {heroName || 'البطل الشجاع'}
             </div>
             <div className={`font-bold ${isMobile ? 'text-[10px]' : 'text-xs'} text-amber-700`}>
-              لاجتيازه اختبار A1 في اللغة الألمانية بنجاح
+              لإتمامه اختبار Pixa التدريبي في اللغة الألمانية بنجاح
             </div>
           </div>
 
@@ -1357,17 +1205,18 @@ function CertificateScreen({ heroName, score, total, onBackToMap, isMobile }: {
             </div>
             <div className={`${isMobile ? 'text-3xl' : 'text-5xl'}`}>🎖️</div>
             <div className="text-left">
-              <div>التوقيع:</div>
+              <div>شخصية الدرس:</div>
               <div className="text-amber-900 font-black" style={{ fontFamily: 'cursive' }}>Karl Adler</div>
             </div>
           </div>
 
           <div className={`w-full ${isMobile ? 'text-[8px]' : 'text-[10px]'} text-amber-600 font-bold border-t border-amber-300 pt-2 text-center`}>
-            🌟 Herzlichen Glückwunsch! 🌟 · تهانينا الحارة على إتقانك للمستوى الأول!
+            شهادة إتمام تدريب داخل Pixa فقط. ليست شهادة لغة معتمدة، ولا تصدر عن Goethe-Institut أو تحمل اعتماده.
           </div>
         </div>
       </div>
 
+      <style>{`@media print { @page { size: A4; margin: 12mm; } html, body { background: white !important; } body * { visibility: hidden !important; } .pixa-print-certificate, .pixa-print-certificate * { visibility: visible !important; } .pixa-print-certificate { position: fixed !important; top: 0 !important; left: 0 !important; width: 100% !important; max-width: none !important; height: auto !important; margin: 0 !important; padding: 12mm !important; box-sizing: border-box !important; box-shadow: none !important; transform: none !important; } }`}</style>
       <div className="flex flex-col md:flex-row gap-3 mt-6 print:hidden">
         <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={() => window.print()}
           className={`flex-1 ${isMobile ? 'py-3 text-sm' : 'py-4 text-base'} rounded-2xl font-black text-white shadow-xl flex items-center justify-center gap-2`}
@@ -1389,6 +1238,9 @@ function CertificateScreen({ heroName, score, total, onBackToMap, isMobile }: {
 // 🏠 Main
 // ═══════════════════════════════════════
 function GermanFinalA1TestInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   const isKeyboardOpen = useKeyboardOpen();
@@ -1397,6 +1249,9 @@ function GermanFinalA1TestInner() {
   const [heroName, setHeroName] = useState('البطل');
 
   const [currentQuestionIdx, setCurrentQuestionIdx] = useState(0);
+  const answeredQuestionRef = useRef<number | null>(null);
+  const activeQuestionRef = useRef(currentQuestionIdx);
+  activeQuestionRef.current = currentQuestionIdx;
   const [score, setScore] = useState(0);
   const [sectionResults, setSectionResults] = useState<Record<string, { correct: number; total: number }>>({});
   const [timeLeft, setTimeLeft] = useState(TIME_PER_QUESTION);
@@ -1440,6 +1295,7 @@ function GermanFinalA1TestInner() {
 
   const handleStart = () => {
     setPhase('testing');
+    answeredQuestionRef.current = null;
     setCurrentQuestionIdx(0);
     setScore(0);
     setSectionResults({});
@@ -1448,6 +1304,8 @@ function GermanFinalA1TestInner() {
   };
 
   const handleAnswer = useCallback((isCorrect: boolean, cx: number, cy: number) => {
+    if (activeQuestionRef.current !== currentQuestionIdx || answeredQuestionRef.current === currentQuestionIdx) return;
+    answeredQuestionRef.current = currentQuestionIdx;
     if (isCorrect) {
       setScore(s => s + 1);
       addPoints(10); incStreak();
@@ -1519,12 +1377,13 @@ function GermanFinalA1TestInner() {
   }, [currentQuestionIdx, addPoints, incStreak, addStar, addLevelProgress, addGems]);
 
   const handleGetCertificate = async () => {
-    await saveLessonProgress(LESSON_ID, 3, true);
+    if (!await saveLessonProgress(LESSON_ID, 3, true)) return;
     setPhase('certificate');
   };
 
   const handleRetry = () => {
     setPhase('intro');
+    answeredQuestionRef.current = null;
     setCurrentQuestionIdx(0);
     setScore(0);
     setSectionResults({});

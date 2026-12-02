@@ -1,0 +1,2 @@
+PASS actual Numbers continue click -> map -> station start at cursor40 continues at n1, completes only after all8remaining tasks, no route back to specialized game
+1 checks passed

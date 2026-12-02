@@ -1,4 +1,5 @@
 import 'server-only';
+import {teachingApp} from './teaching.server';
 import packBase from '../../../5-2-english-adventure-resources.json';
 import packTwo from '../../../6-2-english-adventure-resources-2.json';
 import packThree from '../../../7-2-english-adventure-resources-3.json';
@@ -9,8 +10,8 @@ import {ownerPracticeApp} from './practice.server';
 export const mapTwoResources=pack;
 export const mapTwoCurriculum=mapTwo;
 export const mapTwoModules=modules;
-export function mapTwoApp(source:string){
- let app=ownerPracticeApp(source);
+export function mapTwoApp(source:string,member=false){
+ let app=ownerPracticeApp(source,member);
  app="import {renderDiscoveryTask,wireDiscoveryTask,mechanicStyles} from './mechanics?practice=1&map=2';\nimport {installSpeechPractice} from './speech?practice=1&map=2';\nconst style=document.createElement('style');style.textContent=mechanicStyles;document.head.append(style);\n"+app;
  app=app.replace("'/api/english-adventure/'+path+(path.includes('?')?'&':'?')+'practice=1'", "'/api/english-adventure/'+path+(path.includes('?')?'&':'?')+'practice=1&map=2'");
  app=app.replace("'./audio'","'./audio?practice=1&map=2'").replace("'./curriculum'","'./curriculum?practice=1&map=2'");
@@ -25,13 +26,13 @@ export function mapTwoApp(source:string){
  app=app.replace("if(locked){main.querySelectorAll", "wireDiscoveryTask(main,t,state.packed||[],v=>{state.packed=v;state.feedback=null;renderTask()},v=>submit(v));\nif(locked){main.querySelectorAll");
  app=app.replace('state.index++;state.load=0;','state.index++;state.load=0;state.packed=[];');
  app=app.replace("main.querySelectorAll('[data-say]').forEach", "installSpeechPractice(main,l);main.querySelectorAll('[data-say]').forEach");
- // Keep the privacy claim precise: optional speech uses the browser service only after consent.
- app=app.replaceAll('لا نفتح الميكروفون ولا نجمع تسجيلات، ومفيش تقييم نطق.','المايك اختياري بموافقة واضحة. المتصفح ممكن يعالج الصوت بخدمته، وبيكسا مش بيحفظ التسجيل أو النص. مش تقييم نطق.');
- app=app.replaceAll('مفيش تسجيل صوت ولا تقييم نطق.','المايك اختياري في صفحة الكلمات، مش تقييم نطق ولا شرط للتقدم.');
+ // Keep the privacy claim precise: speech uses the browser service only after consent.
+ app=app.replaceAll('لا نفتح الميكروفون ولا نجمع تسجيلات، ومفيش تقييم نطق.','تدريب المايك بموافقة واضحة بموافقة واضحة. المتصفح ممكن يعالج الصوت بخدمته، وبيكسا مش بيحفظ التسجيل أو النص. مش تقييم نطق.');
+ app=app.replaceAll('مفيش تسجيل صوت ولا تقييم نطق.','تدريب المايك بموافقة واضحة في صفحة الكلمات، مش تقييم نطق، وتخطّي التدريب متاح عند تعذّر المايك أو بعد محاولتين.');
  app=app.replaceAll('الخريطة الأولى تعلّم التحية والاسم، الأعداد ١–١٠ والسن، الأسرة، ٨ ألوان وأجزاء الجسم.','الخريطة الثانية بتعلّم البيت والأثاث وأدوات المدرسة وin وon وunder وأوامر فصل بسيطة.');
- app=app.replaceAll('من غير تسجيل صوت أو فتح ميكروفون.','من غير حفظ تسجيل صوت أو النص في بيكسا. تدريب المايك اختياري وبيعتمد على خدمة المتصفح.');
+ app=app.replaceAll('من غير تسجيل صوت أو فتح ميكروفون.','من غير حفظ تسجيل صوت أو النص في بيكسا. تدريب تدريب المايك بموافقة واضحة وبيعتمد على خدمة المتصفح.');
  app=app.replaceAll('باقي خرائط الإنجليزية والفرنسية والإيطالية مش موجودة في الإصدار ده.','دي معاينة خاصة للخريطة الثانية، مش تسليم المنهج كله.');
- return app;
+ return teachingApp(app);
 }
 export const mapTwoStyles=`
 /* Approved illustrated discovery world; game controls stay on readable surfaces. */

@@ -1,0 +1,306 @@
+[
+  {
+    "path": "src/lib/adventure/catalog.json",
+    "sha256": "0f62258e947c7ed46643a9363abcea784de5b9d0b8791db9e0892fc4ce73fe46"
+  },
+  {
+    "path": "src/lib/adventure/server.ts",
+    "sha256": "0b5b9eda9828ea2a9f85f5d0829b952e0473038404273ddb70a082d4fcf361ec"
+  },
+  {
+    "path": "src/lib/adventure/client.tsx",
+    "sha256": "11bd79edc22abec7e65084c519464d97b66487afbb27fe232703ba7df8cf17cd"
+  },
+  {
+    "path": "src/lib/adventure/plan.ts",
+    "sha256": "5381467bede9b7cd862d03a4201f9968d3f834f4d5405b50997a94497d90d8c3"
+  },
+  {
+    "path": "src/lib/adventure/use-stage.ts",
+    "sha256": "b90691c4eb2ffaa1193f3bcda95710e44526498446d5c56eeeb380457ad4dc29"
+  },
+  {
+    "path": "src/lib/adventure/english-catalog.json",
+    "sha256": "ccf13e30c5cf8b6326f5cb483edf57940aa21b9cdb93925030428a874a998c75"
+  },
+  {
+    "path": "src/lib/englishAdventure/mapOne.server.ts",
+    "sha256": "273e3c961cf824dc5c311b7fbcb0185e29dfc7705f58520df2f011433f000bb3"
+  },
+  {
+    "path": "src/lib/englishAdventure/mapTwo.server.ts",
+    "sha256": "4bfee503aecaa9b7ca8048df879b02a145b1a6fbf749024d49fd2dd15a8cd4b8"
+  },
+  {
+    "path": "src/lib/englishAdventure/specialized-manifest.json",
+    "sha256": "7cd404cf306bf216c6f626ae21c4daf6b7675b04f677d16f95ee165997229a16"
+  },
+  {
+    "path": "src/lib/englishAdventure/practice.server.ts",
+    "sha256": "a76316c7ad447203eb90440e4d292a82dc9c670d3aa4f50f23f1c01d13b427d4"
+  },
+  {
+    "path": "src/lib/englishAdventure/member.server.ts",
+    "sha256": "e90281ed80c71fe57ed6f3d2be6853b43fdbf6c1fe4e8555bc0d5e8aab92b379"
+  },
+  {
+    "path": "src/lib/englishAdventure/advanced.server.ts",
+    "sha256": "c432d1523f61c32137f409ef95aebfb406e48230748c2890f8ae6dc476369286"
+  },
+  {
+    "path": "src/lib/languageAdventure/member.server.ts",
+    "sha256": "7eb2231993b1c612a0380d47930a1c4a424dcc2d585e1be5d68a2c4c4e8180fc"
+  },
+  {
+    "path": "src/app/page.tsx",
+    "sha256": "6d5438627dc924cb0c268543bcf733a017544214060119f843db3bef4bc7da33"
+  },
+  {
+    "path": "src/app/api/adventure/progress/route.ts",
+    "sha256": "0c4c2ea91be26365adeb5bbf8eb9e0ab6e0044aefa64e6d4f6fb492d511fb8be"
+  },
+  {
+    "path": "src/app/api/adventure/bootstrap/route.ts",
+    "sha256": "a07605025685f1647e1f55ad654b9647e3c2eb74ad79dc70f1a18c48494aceb2"
+  },
+  {
+    "path": "src/app/api/adventure/attempt/route.ts",
+    "sha256": "07d418e184bf531be1473a7f593b8906f61376876423e7de4bb44c5191ecaac3"
+  },
+  {
+    "path": "src/app/api/english-adventure/[resource]/route.ts",
+    "sha256": "71c4b8842c1182a8bfd2a496b405172e89cd0adcf155b70cd741c96af626235b"
+  },
+  {
+    "path": "src/app/api/english-adventure/assets/[...file]/route.ts",
+    "sha256": "380586724c10251acf5ff141ccd3fd4ec60f5439b0b21bae63fb65e42bddac41"
+  },
+  {
+    "path": "src/app/api/english-adventure/identity-audio/route.ts",
+    "sha256": "6f49e50ec4dced902efc15d8f2b449db4676a128817feda54610f23ab624eac5"
+  },
+  {
+    "path": "src/app/api/english-adventure/bootstrap/route.ts",
+    "sha256": "a60e5bb081c0c8ff910f6c7574d9bba0a810e56b1670f80d6ec437071cdd4783"
+  },
+  {
+    "path": "src/app/api/english-adventure/attempt/route.ts",
+    "sha256": "d157c41697fc1410c518e6c74d805e55e6de8c9ceed5f143b3f44a21bbac09b6"
+  },
+  {
+    "path": "src/app/api/english-adventure/identity-art/[name]/route.ts",
+    "sha256": "1b6dbb0249c69e157804b7b98ab9898ef87ecfc7fb4726b3bc3b84d3efb9f66e"
+  },
+  {
+    "path": "src/app/api/language-adventure/[language]/route.ts",
+    "sha256": "e43d100122d1bb4e965b1a99e75c04f9125ce4d687fcf041c7c6d8980015ef89"
+  },
+  {
+    "path": "src/app/api/language-adventure/assets/[...file]/route.ts",
+    "sha256": "b735d4d8d7b8d1df9cf60bd3ca7dbc107a2a5286424f8464f188550649a18058"
+  },
+  {
+    "path": "src/app/api/language-adventure/art/[language]/[name]/route.ts",
+    "sha256": "536d5f910c27985a364e0ba90ff9161cbee029000cc74f6a09a8ef2ba3362f04"
+  },
+  {
+    "path": "src/app/api/language-adventure/bootstrap/route.ts",
+    "sha256": "a7685716b122994c397b82679327c3b60bba5bec728956d43ab37a8a8fae5add"
+  },
+  {
+    "path": "src/app/english-identity/Lesson.tsx",
+    "sha256": "c11e08d32434d8a2469fbf1e83a3e8d5fde92d480df47624acf917ef04128a2e"
+  },
+  {
+    "path": "src/app/english-identity/stageSync.tsx",
+    "sha256": "0d7f0a7f5dad0f83169ae3342fbfe269078184538652f699923333a6f8369e99"
+  },
+  {
+    "path": "src/app/english-identity/OptionalSpeech.tsx",
+    "sha256": "2e88ae067a35a127f8b4cb1e4aa920705c5fdf6737286af6f8c3a0a4abf17292"
+  },
+  {
+    "path": "src/app/english-identity/Numbers.tsx",
+    "sha256": "7e833c3a20050ccef65d2056ea365e4a00eaaa9b7099debc0efcb092b4fe568b"
+  },
+  {
+    "path": "src/app/(english-world)/english-phonics-lesson/page.tsx",
+    "sha256": "ee13e4efd619b9e938ba9fc914e57069bb6c2bfa00d2a6308dbe1f60c34f469d"
+  },
+  {
+    "path": "src/app/english-adventure/page.tsx",
+    "sha256": "272cdae1edf5e8c3e681a9c299434128ac82e3724c6d772c6babcd7928ba24c3"
+  },
+  {
+    "path": "src/app/language-adventure/HUD.tsx",
+    "sha256": "7da8611ca9b5c3d16cc79586bc25f39210955e91adb20d22da526956634e94fa"
+  },
+  {
+    "path": "src/app/language-adventure/OptionalSpeech.tsx",
+    "sha256": "869cd70d77183a8b2d4df7a0ca295f6b4ee88053ffb954621f64467083908a29"
+  },
+  {
+    "path": "src/app/language-adventure/SpeechPractice.tsx",
+    "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+  },
+  {
+    "path": "src/app/language-adventure/WordPractice.tsx",
+    "sha256": "7cf97728cb1594b37f49212e46265b5f4e38fc3834e8414b2da511bdac268206"
+  },
+  {
+    "path": "src/app/language-adventure/page.tsx",
+    "sha256": "9b5233b31670d5c1846ed6960875b75af05588adebb6a20bd383387632411fd5"
+  },
+  {
+    "path": "src/app/language-adventure/Numbers.tsx",
+    "sha256": "6f7cd29d250d9db7dced5f57d4d91da69766ee094da366764d8c36f1feab9a4d"
+  },
+  {
+    "path": "src/app/language-adventure/world.css",
+    "sha256": "7eb25fbb251249ad01b56bdb56c0ba0314136d40e33f542e6a59957cac7b0fa7"
+  },
+  {
+    "path": "src/app/language-adventure/FrenchAlphabet.tsx",
+    "sha256": "52b50ae66144dbff2771018389ef7ad4030a64f298536277dc3ac74905bb6053"
+  },
+  {
+    "path": "src/app/language-adventure/russian/HUD.tsx",
+    "sha256": "df6fe2b510d8ff3ba82c48b7e7117c6514f6956362575f6f79c3cffddfcb1c89"
+  },
+  {
+    "path": "src/app/language-adventure/russian/OptionalSpeech.tsx",
+    "sha256": "374f0087c48c75ec3f03447329143a79da8686e13a5f48eadeebe09e4db41156"
+  },
+  {
+    "path": "src/app/language-adventure/russian/WordPractice.tsx",
+    "sha256": "1aa8b4a9afc8f4158561d1fdd2faa618dada1eb050710c677423d934b3c55527"
+  },
+  {
+    "path": "src/app/language-adventure/russian/page.tsx",
+    "sha256": "916013e909fc0ebcd2057e321bee112877443f8472bd6a7a8be759bde57a6ecf"
+  },
+  {
+    "path": "src/app/language-adventure/russian/RussianAlphabet.tsx",
+    "sha256": "f0097ee37f5b7e9fc0246fb59e9e9c30b5bffe4a6d4ff1f7406ba1cc28c33720"
+  },
+  {
+    "path": "src/app/language-adventure/russian/Numbers.tsx",
+    "sha256": "8a6370438957de4f97a9276f499e8d2538eaf843de785a691b72746837af5978"
+  },
+  {
+    "path": "src/app/language-adventure/turkish/HUD.tsx",
+    "sha256": "d8916c1866ebff2fea7842465418fec45a8b04c1121fd6ffdba02681cf10123f"
+  },
+  {
+    "path": "src/app/language-adventure/turkish/OptionalSpeech.tsx",
+    "sha256": "6dabad53ffb94dcf21a174c66f6902186fe00eaba70b57946d13c6825921eb4b"
+  },
+  {
+    "path": "src/app/language-adventure/turkish/TurkishAlphabet.tsx",
+    "sha256": "4270b054706f11084d984605029e1d32defa5a438c04a4c7011d944143aff7fe"
+  },
+  {
+    "path": "src/app/language-adventure/turkish/SpeechPractice.tsx",
+    "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+  },
+  {
+    "path": "src/app/language-adventure/turkish/WordPractice.tsx",
+    "sha256": "4a7d34cfff6fc9ce371b23611c16d90bec239654b4b5d3f42391a91be97811ae"
+  },
+  {
+    "path": "src/app/language-adventure/turkish/page.tsx",
+    "sha256": "17d3812664264f07159b8c578dbf23b3da32ded8e83e8480bcab63abd4cd0a5d"
+  },
+  {
+    "path": "src/app/language-adventure/turkish/Numbers.tsx",
+    "sha256": "5da04c5ce523cb97afc9c8ba598fdbf912966a2430b54d01a8612e5447db10bf"
+  },
+  {
+    "path": "src/app/language-adventure/italian/HUD.tsx",
+    "sha256": "fec4ca5142344beffa842036b1235ad56094b61cf36a9876ce2dc9d050c3df1c"
+  },
+  {
+    "path": "src/app/language-adventure/italian/OptionalSpeech.tsx",
+    "sha256": "e80f4cf589bb00b7c34ecb5f0e09ef182416be553415f00071f9444536bf389e"
+  },
+  {
+    "path": "src/app/language-adventure/italian/ItalianAlphabet.tsx",
+    "sha256": "5db321f6e40a22dc177a06937d0d14ef7e38013cc4bed29814aef2d4ce7fcaa0"
+  },
+  {
+    "path": "src/app/language-adventure/italian/WordPractice.tsx",
+    "sha256": "8d922b07745da0d51941eb25acc22201e0e4597973246254de14cdcf7a48afe8"
+  },
+  {
+    "path": "src/app/language-adventure/italian/page.tsx",
+    "sha256": "87eef865bd4dcd55d9e98082d657be01043ef65126f1bed5d25f920f61771373"
+  },
+  {
+    "path": "src/app/language-adventure/italian/Numbers.tsx",
+    "sha256": "f5aa212718fa614881b165c18bfead971bef3693f65f80d44904faa772c4ba76"
+  },
+  {
+    "path": "src/app/language-adventure/japanese/HUD.tsx",
+    "sha256": "749905601d4055a8ba83978b6efb9c3b3fa1a0c6473dd31496809605f64991c2"
+  },
+  {
+    "path": "src/app/language-adventure/japanese/OptionalSpeech.tsx",
+    "sha256": "91c314cfc3f06eddba9a8603c3d88979958f0a50a443298bcf5d116ebc7d63ea"
+  },
+  {
+    "path": "src/app/language-adventure/japanese/SpeechPractice.tsx",
+    "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+  },
+  {
+    "path": "src/app/language-adventure/japanese/WordPractice.tsx",
+    "sha256": "7f4d7c991da244a992371e09804bcb1d97417a6b9f440d8adc128d88f8b7820c"
+  },
+  {
+    "path": "src/app/language-adventure/japanese/page.tsx",
+    "sha256": "cda845f5f4e7fcd9122e52fa1c584eca6833d4db6f813974461f57f2a78ae5a0"
+  },
+  {
+    "path": "src/app/language-adventure/japanese/JapaneseAlphabet.tsx",
+    "sha256": "ac6f9f8365da239511aaef831e2be6b41849705fc97db13507352d64c5f1477b"
+  },
+  {
+    "path": "src/app/language-adventure/japanese/Numbers.tsx",
+    "sha256": "3fdfb55d3f792b3ad5de2bfdd632202259cc92648284b98fef4b5d3e47df9e44"
+  },
+  {
+    "path": "src/app/language-adventure/chinese/HUD.tsx",
+    "sha256": "a2a76679a76cf565383bb7a4550c2aa91eae45ae116a3ba42fb2b7500022a5d2"
+  },
+  {
+    "path": "src/app/language-adventure/chinese/OptionalSpeech.tsx",
+    "sha256": "fd790675f8aab4896501b6ea8da9e33df16de8a654315e0c13bdd27430352c8c"
+  },
+  {
+    "path": "src/app/language-adventure/chinese/SpeechPractice.tsx",
+    "sha256": "bf3ec0abc99d320d002fa1f7b1330d08a99292c94ce19ade01b91d05c9b4a4c3"
+  },
+  {
+    "path": "src/app/language-adventure/chinese/WordPractice.tsx",
+    "sha256": "2bfed28d7b64b5c485caad3fe7b5d4e308af0f7e560b8d5937946350fe760dae"
+  },
+  {
+    "path": "src/app/language-adventure/chinese/page.tsx",
+    "sha256": "782b46022679913fa093ca1774b0f0e7da010413f1a7b0b798434d43a55b8321"
+  },
+  {
+    "path": "src/app/language-adventure/chinese/Numbers.tsx",
+    "sha256": "20fd801b555e0805a3d1722dad286dd7e26ae6ad4a69fbb3b1ac3c21b36adaf3"
+  },
+  {
+    "path": "src/app/language-adventure/chinese/ChineseAlphabet.tsx",
+    "sha256": "6a69e4ec7f4941a5e785166eb7fec7ec5009f26ef161742623247496e50a17b6"
+  },
+  {
+    "path": "src/app/english-entry/page.tsx",
+    "sha256": "cd8ec60ea5909281b83dd2869ee3ebc0ae41a0a13ea77dc11fa59cd93e7096cf"
+  },
+  {
+    "path": "src/app/trial/languages/world.css",
+    "sha256": "263e80b531944d3617821b770748dfcd2598069200b869322e513241d6352156"
+  }
+]

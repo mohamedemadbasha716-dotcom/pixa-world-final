@@ -1,4 +1,5 @@
 import { supabase } from './supabase';
+import { withAuthOperation } from './authCoordination';
 
 
 // ═══════════════════════════════════════════════════════
@@ -38,11 +39,11 @@ export async function signUp(data: SignUpData): Promise<{
 }> {
   try {
     // 1️⃣ إنشاء المستخدم في Auth
-    const { data: authData, error: authError } = await supabase.auth.signUp({
+    const { data: authData, error: authError } = await withAuthOperation(() => supabase.auth.signUp({
       email: data.email,
       password: data.password,
       options: { data: { full_name: data.fullName, country_code: data.countryCode } },
-    });
+    }));
 
     if (authError) {
       return { success: false, error: getArabicError(authError.message) };
@@ -71,10 +72,10 @@ export async function signIn(data: SignInData): Promise<{
   userId?: string;
 }> {
   try {
-    const { data: authData, error } = await supabase.auth.signInWithPassword({
+    const { data: authData, error } = await withAuthOperation(() => supabase.auth.signInWithPassword({
       email: data.email,
       password: data.password,
-    });
+    }));
 
     if (error) {
       return { success: false, error: getArabicError(error.message) };
@@ -98,7 +99,7 @@ export async function signIn(data: SignInData): Promise<{
 
 export async function signOut(): Promise<{ success: boolean; error?: string }> {
   try {
-    const { error } = await supabase.auth.signOut();
+    const { error } = await withAuthOperation(() => supabase.auth.signOut());
     if (error) {
       return { success: false, error: error.message };
     }

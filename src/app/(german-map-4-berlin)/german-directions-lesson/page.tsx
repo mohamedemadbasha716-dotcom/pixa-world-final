@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -7,7 +10,7 @@ import {
   Mic, SkipForward,
 } from 'lucide-react';
 import { useRouter } from 'next/navigation';
-import { saveLessonProgress, getLessonProgress } from '@/lib/playerData';
+import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped } from '@/lib/playerData';
 
 import KarlEagle from '@/app/components/lesson/KarlEagle';
 import GhostInput from '@/app/components/lesson/GhostInput';
@@ -205,7 +208,7 @@ type GameStats = {
 
 function useGameStats() {
   const [stats, setStats] = useState<GameStats>({
-    points: 1650, streak: 14, gems: 60, level: 6, energy: 5, hints: 3, levelProgress: 0,
+    points: 0, streak: 0, gems: 0, level: 1, energy: 5, hints: 3, levelProgress: 0,
   });
   const addPoints = (n: number) => setStats(s => ({ ...s, points: s.points + n }));
   const incStreak = () => setStats(s => ({ ...s, streak: s.streak + 1 }));
@@ -1147,224 +1150,7 @@ function WritePhase({ item, onDone, onKarlReact, onCombo, onCorrect, isMobile }:
 function SpeakPhase({ item, isMobile, onSuccess, onSkip }: {
   item: DirectionItem; isMobile: boolean;
   onSuccess: (cx: number, cy: number) => void; onSkip: () => void;
-}) {
-  const [isListening, setIsListening] = useState(false);
-  const [transcript, setTranscript] = useState('');
-  const [status, setStatus] = useState<'idle' | 'listening' | 'success' | 'try-again' | 'error'>('idle');
-  const [supported, setSupported] = useState(true);
-  const recognitionRef = useRef<any>(null);
-  const micButtonRef = useRef<HTMLButtonElement>(null);
-  const sessionRef = useRef(0);
-  const resolvedRef = useRef(false);
-  const safetyRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const successRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const onSuccessRef = useRef(onSuccess);
-  onSuccessRef.current = onSuccess;
-  const targetWord = item.deBase;
-
-  const clearTimers = () => {
-    if (safetyRef.current) clearTimeout(safetyRef.current);
-    if (successRef.current) clearTimeout(successRef.current);
-    safetyRef.current = null; successRef.current = null;
-  };
-
-  const cancelAttempt = () => {
-    sessionRef.current++;
-    resolvedRef.current = true;
-    clearTimers();
-    try { recognitionRef.current?.abort(); } catch {}
-    recognitionRef.current = null;
-  };
-
-  useEffect(() => {
-    const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    setSupported(!!Recognition);
-    setStatus('idle'); setTranscript(''); setIsListening(false);
-    return cancelAttempt;
-  }, [targetWord]);
-
-  const handleSkip = () => {
-    cancelAttempt();
-    setIsListening(false);
-    onSkip();
-  };
-
-  const handleStart = () => {
-    if (status === 'success') return;
-    if (isListening) {
-      try { recognitionRef.current?.stop(); } catch {}
-      return;
-    }
-    cancelAttempt();
-    const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
-    if (!Recognition) { setSupported(false); return; }
-    const session = ++sessionRef.current;
-    resolvedRef.current = false;
-    const recognition = new Recognition();
-    recognitionRef.current = recognition;
-    recognition.lang = 'de-DE'; recognition.continuous = false;
-    recognition.interimResults = false; recognition.maxAlternatives = 1;
-    setTranscript(''); setStatus('listening'); setIsListening(true);
-    const active = () => session === sessionRef.current && !resolvedRef.current;
-    const finish = (result: 'success' | 'try-again' | 'error') => {
-      if (!active()) return;
-      resolvedRef.current = true; clearTimers();
-      setIsListening(false); setStatus(result);
-      try { recognition.abort(); } catch {}
-      if (result === 'success') {
-        playCoinSound();
-        const rect = micButtonRef.current?.getBoundingClientRect();
-        const cx = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
-        const cy = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
-        successRef.current = setTimeout(() => {
-          if (session === sessionRef.current) onSuccessRef.current(cx, cy);
-        }, 1500);
-      }
-    };
-    const normalize = (text: string) => text.normalize('NFC').toLocaleLowerCase('de-DE')
-      .replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
-    recognition.onresult = (event: SpeechRecognitionEvent) => {
-      if (!active()) return;
-      for (let i = 0; i < event.results.length; i++) {
-        const result = event.results[i];
-        if (!result.isFinal) continue;
-        const text = result[0]?.transcript?.trim() || '';
-        if (!text) continue;
-        setTranscript(text);
-        const words = ` ${normalize(text)} `;
-        if (words.includes(` ${normalize(targetWord)} `)) { finish('success'); return; }
-      }
-    };
-    recognition.onerror = (event: any) => {
-      if (!active()) return;
-      finish(event.error === 'not-allowed' || event.error === 'permission-denied' ? 'error' : 'try-again');
-    };
-    recognition.onend = () => finish('try-again');
-    safetyRef.current = setTimeout(() => finish('try-again'), 6500);
-    try { recognition.start(); } catch { finish('error'); }
-  };
-
-  if (!supported) {
-    return (
-      <div className="w-full max-w-md mx-auto p-6 rounded-3xl border-2 text-center"
-        style={{ background: 'rgba(255,107,107,0.1)', borderColor: 'rgba(255,107,107,0.3)' }}>
-        <div className="text-5xl mb-3">😅</div>
-        <h3 className="text-xl font-black text-white mb-2">المتصفح مش بيدعم النطق</h3>
-        <button onClick={handleSkip} aria-label="تخطّي التدريب بدون نقاط" className="px-8 py-3 rounded-2xl font-black text-white"
-          style={{ background: `linear-gradient(135deg,${item.gradient[0]},${item.gradient[1]})` }}>
-          تخطي ⏭️
-        </button>
-      </div>
-    );
-  }
-
-  const micSize = isMobile ? 64 : 96;
-
-  return (
-    <motion.div key={`speak-${item.id}`}
-      initial={{ opacity: 0, x: 60 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -60 }}
-      transition={{ type: 'spring', stiffness: 300, damping: 28 }}
-      className="w-full max-w-5xl mx-auto">
-      <div className={isMobile ? 'mx-auto rounded-[1.5rem] relative overflow-hidden p-3 max-w-md' : 'grid lg:grid-cols-5 gap-8 items-center'}
-        style={isMobile ? { background: 'rgba(20,15,55,0.55)', backdropFilter: 'blur(30px)', border: '2px solid rgba(255,255,255,0.2)', boxShadow: `0 20px 60px rgba(0,0,0,0.5),0 0 50px ${item.color}33` } : {}}>
-
-        {!isMobile && (
-          <div className="lg:col-span-3 flex flex-col items-center gap-4">
-            <HeroDirectionDisplay item={item} showWord />
-          </div>
-        )}
-
-        <div className={isMobile ? 'relative z-10 flex flex-col items-center gap-2' : 'lg:col-span-2'}>
-          {isMobile && (
-            <div className="absolute inset-0 pointer-events-none rounded-[1.5rem]"
-              style={{ background: `radial-gradient(ellipse at 50% 0%,${item.color}33,transparent 60%)` }} />
-          )}
-
-          <div className={isMobile ? 'relative z-10 flex flex-col items-center gap-2 w-full' : 'relative rounded-[1.8rem] p-6 overflow-hidden'
-          } style={!isMobile ? { background: 'rgba(20,15,55,0.55)', backdropFilter: 'blur(30px)', border: '2px solid rgba(255,255,255,0.2)', boxShadow: `0 20px 60px rgba(0,0,0,0.5),0 0 50px ${item.color}33` } : {}}>
-
-            {!isMobile && <div className="absolute inset-0 pointer-events-none rounded-[1.8rem]"
-              style={{ background: `radial-gradient(ellipse at 50% 0%,${item.color}33,transparent 60%)` }} />}
-
-            <div className={`${!isMobile ? 'relative z-10 ' : ''}flex flex-col items-center gap-${isMobile ? '2' : '4'} w-full`}>
-              {isMobile && <HeroDirectionDisplay item={item} isMobile showWord />}
-
-              <div className="text-center">
-                <h3 className={`font-black text-white flex items-center justify-center gap-1.5 ${isMobile ? 'text-base' : 'text-2xl'}`}>
-                  <span>انطق الكلمة</span>
-                  <motion.span animate={{ scale: [1, 1.2, 1] }} transition={{ duration: 1.5, repeat: Infinity }}><Mic size={22} className="text-white" /></motion.span>
-                </h3>
-                <p className={`text-white/60 font-bold ${isMobile ? 'text-[10px]' : 'text-xs'} mt-0.5`}>تدريب على النص المسموع، مش تقييم للنطق</p>
-              </div>
-
-              <div className="flex items-center gap-2 mt-1">
-                {item.artikel && <ArtikelBadge artikel={item.artikel} size={isMobile ? 'sm' : 'md'} />}
-                <button onClick={() => speakGerman(item.de)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/5 text-white/80 hover:bg-white/10 transition-all font-bold px-3 py-1 text-xs">
-                  <Volume2 size={12} /> اسمع
-                </button>
-              </div>
-
-              <motion.button ref={micButtonRef}
-                whileHover={!isListening ? { scale: 1.05 } : {}} whileTap={!isListening ? { scale: 0.95 } : {}}
-                onClick={handleStart} disabled={status === 'success'} aria-label={isListening ? 'إيقاف الاستماع' : 'ابدأ التدريب بالميكروفون'}
-                className="relative rounded-full flex items-center justify-center flex-shrink-0"
-                style={{
-                  width: micSize, height: micSize,
-                  background: status === 'success' ? 'linear-gradient(135deg,#58CC02,#096A02)'
-                    : isListening ? 'linear-gradient(135deg,#FF4444,#C70039)'
-                    : `linear-gradient(135deg,${item.gradient[0]},${item.gradient[1]})`,
-                  boxShadow: isListening ? '0 0 60px rgba(255,68,68,0.6)' : `0 10px 40px ${item.color}66`,
-                }}>
-                {isListening && [0, 0.3, 0.6].map((delay, i) => (
-                  <motion.div key={i} className="absolute inset-0 rounded-full border-4"
-                    style={{ borderColor: '#FF4444' }}
-                    initial={{ scale: 1, opacity: 0.8 }} animate={{ scale: 1.6, opacity: 0 }}
-                    transition={{ duration: 1.5, delay, repeat: Infinity }} />
-                ))}
-                {status === 'success' ? <Check size={isMobile ? 30 : 42} className="text-white" strokeWidth={3} /> : <Mic size={isMobile ? 30 : 42} className="text-white" />}
-              </motion.button>
-
-              <AnimatePresence mode="wait">
-                {transcript && (
-                  <motion.div key="t" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-center">
-                    <p className={`text-white/40 font-bold ${isMobile ? 'text-[10px]' : 'text-[11px]'} mb-0.5`}>سمعتك بتقول:</p>
-                    <p className="font-black text-white text-sm" dir="ltr">&ldquo;{transcript}&rdquo;</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <AnimatePresence mode="wait">
-                {status !== 'idle' && (
-                  <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                    className={`flex items-center justify-center gap-2 font-black text-sm py-2.5 px-3 rounded-xl w-full ${isMobile ? 'text-xs' : ''}`}
-                    style={{
-                      background: status === 'success' ? 'rgba(34,197,94,0.18)' : status === 'listening' ? 'rgba(239,68,68,0.18)' : status === 'try-again' ? 'rgba(250,204,21,0.18)' : 'rgba(239,68,68,0.18)',
-                      color: status === 'success' ? '#22c55e' : status === 'listening' ? '#ef4444' : status === 'try-again' ? '#facc15' : '#ef4444',
-                    }}>
-                    {status === 'listening' && '🎙️ بسمعك دلوقتي...'}
-                    {status === 'success' && 'سمعت الكلمة المطلوبة ✅'}
-                    {status === 'try-again' && 'التعرّف مش أكيد، جرب تاني أو تخطّي'}
-                    {status === 'error' && '❌ لازم تسمح للمايك'}
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              {status !== 'success' && (
-                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
-                  <button onClick={handleSkip} aria-label="تخطّي التدريب بدون نقاط"
-                    className="flex items-center gap-2 rounded-2xl font-bold text-white/70 hover:text-white border border-white/15 hover:border-white/30 bg-white/5 px-4 py-2 text-xs">
-                    <SkipForward size={14} /> تخطّي بدون نقاط
-                  </button>
-                </motion.div>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
+}) { return <SpeechAttempt target={item.deBase} locale="de-DE" onSuccess={()=>onSuccess(window.innerWidth/2,window.innerHeight/2)} onSkip={onSkip}/>; }
 
 // ═══════════════════════════════════════
 // 🎮 MatchGame
@@ -1618,6 +1404,9 @@ function MatchGame({ group, onComplete, onCorrect, onKarlReact, onCombo }: {
 // 🏠 Main Component
 // ═══════════════════════════════════════
 function GermanDirectionsLessonInner() {
+  const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
+  const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
   const isKeyboardOpen = useKeyboardOpen();
@@ -1677,6 +1466,7 @@ function GermanDirectionsLessonInner() {
   };
 
   const calculateRating = (stars: number) => {
+    if (stars <= 0) return 0;
     const ratio = stars / (DIRECTIONS.length * 3);
     if (ratio >= 0.67) return 3;
     if (ratio >= 0.34) return 2;
@@ -1765,7 +1555,7 @@ function GermanDirectionsLessonInner() {
       setTestSuccess(false); setCorrectInGroup(0);
       savePosition(next, 0, 'listen');
     } else {
-      await saveLessonProgress(LESSON_ID, 3, true);
+      if (!await saveLessonProgress(LESSON_ID, 3, true)) return;
       router.push('/character-and-map?from=lesson&map=4');
     }
   };

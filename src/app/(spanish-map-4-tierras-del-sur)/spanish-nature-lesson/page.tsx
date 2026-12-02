@@ -1,4 +1,7 @@
 'use client';
+import SpeechAttempt from '@/components/SpeechAttempt';
+import { useProgressSave, useProgressRead } from '@/components/ProgressSaveScope';
+
 
 import { useState, useEffect, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
@@ -20,13 +23,15 @@ import {
 
 import { speakSpanishWord, speakSpanishSentence } from '@/lib/audio/spanishSpeech';
 import { playCoinSound, playBuzzSound } from '@/lib/audio/sounds';
-import { getSpanishLessonProgress, saveSpanishLessonProgress } from '@/lib/spanishPlayerData';
+import { getSpanishLessonProgress as getSpanishLessonProgressUnscoped, saveSpanishLessonProgress as saveSpanishLessonProgressUnscoped } from '@/lib/spanishPlayerData';
 
 import ToroBull from '@/app/components/lesson/ToroBull';
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 
 import type { ToroMood, ToroMessage } from '@/lib/types/spanish-lesson';
 import { SPANISH_ENCOURAGEMENTS, SPANISH_SAD_MESSAGES } from '@/lib/types/spanish-lesson';
+
+function NatureVisual({item}:{item: {id:string;emoji:string}}){return item.id==='lince'?<img src="/images/learning/lynx.svg" alt="وشق" style={{height:'1em',width:'1.25em',objectFit:'contain',display:'inline-block',verticalAlign:'middle'}}/>:<>{item.emoji}</>;}
 
 const LESSON_ID = 'es-donana-nature';
 type Phase = 'listen' | 'build' | 'speak' | 'group-success' | 'all-done';
@@ -165,7 +170,7 @@ function NatureCard({
             transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
             style={{ fontSize: size * 0.45, filter: `drop-shadow(0 10px 25px ${item.color}cc)`, lineHeight: 1 }}
           >
-            {item.emoji}
+            <NatureVisual item={item}/>
           </motion.div>
         </div>
 
@@ -300,6 +305,9 @@ function Stepper({
 // ═══════════════════════════════════════
 
 function SpanishNatureLessonInner() {
+  const saveSpanishLessonProgress = useProgressSave(saveSpanishLessonProgressUnscoped);
+  const getSpanishLessonProgress = useProgressRead(getSpanishLessonProgressUnscoped);
+
   const router = useRouter();
   const isMobile = useIsMobile();
 
@@ -320,9 +328,9 @@ function SpanishNatureLessonInner() {
   const [selectedWords, setSelectedWords] = useState<string[]>([]);
   const [availableWords, setAvailableWords] = useState<string[]>([]);
 
-  const [points, setPoints] = useState(1400);
-  const [streak, setStreak] = useState(15);
-  const [gems, setGems] = useState(50);
+  const [points, setPoints] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [gems, setGems] = useState(0);
   const [hints] = useState(3);
   const [correctInGroup, setCorrectInGroup] = useState(0);
 
@@ -377,14 +385,16 @@ function SpanishNatureLessonInner() {
     setTimeout(() => { setToroMood('idle'); setToroMessage(null); }, 2500);
   };
 
-  const triggerCorrect = (cx: number, cy: number) => {
-    playCoinSound();
-    setPoints(p => p + (phase === 'listen' ? 10 : 15));
-    setStreak(s => s + 1);
-    setCorrectInGroup(c => c + 1);
-    setConfettiPos({ x: cx, y: cy });
-    setConfettiTrigger(t => t + 1);
-    handleToroReact('happy');
+  const triggerCorrect = (cx: number, cy: number, skipped = false) => {
+    if (!skipped) {
+      playCoinSound();
+      setPoints(p => p + (phase === 'listen' ? 10 : 15));
+      setStreak(s => s + 1);
+      setCorrectInGroup(c => c + 1);
+      setConfettiPos({ x: cx, y: cy });
+      setConfettiTrigger(t => t + 1);
+      handleToroReact('happy');
+    }
 
     setTimeout(() => {
       if (phase === 'listen') {
@@ -456,6 +466,8 @@ function SpanishNatureLessonInner() {
   };
 
   const handleSpeakDone = () => triggerCorrect(window.innerWidth / 2, window.innerHeight / 2);
+
+  const handleSpeakSkip = () => triggerCorrect(window.innerWidth / 2, window.innerHeight / 2, true);
 
   if (isLoading) {
     return (
@@ -540,7 +552,7 @@ function SpanishNatureLessonInner() {
                   <div className="w-20 h-2 bg-white/15 rounded-full overflow-hidden border border-white/20">
                     <motion.div className="h-full rounded-full" style={{ background: 'linear-gradient(to right, #16A34A, #FFD700)' }} animate={{ width: `${(itemIdx / (group?.items.length || 5)) * 100}%` }} />
                   </div>
-                  <span className="font-black text-white">4</span>
+                  <span className="font-black text-white">1</span>
                 </div>
               </div>
               <div className="w-12 h-12 rounded-full border-2 border-yellow-400 overflow-hidden bg-red-600 shadow-[0_0_15px_rgba(255,215,0,0.5)]">
@@ -552,7 +564,7 @@ function SpanishNatureLessonInner() {
       </div>
 
       {/* ═══ Main ═══ */}
-      <main className="relative z-10 min-h-screen flex items-center justify-center px-3 pt-24 md:pt-28 pb-28">
+      <main className="relative z-10 min-h-screen flex items-center justify-center px-3 pt-32 md:pt-32 pb-40">
         <AnimatePresence mode="wait">
 
           {/* Phase 1: Listen */}
@@ -582,7 +594,7 @@ function SpanishNatureLessonInner() {
                           }}>
                           <div className="rounded-2xl flex-shrink-0 border-2 border-white/30 flex flex-col items-center justify-center gap-0.5"
                             style={{ width: isMobile ? 48 : 60, height: isMobile ? 48 : 60, background: `linear-gradient(135deg, ${choice.gradient[0]}99, ${choice.gradient[1]}99)`, boxShadow: `0 4px 12px ${choice.color}66` }}>
-                            <span style={{ fontSize: isMobile ? '1.5rem' : '2rem', lineHeight: 1 }}>{choice.emoji}</span>
+                            <span style={{ fontSize: isMobile ? '1.5rem' : '2rem', lineHeight: 1 }}><NatureVisual item={choice}/></span>
                           </div>
                           <div className="flex-1 flex items-center justify-between gap-2">
                             <div dir="ltr">
@@ -662,11 +674,9 @@ function SpanishNatureLessonInner() {
                       ))}
                     </div>
                   </div>
-                  <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handleSpeakDone} className="w-24 h-24 md:w-32 md:h-32 rounded-full flex items-center justify-center border-4" style={{ background: `linear-gradient(135deg, ${item.gradient[0]}, ${item.gradient[1]})`, borderColor: 'rgba(255,255,255,0.3)', boxShadow: `0 0 50px ${item.color}55` }}>
-                    <Mic size={isMobile ? 40 : 50} className="text-white" />
-                  </motion.button>
+                  <SpeechAttempt target={item.word} locale="es-ES" onSuccess={handleSpeakDone} onSkip={handleSpeakSkip}/>
                   <button onClick={() => speakSpanishSentence(item.sentenceEs)} className="flex items-center gap-2 px-5 py-2 rounded-xl bg-white/5 border border-white/15 text-white/65 hover:bg-white/10 text-sm font-bold transition"><Volume2 size={14} /> اسمع الجملة كاملة</button>
-                  <button onClick={handleSpeakDone} className="flex items-center gap-2 px-4 py-2 rounded-xl text-white/40 hover:text-white text-sm font-bold transition"><SkipForward size={14} /> تخطي</button>
+                  
                 </div>
               </div>
             </motion.div>
@@ -705,7 +715,7 @@ function SpanishNatureLessonInner() {
               <div className="flex flex-wrap justify-center gap-2 max-w-2xl mx-auto mb-4">
                 {SPANISH_NATURE_ITEMS.map((v, i) => (
                   <motion.div key={v.word} initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }} transition={{ delay: i * 0.04, type: 'spring' }} className="px-3 py-1.5 rounded-xl border-2 border-white/35 flex items-center gap-1.5" style={{ background: `linear-gradient(135deg, ${v.gradient[0]}, ${v.gradient[1]})`, boxShadow: `0 4px 12px ${v.color}66` }}>
-                    <span className="text-base">{v.emoji}</span>
+                    <span className="text-base"><NatureVisual item={v}/></span>
                     <span className="text-xs font-black text-white" dir="ltr">{v.word}</span>
                   </motion.div>
                 ))}
@@ -723,7 +733,7 @@ function SpanishNatureLessonInner() {
                 ))}
               </div>
 
-              <button onClick={() => { saveSpanishLessonProgress(LESSON_ID, 3, true); router.push('/spanish-character-and-map?map=4'); }}
+              <button onClick={async () => { if (!await saveSpanishLessonProgress(LESSON_ID, 3, true)) return; router.push('/spanish-character-and-map?map=4'); }}
                 className="px-10 py-4 rounded-2xl font-black text-xl text-white" style={{ background: 'linear-gradient(135deg, #16A34A, #FDE047)', boxShadow: '0 15px 40px rgba(22,163,74,0.5)', borderBottom: '5px solid #15803D' }}>
                 العودة للخريطة 🗺️
               </button>

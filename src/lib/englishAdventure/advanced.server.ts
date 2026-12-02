@@ -1,13 +1,14 @@
 import 'server-only';
+import {teachingApp} from './teaching.server';
 import {mapThree} from './map-three.draft.server';
 import {mapFour} from './map-four.draft.server';
 import {mapFive} from './map-five.draft.server';
 import {mapOneApp} from './mapOne.server';
 import {mapTwoStyles} from './mapTwo.server';
 export const advancedMaps={'3':mapThree,'4':mapFour,'5':mapFive};
-export function advancedApp(source:string,id:keyof typeof advancedMaps){
+export function advancedApp(source:string,id:keyof typeof advancedMaps,member=false){
  const map=advancedMaps[id],final=map.lessons[map.lessons.length-1].id;
- let app=mapOneApp(source).replaceAll('practice=1&map=1','practice=1&map='+id);
+ let app=mapOneApp(source,member).replaceAll('practice=1&map=1','practice=1&map='+id);
  app=app.replace("'/api/english-adventure/'+path+(path.includes('?')?'&':'?')+'practice=1'", "'/api/english-adventure/'+path+(path.includes('?')?'&':'?')+'practice=1&map="+id+"'");
  app="import {renderGardenTask,wireDiscoveryTask,gardenStyles} from './garden?practice=1&map="+id+"';\nimport {renderSceneTask,wireSceneTask,sceneStyles} from './scenes?practice=1&map="+id+"';\n"+app;
  app=app.replace('extraStyle.textContent=journeyStyles','extraStyle.textContent=journeyStyles+gardenStyles+sceneStyles');
@@ -23,7 +24,7 @@ export function advancedApp(source:string,id:keyof typeof advancedMaps){
  const start=app.indexOf('function about(){'),end=app.indexOf('\n',start);
  if(start<0||end<0)throw Error('advanced_about_version');
  app=app.slice(0,start)+"function about(){notice('للأهل والمعلّم','"+map.name+"، خمس محطات أصلية لتأسيس الإنجليزية. المراجعة جوه المحطة الخامسة. دي معاينة خاصة للأدمن من غير حفظ أو مكافآت. الصوت بيشتغل بزر اسمع لما التسجيل متاح، وفيه بديل قراءة واضح. تدريب المايك اختياري وبموافقة، بخدمة المتصفح ومن غير حفظ تسجيل أو نص في بيكسا. مش تقييم نطق أو شهادة مستوى.')}\n"+app.slice(end);
- return app;
+ return teachingApp(app);
 }
 // Private practice layout. World illustrations available for maps3/4; lesson scenes still in progress.
 export const advancedStyles=mapTwoStyles.replaceAll(".game-world{background:#142b38}",'.game-world{background:#142b38}').replace(/#main\[data-lesson=classroom-mission\][\s\S]*?important\}/,'')+`.map-art{opacity:.8}.play-area{background:linear-gradient(#16333edb,#102631f2),url('/api/english-adventure/assets/garden-world.webp') center/cover!important}.game-question{background:#142b38}.scene-choices,.discovery-grid{width:100%}.timeline-strip{color:#e9d8aa}.intro-postcard img{object-fit:cover}.speech-practice{margin:28px 0}`;

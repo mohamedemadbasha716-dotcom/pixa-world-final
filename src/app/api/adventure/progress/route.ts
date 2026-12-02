@@ -1,0 +1,3 @@
+import {NextResponse} from 'next/server';
+import {actorFor,ownProgress,privateHeaders,statusFor,safeError} from '@/lib/adventure/server';
+export async function GET(request:Request){try{const {actor}=await actorFor(request);const language=new URL(request.url).searchParams.get('language')||'';if(!['en','fr','it','ru','zh','ja','tr'].includes(language))throw Error('unknown_lesson');return NextResponse.json({saving:!actor.isAdmin,progress:actor.isAdmin?[]:await ownProgress(actor.id,language)},{headers:privateHeaders})}catch(e){return NextResponse.json({error:safeError(e)},{status:statusFor(e),headers:privateHeaders})}}
