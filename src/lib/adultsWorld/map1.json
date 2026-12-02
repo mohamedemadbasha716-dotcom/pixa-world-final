@@ -1,0 +1,2329 @@
+{
+  "world": "adults",
+  "language": "de",
+  "level": "A1",
+  "map": {
+    "id": 1,
+    "titleAr": "الحي",
+    "titleEn": "Das Viertel",
+    "art": "art/map1-neighborhood.png"
+  },
+  "method": {
+    "lessonFlow": [
+      "teach (narrator says just the word)",
+      "hear + ghost-letter typing + mic speaking per item",
+      "dialogue lines (hear + repeat)",
+      "grammar note",
+      "situation practice",
+      "quiz"
+    ],
+    "autoAdvance": true,
+    "rewardSound": "audio/sfx/correct.mp3",
+    "hintRule": "ghost letters show the target while typing"
+  },
+  "gating": {
+    "freeDays": 1,
+    "sequentialUnlock": true,
+    "passScore": 4,
+    "quizSize": 5,
+    "quizMix": {
+      "currentDay": 3,
+      "reviewFromEarlierDays": 2,
+      "reviewDirection": "de-to-meaning"
+    }
+  },
+  "reviewSession": {
+    "size": 8,
+    "source": "all finished days",
+    "alternateDirections": true
+  },
+  "audioBase": "audio/de/",
+  "days": [
+    {
+      "id": 1,
+      "slug": "ankunft",
+      "titleAr": "اليوم الأول: الوصول",
+      "titleEn": "Day 1: Arrival",
+      "introAr": "وصلت ألمانيا! أول حاجة محتاجها: تقول اسمك صح وتتهجّاه. النهارده هنتعلم بياناتك الشخصية بالألماني، وفي الآخر هتملى أول استمارة رسمية.",
+      "introEn": "You arrived in Germany! First thing you need: say your name and spell it. Today we learn your personal data in German, and at the end you will fill your first official form.",
+      "grammarAr": "السؤال بـ Wie/Woher + الفعل تاني كلمة في الجملة.",
+      "grammarEn": "Wie/Woher questions + the verb is always second in the sentence.",
+      "challengeAr": "املأ استمارة التسجيل (Anmeldeformular) ببياناتك من غير ما تبص على المساعدة.",
+      "challengeEn": "Fill the registration form (Anmeldeformular) with your data without looking at the hints.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "der Name",
+          "ar": "الاسم",
+          "en": "the name",
+          "audio": "d1-v-der-name.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Vorname",
+          "ar": "الاسم الأول",
+          "en": "the first name",
+          "audio": "d1-v-der-vorname.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Nachname",
+          "ar": "اسم العيلة",
+          "en": "the last name",
+          "audio": "d1-v-der-nachname.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Adresse",
+          "ar": "العنوان",
+          "en": "the address",
+          "audio": "d1-v-die-adresse.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Land",
+          "ar": "البلد",
+          "en": "the country",
+          "audio": "d1-v-das-land.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Sprache",
+          "ar": "اللغة",
+          "en": "the language",
+          "audio": "d1-v-die-sprache.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Telefonnummer",
+          "ar": "رقم التليفون",
+          "en": "the phone number",
+          "audio": "d1-v-die-telefonnummer.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die E-Mail-Adresse",
+          "ar": "الإيميل",
+          "en": "the email address",
+          "audio": "d1-v-die-e-mail-adresse.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Wie heißen Sie?",
+          "ar": "اسم حضرتك إيه؟",
+          "en": "What is your name? (formal)",
+          "audio": "d1-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich heiße Karim.",
+          "ar": "أنا اسمي كريم.",
+          "en": "My name is Karim.",
+          "audio": "d1-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Wie schreibt man das?",
+          "ar": "ده بيتكتب إزاي؟",
+          "en": "How do you spell that?",
+          "audio": "d1-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Woher kommen Sie?",
+          "ar": "حضرتك منين؟",
+          "en": "Where do you come from?",
+          "audio": "d1-l-3.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich komme aus Ägypten.",
+          "ar": "أنا من مصر.",
+          "en": "I come from Egypt.",
+          "audio": "d1-l-4.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Wie heißen Sie?",
+          "ar": "اسم حضرتك إيه؟",
+          "en": "What is your name? (formal)",
+          "audio": "d1-l-0.mp3"
+        },
+        {
+          "de": "Ich heiße Karim.",
+          "ar": "أنا اسمي كريم.",
+          "en": "My name is Karim.",
+          "audio": "d1-l-1.mp3"
+        },
+        {
+          "de": "Wie schreibt man das?",
+          "ar": "ده بيتكتب إزاي؟",
+          "en": "How do you spell that?",
+          "audio": "d1-l-2.mp3"
+        },
+        {
+          "de": "Woher kommen Sie?",
+          "ar": "حضرتك منين؟",
+          "en": "Where do you come from?",
+          "audio": "d1-l-3.mp3"
+        },
+        {
+          "de": "Ich komme aus Ägypten.",
+          "ar": "أنا من مصر.",
+          "en": "I come from Egypt.",
+          "audio": "d1-l-4.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "اسم حضرتك إيه؟",
+          "promptEn": "What is your name? (formal)",
+          "answer": "Wie heißen Sie?",
+          "options": [
+            "Wie heißen Sie?",
+            "Ich heiße Karim.",
+            "Wie schreibt man das?",
+            "Woher kommen Sie?"
+          ],
+          "audio": "d1-l-0.mp3"
+        },
+        {
+          "promptAr": "أنا اسمي كريم.",
+          "promptEn": "My name is Karim.",
+          "answer": "Ich heiße Karim.",
+          "options": [
+            "Ich heiße Karim.",
+            "Wie heißen Sie?",
+            "Wie schreibt man das?",
+            "Woher kommen Sie?"
+          ],
+          "audio": "d1-l-1.mp3"
+        },
+        {
+          "promptAr": "ده بيتكتب إزاي؟",
+          "promptEn": "How do you spell that?",
+          "answer": "Wie schreibt man das?",
+          "options": [
+            "Wie schreibt man das?",
+            "Wie heißen Sie?",
+            "Ich heiße Karim.",
+            "Woher kommen Sie?"
+          ],
+          "audio": "d1-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "sprachschule",
+      "titleAr": "مدرسة اللغة",
+      "titleEn": "The language school",
+      "introAr": "أول يوم في مدرسة اللغة. هتسلّم على زمايلك ومدرّستك، وتقول إنت منين وبتتكلم إيه. التحيات دي هتستخدمها كل يوم.",
+      "introEn": "First day at language school. You will greet classmates and your teacher, and say where you are from and what you speak. You will use these greetings every day.",
+      "grammarAr": "تصريف sein وkommen وsprechen في المضارع: ich bin, du bist, er/sie ist.",
+      "grammarEn": "Present tense of sein, kommen, sprechen: ich bin, du bist, er/sie ist.",
+      "challengeAr": "عرفّ بنفسك في ٤ جمل: اسمك، بلدك، لغتك، وإنك بتتعلم ألماني. سجّلها بصوتك.",
+      "challengeEn": "Introduce yourself in 4 sentences: name, country, languages, and that you are learning German. Record it.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "der Kurs",
+          "ar": "الكورس",
+          "en": "the course",
+          "audio": "d2-v-der-kurs.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Lehrerin",
+          "ar": "المدرّسة",
+          "en": "the teacher (f)",
+          "audio": "d2-v-die-lehrerin.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Lehrer",
+          "ar": "المدرّس",
+          "en": "the teacher (m)",
+          "audio": "d2-v-der-lehrer.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Klassenkamerad",
+          "ar": "زميل الفصل",
+          "en": "the classmate",
+          "audio": "d2-v-der-klassenkamerad.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Unterricht",
+          "ar": "الحصة",
+          "en": "the lesson/class",
+          "audio": "d2-v-der-unterricht.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Buch",
+          "ar": "الكتاب",
+          "en": "the book",
+          "audio": "d2-v-das-buch.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Hausaufgabe",
+          "ar": "الواجب",
+          "en": "the homework",
+          "audio": "d2-v-die-hausaufgabe.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Frage",
+          "ar": "السؤال",
+          "en": "the question",
+          "audio": "d2-v-die-frage.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Guten Morgen!",
+          "ar": "صباح الخير!",
+          "en": "Good morning!",
+          "audio": "d2-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Wie geht es Ihnen?",
+          "ar": "حضرتك عامل إيه؟",
+          "en": "How are you? (formal)",
+          "audio": "d2-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Sehr gut, danke. Und Ihnen?",
+          "ar": "كويس جداً متشكر. وحضرتك؟",
+          "en": "Very well, thanks. And you?",
+          "audio": "d2-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich lerne Deutsch.",
+          "ar": "أنا بتعلم ألماني.",
+          "en": "I am learning German.",
+          "audio": "d2-l-3.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich spreche Arabisch und ein bisschen Englisch.",
+          "ar": "أنا بتكلم عربي وشوية إنجليزي.",
+          "en": "I speak Arabic and a little English.",
+          "audio": "d2-l-4.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Guten Morgen!",
+          "ar": "صباح الخير!",
+          "en": "Good morning!",
+          "audio": "d2-l-0.mp3"
+        },
+        {
+          "de": "Wie geht es Ihnen?",
+          "ar": "حضرتك عامل إيه؟",
+          "en": "How are you? (formal)",
+          "audio": "d2-l-1.mp3"
+        },
+        {
+          "de": "Sehr gut, danke. Und Ihnen?",
+          "ar": "كويس جداً متشكر. وحضرتك؟",
+          "en": "Very well, thanks. And you?",
+          "audio": "d2-l-2.mp3"
+        },
+        {
+          "de": "Ich lerne Deutsch.",
+          "ar": "أنا بتعلم ألماني.",
+          "en": "I am learning German.",
+          "audio": "d2-l-3.mp3"
+        },
+        {
+          "de": "Ich spreche Arabisch und ein bisschen Englisch.",
+          "ar": "أنا بتكلم عربي وشوية إنجليزي.",
+          "en": "I speak Arabic and a little English.",
+          "audio": "d2-l-4.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "صباح الخير!",
+          "promptEn": "Good morning!",
+          "answer": "Guten Morgen!",
+          "options": [
+            "Guten Morgen!",
+            "Wie geht es Ihnen?",
+            "Sehr gut, danke. Und Ihnen?",
+            "Ich lerne Deutsch."
+          ],
+          "audio": "d2-l-0.mp3"
+        },
+        {
+          "promptAr": "حضرتك عامل إيه؟",
+          "promptEn": "How are you? (formal)",
+          "answer": "Wie geht es Ihnen?",
+          "options": [
+            "Wie geht es Ihnen?",
+            "Guten Morgen!",
+            "Sehr gut, danke. Und Ihnen?",
+            "Ich lerne Deutsch."
+          ],
+          "audio": "d2-l-1.mp3"
+        },
+        {
+          "promptAr": "كويس جداً متشكر. وحضرتك؟",
+          "promptEn": "Very well, thanks. And you?",
+          "answer": "Sehr gut, danke. Und Ihnen?",
+          "options": [
+            "Sehr gut, danke. Und Ihnen?",
+            "Guten Morgen!",
+            "Wie geht es Ihnen?",
+            "Ich lerne Deutsch."
+          ],
+          "audio": "d2-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "zahlen-geld",
+      "titleAr": "الأرقام والفلوس",
+      "titleEn": "Numbers and money",
+      "introAr": "النهارده الأرقام لحد المليون وأسعار الحاجات. من غيرهم مفيش لا فلوس ولا مواعيد ولا عناوين.",
+      "introEn": "Today: numbers up to a million and prices. Without them there is no money, no appointments, no addresses.",
+      "grammarAr": "الأرقام المركبة بتتقلب: 24 = vierundzwanzig (أربعة وعشرين بالحرف).",
+      "grammarEn": "Compound numbers flip: 24 = vierundzwanzig (literally four-and-twenty).",
+      "challengeAr": "اسمع ٥ أسعار واكتبها بالأرقام صح من أول مرة.",
+      "challengeEn": "Listen to 5 prices and write them in digits correctly on the first try.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "das Geld",
+          "ar": "الفلوس",
+          "en": "the money",
+          "audio": "d3-v-das-geld.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Euro",
+          "ar": "اليورو",
+          "en": "the euro",
+          "audio": "d3-v-der-euro.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Cent",
+          "ar": "السنت",
+          "en": "the cent",
+          "audio": "d3-v-der-cent.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Preis",
+          "ar": "السعر",
+          "en": "the price",
+          "audio": "d3-v-der-preis.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "teuer",
+          "ar": "غالي",
+          "en": "expensive",
+          "audio": "d3-v-teuer.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "billig",
+          "ar": "رخيص",
+          "en": "cheap",
+          "audio": "d3-v-billig.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "hundert",
+          "ar": "مية",
+          "en": "hundred",
+          "audio": "d3-v-hundert.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "tausend",
+          "ar": "ألف",
+          "en": "thousand",
+          "audio": "d3-v-tausend.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Was kostet das?",
+          "ar": "ده بكام؟",
+          "en": "How much is that?",
+          "audio": "d3-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Das kostet drei Euro fünfzig.",
+          "ar": "ده بتلاتة يورو ونص.",
+          "en": "That costs three euros fifty.",
+          "audio": "d3-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Das ist zu teuer!",
+          "ar": "ده غالي أوي!",
+          "en": "That is too expensive!",
+          "audio": "d3-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Haben Sie etwas Billigeres?",
+          "ar": "عندك حاجة أرخص؟",
+          "en": "Do you have something cheaper?",
+          "audio": "d3-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Was kostet das?",
+          "ar": "ده بكام؟",
+          "en": "How much is that?",
+          "audio": "d3-l-0.mp3"
+        },
+        {
+          "de": "Das kostet drei Euro fünfzig.",
+          "ar": "ده بتلاتة يورو ونص.",
+          "en": "That costs three euros fifty.",
+          "audio": "d3-l-1.mp3"
+        },
+        {
+          "de": "Das ist zu teuer!",
+          "ar": "ده غالي أوي!",
+          "en": "That is too expensive!",
+          "audio": "d3-l-2.mp3"
+        },
+        {
+          "de": "Haben Sie etwas Billigeres?",
+          "ar": "عندك حاجة أرخص؟",
+          "en": "Do you have something cheaper?",
+          "audio": "d3-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "ده بكام؟",
+          "promptEn": "How much is that?",
+          "answer": "Was kostet das?",
+          "options": [
+            "Was kostet das?",
+            "Das kostet drei Euro fünfzig.",
+            "Das ist zu teuer!",
+            "Haben Sie etwas Billigeres?"
+          ],
+          "audio": "d3-l-0.mp3"
+        },
+        {
+          "promptAr": "ده بتلاتة يورو ونص.",
+          "promptEn": "That costs three euros fifty.",
+          "answer": "Das kostet drei Euro fünfzig.",
+          "options": [
+            "Das kostet drei Euro fünfzig.",
+            "Was kostet das?",
+            "Das ist zu teuer!",
+            "Haben Sie etwas Billigeres?"
+          ],
+          "audio": "d3-l-1.mp3"
+        },
+        {
+          "promptAr": "ده غالي أوي!",
+          "promptEn": "That is too expensive!",
+          "answer": "Das ist zu teuer!",
+          "options": [
+            "Das ist zu teuer!",
+            "Was kostet das?",
+            "Das kostet drei Euro fünfzig.",
+            "Haben Sie etwas Billigeres?"
+          ],
+          "audio": "d3-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "slug": "familie-berufe",
+      "titleAr": "العيلة والشغلانات",
+      "titleEn": "Family and jobs",
+      "introAr": "الناس بتحب تسأل عن العيلة والشغل. النهارده هتجاوب: مين في العيلة، وإنت شغال إيه — بصيغة المذكر والمؤنث.",
+      "introEn": "People love to ask about family and work. Today you will answer: who is in the family, and what you do for work, in masculine and feminine forms.",
+      "grammarAr": "المهن بتتأنث بـ -in: der Verkäufer ← die Verkäuferin. والمفرد/الجمع في الأدوات.",
+      "grammarEn": "Jobs take -in for the feminine: der Verkäufer / die Verkäuferin. Singular/plural articles.",
+      "challengeAr": "اكتب ٥ جمل عن عيلتك أو عيلة تتخيلها: مين فيها وكل واحد شغال إيه.",
+      "challengeEn": "Write 5 sentences about your family or an imagined one: members and their jobs.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "die Familie",
+          "ar": "العيلة",
+          "en": "the family",
+          "audio": "d4-v-die-familie.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Bruder",
+          "ar": "الأخ",
+          "en": "the brother",
+          "audio": "d4-v-der-bruder.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Schwester",
+          "ar": "الأخت",
+          "en": "the sister",
+          "audio": "d4-v-die-schwester.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Kind",
+          "ar": "الطفل",
+          "en": "the child",
+          "audio": "d4-v-das-kind.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Beruf",
+          "ar": "المهنة",
+          "en": "the profession",
+          "audio": "d4-v-der-beruf.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Arzt",
+          "ar": "الدكتور",
+          "en": "the doctor",
+          "audio": "d4-v-der-arzt.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Verkäuferin",
+          "ar": "البياعة",
+          "en": "the saleswoman",
+          "audio": "d4-v-die-verkaeuferin.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Ingenieur",
+          "ar": "المهندس",
+          "en": "the engineer",
+          "audio": "d4-v-der-ingenieur.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Was sind Sie von Beruf?",
+          "ar": "حضرتك شغال إيه؟",
+          "en": "What do you do for a living?",
+          "audio": "d4-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich bin Ingenieur.",
+          "ar": "أنا مهندس.",
+          "en": "I am an engineer.",
+          "audio": "d4-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Sind Sie verheiratet?",
+          "ar": "حضرتك متجوز؟",
+          "en": "Are you married?",
+          "audio": "d4-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ja, ich habe zwei Kinder.",
+          "ar": "أيوه، عندي طفلين.",
+          "en": "Yes, I have two children.",
+          "audio": "d4-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Was sind Sie von Beruf?",
+          "ar": "حضرتك شغال إيه؟",
+          "en": "What do you do for a living?",
+          "audio": "d4-l-0.mp3"
+        },
+        {
+          "de": "Ich bin Ingenieur.",
+          "ar": "أنا مهندس.",
+          "en": "I am an engineer.",
+          "audio": "d4-l-1.mp3"
+        },
+        {
+          "de": "Sind Sie verheiratet?",
+          "ar": "حضرتك متجوز؟",
+          "en": "Are you married?",
+          "audio": "d4-l-2.mp3"
+        },
+        {
+          "de": "Ja, ich habe zwei Kinder.",
+          "ar": "أيوه، عندي طفلين.",
+          "en": "Yes, I have two children.",
+          "audio": "d4-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "حضرتك شغال إيه؟",
+          "promptEn": "What do you do for a living?",
+          "answer": "Was sind Sie von Beruf?",
+          "options": [
+            "Was sind Sie von Beruf?",
+            "Ich bin Ingenieur.",
+            "Sind Sie verheiratet?",
+            "Ja, ich habe zwei Kinder."
+          ],
+          "audio": "d4-l-0.mp3"
+        },
+        {
+          "promptAr": "أنا مهندس.",
+          "promptEn": "I am an engineer.",
+          "answer": "Ich bin Ingenieur.",
+          "options": [
+            "Ich bin Ingenieur.",
+            "Was sind Sie von Beruf?",
+            "Sind Sie verheiratet?",
+            "Ja, ich habe zwei Kinder."
+          ],
+          "audio": "d4-l-1.mp3"
+        },
+        {
+          "promptAr": "حضرتك متجوز؟",
+          "promptEn": "Are you married?",
+          "answer": "Sind Sie verheiratet?",
+          "options": [
+            "Sind Sie verheiratet?",
+            "Was sind Sie von Beruf?",
+            "Ich bin Ingenieur.",
+            "Ja, ich habe zwei Kinder."
+          ],
+          "audio": "d4-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "slug": "wohnung",
+      "titleAr": "الشقة",
+      "titleEn": "The apartment",
+      "introAr": "شقتك الجديدة في ألمانيا. هتوصفها: الأوض، الأثاث، الألوان — وتقول إيه الموجود وإيه المش موجود.",
+      "introEn": "Your new apartment in Germany. You will describe it: rooms, furniture, colors, and say what there is and what is missing.",
+      "grammarAr": "es gibt + Akkusativ للموجود، والصفة بعد das ist من غير تصريف.",
+      "grammarEn": "es gibt + accusative for 'there is'; predicative adjectives after das ist take no ending.",
+      "challengeAr": "اوصف شقتك (أو شقة أحلامك) في ٤ جمل باستخدام es gibt.",
+      "challengeEn": "Describe your apartment (or dream apartment) in 4 sentences using es gibt.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "die Wohnung",
+          "ar": "الشقة",
+          "en": "the apartment",
+          "audio": "d5-v-die-wohnung.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Zimmer",
+          "ar": "الأوضة",
+          "en": "the room",
+          "audio": "d5-v-das-zimmer.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Küche",
+          "ar": "المطبخ",
+          "en": "the kitchen",
+          "audio": "d5-v-die-kueche.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Bett",
+          "ar": "السرير",
+          "en": "the bed",
+          "audio": "d5-v-das-bett.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Tisch",
+          "ar": "الترابيزة",
+          "en": "the table",
+          "audio": "d5-v-der-tisch.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Stuhl",
+          "ar": "الكرسي",
+          "en": "the chair",
+          "audio": "d5-v-der-stuhl.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Fenster",
+          "ar": "الشباك",
+          "en": "the window",
+          "audio": "d5-v-das-fenster.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Miete",
+          "ar": "الإيجار",
+          "en": "the rent",
+          "audio": "d5-v-die-miete.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Wie groß ist die Wohnung?",
+          "ar": "الشقة مساحتها قد إيه؟",
+          "en": "How big is the apartment?",
+          "audio": "d5-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Sie hat zwei Zimmer und eine Küche.",
+          "ar": "فيها أوضتين ومطبخ.",
+          "en": "It has two rooms and a kitchen.",
+          "audio": "d5-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Wie hoch ist die Miete?",
+          "ar": "الإيجار كام؟",
+          "en": "How much is the rent?",
+          "audio": "d5-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Die Küche ist klein, aber schön.",
+          "ar": "المطبخ صغير بس حلو.",
+          "en": "The kitchen is small but nice.",
+          "audio": "d5-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Wie groß ist die Wohnung?",
+          "ar": "الشقة مساحتها قد إيه؟",
+          "en": "How big is the apartment?",
+          "audio": "d5-l-0.mp3"
+        },
+        {
+          "de": "Sie hat zwei Zimmer und eine Küche.",
+          "ar": "فيها أوضتين ومطبخ.",
+          "en": "It has two rooms and a kitchen.",
+          "audio": "d5-l-1.mp3"
+        },
+        {
+          "de": "Wie hoch ist die Miete?",
+          "ar": "الإيجار كام؟",
+          "en": "How much is the rent?",
+          "audio": "d5-l-2.mp3"
+        },
+        {
+          "de": "Die Küche ist klein, aber schön.",
+          "ar": "المطبخ صغير بس حلو.",
+          "en": "The kitchen is small but nice.",
+          "audio": "d5-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "الشقة مساحتها قد إيه؟",
+          "promptEn": "How big is the apartment?",
+          "answer": "Wie groß ist die Wohnung?",
+          "options": [
+            "Wie groß ist die Wohnung?",
+            "Sie hat zwei Zimmer und eine Küche.",
+            "Wie hoch ist die Miete?",
+            "Die Küche ist klein, aber schön."
+          ],
+          "audio": "d5-l-0.mp3"
+        },
+        {
+          "promptAr": "فيها أوضتين ومطبخ.",
+          "promptEn": "It has two rooms and a kitchen.",
+          "answer": "Sie hat zwei Zimmer und eine Küche.",
+          "options": [
+            "Sie hat zwei Zimmer und eine Küche.",
+            "Wie groß ist die Wohnung?",
+            "Wie hoch ist die Miete?",
+            "Die Küche ist klein, aber schön."
+          ],
+          "audio": "d5-l-1.mp3"
+        },
+        {
+          "promptAr": "الإيجار كام؟",
+          "promptEn": "How much is the rent?",
+          "answer": "Wie hoch ist die Miete?",
+          "options": [
+            "Wie hoch ist die Miete?",
+            "Wie groß ist die Wohnung?",
+            "Sie hat zwei Zimmer und eine Küche.",
+            "Die Küche ist klein, aber schön."
+          ],
+          "audio": "d5-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "slug": "supermarkt",
+      "titleAr": "في السوبر ماركت",
+      "titleEn": "At the supermarket",
+      "introAr": "الأكل مشروعك اليومي. النهارده هتشتري بالألماني: تطلب، تسأل عن الكمية، وتدفع — وحالة النصب (Akkusativ) أول قعدة جدية.",
+      "introEn": "Food is your daily project. Today you shop in German: ask, quantities, pay — and the accusative, your first serious grammar.",
+      "grammarAr": "Akkusativ: der بيبقى den بعد الفعل — Ich kaufe den Apfel. الأنثوي والمحايد زي ما هما.",
+      "grammarEn": "Accusative: der becomes den after the verb — Ich kaufe den Apfel. Feminine and neuter stay the same.",
+      "challengeAr": "اعمل طلبية شراء كاملة: ٣ حاجات بالكميات، واسأل عن الحساب في الآخر.",
+      "challengeEn": "Make a full purchase order: 3 items with quantities, and ask for the total at the end.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "der Supermarkt",
+          "ar": "السوبر ماركت",
+          "en": "the supermarket",
+          "audio": "d6-v-der-supermarkt.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Brot",
+          "ar": "العيش",
+          "en": "the bread",
+          "audio": "d6-v-das-brot.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Milch",
+          "ar": "اللبن",
+          "en": "the milk",
+          "audio": "d6-v-die-milch.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Wasser",
+          "ar": "المية",
+          "en": "the water",
+          "audio": "d6-v-das-wasser.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Käse",
+          "ar": "الجبنة",
+          "en": "the cheese",
+          "audio": "d6-v-der-kaese.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Obst",
+          "ar": "الفاكهة",
+          "en": "the fruit",
+          "audio": "d6-v-das-obst.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Gemüse",
+          "ar": "الخضار",
+          "en": "the vegetables",
+          "audio": "d6-v-das-gemuese.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Tüte",
+          "ar": "الكيس",
+          "en": "the bag",
+          "audio": "d6-v-die-tuete.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Ich möchte ein Brot, bitte.",
+          "ar": "عايز عيش من فضلك.",
+          "en": "I would like a bread, please.",
+          "audio": "d6-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Sonst noch etwas?",
+          "ar": "حاجة تانية؟",
+          "en": "Anything else?",
+          "audio": "d6-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ja, einen Käse und zwei Äpfel.",
+          "ar": "أيوه، جبنة وتفاحتين.",
+          "en": "Yes, a cheese and two apples.",
+          "audio": "d6-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Zusammen sind das acht Euro.",
+          "ar": "كده المجموع تمانية يورو.",
+          "en": "Together that is eight euros.",
+          "audio": "d6-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Ich möchte ein Brot, bitte.",
+          "ar": "عايز عيش من فضلك.",
+          "en": "I would like a bread, please.",
+          "audio": "d6-l-0.mp3"
+        },
+        {
+          "de": "Sonst noch etwas?",
+          "ar": "حاجة تانية؟",
+          "en": "Anything else?",
+          "audio": "d6-l-1.mp3"
+        },
+        {
+          "de": "Ja, einen Käse und zwei Äpfel.",
+          "ar": "أيوه، جبنة وتفاحتين.",
+          "en": "Yes, a cheese and two apples.",
+          "audio": "d6-l-2.mp3"
+        },
+        {
+          "de": "Zusammen sind das acht Euro.",
+          "ar": "كده المجموع تمانية يورو.",
+          "en": "Together that is eight euros.",
+          "audio": "d6-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "عايز عيش من فضلك.",
+          "promptEn": "I would like a bread, please.",
+          "answer": "Ich möchte ein Brot, bitte.",
+          "options": [
+            "Ich möchte ein Brot, bitte.",
+            "Sonst noch etwas?",
+            "Ja, einen Käse und zwei Äpfel.",
+            "Zusammen sind das acht Euro."
+          ],
+          "audio": "d6-l-0.mp3"
+        },
+        {
+          "promptAr": "حاجة تانية؟",
+          "promptEn": "Anything else?",
+          "answer": "Sonst noch etwas?",
+          "options": [
+            "Sonst noch etwas?",
+            "Ich möchte ein Brot, bitte.",
+            "Ja, einen Käse und zwei Äpfel.",
+            "Zusammen sind das acht Euro."
+          ],
+          "audio": "d6-l-1.mp3"
+        },
+        {
+          "promptAr": "أيوه، جبنة وتفاحتين.",
+          "promptEn": "Yes, a cheese and two apples.",
+          "answer": "Ja, einen Käse und zwei Äpfel.",
+          "options": [
+            "Ja, einen Käse und zwei Äpfel.",
+            "Ich möchte ein Brot, bitte.",
+            "Sonst noch etwas?",
+            "Zusammen sind das acht Euro."
+          ],
+          "audio": "d6-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "slug": "tagesablauf",
+      "titleAr": "يومك من الصبح لليل",
+      "titleEn": "Your daily routine",
+      "introAr": "من الصبح لليل: بتصحى امتى، بتاكل امتى، بترجع امتى. الأفعال المنفصلة هي نجمة النهارده.",
+      "introEn": "Morning to night: when you wake, eat, come home. Separable verbs are today's star.",
+      "grammarAr": "الفعل المنفصل بيتقسم: aufstehen ← Ich stehe um 7 Uhr auf. الجزء بيروح آخر الجملة.",
+      "grammarEn": "Separable verbs split: aufstehen → Ich stehe um 7 Uhr auf. The prefix goes to the end.",
+      "challengeAr": "حكايتك اليومية في ٥ جمل بأفعال منفصلة — قولها بصوتك في المايك.",
+      "challengeEn": "Your daily routine in 5 sentences with separable verbs — say them into the mic.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "der Morgen",
+          "ar": "الصبح",
+          "en": "the morning",
+          "audio": "d7-v-der-morgen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Abend",
+          "ar": "الليل/المسا",
+          "en": "the evening",
+          "audio": "d7-v-der-abend.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "aufstehen",
+          "ar": "يصحى",
+          "en": "to get up",
+          "audio": "d7-v-aufstehen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "frühstücken",
+          "ar": "يفطر",
+          "en": "to have breakfast",
+          "audio": "d7-v-fruehstuecken.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "arbeiten",
+          "ar": "يشتغل",
+          "en": "to work",
+          "audio": "d7-v-arbeiten.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "einkaufen",
+          "ar": "يشتري حاجات البيت",
+          "en": "to go shopping",
+          "audio": "d7-v-einkaufen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "fernsehen",
+          "ar": "يتفرج على التلفزيون",
+          "en": "to watch TV",
+          "audio": "d7-v-fernsehen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "schlafen",
+          "ar": "ينام",
+          "en": "to sleep",
+          "audio": "d7-v-schlafen.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Wann stehst du auf?",
+          "ar": "بتصحى امتى؟",
+          "en": "When do you get up?",
+          "audio": "d7-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich stehe um sechs Uhr auf.",
+          "ar": "بصحى الساعة ستة.",
+          "en": "I get up at six.",
+          "audio": "d7-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Was machst du am Abend?",
+          "ar": "بتعمل إيه بالليل؟",
+          "en": "What do you do in the evening?",
+          "audio": "d7-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich koche und sehe fern.",
+          "ar": "بطبخ وبيتفرج على التلفزيون.",
+          "en": "I cook and watch TV.",
+          "audio": "d7-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Wann stehst du auf?",
+          "ar": "بتصحى امتى؟",
+          "en": "When do you get up?",
+          "audio": "d7-l-0.mp3"
+        },
+        {
+          "de": "Ich stehe um sechs Uhr auf.",
+          "ar": "بصحى الساعة ستة.",
+          "en": "I get up at six.",
+          "audio": "d7-l-1.mp3"
+        },
+        {
+          "de": "Was machst du am Abend?",
+          "ar": "بتعمل إيه بالليل؟",
+          "en": "What do you do in the evening?",
+          "audio": "d7-l-2.mp3"
+        },
+        {
+          "de": "Ich koche und sehe fern.",
+          "ar": "بطبخ وبيتفرج على التلفزيون.",
+          "en": "I cook and watch TV.",
+          "audio": "d7-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "بتصحى امتى؟",
+          "promptEn": "When do you get up?",
+          "answer": "Wann stehst du auf?",
+          "options": [
+            "Wann stehst du auf?",
+            "Ich stehe um sechs Uhr auf.",
+            "Was machst du am Abend?",
+            "Ich koche und sehe fern."
+          ],
+          "audio": "d7-l-0.mp3"
+        },
+        {
+          "promptAr": "بصحى الساعة ستة.",
+          "promptEn": "I get up at six.",
+          "answer": "Ich stehe um sechs Uhr auf.",
+          "options": [
+            "Ich stehe um sechs Uhr auf.",
+            "Wann stehst du auf?",
+            "Was machst du am Abend?",
+            "Ich koche und sehe fern."
+          ],
+          "audio": "d7-l-1.mp3"
+        },
+        {
+          "promptAr": "بتعمل إيه بالليل؟",
+          "promptEn": "What do you do in the evening?",
+          "answer": "Was machst du am Abend?",
+          "options": [
+            "Was machst du am Abend?",
+            "Wann stehst du auf?",
+            "Ich stehe um sechs Uhr auf.",
+            "Ich koche und sehe fern."
+          ],
+          "audio": "d7-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "slug": "freizeit",
+      "titleAr": "وقت الفراغ",
+      "titleEn": "Free time",
+      "introAr": "بتعمل إيه في فراغك؟ النهارده الهوايات ومعاها الأفعال الناقصة (modal verbs): تقدر، لازم، عايز، مسموح.",
+      "introEn": "What do you do in your free time? Today: hobbies plus the modal verbs: can, must, want, may.",
+      "grammarAr": "الفعل الناقص بييجي تاني كلمة والفعل الأساسي في الآخر: Ich kann gut schwimmen.",
+      "grammarEn": "The modal comes second and the main verb goes to the end: Ich kann gut schwimmen.",
+      "challengeAr": "٤ جمل عن هواياتك: جملة بـ gern، جملة بـ können، جملة بـ wollen، وجملة بـ müssen.",
+      "challengeEn": "4 sentences about your hobbies: one with gern, können, wollen, and müssen.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "die Freizeit",
+          "ar": "وقت الفراغ",
+          "en": "the free time",
+          "audio": "d8-v-die-freizeit.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Hobby",
+          "ar": "الهواية",
+          "en": "the hobby",
+          "audio": "d8-v-das-hobby.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Sport",
+          "ar": "الرياضة",
+          "en": "sports",
+          "audio": "d8-v-der-sport.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "schwimmen",
+          "ar": "يعوم",
+          "en": "to swim",
+          "audio": "d8-v-schwimmen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "lesen",
+          "ar": "يقرا",
+          "en": "to read",
+          "audio": "d8-v-lesen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "reisen",
+          "ar": "يسافر",
+          "en": "to travel",
+          "audio": "d8-v-reisen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "kochen",
+          "ar": "يطبخ",
+          "en": "to cook",
+          "audio": "d8-v-kochen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Musik",
+          "ar": "المزيكا",
+          "en": "the music",
+          "audio": "d8-v-die-musik.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Was machst du gern?",
+          "ar": "بتحب تعمل إيه؟",
+          "en": "What do you like to do?",
+          "audio": "d8-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich schwimme gern.",
+          "ar": "بحب أعوم.",
+          "en": "I like swimming.",
+          "audio": "d8-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Kannst du Fußball spielen?",
+          "ar": "بتعرف تلعب كورة؟",
+          "en": "Can you play football?",
+          "audio": "d8-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Nein, aber ich will es lernen!",
+          "ar": "لأ، بس عايز أتعلم!",
+          "en": "No, but I want to learn it!",
+          "audio": "d8-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Was machst du gern?",
+          "ar": "بتحب تعمل إيه؟",
+          "en": "What do you like to do?",
+          "audio": "d8-l-0.mp3"
+        },
+        {
+          "de": "Ich schwimme gern.",
+          "ar": "بحب أعوم.",
+          "en": "I like swimming.",
+          "audio": "d8-l-1.mp3"
+        },
+        {
+          "de": "Kannst du Fußball spielen?",
+          "ar": "بتعرف تلعب كورة؟",
+          "en": "Can you play football?",
+          "audio": "d8-l-2.mp3"
+        },
+        {
+          "de": "Nein, aber ich will es lernen!",
+          "ar": "لأ، بس عايز أتعلم!",
+          "en": "No, but I want to learn it!",
+          "audio": "d8-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "بتحب تعمل إيه؟",
+          "promptEn": "What do you like to do?",
+          "answer": "Was machst du gern?",
+          "options": [
+            "Was machst du gern?",
+            "Ich schwimme gern.",
+            "Kannst du Fußball spielen?",
+            "Nein, aber ich will es lernen!"
+          ],
+          "audio": "d8-l-0.mp3"
+        },
+        {
+          "promptAr": "بحب أعوم.",
+          "promptEn": "I like swimming.",
+          "answer": "Ich schwimme gern.",
+          "options": [
+            "Ich schwimme gern.",
+            "Was machst du gern?",
+            "Kannst du Fußball spielen?",
+            "Nein, aber ich will es lernen!"
+          ],
+          "audio": "d8-l-1.mp3"
+        },
+        {
+          "promptAr": "بتعرف تلعب كورة؟",
+          "promptEn": "Can you play football?",
+          "answer": "Kannst du Fußball spielen?",
+          "options": [
+            "Kannst du Fußball spielen?",
+            "Was machst du gern?",
+            "Ich schwimme gern.",
+            "Nein, aber ich will es lernen!"
+          ],
+          "audio": "d8-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "slug": "stadt",
+      "titleAr": "في المدينة",
+      "titleEn": "In the city",
+      "introAr": "تايه في المدينة؟ لازم تسأل وتفهم الاتجاهات. النهارده الأماكن والإتجاهات وصيغة الأمر.",
+      "introEn": "Lost in the city? You must ask and understand directions. Today: places, directions, and the imperative.",
+      "grammarAr": "الأمر بالاحترام: فعل + Sie — Gehen Sie geradeaus! وبعدين links/rechts/geradeaus.",
+      "grammarEn": "Formal imperative: verb + Sie — Gehen Sie geradeaus! Plus links/rechts/geradeaus.",
+      "challengeAr": "اسمع ٣ أوصاف طريق وحدد الوجهة صح — وبعدين اوصف انت طريق من البيت للمدرسة.",
+      "challengeEn": "Listen to 3 route descriptions and pick the right destination — then describe your own way from home to school.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "der Bahnhof",
+          "ar": "محطة القطر",
+          "en": "the train station",
+          "audio": "d9-v-der-bahnhof.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Haltestelle",
+          "ar": "الموقف",
+          "en": "the stop",
+          "audio": "d9-v-die-haltestelle.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Krankenhaus",
+          "ar": "المستشفى",
+          "en": "the hospital",
+          "audio": "d9-v-das-krankenhaus.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Apotheke",
+          "ar": "الصيدلية",
+          "en": "the pharmacy",
+          "audio": "d9-v-die-apotheke.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Rathaus",
+          "ar": "مجلس المدينة",
+          "en": "the town hall",
+          "audio": "d9-v-das-rathaus.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "links",
+          "ar": "شمال",
+          "en": "left",
+          "audio": "d9-v-links.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "rechts",
+          "ar": "يمين",
+          "en": "right",
+          "audio": "d9-v-rechts.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "geradeaus",
+          "ar": "على طول",
+          "en": "straight ahead",
+          "audio": "d9-v-geradeaus.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Entschuldigung, wo ist der Bahnhof?",
+          "ar": "لو سمحت، فين محطة القطر؟",
+          "en": "Excuse me, where is the train station?",
+          "audio": "d9-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Gehen Sie geradeaus, dann links.",
+          "ar": "روح على طول وبعدين شمال.",
+          "en": "Go straight, then left.",
+          "audio": "d9-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ist das weit von hier?",
+          "ar": "ده بعيد من هنا؟",
+          "en": "Is that far from here?",
+          "audio": "d9-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Nein, nur fünf Minuten zu Fuß.",
+          "ar": "لأ، خمس دقايق ماشي بس.",
+          "en": "No, just five minutes on foot.",
+          "audio": "d9-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Entschuldigung, wo ist der Bahnhof?",
+          "ar": "لو سمحت، فين محطة القطر؟",
+          "en": "Excuse me, where is the train station?",
+          "audio": "d9-l-0.mp3"
+        },
+        {
+          "de": "Gehen Sie geradeaus, dann links.",
+          "ar": "روح على طول وبعدين شمال.",
+          "en": "Go straight, then left.",
+          "audio": "d9-l-1.mp3"
+        },
+        {
+          "de": "Ist das weit von hier?",
+          "ar": "ده بعيد من هنا؟",
+          "en": "Is that far from here?",
+          "audio": "d9-l-2.mp3"
+        },
+        {
+          "de": "Nein, nur fünf Minuten zu Fuß.",
+          "ar": "لأ، خمس دقايق ماشي بس.",
+          "en": "No, just five minutes on foot.",
+          "audio": "d9-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "لو سمحت، فين محطة القطر؟",
+          "promptEn": "Excuse me, where is the train station?",
+          "answer": "Entschuldigung, wo ist der Bahnhof?",
+          "options": [
+            "Entschuldigung, wo ist der Bahnhof?",
+            "Gehen Sie geradeaus, dann links.",
+            "Ist das weit von hier?",
+            "Nein, nur fünf Minuten zu Fuß."
+          ],
+          "audio": "d9-l-0.mp3"
+        },
+        {
+          "promptAr": "روح على طول وبعدين شمال.",
+          "promptEn": "Go straight, then left.",
+          "answer": "Gehen Sie geradeaus, dann links.",
+          "options": [
+            "Gehen Sie geradeaus, dann links.",
+            "Entschuldigung, wo ist der Bahnhof?",
+            "Ist das weit von hier?",
+            "Nein, nur fünf Minuten zu Fuß."
+          ],
+          "audio": "d9-l-1.mp3"
+        },
+        {
+          "promptAr": "ده بعيد من هنا؟",
+          "promptEn": "Is that far from here?",
+          "answer": "Ist das weit von hier?",
+          "options": [
+            "Ist das weit von hier?",
+            "Entschuldigung, wo ist der Bahnhof?",
+            "Gehen Sie geradeaus, dann links.",
+            "Nein, nur fünf Minuten zu Fuß."
+          ],
+          "audio": "d9-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "slug": "termine",
+      "titleAr": "المواعيد",
+      "titleEn": "Appointments",
+      "introAr": "ألمانيا بلد المواعيد. النهارده هتحجز ميعاد عند الدكتور في التليفون: الأيام والشهور والتواريخ.",
+      "introEn": "Germany is the land of appointments. Today you book a doctor's appointment by phone: days, months, dates.",
+      "grammarAr": "التاريخ بـ am + الترتيبي: am ersten Mai. وسؤال Wann + التحويل (الوقت الأول).",
+      "grammarEn": "Dates use am + ordinal: am ersten Mai. Wann questions put time first.",
+      "challengeAr": "مكالمة حجز كاملة: سلّم، اطلب ميعاد، اقترح يوم وساعة، واتفق على البديل.",
+      "challengeEn": "A full booking call: greet, request an appointment, propose day and time, agree on the alternative.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "der Termin",
+          "ar": "الميعاد",
+          "en": "the appointment",
+          "audio": "d10-v-der-termin.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Montag",
+          "ar": "الاتنين",
+          "en": "Monday",
+          "audio": "d10-v-der-montag.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Freitag",
+          "ar": "الجمعة",
+          "en": "Friday",
+          "audio": "d10-v-der-freitag.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Januar",
+          "ar": "يناير",
+          "en": "January",
+          "audio": "d10-v-der-januar.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Dezember",
+          "ar": "ديسمبر",
+          "en": "December",
+          "audio": "d10-v-der-dezember.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Woche",
+          "ar": "الأسبوع",
+          "en": "the week",
+          "audio": "d10-v-die-woche.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "morgen",
+          "ar": "بكرة",
+          "en": "tomorrow",
+          "audio": "d10-v-morgen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "heute",
+          "ar": "النهارده",
+          "en": "today",
+          "audio": "d10-v-heute.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Ich möchte einen Termin machen.",
+          "ar": "عايز أحجز ميعاد.",
+          "en": "I would like to make an appointment.",
+          "audio": "d10-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Wann passt es Ihnen?",
+          "ar": "إمتى يناسب حضرتك؟",
+          "en": "When suits you?",
+          "audio": "d10-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Am Dienstag um zehn Uhr.",
+          "ar": "يوم التلات الساعة عشرة.",
+          "en": "On Tuesday at ten.",
+          "audio": "d10-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Das geht leider nicht. Am Freitag?",
+          "ar": "ده مش ممكن للأسف. الجمعة؟",
+          "en": "Unfortunately not possible. Friday?",
+          "audio": "d10-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Ich möchte einen Termin machen.",
+          "ar": "عايز أحجز ميعاد.",
+          "en": "I would like to make an appointment.",
+          "audio": "d10-l-0.mp3"
+        },
+        {
+          "de": "Wann passt es Ihnen?",
+          "ar": "إمتى يناسب حضرتك؟",
+          "en": "When suits you?",
+          "audio": "d10-l-1.mp3"
+        },
+        {
+          "de": "Am Dienstag um zehn Uhr.",
+          "ar": "يوم التلات الساعة عشرة.",
+          "en": "On Tuesday at ten.",
+          "audio": "d10-l-2.mp3"
+        },
+        {
+          "de": "Das geht leider nicht. Am Freitag?",
+          "ar": "ده مش ممكن للأسف. الجمعة؟",
+          "en": "Unfortunately not possible. Friday?",
+          "audio": "d10-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "عايز أحجز ميعاد.",
+          "promptEn": "I would like to make an appointment.",
+          "answer": "Ich möchte einen Termin machen.",
+          "options": [
+            "Ich möchte einen Termin machen.",
+            "Wann passt es Ihnen?",
+            "Am Dienstag um zehn Uhr.",
+            "Das geht leider nicht. Am Freitag?"
+          ],
+          "audio": "d10-l-0.mp3"
+        },
+        {
+          "promptAr": "إمتى يناسب حضرتك؟",
+          "promptEn": "When suits you?",
+          "answer": "Wann passt es Ihnen?",
+          "options": [
+            "Wann passt es Ihnen?",
+            "Ich möchte einen Termin machen.",
+            "Am Dienstag um zehn Uhr.",
+            "Das geht leider nicht. Am Freitag?"
+          ],
+          "audio": "d10-l-1.mp3"
+        },
+        {
+          "promptAr": "يوم التلات الساعة عشرة.",
+          "promptEn": "On Tuesday at ten.",
+          "answer": "Am Dienstag um zehn Uhr.",
+          "options": [
+            "Am Dienstag um zehn Uhr.",
+            "Ich möchte einen Termin machen.",
+            "Wann passt es Ihnen?",
+            "Das geht leider nicht. Am Freitag?"
+          ],
+          "audio": "d10-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "slug": "wochenende",
+      "titleAr": "الويك إند",
+      "titleEn": "The weekend",
+      "introAr": "يوم الاتنين كل الناس بتسأل: عملت إيه في الويك إند؟ النهارده هتحكي الماضي: الماضي التام (Perfekt).",
+      "introEn": "On Monday everyone asks: what did you do on the weekend? Today you tell the past: the Perfekt tense.",
+      "grammarAr": "Perfekt: haben/sein + التصريف التالت في الآخر — Ich habe gearbeitet / Ich bin gefahren.",
+      "grammarEn": "Perfekt: haben/sein + participle at the end — Ich habe gearbeitet / Ich bin gefahren.",
+      "challengeAr": "احكي ويك إند حقيقي أو متخيل في ٥ جمل Perfekt — نص haben ونص sein.",
+      "challengeEn": "Tell a real or imagined weekend in 5 Perfekt sentences — half with haben, half with sein.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "das Wochenende",
+          "ar": "الويك إند",
+          "en": "the weekend",
+          "audio": "d11-v-das-wochenende.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Ausflug",
+          "ar": "المشوار/النزهة",
+          "en": "the trip/excursion",
+          "audio": "d11-v-der-ausflug.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "besuchen",
+          "ar": "يزور",
+          "en": "to visit",
+          "audio": "d11-v-besuchen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "fahren",
+          "ar": "يسافر/يروح بالمواصلات",
+          "en": "to go/drive",
+          "audio": "d11-v-fahren.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "gehen",
+          "ar": "يمشي/يروح",
+          "en": "to go",
+          "audio": "d11-v-gehen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "machen",
+          "ar": "يعمل",
+          "en": "to do/make",
+          "audio": "d11-v-machen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "gestern",
+          "ar": "إمبارح",
+          "en": "yesterday",
+          "audio": "d11-v-gestern.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "letzte Woche",
+          "ar": "الأسبوع اللي فات",
+          "en": "last week",
+          "audio": "d11-v-letzte-woche.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Was hast du am Wochenende gemacht?",
+          "ar": "عملت إيه في الويك إند؟",
+          "en": "What did you do on the weekend?",
+          "audio": "d11-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich habe meine Freunde besucht.",
+          "ar": "زرت صحابي.",
+          "en": "I visited my friends.",
+          "audio": "d11-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Bist du zu Hause geblieben?",
+          "ar": "قعدت في البيت؟",
+          "en": "Did you stay home?",
+          "audio": "d11-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Nein, ich bin nach Berlin gefahren.",
+          "ar": "لأ، سافرت برلين.",
+          "en": "No, I went to Berlin.",
+          "audio": "d11-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Was hast du am Wochenende gemacht?",
+          "ar": "عملت إيه في الويك إند؟",
+          "en": "What did you do on the weekend?",
+          "audio": "d11-l-0.mp3"
+        },
+        {
+          "de": "Ich habe meine Freunde besucht.",
+          "ar": "زرت صحابي.",
+          "en": "I visited my friends.",
+          "audio": "d11-l-1.mp3"
+        },
+        {
+          "de": "Bist du zu Hause geblieben?",
+          "ar": "قعدت في البيت؟",
+          "en": "Did you stay home?",
+          "audio": "d11-l-2.mp3"
+        },
+        {
+          "de": "Nein, ich bin nach Berlin gefahren.",
+          "ar": "لأ، سافرت برلين.",
+          "en": "No, I went to Berlin.",
+          "audio": "d11-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "عملت إيه في الويك إند؟",
+          "promptEn": "What did you do on the weekend?",
+          "answer": "Was hast du am Wochenende gemacht?",
+          "options": [
+            "Was hast du am Wochenende gemacht?",
+            "Ich habe meine Freunde besucht.",
+            "Bist du zu Hause geblieben?",
+            "Nein, ich bin nach Berlin gefahren."
+          ],
+          "audio": "d11-l-0.mp3"
+        },
+        {
+          "promptAr": "زرت صحابي.",
+          "promptEn": "I visited my friends.",
+          "answer": "Ich habe meine Freunde besucht.",
+          "options": [
+            "Ich habe meine Freunde besucht.",
+            "Was hast du am Wochenende gemacht?",
+            "Bist du zu Hause geblieben?",
+            "Nein, ich bin nach Berlin gefahren."
+          ],
+          "audio": "d11-l-1.mp3"
+        },
+        {
+          "promptAr": "قعدت في البيت؟",
+          "promptEn": "Did you stay home?",
+          "answer": "Bist du zu Hause geblieben?",
+          "options": [
+            "Bist du zu Hause geblieben?",
+            "Was hast du am Wochenende gemacht?",
+            "Ich habe meine Freunde besucht.",
+            "Nein, ich bin nach Berlin gefahren."
+          ],
+          "audio": "d11-l-2.mp3"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "slug": "pruefungstag",
+      "titleAr": "يوم الامتحان",
+      "titleEn": "Exam day",
+      "introAr": "آخر يوم في الحي الأول: مراجعة كل اللي فات وتحدي A1 كامل على طريقة Goethe. لو عديت، المدينة مستنياك في المستوى الجاي.",
+      "introEn": "Last day in the first neighborhood: review everything and a full A1 challenge Goethe-style. Pass it, and the city awaits at the next level.",
+      "grammarAr": "مراجعة: الأسئلة، Akkusativ، الأفعال المنفصلة والناقصة، Perfekt، التواريخ.",
+      "grammarEn": "Review: questions, accusative, separable and modal verbs, Perfekt, dates.",
+      "challengeAr": "تحدي A1: املأ استمارة، افهم إعلان صوتي، رد على ٥ أسئلة شخصية، واكتب رسالة قصيرة — زي امتحان Goethe بالظبط.",
+      "challengeEn": "A1 challenge: fill a form, understand an audio announcement, answer 5 personal questions, write a short note — exactly Goethe-style.",
+      "items": [
+        {
+          "kind": "word",
+          "de": "die Prüfung",
+          "ar": "الامتحان",
+          "en": "the exam",
+          "audio": "d12-v-die-pruefung.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Wiederholung",
+          "ar": "المراجعة",
+          "en": "the review",
+          "audio": "d12-v-die-wiederholung.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "bestehen",
+          "ar": "ينجح في الامتحان",
+          "en": "to pass (exam)",
+          "audio": "d12-v-bestehen.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "das Zertifikat",
+          "ar": "الشهادة",
+          "en": "the certificate",
+          "audio": "d12-v-das-zertifikat.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "die Übung",
+          "ar": "التمرين",
+          "en": "the exercise",
+          "audio": "d12-v-die-uebung.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "der Fehler",
+          "ar": "الغلطة",
+          "en": "the mistake",
+          "audio": "d12-v-der-fehler.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "richtig",
+          "ar": "صح",
+          "en": "correct",
+          "audio": "d12-v-richtig.mp3",
+          "type": true,
+          "speak": true
+        },
+        {
+          "kind": "word",
+          "de": "falsch",
+          "ar": "غلط",
+          "en": "wrong",
+          "audio": "d12-v-falsch.mp3",
+          "type": true,
+          "speak": true
+        }
+      ],
+      "sentences": [
+        {
+          "kind": "sentence",
+          "de": "Bist du bereit für die Prüfung?",
+          "ar": "جاهز للامتحان؟",
+          "en": "Are you ready for the exam?",
+          "audio": "d12-l-0.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich habe viel gelernt.",
+          "ar": "ذاكرت كتير.",
+          "en": "I studied a lot.",
+          "audio": "d12-l-1.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Viel Erfolg!",
+          "ar": "بالتوفيق!",
+          "en": "Good luck!",
+          "audio": "d12-l-2.mp3",
+          "type": false,
+          "speak": true
+        },
+        {
+          "kind": "sentence",
+          "de": "Ich habe die Prüfung bestanden!",
+          "ar": "نجحت في الامتحان!",
+          "en": "I passed the exam!",
+          "audio": "d12-l-3.mp3",
+          "type": false,
+          "speak": true
+        }
+      ],
+      "dialogue": [
+        {
+          "de": "Bist du bereit für die Prüfung?",
+          "ar": "جاهز للامتحان؟",
+          "en": "Are you ready for the exam?",
+          "audio": "d12-l-0.mp3"
+        },
+        {
+          "de": "Ich habe viel gelernt.",
+          "ar": "ذاكرت كتير.",
+          "en": "I studied a lot.",
+          "audio": "d12-l-1.mp3"
+        },
+        {
+          "de": "Viel Erfolg!",
+          "ar": "بالتوفيق!",
+          "en": "Good luck!",
+          "audio": "d12-l-2.mp3"
+        },
+        {
+          "de": "Ich habe die Prüfung bestanden!",
+          "ar": "نجحت في الامتحان!",
+          "en": "I passed the exam!",
+          "audio": "d12-l-3.mp3"
+        }
+      ],
+      "situations": [
+        {
+          "promptAr": "جاهز للامتحان؟",
+          "promptEn": "Are you ready for the exam?",
+          "answer": "Bist du bereit für die Prüfung?",
+          "options": [
+            "Bist du bereit für die Prüfung?",
+            "Ich habe viel gelernt.",
+            "Viel Erfolg!",
+            "Ich habe die Prüfung bestanden!"
+          ],
+          "audio": "d12-l-0.mp3"
+        },
+        {
+          "promptAr": "ذاكرت كتير.",
+          "promptEn": "I studied a lot.",
+          "answer": "Ich habe viel gelernt.",
+          "options": [
+            "Ich habe viel gelernt.",
+            "Bist du bereit für die Prüfung?",
+            "Viel Erfolg!",
+            "Ich habe die Prüfung bestanden!"
+          ],
+          "audio": "d12-l-1.mp3"
+        },
+        {
+          "promptAr": "بالتوفيق!",
+          "promptEn": "Good luck!",
+          "answer": "Viel Erfolg!",
+          "options": [
+            "Viel Erfolg!",
+            "Bist du bereit für die Prüfung?",
+            "Ich habe viel gelernt.",
+            "Ich habe die Prüfung bestanden!"
+          ],
+          "audio": "d12-l-2.mp3"
+        }
+      ]
+    }
+  ]
+}

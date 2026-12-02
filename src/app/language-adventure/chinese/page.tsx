@@ -1,5 +1,7 @@
 'use client';
 import AutoClickNext from '../AutoClickNext';
+import {playRewardCoinSound} from '../rewardSound';
+import {playBuzzSound} from '@/lib/audio/sounds';
 import {useRewardTicker} from '../useRewardTicker';
 import AutoNext from '../AutoNext';
 import {AdventureSessionView,useAdventureSession} from '@/lib/adventure/client';
@@ -51,7 +53,7 @@ export default function LanguageAdventure(){
  const image=(file:string)=>'/api/language-adventure/assets/'+file;
  const leave=()=>{player.current?.pause();setPlaying(false);setIndex(0);setFurthest(0);setSelection([]);setFeedback(null);setReviewScore(0);setCount(0);setBag([]);};
  const chooseLesson=(i:number)=>{if(member&&(!allowed.includes(map.lessons[i].id)||map.lessons[i].locked))return;leave();setLessonIndex(i);};
- const submit=async(answer:string)=>{if(feedback===true||!task||persistence.pending)return;const correct=isCorrect(task,answer)&&(!member||await persistence.verify(answer,undefined,task.id));setFeedback(correct);if(correct&&task.review)setReviewScore(n=>n+1);};
+ const submit=async(answer:string)=>{if(feedback===true||!task||persistence.pending)return;const correct=isCorrect(task,answer)&&(!member||await persistence.verify(answer,undefined,task.id));setFeedback(correct);if(correct){playRewardCoinSound();if(task.review)setReviewScore(n=>n+1)}else playBuzzSound();};
  const previous=()=>{player.current?.pause();const n=Math.max(0,index-1);setIndex(n);setSelection([]);setFeedback(null);setCount(0);setBag([]);setReviewScore(tasks.slice(0,n).filter(t=>t.review).length);};
  const stats={points:completed.length*20+reward.points,streak:reward.streak,gems:0,level:1,energy:5,hints:3,levelProgress:0};
  const next=()=>{setFurthest(n=>Math.max(n,index+1));setIndex(n=>n+1);setSelection([]);setFeedback(null);setCount(0);setBag([]);};

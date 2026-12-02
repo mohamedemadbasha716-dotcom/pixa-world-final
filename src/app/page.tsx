@@ -2,6 +2,8 @@
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {supabase} from '@/lib/supabase';
 import BookOrbit from './components/BookOrbit';
+import CosmicGateway from './components/CosmicGateway';
+import WorldSwitcher from './components/WorldSwitcher';
 import { useState, useEffect, useRef } from 'react';
 import {
   Sparkles, ArrowRight, Sparkle, Globe, Target,
@@ -264,6 +266,9 @@ function FloatingParticles() {
 export default function PixiHomePage() {
   const reduced=useReducedMotion();
   const [ownerPreview,setOwnerPreview]=useState(false);
+  const [gateway,setGateway]=useState(false);
+  useEffect(()=>{try{if(!localStorage.getItem('pixa-gateway-dismissed'))setGateway(true)}catch{setGateway(true)}},[]);
+  const dismissGateway=()=>{try{localStorage.setItem('pixa-gateway-dismissed','1')}catch{};setGateway(false)};
   const books=[...BOOKS_DATA,{id:7,title:'اللغة الفرنسية',color:'#3b6cbe',img:'/books/french-book.webp',students:'',flag:'🇫🇷',desc:'جزر لوسيان',route:'/language-adventure',available:true,langCode:'fr'},{id:8,title:'اللغة الإيطالية',color:'#55785f',img:'/books/italian-book.webp',students:'',flag:'🇮🇹',desc:'رحلة إليو في إيطاليا',route:'/language-adventure/italian',available:true,langCode:'it'},{id:9,title:'اللغة التركية',color:'#a54d3e',img:'/books/turkish-book.webp',students:'',flag:'🇹🇷',desc:'رحلة دنيز في تركيا',route:'/language-adventure/turkish',available:true,langCode:'tr'}].map(book=>book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة'}:book.langCode==='ru'?{...book,route:'/language-adventure/russian',available:true,desc:'رحلة مير في روسيا'}:book.langCode==='zh'?{...book,route:'/language-adventure/chinese',available:true,desc:'رحلة لان في الصين'}:book.langCode==='ja'?{...book,route:'/language-adventure/japanese',available:true,desc:'رحلة هيكاري في اليابان'}:book);
 
   useEffect(()=>{let active=true,version=0;const check=async()=>{const run=++version;setOwnerPreview(false);const {data}=await supabase.auth.getSession();if(!data.session)return;try{const response=await fetch('/api/english-adventure/owner',{headers:{Authorization:'Bearer '+data.session.access_token},cache:'no-store'});if(active&&run===version&&response.ok)setOwnerPreview(true);}catch{}};void check();const {data}=supabase.auth.onAuthStateChange(()=>{void check()});return()=>{active=false;version++;data.subscription.unsubscribe()};},[]);
@@ -274,6 +279,8 @@ export default function PixiHomePage() {
 
   return (
     <MotionConfig reducedMotion="user"><div className="min-h-screen bg-gradient-to-br from-[#1a1a3e] via-[#2d1b4e] to-[#1e1b4b] text-white font-sans overflow-x-hidden selection:bg-[#FF4D6D] selection:text-white relative" dir="rtl">
+      {gateway&&<CosmicGateway onKids={()=>{dismissGateway();setTimeout(()=>document.getElementById('languages')?.scrollIntoView({behavior:'smooth'}),50)}} onSkip={dismissGateway}/>}
+      {!gateway&&<WorldSwitcher onOpenGateway={()=>setGateway(true)} onKids={()=>document.getElementById('languages')?.scrollIntoView({behavior:'smooth'})}/>}
       <FloatingParticles />
 
       {/* ═══════════════════════════════════════════════════════════ */}
@@ -590,7 +597,7 @@ export default function PixiHomePage() {
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* 3. عرض الكتب - اللغات المتاحة */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="w-full max-w-6xl mx-auto px-6 mb-28 z-10 relative">
+      <section id="languages" className="w-full max-w-6xl mx-auto px-6 mb-28 z-10 relative">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
