@@ -33,7 +33,8 @@ renderTask=function(){
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(false&&e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);renderTask();heading()}
 });
-renderMap=function(){window.parent.postMessage({type:'pixa-exit'},location.origin)};
+let identityReady=false;renderMap=function(){if(identityReady)window.parent.postMessage({type:'pixa-exit'},location.origin)};
+setTimeout(()=>{identityReady=true},4000);
 queueMicrotask(()=>overview(${JSON.stringify(lesson)}));
 `;
  return source.replace("$('#settings').onclick",code+"\n$('#settings').onclick");
