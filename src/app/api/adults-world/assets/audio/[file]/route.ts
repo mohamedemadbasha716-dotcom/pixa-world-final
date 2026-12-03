@@ -1,4 +1,6 @@
+import {after} from 'next/server';
 import {languageIdentity} from '@/lib/languageAdventure/member.server';
+import {trackAudioBytes} from '@/lib/usageTracking';
 import {privateHeaders,errorStatus} from '@/lib/englishAdventure/server';
 import deAudio from '@/lib/adultsWorld/audio/de-data.json';
 
@@ -18,7 +20,9 @@ export async function GET(request:Request,{params}:{params:Promise<{file:string}
   if(!/^de-[a-z0-9-]+\.mp3$/.test(name))return new Response('Not found',{status:404,headers:privateHeaders});
   const clip=(deAudio as Record<string,string>)[name];
   if(!clip)return new Response('Not found',{status:404,headers:privateHeaders});
-  return new Response(Buffer.from(clip,'base64'),{headers:{...privateHeaders,'Content-Type':'audio/mpeg'}});
+  const bytes=Buffer.from(clip,'base64');
+  after(()=>{trackAudioBytes(bytes.length)});
+  return new Response(bytes,{headers:{...privateHeaders,'Content-Type':'audio/mpeg'}});
  }catch(error){
   return new Response('Unavailable',{status:errorStatus(error),headers:privateHeaders});
  }

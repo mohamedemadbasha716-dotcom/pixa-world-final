@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ShieldCheck, Search, CheckCircle2, UserPlus, 
   CalendarClock, Zap, Lock, AlertCircle, ArrowLeft,
-  Crown
+  Crown, Gauge, RefreshCw
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { isPlatformOwner } from '@/lib/accountAccess';
@@ -34,6 +34,25 @@ export default function AdminPanelPage() {
 
   // 📊 حالة جلب بيانات المستخدم
   const [foundUser, setFoundUser] = useState<any>(null);
+
+  // 📡 الإنذار المبكر: استهلاك الباقة المجانية
+  const [usage, setUsage] = useState<any>(null);
+  const [usageError, setUsageError] = useState('');
+  const [usageLoading, setUsageLoading] = useState(false);
+  const loadUsage = async () => {
+    setUsageLoading(true);
+    setUsageError('');
+    try {
+      const { data, error } = await supabase.rpc('pixa_usage_report');
+      if (error) throw error;
+      setUsage(data);
+    } catch {
+      setUsageError('تعذر تحميل بيانات الاستهلاك - هل تم تطبيق migrations/early-warning.sql؟');
+    } finally {
+      setUsageLoading(false);
+    }
+  };
+  useEffect(() => { if (isAuthenticated) loadUsage(); }, [isAuthenticated]);
 
   // -------------------------------------------------------------
   // 1. تسجيل دخول الأدمن
@@ -243,6 +262,65 @@ export default function AdminPanelPage() {
             </motion.section>
           )}
         </AnimatePresence>
+
+        {/* 4. 📡 الإنذار المبكر - استهلاك الباقة المجانية */}
+        <section className="mt-8 bg-gradient-to-br from-white/10 to-white/5 border border-white/10 rounded-3xl p-6 backdrop-blur-sm shadow-xl">
+          <div className="flex items-center justify-between mb-5">
+            <h2 className="text-lg font-black flex items-center gap-2 text-cyan-400">
+              <Gauge size={22} /> الإنذار المبكر - الباقة المجانية
+            </h2>
+            <button onClick={loadUsage} disabled={usageLoading}
+              className="flex items-center gap-1.5 text-xs font-bold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 transition-all disabled:opacity-50">
+              <RefreshCw size={14} className={usageLoading ? 'animate-spin' : ''} /> تحديث
+            </button>
+          </div>
+
+          {usageError && (
+            <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-bold flex items-center gap-2">
+              <AlertCircle size={16} /> {usageError}
+            </div>
+          )}
+
+          {!usage && !usageError && (
+            <p className="text-gray-500 text-sm font-bold text-center py-6">{usageLoading ? 'جاري التحميل...' : 'لا توجد بيانات بعد'}</p>
+          )}
+
+          {usage && (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {[
+                { label: 'قاعدة البيانات', used: usage.db_bytes, limit: usage.db_limit, fmt: 'mb' },
+                { label: 'التخزين', used: usage.storage_bytes, limit: usage.storage_limit, fmt: 'mb' },
+                { label: 'المستخدمون المسجلون', used: usage.auth_users, limit: usage.mau_limit, fmt: 'num' },
+                { label: 'الصوتيات المقدَّمة هذا الشهر', used: usage.audio_egress_month_bytes, limit: 5368709120, fmt: 'mb' },
+              ].map((g) => {
+                const pct = g.limit > 0 ? Math.min(100, (g.used / g.limit) * 100) : 0;
+                const tone = pct >= 90 ? { bar: 'bg-red-500', text: 'text-red-400', ring: 'border-red-500/30 bg-red-500/10' }
+                  : pct >= 70 ? { bar: 'bg-amber-400', text: 'text-amber-300', ring: 'border-amber-400/30 bg-amber-400/10' }
+                  : { bar: 'bg-emerald-500', text: 'text-emerald-400', ring: 'border-white/10 bg-black/30' };
+                const shown = g.fmt === 'mb' ? `${(g.used / 1048576).toFixed(1)} / ${(g.limit / 1048576).toFixed(0)} م.ب` : `${g.used} / ${g.limit}`;
+                return (
+                  <div key={g.label} className={`border rounded-2xl p-4 ${tone.ring}`}>
+                    <div className="flex items-center justify-between mb-2">
+                      <span className="text-sm font-black text-white">{g.label}</span>
+                      <span className={`text-xs font-bold ${tone.text}`} dir="ltr">{shown}</span>
+                    </div>
+                    <div className="h-2.5 rounded-full bg-white/10 overflow-hidden">
+                      <div className={`h-full rounded-full transition-all ${tone.bar}`} style={{ width: `${Math.max(2, pct)}%` }} />
+                    </div>
+                    <div className="mt-1.5 text-left text-[11px] font-bold" dir="ltr">
+                      <span className={tone.text}>{pct.toFixed(1)}%</span>
+                      {pct >= 90 && <span className="text-red-400"> - تجاوز 90%: تحرك الآن</span>}
+                      {pct >= 70 && pct < 90 && <span className="text-amber-300"> - تجاوز 70%: راقب عن قرب</span>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <p className="mt-4 text-[11px] text-gray-500 font-medium leading-relaxed">
+            الحدود: قاعدة 500 م.ب · تخزين 1 ج.ب · 50 ألف مستخدم (باقة Supabase المجانية). عداد الصوتيات يقيس ما يقدمه التطبيق من مقاطع - إنذار مبكر تقريبي للترافيك، وليس فاتورة.
+          </p>
+        </section>
 
       </main>
     </div>

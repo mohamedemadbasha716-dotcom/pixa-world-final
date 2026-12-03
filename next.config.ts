@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
   ...(process.env.CF_BUILD==='1'?{output:'standalone' as const,outputFileTracingRoot:import.meta.dirname,experimental:{webpackMemoryOptimizations:true,cpus:1}}:{}),
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
+  async redirects() {
+    // عالم الكبار متوقف مؤقتًا بقرار المالك: كل مساراته ترجع للرئيسية
+    return [{ source: "/adults-world/:path*", destination: "/", permanent: false }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

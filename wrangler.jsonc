@@ -7,7 +7,5 @@
     "directory": ".open-next/assets",
     "binding": "ASSETS"
   },
-  "main": ".open-next/worker.js",
-  "upload_source_maps": false,
-  "minify": true
+  "main": ".open-next/worker.js"
 }

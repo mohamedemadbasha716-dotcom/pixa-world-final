@@ -1,2 +1,15 @@
 import Link from 'next/link';
-export default function Checkout(){return <main dir="rtl" className="min-h-screen bg-[#1a1034] text-white p-8 grid place-items-center"><section className="max-w-xl text-center space-y-6"><h1 className="text-3xl font-black">الاشتراكات لم تبدأ بعد</h1><p className="leading-8">الاشتراكات المدفوعة لسه ما بدأتش. الدفع والتحويل وإرسال الإيصالات غير متاحين حاليًا، ومش مطلوب منك تدفع أي مبلغ دلوقتي.</p><p>لا يوجد تجديد تلقائي أو تحصيل من خلال هذه الصفحة.</p><Link className="block underline" href="/plans">عرض باقات مصر المخطط لها</Link><Link className="block underline" href="/">رجوع للكتب والدروس المجانية</Link></section></main>}
+
+const WALLET='01515023109';
+
+export default function Checkout(){return <main dir="rtl" className="min-h-screen bg-[#1a1034] text-white p-8 grid place-items-center"><section className="max-w-xl space-y-6"><h1 className="text-3xl font-black text-center">طريقة الاشتراك والدفع</h1>
+
+<ol className="space-y-5 leading-8 list-none">
+<li className="rounded-2xl bg-white/5 border border-white/10 p-5"><span className="font-black text-purple-300">١ · حوّل المبلغ</span><br/>حوّل سعر الباقة على رقم المحفظة <b dir="ltr" className="text-lg">{WALLET}</b> — ينفع بإنستاباي من أي بنك، أو من أي محفظة إلكترونية على نفس الرقم. مفيش عنوان إنستاباي منفصل.</li>
+<li className="rounded-2xl bg-white/5 border border-white/10 p-5"><span className="font-black text-purple-300">٢ · اكتب إيميل حسابك في سبب التحويل</span><br/>نفس الإيميل اللي سجلت به في Pixa World، عشان نفعّل الباقة على الحساب الصح.</li>
+<li className="rounded-2xl bg-white/5 border border-white/10 p-5"><span className="font-black text-purple-300">٣ · ابعت صورة الإيصال</span><br/>على واتساب على نفس الرقم <b dir="ltr">{WALLET}</b>، وبيتم تفعيل اشتراكك يدويًا ويصلك تأكيد.</li>
+</ol>
+
+<p className="leading-8 text-sm text-purple-200/80">التفعيل يدوي بعد مراجعة التحويل، عادة في نفس اليوم. بدون تجديد تلقائي أو تحصيل من خلال هذه الصفحة، والدفع كله على رقم المحفظة فقط.</p>
+
+<div className="text-center space-y-3"><Link className="block underline" href="/plans">رجوع للباقات</Link><Link className="block underline" href="/">الكتب والدروس المجانية</Link></div></section></main>}

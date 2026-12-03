@@ -267,7 +267,7 @@ export default function PixiHomePage() {
   const reduced=useReducedMotion();
   const [ownerPreview,setOwnerPreview]=useState(false);
   const [gateway,setGateway]=useState(false);
-  useEffect(()=>{try{if(!localStorage.getItem('pixa-gateway-dismissed'))setGateway(true)}catch{setGateway(true)}},[]);
+  useEffect(()=>{/* بوابة العوالم متوقفة: عالم الكبار متوقف مؤقتًا بقرار المالك */},[]);
   const dismissGateway=()=>{try{localStorage.setItem('pixa-gateway-dismissed','1')}catch{};setGateway(false)};
   const books=[...BOOKS_DATA,{id:7,title:'اللغة الفرنسية',color:'#3b6cbe',img:'/books/french-book.webp',students:'',flag:'🇫🇷',desc:'جزر لوسيان',route:'/language-adventure',available:true,langCode:'fr'},{id:8,title:'اللغة الإيطالية',color:'#55785f',img:'/books/italian-book.webp',students:'',flag:'🇮🇹',desc:'رحلة إليو في إيطاليا',route:'/language-adventure/italian',available:true,langCode:'it'},{id:9,title:'اللغة التركية',color:'#a54d3e',img:'/books/turkish-book.webp',students:'',flag:'🇹🇷',desc:'رحلة دنيز في تركيا',route:'/language-adventure/turkish',available:true,langCode:'tr'}].map(book=>book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة'}:book.langCode==='ru'?{...book,route:'/language-adventure/russian',available:true,desc:'رحلة مير في روسيا'}:book.langCode==='zh'?{...book,route:'/language-adventure/chinese',available:true,desc:'رحلة لان في الصين'}:book.langCode==='ja'?{...book,route:'/language-adventure/japanese',available:true,desc:'رحلة هيكاري في اليابان'}:book);
 
@@ -279,8 +279,7 @@ export default function PixiHomePage() {
 
   return (
     <MotionConfig reducedMotion="user"><div className="min-h-screen bg-gradient-to-br from-[#1a1a3e] via-[#2d1b4e] to-[#1e1b4b] text-white font-sans overflow-x-hidden selection:bg-[#FF4D6D] selection:text-white relative" dir="rtl">
-      {gateway&&<CosmicGateway onKids={()=>{dismissGateway();setTimeout(()=>document.getElementById('languages')?.scrollIntoView({behavior:'smooth'}),50)}} onSkip={dismissGateway}/>}
-      {!gateway&&<WorldSwitcher onOpenGateway={()=>setGateway(true)} onKids={()=>document.getElementById('languages')?.scrollIntoView({behavior:'smooth'})}/>}
+
       <FloatingParticles />
 
       {/* ═══════════════════════════════════════════════════════════ */}
