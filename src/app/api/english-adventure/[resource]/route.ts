@@ -28,6 +28,7 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  return Response.json(publicLesson(lesson),{headers:privateHeaders});
  }
  if(resource==='audio')return new Response('export const audioFiles='+JSON.stringify(bundledAudio)+';export const audioPhrases='+JSON.stringify(audioPhrases)+';',{headers:{...privateHeaders,'Content-Type':'text/javascript; charset=utf-8'}});
+ if(member&&resource==='play'&&new URL(request.url).searchParams.get('identity')!=='1')return new Response('Not found',{status:404,headers:privateHeaders});
  if(!['app','style','play'].includes(resource))return new Response('Not found',{status:404,headers:privateHeaders});
  let text=englishResources.ui[resource as 'app'|'style'|'play'];
  if(member&&resource==='app')text=memberApp(text,mapId);

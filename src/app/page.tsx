@@ -610,7 +610,7 @@ export default function PixiHomePage() {
           <h2 className="text-3xl md:text-5xl font-black bg-clip-text text-transparent bg-gradient-to-r from-white via-pink-100 to-purple-100">
             مكتبة لغات لمغامرة طفلكم
           </h2>
-          <p className="text-gray-300 text-sm">اختار اللغة من مدار الكتب، وبعدها افتح كتاب الرحلة</p>{ownerPreview&&<div className="rounded-xl border border-amber-200/40 bg-amber-100/10 p-4 text-sm leading-7"><p>حساب المالك يفتح مراجعة كل الدروس بدون تغيير بيانات الطلاب. حساب المتعلم يحفظ التقدم ويفتح المحطات بالترتيب.</p><a href="/english-character-and-map" className="underline">فتح الإنجليزي القديم</a></div>}
+          <p className="text-gray-300 text-sm">اختار اللغة من مدار الكتب، وبعدها افتح كتاب الرحلة</p>{ownerPreview&&<div className="rounded-xl border border-amber-200/40 bg-amber-100/10 p-4 text-sm leading-7"><p>حساب المالك يفتح مراجعة كل الدروس بدون تغيير بيانات الطلاب. حساب المتعلم يحفظ التقدم ويفتح المحطات بالترتيب.</p></div>}
         </motion.div>
 
         <BookOrbit books={books}/>

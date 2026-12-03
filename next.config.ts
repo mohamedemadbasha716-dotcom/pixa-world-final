@@ -18,7 +18,14 @@ const nextConfig: NextConfig = {
   productionBrowserSourceMaps: false,
   async redirects() {
     // عالم الكبار متوقف مؤقتًا بقرار المالك: كل مساراته ترجع للرئيسية
-    return [{ source: "/adults-world/:path*", destination: "/", permanent: false }];
+    return [
+      { source: "/adults-world/:path*", destination: "/", permanent: false },
+      // التصاميم الإنجليزية القديمة مرفوضة: كل مساراتها ترجع لمدخل الإنجليزي المعتمد
+      { source: "/english-character-and-map", destination: "/english-entry", permanent: false },
+      { source: "/english-phonics-lesson", destination: "/english-entry", permanent: false },
+      { source: "/english-numbers-lesson", destination: "/english-entry", permanent: false },
+      { source: "/english-identity", destination: "/english-entry", permanent: false },
+    ];
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
