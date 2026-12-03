@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
     type: "website",
     locale: "ar",
-    url: "https://pixa-world.vercel.app",
+    url: process.env.WORKERS_CI === "1" ? "https://pixa-world-test.modymediaemad.workers.dev" : "https://pixa-world.vercel.app",
     siteName: "Pixa World",
   },
   twitter: {
