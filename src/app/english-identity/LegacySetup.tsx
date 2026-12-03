@@ -2,7 +2,7 @@
 import {useState} from 'react';
 import {motion} from 'framer-motion';
 import {ArrowLeft,Sparkles} from 'lucide-react';
-export default function LegacySetup({onStart}:{onStart:(name:string,character:'boy'|'girl')=>void}){
+export default function LegacySetup({onStart,member=false}:{onStart:(name:string,character:'boy'|'girl')=>void;member?:boolean}){
 const [heroName,setHeroName]=useState(''),[selectedHero,setSelectedHero]=useState<string|null>(null);const isSaving=false;
 const heroes=[{id:'boy',name:'البطل الشجاع',color:'#4CC9F0',img:'/characters/boy-3d.webp'},{id:'girl',name:'البطلة العبقرية',color:'#F72585',img:'/characters/girl-3d.webp'}];
 const handleStartJourney=()=>{if(heroName.trim()&&(selectedHero==='boy'||selectedHero==='girl'))onStart(heroName.trim(),selectedHero)};
@@ -51,7 +51,7 @@ return (
             ))}
           </section>
 
-          <p className="text-center text-amber-200 text-sm">معاينة المالك فقط · الاسم والشخصية والنقاط مؤقتة، بلا حفظ</p><div className="flex justify-center pt-10 pb-20">
+          <p className="text-center text-amber-200 text-sm">{member?'اسمك وشخصيتك محفوظين على جهازك، وتقدمك بيتحفظ على حسابك':'معاينة المالك فقط · الاسم والشخصية والنقاط مؤقتة، بلا حفظ'}</p><div className="flex justify-center pt-10 pb-20">
             <motion.button onClick={handleStartJourney} disabled={!heroName || !selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
               className="group relative px-12 py-5 bg-gradient-to-r from-[#4CC9F0] to-[#7209B7] rounded-full font-black text-2xl flex items-center gap-3 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
               ابدأ رحلتك مع ليو

@@ -626,10 +626,11 @@ function FlyingItems({ items }: { items: FlyingItem[] }) {
   );
 }
 
-export function BottomHUD({ stats, treasureState, onHint, onMap, isMobile }: {
+export function BottomHUD({ stats, treasureState, onHint, onMap, isMobile, savedNote }: {
+  savedNote?: boolean;
   stats: GameStats; treasureState: 'closed' | 'half' | 'opend'; onHint: () => void; onMap: () => void; isMobile: boolean;
 }) {
-  const syncHud=useStageSync();const memberHud=syncHud.active;
+  const syncHud=useStageSync();const memberHud=syncHud.active;const memberNote=savedNote===true;
   const treasureImg = `/treasuer/${treasureState}.webp`;
   return (
     <div className="fixed bottom-0 left-0 right-0 z-30 px-2 md:px-4 pb-1 md:pb-1.5 pointer-events-none" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 4px)' }}>
@@ -638,7 +639,7 @@ export function BottomHUD({ stats, treasureState, onHint, onMap, isMobile }: {
           style={{ background: 'linear-gradient(135deg, rgba(20,15,55,0.85) 0%, rgba(15,10,45,0.9) 100%)', backdropFilter: 'blur(30px) saturate(180%)', WebkitBackdropFilter: 'blur(30px) saturate(180%)', border: '1.5px solid rgba(255,255,255,0.2)', boxShadow: `0 10px 30px rgba(0,0,0,0.5), 0 0 25px rgba(255,183,3,0.2), inset 0 1px 0 rgba(255,255,255,0.2)` }}>
           <div className="flex items-center justify-center gap-1 mb-0.5">
             <Sparkles size={8} className="text-yellow-300" />
-            <span className="text-[8px] md:text-[9px] font-black text-yellow-200 tracking-wider uppercase">{memberHud?(syncHud.stats?'نقاط الجلسة · محفوظ: '+syncHud.stats.correct+' إجابة صحيحة':'نقاط الجلسة'):'مكافآت مؤقتة للتجربة، غير محفوظة'}</span>
+            <span className="text-[8px] md:text-[9px] font-black text-yellow-200 tracking-wider uppercase">{memberHud?(syncHud.stats?'نقاط الجلسة · محفوظ: '+syncHud.stats.correct+' إجابة صحيحة':'نقاط الجلسة'):(memberNote?'نقاطك بتتحفظ بعد كل محطة':'مكافآت مؤقتة للتجربة، غير محفوظة')}</span>
             <Sparkles size={8} className="text-yellow-300" />
           </div>
           <div className="flex items-end justify-around gap-2 md:gap-3">
