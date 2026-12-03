@@ -10,7 +10,7 @@
     "html_handling": "none",
     "not_found_handling": "none"
   },
-  "main": ".open-next/worker.js",
+  "main": "cf-worker.mjs",
   "upload_source_maps": false,
   "minify": true,
   "vars": { "PIXA_ADVENTURE_PERSISTENCE": "enabled" }
