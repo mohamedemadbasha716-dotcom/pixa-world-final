@@ -1,4 +1,4 @@
-import {identityPracticeApp,identityPracticeStyles} from '@/lib/englishAdventure/identityPractice.server';
+import {identityPracticeApp,identityMemberApp,identityPracticeStyles} from '@/lib/englishAdventure/identityPractice.server';
 import {practiceNavigation,navigationStyles} from '@/lib/englishAdventure/navigation.server';
 import {bundledAudio,audioPhrases} from '@/lib/englishAdventure/audio.server';
 import {advancedMaps,advancedApp,advancedStyles,illustratedMapStyles} from '@/lib/englishAdventure/advanced.server';
@@ -36,18 +36,18 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(practice&&resource==='style')text+='\n.practice-map-nav{display:block!important;direction:rtl;padding:18px 24px;background:#15353d}.practice-map-nav p{display:block;width:100%;margin:0 0 12px;color:#e9d4a5}.practice-map-nav>div{display:flex;width:100%;flex-wrap:wrap;gap:10px}.practice-map-nav a{display:block;text-decoration:none;color:#fff0c9;border:1px solid #92b9b6;padding:12px 15px;min-height:44px;border-radius:12px;font:bold 14px Arial;background:#224854}.practice-map-nav a[aria-current=page]{background:#edc779;color:#173b43;border-color:#ffe3a1}.sentence-track .word:disabled{visibility:visible;opacity:1}.game-world.solved .play-area button:disabled{opacity:1}';
  if(practice&&resource==='app')text=practiceNavigation(text);
  if(practice&&resource==='style')text+=navigationStyles;
- const identityMode=practice&&new URL(request.url).searchParams.get('identity')==='1';const identityLesson=new URL(request.url).searchParams.get('lesson')||'';
+ const identityMode=new URL(request.url).searchParams.get('identity')==='1';const identityLesson=new URL(request.url).searchParams.get('lesson')||'';
  if(identityMode&&!selectedLessons.some(l=>l.id===identityLesson))throw Error('unknown_lesson');
- if(identityMode&&resource==='app')text=identityPracticeApp(text,identityLesson);
+ if(identityMode&&resource==='app')text=practice?identityPracticeApp(text,identityLesson):identityMemberApp(text,identityLesson);
  if(identityMode&&resource==='style')text+=identityPracticeStyles(mapId,identityLesson);
  if(resource==='style')text=text.replace(/(?<![\w\/.-])assets\//g,'/api/english-adventure/assets/');
  if(member&&resource==='style')text+=memberStyles(mapId);
  if(resource==='play')text=text.replace('href="styles.css"','href="style"').replace('src="app.js"','src="app"').replace('لا تحتاج إلى حساب أو تسجيل صوت.','الدخول بحسابك مطلوب. مفيش تسجيل صوت.');
- if(member&&resource==='play')text=text.replace('href="style"','href="style?map='+mapId+'"').replace('src="app"','src="app?map='+mapId+'"');
+ if(member&&resource==='play'){const extra=identityMode?'&identity=1&lesson='+encodeURIComponent(identityLesson):'';text=text.replace('href="style"','href="style?map='+mapId+extra+'"').replace('src="app"','src="app?map='+mapId+extra+'"');}
  if(practice&&resource==='play')text=text.replace('href="style"','href="style?practice=1&map='+mapId+'"');
  if(practice&&resource==='play')text=text.replaceAll('الخريطة ١','الخريطة '+mapId);
  if(practice&&resource==='play')text=text.replace('src="app"','src="app?practice=1&map='+mapId+'"');
- if(identityMode&&resource==='play')text=text.replaceAll('practice=1&map='+mapId,'practice=1&map='+mapId+'&identity=1&lesson='+encodeURIComponent(identityLesson));
+ if(identityMode&&practice&&resource==='play')text=text.replaceAll('practice=1&map='+mapId,'practice=1&map='+mapId+'&identity=1&lesson='+encodeURIComponent(identityLesson));
  return new Response(text,{headers:{...privateHeaders,'Content-Type':resource==='play'?'text/html; charset=utf-8':resource==='style'?'text/css; charset=utf-8':'text/javascript; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"}});
  }catch(error){const message=error instanceof Error?error.message:'';return NextResponse.json({error:'sign_in_required'},{status:message==='lesson_locked'||message==='feature_disabled'?statusFor(error):errorStatus(error),headers:privateHeaders})}
 }
