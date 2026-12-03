@@ -19,26 +19,26 @@ const geistMono = Geist_Mono({
 
 // 🆕 إعدادات الميتا داتا الجديدة اللي بتعرف الموبايل إن ده أبلكيشن (PWA)
 export const metadata: Metadata = {
-  title: "بيكسا ورلد | تعلم اللغات",
+  title: "Pixa World - تعلم اللغات",
   description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
   openGraph: {
-    title: "بيكسا ورلد | تعلم اللغات",
+    title: "Pixa World - تعلم اللغات",
     description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
     type: "website",
     locale: "ar",
     url: "https://pixa-world.vercel.app",
-    siteName: "بيكسا ورلد",
+    siteName: "Pixa World",
   },
   twitter: {
     card: "summary",
-    title: "بيكسا ورلد | تعلم اللغات",
+    title: "Pixa World - تعلم اللغات",
     description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
   },
   manifest: "/manifest.json",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "بيكسا ورلد | تعلم اللغات",
+    title: "Pixa World - تعلم اللغات",
   },
   icons: {
     icon: [
