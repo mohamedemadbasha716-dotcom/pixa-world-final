@@ -6,7 +6,9 @@
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
-    "run_worker_first": ["/_art/*"]
+    "run_worker_first": ["/_art/*"],
+    "html_handling": "none",
+    "not_found_handling": "none"
   },
   "main": ".open-next/worker.js",
   "upload_source_maps": false,
