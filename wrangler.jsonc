@@ -9,5 +9,6 @@
   },
   "main": ".open-next/worker.js",
   "upload_source_maps": false,
-  "minify": true
+  "minify": true,
+  "vars": { "PIXA_ADVENTURE_PERSISTENCE": "enabled" }
 }
