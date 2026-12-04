@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
       { source: "/english-phonics-lesson", destination: "/english-entry", permanent: false },
       { source: "/english-numbers-lesson", destination: "/english-entry", permanent: false },
       { source: "/english-identity", destination: "/english-entry", permanent: false },
+      { source: "/levels/:path*", destination: "/english-entry", permanent: false },
     ];
   },
   async headers() {
