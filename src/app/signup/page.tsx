@@ -7,11 +7,20 @@ import {
   Eye, EyeOff, Loader2, CheckCircle
 } from 'lucide-react';
 import { signUp, SUPPORTED_COUNTRIES } from '@/lib/auth';
+import { supabase } from '@/lib/supabase';
 
 function SignUpContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const planType = searchParams.get('plan') || 'free';
+  const refCode = (searchParams.get('ref') || '').trim().toUpperCase();
+
+  // Remember the invite code so it survives the visitor browsing before signing up.
+  useEffect(() => {
+    try {
+      if (refCode) localStorage.setItem('pixa_ref', refCode);
+    } catch { /* storage blocked: the code still comes from the URL */ }
+  }, [refCode]);
 
   const [fullName, setFullName] = useState('');
   const [countryCode, setCountryCode] = useState('EG');
@@ -72,6 +81,14 @@ function SignUpContent() {
     }
 
     // Always return to language selection after successful authentication.
+    let code = refCode;
+    if (!code) {
+      try { code = (localStorage.getItem('pixa_ref') || '').trim().toUpperCase(); } catch { code = ''; }
+    }
+    if (code) {
+      try { await supabase.rpc('pixa_referral_claim', { p_code: code }); } catch { /* a rejected claim never blocks signup */ }
+      try { localStorage.removeItem('pixa_ref'); } catch { /* ignore */ }
+    }
     router.replace('/');
   };
 

@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { getParentDashboardData, type ParentDashboardData } from '@/lib/parentsDashboard';
 import { signOut } from '@/lib/auth';
+import ReferralCard from './ReferralCard';
 
 export default function ParentsDashboardPage() {
   const router = useRouter();
@@ -378,6 +379,8 @@ export default function ParentsDashboardPage() {
             </div>
           </div>
         </motion.section>
+
+        <ReferralCard />
 
       </main>
     </div>
