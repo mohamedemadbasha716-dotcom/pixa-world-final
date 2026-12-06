@@ -586,3 +586,7 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 .fr-lesson:not(.italian-world) .alphabet-learning,.fr-lesson:not(.italian-world) .word-learning-layout{zoom:.9}
 .fr-lesson:not(.italian-world) .alphabet-display,.fr-lesson:not(.italian-world) .alphabet-challenge,.fr-lesson:not(.italian-world) .word-presentation,.fr-lesson:not(.italian-world) .word-challenge{min-height:0}
 }
+
+/* Write/pronounce display: keep the target word visible beside the icon */
+.identity-world [data-alphabet-stage=speech] .alphabet-display>h2,.identity-world [data-word-stage="speech"] .word-presentation>h2{display:block!important}
+.identity-world.fr-lesson [data-alphabet-stage=speech] .alphabet-display>h2,.identity-world.fr-lesson [data-word-stage="speech"] .word-presentation>h2{display:block!important}
