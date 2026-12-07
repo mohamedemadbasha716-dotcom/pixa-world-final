@@ -10,6 +10,6 @@ export default function Checkout(){return <main dir="rtl" className="min-h-scree
 <li className="rounded-2xl bg-white/5 border border-white/10 p-5"><span className="font-black text-purple-300">٣ · ابعت صورة الإيصال</span><br/>على واتساب على نفس الرقم <b dir="ltr">{WALLET}</b>، وبيتم تفعيل اشتراكك يدويًا ويصلك تأكيد.</li>
 </ol>
 
-<p className="leading-8 text-sm text-purple-200/80">التفعيل يدوي بعد مراجعة التحويل، عادة في نفس اليوم. بدون تجديد تلقائي أو تحصيل من خلال هذه الصفحة، والدفع كله على رقم المحفظة فقط.</p>
+<p className="leading-8 text-sm text-purple-200/80">التفعيل يدوي بعد مراجعة التحويل، عادة في نفس اليوم. بدون تجديد تلقائي، وبدون تحصيل من خلال هذه الصفحة، والدفع كله على رقم المحفظة فقط.</p>
 
-<div className="text-center space-y-3"><Link className="block underline" href="/plans">رجوع للباقات</Link><Link className="block underline" href="/">الكتب والدروس المجانية</Link></div></section></main>}
+<div className="text-center space-y-3"><Link className="block underline" href="/plans">رجوع للباقات</Link><Link className="block underline" href="/">الكتب والدروس المجانية</Link></div><p className="leading-8 rounded-2xl bg-white/5 border border-white/10 p-5"><b>الإلغاء والاسترداد:</b> الاشتراك مش بيتجدد تلقائيًا وبيوقف لوحده في نهاية المدة. لو عايز تلغي أو تطلب استرداد، ابعت على واتساب نفس الرقم قبل ما تبدأ الدروس، والطلب بيتراجع يدويًا وبنرد على نفس وسيلة الدفع.</p></section></main>}

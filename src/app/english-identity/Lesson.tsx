@@ -982,7 +982,7 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
       <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
         <div className="flex flex-col items-center gap-4 h-full justify-center">
           <div className="flex items-center gap-2">
-            <span className="font-black text-white text-lg">Type the Letter</span>
+            <span className="font-black text-white text-lg">اكتب الحرف</span>
             <Pencil size={20} aria-hidden="true"/>
           </div>
           <div className="w-full max-w-[280px] space-y-2">
@@ -1169,7 +1169,7 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
             <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
               <div className="flex flex-col items-center gap-3 h-full justify-center">
                 <div className="flex items-center gap-2">
-                  <span className="font-black text-white text-lg">Type the Word</span>
+                  <span className="font-black text-white text-lg">اكتب الكلمة</span>
                   <Pencil size={20} aria-hidden="true"/>
                 </div>
                 <div className="w-full max-w-[280px] space-y-2">
