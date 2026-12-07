@@ -886,12 +886,6 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
                   borderColor: isFilled ? letterData.color : `${letterData.color}55`,
                   borderStyle: isFilled ? 'solid' : 'dashed',
                 }}>
-                {!isFilled && (
-                  <span className="font-black absolute inset-0 flex items-center justify-center pointer-events-none"
-                    style={{ fontSize: '1.4rem', color: letterData.color, opacity: 0.25 }}>
-                    {letter}
-                  </span>
-                )}
                 {isFilled && (
                   <motion.span initial={{ scale: 0, rotate: -180 }} animate={{ scale: 1, rotate: 0 }}
                     className="font-black text-white relative z-10"

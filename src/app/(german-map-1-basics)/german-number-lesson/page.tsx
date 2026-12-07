@@ -865,7 +865,7 @@ function SoundButton({ onClick, color, label, size = 40 }: {
   );
 }
 
-function HeroNumberDisplay({ numData, isMobile }: { numData: NumberItem; isMobile?: boolean }) {
+function HeroNumberDisplay({ numData, isMobile, hideNumeral }: { numData: NumberItem; isMobile?: boolean; hideNumeral?: boolean }) {
   const size = isMobile ? 200 : 320;
   const imgSrc = NUMBER_IMAGES[numData.num];
 
@@ -885,7 +885,12 @@ function HeroNumberDisplay({ numData, isMobile }: { numData: NumberItem; isMobil
           filter: `drop-shadow(0 10px 25px ${numData.color}99) drop-shadow(0 0 30px ${numData.color}66)`,
         }}
       >
-        {imgSrc ? (
+        {hideNumeral ? (
+          <div className="w-full h-full flex items-center justify-center rounded-full border-4" data-ask-card="1"
+            style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color, boxShadow: `0 0 30px ${numData.color}66` }}>
+            <Volume2 size={Math.round(size * 0.4)} className="text-white/90" aria-hidden="true" />
+          </div>
+        ) : imgSrc ? (
           <img 
             src={imgSrc} 
             alt={`Number ${numData.num}`}
@@ -1064,7 +1069,7 @@ function NumberChoiceMobile({ numData, allNumbers, onCorrect, onWrong }: {
           </motion.div>
 
           <div ref={targetBoxRef} className="relative">
-            <HeroNumberDisplay numData={numData} isMobile />
+            <HeroNumberDisplay numData={numData} isMobile hideNumeral />
             {status === 'correct' && (
               <motion.div className="absolute inset-0 pointer-events-none" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                 {[0, 60, 120, 180, 240, 300].map(angle => (
@@ -1353,18 +1358,7 @@ function WordBuilderMobileNumber({ numData, onComplete, onWrong }: {
                     boxShadow: isFilled ? `0 4px 12px ${numData.color}aa` : 'none',
                   }}
                 >
-                  {!isFilled && (
-                    <span className="font-black absolute inset-0 flex items-center justify-center pointer-events-none"
-                      style={{
-                        fontSize: '1.3rem',
-                        lineHeight: 1,
-                        color: numData.color,
-                        opacity: 0.25,
-                      }}
-                    >
-                      {letter}
-                    </span>
-                  )}
+                  
                   
                   {isFilled && (
                     <motion.span
@@ -1539,7 +1533,7 @@ function ListenPhase({ numData, allNumbers, groupTitle, onDone, onKarlReact, onC
         ) : (
           <div className="grid lg:grid-cols-5 gap-8 items-center">
             <div className="lg:col-span-3 flex flex-col items-center gap-4">
-              <HeroNumberDisplay numData={numData} />
+              <HeroNumberDisplay numData={numData} hideNumeral />
               <SoundButton onClick={() => speakNumber(numData.de)} color={numData.color} label="استمع للرقم" />
             </div>
             <div className="lg:col-span-2 space-y-5">

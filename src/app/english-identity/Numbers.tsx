@@ -226,7 +226,7 @@ function SoundButton({ onClick, color, label, size = 40 }: {
   );
 }
 
-function HeroNumberDisplay({ numData, isMobile }: { numData: EnglishNumberItem; isMobile?: boolean }) {
+function HeroNumberDisplay({ numData, isMobile, hideNumeral }: { numData: EnglishNumberItem; isMobile?: boolean; hideNumeral?: boolean }) {
   const size = isMobile ? 200 : 320;
   const imgSrc = NUMBER_IMAGES[numData.num];
 
@@ -246,9 +246,14 @@ function HeroNumberDisplay({ numData, isMobile }: { numData: EnglishNumberItem; 
           filter: `drop-shadow(0 10px 25px ${numData.color}99) drop-shadow(0 0 30px ${numData.color}66)`,
         }}
       >
-        {imgSrc ? (
-          <img 
-            src={imgSrc} 
+        {hideNumeral ? (
+          <div className="relative z-10 w-[74%] h-[74%] rounded-full flex items-center justify-center border-4" data-ask-card="1"
+            style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color, boxShadow: `0 0 40px ${numData.color}66` }}>
+            <Volume2 size={Math.round(size * 0.4)} className="text-white/90" aria-hidden="true" />
+          </div>
+        ) : imgSrc ? (
+          <img
+            src={imgSrc}
             alt={`Number ${numData.num}`}
             className="w-full h-full object-contain"
             draggable={false}
@@ -659,25 +664,14 @@ function WordBuilderMobileNumber({ numData, onComplete, onWrong }: {
               height: 180,
               filter: `drop-shadow(0 8px 20px ${numData.color}99) drop-shadow(0 0 25px ${numData.color}66)`,
             }}>
-            {NUMBER_WORD_IMAGES[numData.en] ? (
-              <img 
-                src={NUMBER_WORD_IMAGES[numData.en]} 
-                alt={numData.en}
-                className="w-full h-full object-contain"
-                draggable={false}
-              />
-            ) : (
-              <div className="w-full h-full rounded-2xl flex flex-col items-center justify-center border-2 p-2"
-                style={{ 
-                  background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`,
-                  borderColor: numData.color,
-                }}>
-                <span className="font-black text-white" style={{ fontSize: '1.6rem' }}>
-                  {numData.en}
-                </span>
-                <span className="text-xs font-bold text-white/80 mt-1">{numData.ar}</span>
-              </div>
-            )}
+            <div className="w-full h-full rounded-full flex items-center justify-center border-4" data-ask-card="1"
+              style={{
+                background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`,
+                borderColor: numData.color,
+                boxShadow: `0 0 30px ${numData.color}66`,
+              }}>
+              <Volume2 size={56} className="text-white/90" aria-hidden="true" />
+            </div>
           </motion.div>
 
           <div className="text-center">
@@ -710,18 +704,7 @@ function WordBuilderMobileNumber({ numData, onComplete, onWrong }: {
                     boxShadow: isFilled ? `0 4px 12px ${numData.color}aa` : 'none',
                   }}
                 >
-                  {!isFilled && (
-                    <span className="font-black absolute inset-0 flex items-center justify-center pointer-events-none"
-                      style={{
-                        fontSize: '1.3rem',
-                        lineHeight: 1,
-                        color: numData.color,
-                        opacity: 0.25,
-                      }}
-                    >
-                      {letter}
-                    </span>
-                  )}
+                  
                   
                   {isFilled && (
                     <motion.span
@@ -819,7 +802,7 @@ function WordBuilderMobileNumber({ numData, onComplete, onWrong }: {
   );
 }
 
-function HeroWordDisplay({ numData, isMobile }: { numData: EnglishNumberItem; isMobile?: boolean }) {
+function HeroWordDisplay({ numData, isMobile, hideWord }: { numData: EnglishNumberItem; isMobile?: boolean; hideWord?: boolean }) {
   const size = isMobile ? 200 : 320;
   const imgSrc = NUMBER_WORD_IMAGES[numData.en];
 
@@ -839,7 +822,12 @@ function HeroWordDisplay({ numData, isMobile }: { numData: EnglishNumberItem; is
           filter: `drop-shadow(0 10px 25px ${numData.color}99) drop-shadow(0 0 30px ${numData.color}66)`,
         }}
       >
-        {imgSrc ? (
+        {hideWord ? (
+          <div className="w-full h-full flex items-center justify-center rounded-full border-4" data-ask-card="1"
+            style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color, boxShadow: `0 0 30px ${numData.color}66` }}>
+            <Volume2 size={Math.round(size * 0.4)} className="text-white/90" aria-hidden="true" />
+          </div>
+        ) : imgSrc ? (
           <img 
             src={imgSrc} 
             alt={numData.en}
@@ -999,7 +987,7 @@ function ListenPhase({ numData, allNumbers, groupTitle, onDone, onLeoReact, onCo
               </div>
               <GhostInput ref={inputRef} value={input}
                 onChange={v => { setInput(v); setStatus('idle'); }} onEnter={handleCheck}
-                ghostText={String(numData.num)} color={numData.color} status={status}
+                ghostText="" color={numData.color} status={status}
                 fontSize="4rem" maxLength={2} inputMode="numeric" numbersOnly />
               <AnimatePresence>
                 {status !== 'idle' && (
@@ -1106,7 +1094,7 @@ function WritePhase({ numData, groupTitle, onDone, onLeoReact, onCombo, onCorrec
         ) : (
           <div className="flex items-stretch justify-center gap-5 w-full max-w-4xl mx-auto">
             <GlassCard className="flex-1 max-w-sm p-5" accentColor={numData.color} isMobile={false}><div className="flex flex-col items-center justify-center gap-4 h-full">
-              <HeroWordDisplay numData={numData} />
+              <HeroWordDisplay numData={numData} hideWord />
               <SoundButton onClick={() => speakEnglishNumber(numData.en)} color={numData.color} label="استمع للكلمة" />
             </div></GlassCard>
             <GlassCard className="flex-1 max-w-sm p-5" accentColor={numData.color} isMobile={false}><div className="flex flex-col justify-center gap-4 h-full w-full">
@@ -1119,7 +1107,7 @@ function WritePhase({ numData, groupTitle, onDone, onLeoReact, onCombo, onCorrec
               </div>
               <GhostInput ref={inputRef} value={input}
                 onChange={v => { setInput(v); setStatus('idle'); }} onEnter={handleCheck}
-                ghostText={numData.en} color={numData.color} status={status} fontSize="1.8rem" />
+                ghostText="" color={numData.color} status={status} fontSize="1.8rem" />
                             <AnimatePresence>
                 {status !== 'idle' && (
                   <motion.div initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
@@ -1423,7 +1411,7 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
 
   return (
     <div className="h-[100dvh] text-white relative overflow-hidden" dir="rtl" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-      <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{sync.active?'درس الأرقام':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{currentNum?.en} · {phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالإنجليزية</p><ScreenBackground activeColor={currentNum?.color || '#FFB703'} />
+      <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{sync.active?'درس الأرقام':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{phase==='speak'||phase==='use'?<>{currentNum?.en} · </>:null}{phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالإنجليزية</p><ScreenBackground activeColor={currentNum?.color || '#FFB703'} />
       <LeoLion mood={leoMood} message={leoMessage} />
       
       <ConfettiBurst trigger={confettiTrigger} x={confettiPos.x} y={confettiPos.y} colors={currentNum?.gradient || ['#FFF', '#000']} />

@@ -697,9 +697,9 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
             style={{ width: 85, height: 85, background: 'linear-gradient(145deg, rgba(35,25,85,0.9), rgba(20,15,55,0.95))', border: `2px solid ${letterData.color}99`, boxShadow: status === 'correct' ? `0 10px 35px ${letterData.color}, 0 0 50px ${letterData.color}aa, inset 0 1px 0 ${letterData.color}` : `0 8px 25px ${letterData.color}77, inset 0 1px 0 ${letterData.color}66` }}>
             <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ backgroundImage: `url('/card-image/card-mob.png')`, backgroundSize: 'cover', backgroundPosition: 'center', opacity: 0.4 }} />
             <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}55, ${letterData.gradient[1]}66)` }} />
-            <span className="font-black relative z-10"
-              style={{ fontSize: '3.5rem', background: `linear-gradient(180deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', filter: `drop-shadow(0 3px 12px ${letterData.color}cc)`, lineHeight: 1 }}>
-              {letterData.letter}
+            <span className="font-black relative z-10" aria-hidden={status !== 'correct'}
+              style={status === 'correct' ? { fontSize: '3.5rem', background: `linear-gradient(180deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', filter: `drop-shadow(0 3px 12px ${letterData.color}cc)`, lineHeight: 1 } : { fontSize: '2.6rem', lineHeight: 1, filter: `drop-shadow(0 3px 12px ${letterData.color}cc)` }}>
+              {status === 'correct' ? letterData.letter : '🔊'}
             </span>
             {status === 'correct' && (
               <motion.div className="absolute inset-0 pointer-events-none" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
@@ -838,10 +838,6 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
               <div key={`slot-${idx}`}
                 className="rounded-lg flex items-center justify-center flex-shrink-0 border-2 relative overflow-hidden transition-all duration-200"
                 style={{ width: 38, height: 44, background: isFilled ? `linear-gradient(145deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})` : 'rgba(255,255,255,0.05)', borderColor: isFilled ? letterData.color : `${letterData.color}55`, borderStyle: isFilled ? 'solid' : 'dashed', boxShadow: isFilled ? `0 4px 12px ${letterData.color}aa` : 'none' }}>
-                {!isFilled && (
-                  <span className="font-black absolute inset-0 flex items-center justify-center pointer-events-none"
-                    style={{ fontSize: '1.4rem', lineHeight: 1, color: letterData.color, opacity: 0.25 }}>{letter}</span>
-                )}
                 {isFilled && (
                   <motion.span key={`placed-${placedItem.id}`}
                     initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
@@ -929,7 +925,7 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
           </div>
           <div className="w-full max-w-[280px] space-y-2">
             <GhostInput ref={inputRef} value={input} onChange={v => onChange(v)} onEnter={onCheck}
-              ghostText={letterData.letter} color={letterData.color} status={status} fontSize="2.2rem" maxLength={1} uppercase />
+              ghostText="" color={letterData.color} status={status} fontSize="2.2rem" maxLength={1} uppercase />
             {/* 🆕 زر الحرف المنقوط لو الحرف نفسه منقوط */}
             {isSpecialLetter && (
               <SpecialCharsKeyboard chars={specialCharToShow} onChar={handleSpecialChar} color={letterData.color} />

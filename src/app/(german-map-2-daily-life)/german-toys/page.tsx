@@ -1122,12 +1122,6 @@ function WordBuilderMobile({ item, onComplete, onWrong }: {
                   boxShadow: isFilled ? `0 4px 12px ${item.color}aa` : 'none',
                 }}
               >
-                {!isFilled && (
-                  <span className="font-black absolute inset-0 flex items-center justify-center pointer-events-none"
-                    style={{ fontSize: '1.3rem', lineHeight: 1, color: item.color, opacity: 0.25 }}>
-                    {letter}
-                  </span>
-                )}
                 {isFilled && (
                   <motion.span
                     initial={{ scale: 0, rotate: -180 }}
