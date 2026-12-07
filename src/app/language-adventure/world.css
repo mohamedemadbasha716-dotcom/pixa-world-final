@@ -590,3 +590,12 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 /* Write/pronounce display: keep the target word visible beside the icon */
 .identity-world [data-alphabet-stage=speech] .alphabet-display>h2,.identity-world [data-word-stage="speech"] .word-presentation>h2{display:block!important}
 .identity-world.fr-lesson [data-alphabet-stage=speech] .alphabet-display>h2,.identity-world.fr-lesson [data-word-stage="speech"] .word-presentation>h2{display:block!important}
+
+/* Skip control: keep the "تخطّي التدريب بدون نقاط" button reachable while the
+   activity is on screen. The class .speech-skip is the marker QA checks and the
+   aria-label wording must not change. Lifted from the verified build. */
+.speech-skip{position:sticky!important;bottom:calc(var(--pixa-bar-h, 88px) + 8px)!important;z-index:6}
+@media (max-width:1023px){
+  .identity-world .lesson-panel:has(.activity) .speech-skip{bottom:calc(var(--pixa-panel-pad, 0px) + var(--pixa-bar-h, 88px) + 8px)!important}
+  .identity-world .lesson-panel .speech-skip{position:static!important;bottom:auto!important;z-index:auto!important}
+}
