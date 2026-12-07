@@ -11,6 +11,7 @@ import {
 import { getParentDashboardData, type ParentDashboardData } from '@/lib/parentsDashboard';
 import { signOut } from '@/lib/auth';
 import ReferralCard from './ReferralCard';
+import Link from 'next/link';
 
 export default function ParentsDashboardPage() {
   const router = useRouter();
@@ -152,7 +153,7 @@ export default function ParentsDashboardPage() {
             { icon: Trophy, label: 'دروس مكتملة', value: data.totalCompletedLessons, color: '#06D6A0' },
             { icon: Flame, label: 'أيام متتالية', value: data.streakDays, color: '#FF6B35' },
             { icon: Zap, label: 'نقاط', value: data.totalPoints, color: '#9D4EDD' },
-          ].map((stat, i) => (
+          ].filter(stat => !(['نجوم', 'نقاط'].includes(stat.label) && data.totalStars === 0)).map((stat, i) => (
             <motion.div key={i} whileHover={{ y: -5, scale: 1.02 }}
               className="p-5 rounded-3xl border backdrop-blur-md"
               style={{
@@ -220,12 +221,12 @@ export default function ParentsDashboardPage() {
                   </div>
 
                   <div className="flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-1.5">
+                    {lang.kind === 'adventure' ? <div /> : <div className="flex items-center gap-1.5">
                       <Star size={12} className="text-yellow-400" fill="#FFD700" />
                       <span className="font-bold text-white/80">
                         {lang.earnedStars} / {lang.totalStars} نجمة
                       </span>
-                    </div>
+                    </div>}
                     {lang.lastActivity && (
                       <div className="text-gray-400 font-medium">
                         آخر نشاط: {new Date(lang.lastActivity).toLocaleDateString('ar-EG')}
@@ -238,8 +239,8 @@ export default function ParentsDashboardPage() {
           </div>
         </motion.section>
 
-        {/* المهارات ونقاط القوة */}
-        <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+        {/* المهارات ونقاط القوة: تظهر فقط لو فيه نجوم مسجلة، ما نخترعش أرقام */}
+        {data.totalStars > 0 && <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
           className="mb-10">
           <h2 className="text-lg font-black mb-5 flex items-center gap-2">
             <TrendingUp size={20} className="text-[#06D6A0]" />
@@ -284,7 +285,7 @@ export default function ParentsDashboardPage() {
               </motion.div>
             ))}
           </div>
-        </motion.section>
+        </motion.section>}
 
         {/* النشاط الأسبوعي */}
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
@@ -346,9 +347,16 @@ export default function ParentsDashboardPage() {
                 <div className="flex items-center gap-2 mb-2">
                   {data.subscription.planType !== 'free' && <Crown className="text-[#FFD700]" size={20} />}
                   <span className="font-black text-lg">
-                    الخطة الحالية: {getPlanNameAr(data.subscription.planType)}
+                    {data.subscription.planType !== 'free' && !data.subscription.isActive ? 'اشتراكك انتهى' : <>الخطة الحالية: {getPlanNameAr(data.subscription.planType)}</>}
                   </span>
                 </div>
+                {data.subscription.planType !== 'free' && !data.subscription.isActive && (
+                  <div className="flex items-center gap-2 text-sm text-amber-200 flex-wrap">
+                    <Clock size={14} />
+                    <span>{data.subscription.expiresAt ? 'انتهى في ' + new Date(data.subscription.expiresAt).toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' }) + ' · ' : ''}الدروس اللي خلّصتها متسجّلة على حسابك</span>
+                    <a href="/plans" className="underline font-bold">جدّد الاشتراك</a>
+                  </div>
+                )}
                 {data.subscription.daysRemaining !== null && data.subscription.daysRemaining > 0 && (
                   <div className="flex items-center gap-2 text-sm text-gray-300">
                     <Clock size={14} />
@@ -381,6 +389,7 @@ export default function ParentsDashboardPage() {
         </motion.section>
 
         <ReferralCard />
+        <Link href="/receipt" className="block rounded-2xl border border-purple-300/40 bg-white/5 p-4 text-center underline">إيصال الاشتراك</Link>
 
       </main>
     </div>

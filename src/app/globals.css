@@ -89,3 +89,20 @@ button {
     scroll-margin-bottom: 120px;
   }
 }
+/* Underlined text links on plain pages need a finger-sized hit area on a phone */
+@media (max-width: 1023px) {
+  main a.underline { display: inline-flex; align-items: center; min-height: 44px; }
+  main a.underline.block { display: flex; }
+}
+
+/* Phones: every tappable control outside the identity lesson worlds is at least 44px (home, parents, plans, checkout, receipt). */
+@media (max-width:767px){
+  body:not(:has(.identity-world)) :where(button,[role="button"],a[href]){min-height:44px;min-width:44px}
+}
+
+/* 44px tap floor for the lesson header controls (back, stage arrows) on touch widths. */
+@media(max-width:1023px){
+  nav button[aria-label="المرحلة السابقة"],nav button[aria-label="المرحلة التالية"]{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  button[aria-label="عودة"]{min-height:44px!important;padding-top:9px!important;padding-bottom:9px!important}
+  .stage-controls button{min-width:44px!important;min-height:44px!important}
+}
