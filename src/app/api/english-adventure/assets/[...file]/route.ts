@@ -7,7 +7,7 @@ import {englishResources} from '@/lib/englishAdventure/resources.server';
 import {identity,privateHeaders,errorStatus} from '@/lib/englishAdventure/server';
 export const runtime='nodejs';
 export async function GET(request:Request,{params}:{params:Promise<{file:string[]}>}){
- try{const {actor}=await identity(request);const file=(await params).file.join('/');
+ try{const file=(await params).file.join('/');/* public bundled art and audio: a guest must see and hear station 1 */
  if(Object.hasOwn(recorded.assets,file)){const recBytes=Buffer.from(recorded.assets[file as keyof typeof recorded.assets],'base64');after(()=>{trackAudioBytes(recBytes.length)});return new Response(recBytes,{headers:{...privateHeaders,'Content-Type':'audio/mpeg'}});}
  if(Object.hasOwn(art.assets,file)){return new Response(Buffer.from(art.assets[file as keyof typeof art.assets],'base64'),{headers:{...privateHeaders,'Content-Type':'image/webp'}});}
  if(Object.hasOwn(mapTwoResources.assets,file)){const bytes=Buffer.from(mapTwoResources.assets[file as keyof typeof mapTwoResources.assets],'base64');if(file.endsWith('.mp3'))after(()=>{trackAudioBytes(bytes.length)});return new Response(bytes,{headers:{...privateHeaders,'Content-Type':file.endsWith('.mp3')?'audio/mpeg':'image/webp'}});}

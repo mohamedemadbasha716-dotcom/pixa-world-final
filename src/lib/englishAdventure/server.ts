@@ -3,7 +3,7 @@ import {createClient} from '@supabase/supabase-js';
 import {cookies} from 'next/headers';
 import {verifiedActor} from './access';
 export const privateHeaders={'Cache-Control':'private, no-store',Vary:'Cookie, Authorization','X-Content-Type-Options':'nosniff'};
-export async function identity(request:Request){
+export async function identity(request:Request,guest=false){
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL,key=process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
  if(!url||!key)throw new Error('configuration_unavailable');
  const bearer=request.headers.get('authorization');
@@ -11,7 +11,7 @@ export async function identity(request:Request){
  if(!token)throw new Error('unauthenticated');
  const client=createClient(url,key,{global:{headers:{Authorization:`Bearer ${token}`}},auth:{persistSession:false,autoRefreshToken:false}});
  const {data,error}=await client.auth.getUser(token);
- if(error||!data.user||data.user.is_anonymous||!data.user.email_confirmed_at)throw new Error('unauthenticated');
+ if(error||!data.user||(data.user.is_anonymous?!guest:!data.user.email_confirmed_at))throw new Error('unauthenticated');
  const {data:owner,error:ownerError}=await client.rpc('pixa_is_owner');
  if(ownerError||typeof owner!=='boolean')throw new Error('owner_policy_unavailable');
  const actor=verifiedActor(data.user,new Set<string>());

@@ -14,8 +14,8 @@ import {memberApp,memberStyles,mapLessons,publicLesson,isMapId} from '@/lib/engl
 import {enabled,bootstrapFor,statusFor} from '@/lib/adventure/server';
 export const runtime='nodejs';
 export async function GET(request:Request,{params}:{params:Promise<{resource:string}>}){
- try{const {actor}=await identity(request);const {resource}=await params;const practice=new URL(request.url).searchParams.get('practice')==='1';if(practice&&!actor.isAdmin)throw new Error('forbidden');
- const mapId=new URL(request.url).searchParams.get('map')||'1';if(!isMapId(mapId))throw new Error('unknown_lesson');const member=!practice;if(member)enabled();const advanced=Object.hasOwn(advancedMaps,mapId)?advancedMaps[mapId as keyof typeof advancedMaps]:null;const second=mapId==='2';const selectedLessons:any[]=mapLessons(mapId);
+ try{const {resource}=await params;const q=new URL(request.url).searchParams;let actor:any=null;let guest=false;try{({actor}=await identity(request))}catch(e){if(q.get('guest')==='1'&&e instanceof Error&&e.message==='unauthenticated')guest=true;else throw e}const practice=q.get('practice')==='1'||guest;if(!guest&&practice&&!actor.isAdmin)throw new Error('forbidden');
+ const mapId=q.get('map')||'1';if(!isMapId(mapId))throw new Error('unknown_lesson');if(guest&&(mapId!=='1'||(resource==='lesson'&&(q.get('id')||'')!=='hello')||(q.get('lesson')&&q.get('lesson')!=='hello')))throw new Error('forbidden');const member=!practice;if(member)enabled();const advanced=Object.hasOwn(advancedMaps,mapId)?advancedMaps[mapId as keyof typeof advancedMaps]:null;const second=mapId==='2';const selectedLessons:any[]=mapLessons(mapId);
  if(['journey','mechanics','speech','garden','scenes','device-audio'].includes(resource)){let code=resource==='device-audio'?mapTwoModules.deviceAudio:resource==='journey'?mapOneModules.journey:resource==='mechanics'?mapTwoModules.source:resource==='garden'?mapTwoModules.garden:resource==='scenes'?mapTwoModules.scenes:mapTwoModules.speech;
  // Modules are served identically in both modes, so a hard-coded practice flag inside one of them
  // is only ever a way to break the member import graph (a learner gets 403 on it).
