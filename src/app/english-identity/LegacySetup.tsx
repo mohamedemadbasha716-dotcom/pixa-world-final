@@ -21,6 +21,8 @@ return (
             </div>
           </header>
 
+          <p className="text-center text-amber-200 text-xs md:text-sm px-2">{member?'اسمك وشخصيتك محفوظين على جهازك، وتقدمك بيتحفظ على حسابك':'تجربة بلا حفظ · الاسم والشخصية والنقاط مؤقتة، واعمل حساب عشان تكمّل من مكانك'}</p>
+
           <div className="text-center">
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: 'spring', delay: 0.2 }} className="mb-4"><img src="/api/english-adventure/identity-art/leo.webp" alt="ليو" className="h-24 mx-auto object-contain"/></motion.div>
             <h1 className="text-3xl md:text-4xl font-black mb-3">أهلاً بك في عالم الإنجليزية!</h1>
@@ -51,7 +53,7 @@ return (
             ))}
           </section>
 
-          <p className="text-center text-amber-200 text-sm">{member?'اسمك وشخصيتك محفوظين على جهازك، وتقدمك بيتحفظ على حسابك':'معاينة المالك فقط · الاسم والشخصية والنقاط مؤقتة، بلا حفظ'}</p><div className="flex justify-center pt-10 pb-20">
+          <div className="flex justify-center pt-10 pb-20">
             <motion.button onClick={handleStartJourney} disabled={!heroName || !selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
               className="group relative px-12 py-5 bg-gradient-to-r from-[#4CC9F0] to-[#7209B7] rounded-full font-black text-2xl flex items-center gap-3 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
               ابدأ رحلتك مع ليو
