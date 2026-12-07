@@ -39,6 +39,7 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const text = searchParams.get('text');
+  const lang = searchParams.get('lang') === 'es' ? 'es' : 'de';
 
   if (!text) {
     return NextResponse.json({ error: 'No text' }, { status: 400 });
@@ -49,25 +50,31 @@ export async function GET(req: NextRequest) {
 
   const encodedText = encodeURIComponent(text);
 
-  // 🎯 StreamElements - Brian (راجل واضح جداً)
-  // Brian صوت راجل ألماني/إنجليزي رجولي وواضح
+  // 🎯 StreamElements. German is the site's main recorded voice (Hans).
+  // Spanish asks for Spanish voices in order; if the provider has none, the caller falls back.
+  const VOICES: Record<string, string[]> = {
+    de: ['Hans'],
+    es: ['Enrique', 'Penelope', 'Miguel', 'Conchita'],
+  };
   try {
-    const url = `https://api.streamelements.com/kappa/v2/speech?voice=Hans&text=${encodedText}`;
+    for (const voice of VOICES[lang] ?? VOICES.de) {
+      const url = `https://api.streamelements.com/kappa/v2/speech?voice=${voice}&text=${encodedText}`;
 
-    const response = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-        'Accept': 'audio/mpeg,audio/*;q=0.9,*/*;q=0.8',
-        'Referer': 'https://streamelements.com/',
-      },
-    });
+      const response = await fetch(url, {
+        headers: {
+          'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          'Accept': 'audio/mpeg,audio/*;q=0.9,*/*;q=0.8',
+          'Referer': 'https://streamelements.com/',
+        },
+      });
 
-    if (response.ok) {
-      const buffer = await response.arrayBuffer();
-      return new NextResponse(buffer, { status: 200, headers: AUDIO_HEADERS });
+      if (response.ok) {
+        const buffer = await response.arrayBuffer();
+        return new NextResponse(buffer, { status: 200, headers: AUDIO_HEADERS });
+      }
     }
   } catch (e) {
-    console.error('Hans failed:', e);
+    console.error('StreamElements failed:', e);
   }
 
   // Fallback: TikTok TTS - de_002 (راجل ألماني)
@@ -77,7 +84,7 @@ export async function GET(req: NextRequest) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         text: text,
-        voice: 'de_002',
+        voice: lang === 'es' ? 'es_002' : 'de_002',
       }),
     });
 
