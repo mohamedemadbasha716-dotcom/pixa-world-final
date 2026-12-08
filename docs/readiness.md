@@ -15,8 +15,10 @@ a second, unused one.
 |---|---|---|
 | sign up with a new account | pass | `qa/coverage/journey.test.mts`, production |
 | sign in | pass | same |
-| sign out, and find it where a person looks | **fail** | no sign-out control anywhere on production; fix on PR #23, not deployed |
-| the landing page reflects a live session | **fail** | a signed-in visitor still sees "تسجيل دخول الأبطال" |
+| sign out, and find it where a person looks | pass | world menu, lesson and map: `تسجيل خروج`. `qa/coverage/signout.test.mts` 9/9 on production, deploy `31640581` |
+| the session really ends on a shared device | pass | after signing out, 0 stored session keys, and the world comes back as the no-saving trial; signing back in returns to the same lesson |
+| the landing page reflects a live session | **fail** | the header button still says "تسجيل دخول الأبطال" for a signed-in visitor and points at `/login` |
+| a visitor inside a world is offered an account | **partial** | the map carries the no-saving note; there is no button, and the four worlds sign visitors in anonymously without asking |
 | the hero a child picks belongs to the account, not the device | **fail (product decision)** | hero name and gender are stored in `localStorage`, so the same child on another device picks again |
 
 ## 2. Data comes back exactly as it was
@@ -33,7 +35,7 @@ a second, unused one.
 | what | status | evidence |
 |---|---|---|
 | a locked station tells the child why | **fail** | tapping a locked station does nothing at all: no message, no navigation |
-| the account check does not look like a dead end | **fail** | the world shows "بنتحقق من دخول حسابك" for about 4s with a "دخول المنصة" button on screen |
+| the account check does not look like a dead end | pass (link) | `دخول المنصة` now renders only once the check has finished and failed, in all four worlds; deploy `31640581`. The ~4s itself is not addressed |
 | a failed save says so | not covered | the completion card has copy for it; nothing exercises the failure path |
 | an empty map, an empty review, a lesson with no tasks | not covered | nothing exercises these |
 
@@ -56,10 +58,10 @@ a second, unused one.
 
 | what | status | evidence |
 |---|---|---|
-| typecheck, build and the browser suite run on every PR | **half** | `.github/workflows/ci.yml` is on `ci/browser-qa`, added through the web UI; no run has been observed yet |
-| a failing check blocks the merge | **fail** | branch protection is not enabled on `main` |
+| typecheck, build and the browser suite run on every PR | pass | run [48072484865](https://github.com/mohamedemadbasha716-dotcom/pixa-world/actions/runs/48072484865) on PR #21: typecheck 1m11s pass, build 1m50s pass, browser qa 11m20s fail |
+| a failing check blocks the merge | **fail** | the run fails, but branch protection is not enabled on `main`, so a red run does not stop a merge |
 | the browser suite is honest about what it covers | pass | 2 of 16 scripts pass; 14 are recorded in `qa/known-failures.json` with their cause, and a listed script that starts passing fails the gate |
-| the suite covers the real paths | **fail** | the signed-in journey covers one world; ten scripts still drive a route that does not exist (`/qa-flow`) |
+| the suite covers the real paths | **fail** | the signed-in journey covers one world; ten scripts still drive a route that does not exist (`/qa-flow`). `journey.test.mts` is 21 passed / 2 failed: the two failures are the landing-page session control and the in-world sign-in offer above, both real gaps rather than test noise |
 
 ## How each item gets checked
 
