@@ -34,9 +34,9 @@ a second, unused one.
 
 | what | status | evidence |
 |---|---|---|
-| a locked station tells the child why | pass (code), unverified live | a locked station now sends the child to `/plans?from=locked&language=xx`, where `LockedNote` explains the three cases. Not yet exercised on production because the test account has no locked station |
+| a locked station tells the child why | pass | on production, the test account's map has four locked stations; tapping one goes to `/plans?from=locked&language=zh` and the page says the first lesson in each language is free and the rest open with a subscription |
 | the account check does not look like a dead end | pass (link) | `دخول المنصة` renders only once the check has finished and failed, in all four worlds. The ~4s itself is not addressed |
-| a failed save says so | not covered | the completion card has copy for it; nothing exercises the failure path |
+| a failed save says so | pass (copy is raw) | forcing `/api/adventure/attempt` to 500 during a stage shows the error text and an إعادة الاتصال واسترجاع المرحلة control instead of silence. The text shown is the raw error code rather than a sentence a parent would read |
 | an empty map, an empty review, a lesson with no tasks | not covered | nothing exercises these |
 
 ## 4. Mobile and speed
