@@ -28,7 +28,7 @@ a second, unused one.
 | a stage answered is saved on the server | pass | points and energy change after an answer; progress survives a brand new browser session |
 | re-entering a station resumes the same stage | pass | `journey.test.mts`: re-entry reopens the lesson at the next stage |
 | a reload mid-lesson stays in the lesson | pass | deployed `b80078af`; the check that failed before the deploy now passes |
-| a lesson completed is marked complete and unlocks the next | **not covered yet** | the full-lesson test does not reach the completion screen |
+| a lesson completed is marked complete and unlocks the next | **not covered yet, cause known** | `qa/coverage/lesson-full.test.mts` signs in, opens station 1, goes through the letter, word and speech phases, then reaches the activity stages and stalls: it has no answer strategy for them, and the next button stays disabled until an activity is answered. It ran the whole 60-step budget with no page error and never reached the completion screen, so nothing here has shown completion working or failing |
 
 ## 3. Failing and empty states
 
