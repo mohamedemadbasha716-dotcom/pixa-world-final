@@ -602,3 +602,24 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 .identity-world .stage-controls .stage-gems{display:flex;align-items:center;gap:4px;font-weight:900;font-size:13px;color:#e9d5ff;background:rgba(157,78,221,.22);border:1px solid rgba(157,78,221,.55);border-radius:12px;padding:3px 9px;min-height:32px}
 .identity-world .stage-controls .stage-gems i{width:10px;height:10px;transform:rotate(45deg);background:linear-gradient(135deg,#c9a7ff,#9D4EDD);border-radius:2px;display:inline-block}
 .identity-world .identity-signup{color:#ffe0a0;font-weight:900;text-decoration:underline;white-space:nowrap}
+
+/* Compact write stage on a phone: the word, its meaning and the listen button
+   on one line, the image gone, so the whole answer bank fits without scrolling. */
+@media(max-width:1023px){
+.identity-world .word-presentation{min-height:0;padding:4px 8px;gap:2px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:center;border-radius:20px}
+.identity-world .word-presentation .word-visual{display:none}
+.identity-world .word-presentation .lesson-eyebrow{display:none}
+.identity-world .word-presentation p[lang$="-Latn"]{display:none}
+.identity-world .word-presentation h2{font-size:17px;padding:1px 8px;margin:0}
+.identity-world .word-presentation p{font-size:11px;margin:0;line-height:1.2}
+.identity-world .word-presentation button{min-height:28px;font-size:10px;padding:2px 6px}
+.identity-world .word-learning-layout{gap:4px;margin:2px 0}
+.identity-world .word-challenge{padding:1px;gap:2px}
+.identity-world .word-challenge h1{font-size:15px;margin:0}
+.identity-world .alpha-word-track{min-height:30px;padding:2px;margin:0}
+.identity-world .word-challenge .alpha-tiles{gap:3px}
+.identity-world .word-challenge .alpha-tiles button{min-width:28px;min-height:28px;font-size:16px;padding:0 4px}
+.identity-world .word-challenge>.primary{min-height:30px;padding:1px 10px;font-size:14px}
+.identity-world .word-practice .stage-controls{padding:2px 4px}
+.identity-world .word-practice .stage-controls button{min-height:26px;font-size:11px}
+}
