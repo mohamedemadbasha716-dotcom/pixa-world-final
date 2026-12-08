@@ -28,7 +28,7 @@ a second, unused one.
 | a stage answered is saved on the server | pass | points and energy change after an answer; progress survives a brand new browser session |
 | re-entering a station resumes the same stage | pass | `journey.test.mts`: re-entry reopens the lesson at the next stage |
 | a reload mid-lesson stays in the lesson | pass | deployed `b80078af`; the check that failed before the deploy now passes |
-| a lesson completed is marked complete and unlocks the next | **not covered yet, cause known** | `qa/coverage/lesson-full.test.mts` signs in, opens station 1, goes through the letter, word and speech phases, then reaches the activity stages and stalls: it has no answer strategy for them, and the next button stays disabled until an activity is answered. It ran the whole 60-step budget with no page error and never reached the completion screen, so nothing here has shown completion working or failing |
+| a lesson completed is marked complete and unlocks the next | **not covered yet, cause known** | `qa/coverage/lesson-full.test.mts` signs in, opens station 1 and walks the lesson, and now answers the alphabet search stage (tap the named picture, then العنصر التالي) and the task screens. It still does not reach the completion screen: the alphabet runs pinyin, character and speech sub-stages for every unit before the words, and the script currently steps past them with the alphabet's own stage selector instead of passing them, so the walkthrough is not a clean pass. Driver work in progress on branch `qa/lesson-driver`; nothing has shown completion working or failing yet |
 
 ## 3. Failing and empty states
 
