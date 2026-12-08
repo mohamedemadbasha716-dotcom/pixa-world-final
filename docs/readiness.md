@@ -45,7 +45,7 @@ a second, unused one.
 |---|---|---|
 | every covered path at 390x844, touch, mobile Safari-sized viewport | pass | the whole journey runs at that size with `isMobile` and touch |
 | desktop | pass | `qa/readiness.test.mts`: the map opens and a station opens its lesson at 1280x800 |
-| first meaningful paint and lesson start time | **fail** | measured cold on desktop: 14118 ms from navigation to the hero on screen. The account check and the anonymous sign-in round trip are the cost |
+| first meaningful paint and lesson start time | **fail, improved** | 14118 ms cold and 4661 ms warm from navigation to the hero on a phone viewport. A duplicate refresh after the anonymous sign-in is gone, so each visit now makes one bootstrap call, one progress call and one course fetch. What remains is about 3.5 s of sequential API time in that chain |
 
 ## 5. One production target
 
