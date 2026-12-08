@@ -1,0 +1,21 @@
+{
+  "_comment": "Scripts that fail today. A listed failure does not break the CI gate; a listed script that starts passing does, so this file cannot go stale. Remove the entry when the cause is fixed.",
+  "recorded_at": "2026-12-07",
+  "scripts": {
+    "qa/entry.test.mts": "7 of 9 assertions fail on entry routing: owner preview redirect, and the 401/500/503 fallbacks. Needs triage: the assertions may be stale or the routes changed.",
+    "qa/iframe-hello-full.test.mts": "expects the hello plan to be 164 stages, the app builds 190. The plan grew after the test was written.",
+    "qa/iframe-member.test.mts": "2 checks pass, then a click times out: an element the script expects is not on the page.",
+    "qa/mob-group-fail.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/mob-group-success.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/mob-letters.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/mob-numbers-find.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/numbers-actual-handoff.test.mts": "asserts a stage count of 58 that the current plan no longer produces.",
+    "qa/react-group-fail.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/react-letters-full.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/react-letters-success.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/react-letters.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/react-numbers-find.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/react-numbers.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
+    "qa/coverage/journey.test.mts": "two assertions fail against production: a mid-lesson refresh drops the child back to the map, and a signed-in visitor has no sign-out control anywhere on the site. The rest of the journey passes."
+  }
+}

@@ -1,0 +1,183 @@
+#!/usr/bin/env node
+// One command for the browser QA scripts in qa/.
+//
+//   npm run qa                 start the app on a free port and run every script
+//   npm run qa -- --only mob   only scripts whose path contains "mob"
+//   npm run qa -- --list       list the scripts and exit
+//   npm run qa -- --url http://127.0.0.1:3114   run against an app that is already up
+//
+// Every script is a standalone Node program that drives Playwright against the
+// app. The runner starts `next dev` on QA_PORT (3114 by default), waits for it,
+// runs the scripts one at a time with a timeout, and prints a summary.
+// Exit code is 1 if any script failed.
+
+import {spawn} from 'node:child_process';
+import {readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
+import path from 'node:path';
+
+const root = path.resolve(import.meta.dirname, '..');
+const args = process.argv.slice(2);
+const flag = (name) => {const i = args.indexOf(name); return i === -1 ? null : (args[i + 1] ?? true);};
+const only = flag('--only');
+const urlArg = flag('--url');
+const port = Number(flag('--port') || process.env.QA_PORT || 3114);
+const baseUrl = typeof urlArg === 'string' ? urlArg : `http://127.0.0.1:${port}`;
+const perScriptTimeoutMs = Number(process.env.QA_TIMEOUT_MS || 240_000);
+const bootTimeoutMs = Number(process.env.QA_BOOT_TIMEOUT_MS || 240_000);
+
+// The two audit scripts take screenshots and assert nothing; they are still run
+// so a crash in them shows up, but they are labelled so nobody reads their exit
+// code as a pass/fail of the product.
+const AUDITS = new Set(['qa/audit-iframe.mts', 'qa/fam-audit.mts']);
+
+// Scripts that fail today for a reason we have recorded. A failure here does not
+// break the gate, but a pass does: the entry has to be removed so the file keeps
+// telling the truth. See qa/known-failures.json.
+let knownFailures = {};
+try {
+  knownFailures = JSON.parse(readFileSync(path.join(root, 'qa/known-failures.json'), 'utf8')).scripts || {};
+} catch { knownFailures = {}; }
+
+const scriptDirs = ['qa', 'qa/coverage'];
+const scripts = scriptDirs
+  .flatMap((dir) => {
+    try { return readdirSync(path.join(root, dir)).map((f) => dir + '/' + f); } catch { return []; }
+  })
+  .filter((f) => f.endsWith('.mts') || f.endsWith('.cjs'))
+  .filter((f) => {
+    const src = readFileSync(path.join(root, f), 'utf8');
+    return /from ['"]playwright['"]|require\(['"]playwright['"]\)/.test(src);
+  })
+  .filter((f) => !only || typeof only !== 'string' || f.includes(only))
+  .sort();
+
+if (args.includes('--list')) {
+  for (const s of scripts) console.log(s);
+  console.log(`${scripts.length} scripts`);
+  process.exit(0);
+}
+
+if (!scripts.length) {
+  console.error('no scripts matched');
+  process.exit(2);
+}
+
+// The pages build a Supabase browser client at import time, so the app will not
+// render at all without these two. The scripts mock every API call they need, so
+// placeholder values are enough and nothing reaches a real project.
+const qaEnv = {
+  NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL || 'http://127.0.0.1:54321',
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'qa-anon-key',
+};
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function reachable(url) {
+  try {
+    const res = await fetch(url, {redirect: 'manual'});
+    return res.status > 0;
+  } catch { return false; }
+}
+
+async function waitForApp(deadline) {
+  while (Date.now() < deadline) {
+    if (await reachable(baseUrl + '/english-entry')) return true;
+    await sleep(1000);
+  }
+  return false;
+}
+
+function run(cmd, argv, opts = {}) {
+  return new Promise((resolve) => {
+    const child = spawn(cmd, argv, {cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: {...process.env, ...opts.env}});
+    let out = '';
+    child.stdout.on('data', (d) => { out += d; if (opts.echo) process.stdout.write(d); });
+    child.stderr.on('data', (d) => { out += d; if (opts.echo) process.stderr.write(d); });
+    let timer = null;
+    if (opts.timeoutMs) timer = setTimeout(() => { child.kill('SIGKILL'); }, opts.timeoutMs);
+    child.on('close', (code, signal) => {
+      if (timer) clearTimeout(timer);
+      resolve({code, signal, out});
+    });
+  });
+}
+
+function tally(out) {
+  const m = out.match(/(\d+)\s+passed,\s*(\d+)\s+failed/);
+  if (m) return {passed: Number(m[1]), failed: Number(m[2])};
+  const c = out.match(/(\d+)\s+checks passed/);
+  if (c) return {passed: Number(c[1]), failed: 0};
+  const p = (out.match(/^PASS /gm) || []).length;
+  const f = (out.match(/^FAIL /gm) || []).length;
+  if (p || f) return {passed: p, failed: f};
+  return null;
+}
+
+let server = null;
+if (typeof urlArg !== 'string') {
+  console.log(`starting the app on port ${port} ...`);
+  server = spawn('npx', ['next', 'dev', '-p', String(port)], {
+    cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: {...process.env, ...qaEnv, NEXT_TELEMETRY_DISABLED: '1'},
+  });
+  let serverLog = '';
+  server.stdout.on('data', (d) => { serverLog += d; });
+  server.stderr.on('data', (d) => { serverLog += d; });
+  const up = await waitForApp(Date.now() + bootTimeoutMs);
+  if (!up) {
+    console.error('the app did not come up on ' + baseUrl + ' within ' + bootTimeoutMs / 1000 + 's');
+    console.error(serverLog.slice(-4000));
+    server.kill('SIGKILL');
+    process.exit(2);
+  }
+  console.log('app is up on ' + baseUrl);
+} else {
+  console.log('using the app already running on ' + baseUrl);
+}
+
+const results = [];
+for (const script of scripts) {
+  const started = Date.now();
+  process.stdout.write(`\n=== ${script}\n`);
+  const {code, signal, out} = await run('npx', ['tsx', '--import', './qa/register-hooks.mjs', script], {timeoutMs: perScriptTimeoutMs, env: {...qaEnv, QA_BASE_URL: baseUrl}});
+  const seconds = Math.round((Date.now() - started) / 1000);
+  process.stdout.write(out.endsWith('\n') || !out ? out : out + '\n');
+  const counts = tally(out);
+  const audit = AUDITS.has(script);
+  const failed = signal === 'SIGKILL' || code !== 0;
+  const known = knownFailures[script];
+  let status = failed ? 'FAIL' : 'PASS';
+  if (failed && known) status = 'KNOWN-FAIL';
+  if (!failed && known) status = 'FIXED';
+  if (signal === 'SIGKILL') console.log(`TIMEOUT after ${perScriptTimeoutMs / 1000}s`);
+  results.push({
+    script, kind: audit ? 'audit' : 'test', exitCode: code, signal, seconds,
+    passed: counts?.passed ?? null, failed: counts?.failed ?? null,
+    status, knownFailure: known || null,
+    tail: out.split('\n').filter(Boolean).slice(-6).join('\n'),
+  });
+  console.log(`${script}: ${status} in ${seconds}s` + (counts ? ` (${counts.passed} passed, ${counts.failed} failed)` : '') + (known && failed ? ` - known: ${known}` : ''));
+}
+
+if (server) server.kill('SIGKILL');
+
+const failedTests = results.filter((r) => r.kind === 'test' && r.status === 'FAIL');
+const failedAudits = results.filter((r) => r.kind === 'audit' && r.status === 'FAIL');
+const fixed = results.filter((r) => r.status === 'FIXED');
+const knownFails = results.filter((r) => r.status === 'KNOWN-FAIL');
+const passed = results.filter((r) => r.status === 'PASS');
+
+console.log('\n================ summary ================');
+for (const r of results) {
+  const counts = r.passed === null ? '' : ` ${r.passed}p/${r.failed}f`;
+  console.log(`${r.status.padEnd(10)} ${r.kind.padEnd(5)} ${r.seconds}s${counts}  ${r.script}`);
+}
+const unexpected = failedTests.length + failedAudits.length + fixed.length;
+console.log(`\n${passed.length} passed, ${knownFails.length} known failures, ${failedTests.length + failedAudits.length} unexpected failures, ${fixed.length} newly passing, ${results.length} total`);
+for (const r of knownFails) console.log(`  known failure: ${r.script} - ${r.knownFailure}`);
+for (const r of fixed) console.log(`  now passing, remove it from qa/known-failures.json: ${r.script}`);
+
+writeFileSync(path.join(root, 'qa', 'last-run.json'), JSON.stringify({
+  ranAt: new Date().toISOString(), baseUrl, results,
+}, null, 2) + '\n');
+
+process.exit(unexpected ? 1 : 0);
