@@ -38,9 +38,12 @@ try {
   knownFailures = JSON.parse(readFileSync(path.join(root, 'qa/known-failures.json'), 'utf8')).scripts || {};
 } catch { knownFailures = {}; }
 
-const scripts = readdirSync(path.join(root, 'qa'))
+const scriptDirs = ['qa', 'qa/coverage'];
+const scripts = scriptDirs
+  .flatMap((dir) => {
+    try { return readdirSync(path.join(root, dir)).map((f) => dir + '/' + f); } catch { return []; }
+  })
   .filter((f) => f.endsWith('.mts') || f.endsWith('.cjs'))
-  .map((f) => 'qa/' + f)
   .filter((f) => {
     const src = readFileSync(path.join(root, f), 'utf8');
     return /from ['"]playwright['"]|require\(['"]playwright['"]\)/.test(src);
