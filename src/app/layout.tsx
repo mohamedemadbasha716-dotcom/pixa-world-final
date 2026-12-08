@@ -1,10 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 import ProgressSaveNotice from "@/components/ProgressSaveNotice";
 import MigrateOnLoad from "@/components/MigrateOnLoad";
 import AdminInit from "@/components/AdminInit";
+import ReceiptNotice from "@/components/ReceiptNotice";
 import GlobalReturnFix from "./components/GlobalReturnFix";
+import ChunkHeal from "./components/ChunkHeal";
 import AddToHomeScreen from "@/app/components/AddToHomeScreen"; // 🆕 استيراد بوب أب الإضافة للشاشة
 
 const geistSans = Geist({
@@ -19,6 +22,7 @@ const geistMono = Geist_Mono({
 
 // 🆕 إعدادات الميتا داتا الجديدة اللي بتعرف الموبايل إن ده أبلكيشن (PWA)
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Pixa World - تعلم اللغات",
   description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
   openGraph: {
@@ -26,7 +30,7 @@ export const metadata: Metadata = {
     description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
     type: "website",
     locale: "ar",
-    url: process.env.WORKERS_CI === "1" ? "https://pixa-world-test.modymediaemad.workers.dev" : "https://pixa-world.vercel.app",
+    url: SITE_URL,
     siteName: "Pixa World",
   },
   twitter: {
@@ -51,6 +55,9 @@ export const metadata: Metadata = {
   },
   other: {
     "mobile-web-app-capable": "yes",
+    // Build identity lives in /api/build only. A meta tag baked into a statically generated
+    // page and a route answering at request time can describe different deployments (they did,
+    // six reads out of six), so there is exactly one place to read it from now.
   },
 };
 
@@ -75,7 +82,8 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <AdminInit /><MigrateOnLoad /><ProgressSaveNotice /> {/* هيشتغل في كل الصفحات */}
+        <AdminInit /><MigrateOnLoad /><ProgressSaveNotice /><ReceiptNotice /> {/* هيشتغل في كل الصفحات */}
+        <ChunkHeal />
         <GlobalReturnFix /> {/* يظبط كل الدروس تلقائي - يرجع لنفس الخريطة */}
         
         {children}

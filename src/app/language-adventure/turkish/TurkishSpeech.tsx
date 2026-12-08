@@ -26,7 +26,7 @@ export default function TurkishSpeech({target:word,onReady,onOutcome,visual,colo
  },[word]);
  useEffect(()=>{const hide=()=>{if(document.hidden){controller.current?.cancel();setState(s=>s.kind==='listening'?{kind:'idle',message:'المحاولة اتوقفت لما خرجت من الصفحة. اضغط على المايك للمحاولة.'}:s);}};document.addEventListener('visibilitychange',hide);return()=>document.removeEventListener('visibilitychange',hide)},[]);
  const start=()=>{if(state.kind==='success'||state.kind==='listening')return;stopPracticeAudio();stopSpeaking();document.querySelectorAll('audio').forEach(a=>a.pause());window.speechSynthesis?.cancel();setState({kind:'listening',message:'بنفتح المايك... وافق على إذن المتصفح لو ظهر.'});controller.current?.start();};
- const skip=()=>{if(skipOnce.current||!['skip','blocked'].includes(state.kind))return;skipOnce.current=true;controller.current?.cancel();setState({kind:'success',message:'تم تخطّي تدريب الكلام من غير نقاط.'});cb.current.onNext('skip');};
+ const skip=()=>{if(skipOnce.current||state.kind==='success')return;skipOnce.current=true;controller.current?.cancel();setState({kind:'success',message:'تم تخطّي تدريب الكلام من غير نقاط.'});cb.current.onNext('skip');};
  const listening=state.kind==='listening';
  return <section data-speech-flow="direct-mic" dir="rtl" className="speech-practice" style={{width:'100%',maxWidth:380,margin:'8px auto',padding:'14px 16px',borderRadius:'1.5rem',background:'rgba(20,15,55,0.82)',backdropFilter:'blur(24px) saturate(160%)',WebkitBackdropFilter:'blur(24px) saturate(160%)',border:'2px solid rgba(255,255,255,0.22)',boxShadow:`0 20px 60px rgba(0,0,0,.5), 0 0 40px ${color}33`,color:'#fff',textAlign:'center',boxSizing:'border-box'}}>
   <div style={{display:'inline-block',padding:'6px 16px',borderRadius:16,background:'linear-gradient(135deg, rgba(255,255,255,.95), rgba(245,245,255,.9))',color:'#1f2937',fontWeight:900,fontSize:14}}>جرّب الكلمة بصوتك</div>
@@ -38,7 +38,7 @@ export default function TurkishSpeech({target:word,onReady,onOutcome,visual,colo
   </div>
   <p role="status" aria-live="polite" data-speech-state={state.kind} style={{fontSize:14,lineHeight:1.7,minHeight:44,margin:'10px 0 4px'}}>{state.message}</p>
   {state.heard&&<p lang="tr-TR" dir="ltr" style={{fontSize:13,overflowWrap:'anywhere',margin:'0 0 4px'}}>سمعت: {state.heard}</p>}
-  {(state.kind==='skip'||state.kind==='blocked')&&<button type="button" onClick={skip} aria-label="تخطّي التدريب بدون نقاط" style={{padding:'10px 18px',minHeight:44,borderRadius:16,background:'#334155',color:'#fff',fontWeight:800,margin:'2px 0 6px'}}>تخطّي، من غير نقاط ⏭️</button>}
+  {state.kind!=='success'&&<button type="button" className="speech-skip" onClick={skip} aria-label="تخطّي التدريب بدون نقاط" style={{padding:'10px 18px',minHeight:44,borderRadius:16,background:'#334155',color:'#fff',fontWeight:800,margin:'2px 0 6px'}}>تخطّي، من غير نقاط ⏭️</button>}
   <p style={{fontSize:11,lineHeight:1.6,color:'#cbd5e1',margin:'6px 0 0'}}>المتصفح ممكن يبعت الصوت لخدمة التعرف التابعة له. بيكسا مبتحفظش الصوت ولا النص. ده تدريب على الكلمة المسموعة، مش تقييم لدقة النطق.</p>
  </section>;
 }

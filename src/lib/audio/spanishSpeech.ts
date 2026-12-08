@@ -132,11 +132,39 @@ function getBestSpanishVoice(): SpeechSynthesisVoice | null {
 /**
  * النطق الفعلي
  */
+export const AUDIO_UNAVAILABLE_EVENT = 'pixa-audio-unavailable';
+
+let recordedSpanish: HTMLAudioElement | null = null;
+
+function announceAudioUnavailable() {
+  try { window.dispatchEvent(new CustomEvent(AUDIO_UNAVAILABLE_EVENT)); } catch {}
+}
+
+/* The device voice is the right accent when it exists. When it does not, the app's own
+   recording route is asked for a Spanish voice; if that cannot play either, the lesson
+   says plainly that sound is unavailable instead of pretending to speak. */
+function playRecordedSpanish(text: string, rate: number, onFail: () => void) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (recordedSpanish) { recordedSpanish.pause(); recordedSpanish = null; }
+    const audio = new Audio('/api/tts?text=' + encodeURIComponent(text) + '&lang=es');
+    audio.playbackRate = Math.max(0.6, Math.min(rate, 1.2));
+    let failed = false;
+    const fail = () => { if (!failed) { failed = true; onFail(); } };
+    audio.onerror = fail;
+    const started = audio.play();
+    if (started && typeof started.catch === 'function') started.catch(fail);
+    recordedSpanish = audio;
+  } catch { onFail(); }
+}
+
 function speakSpanishText(text: string, rate: number = 0.85) {
-  if (typeof window === 'undefined' || !window.speechSynthesis) return;
+  if (typeof window === 'undefined') return;
+  const synth = window.speechSynthesis;
+  if (!synth || typeof SpeechSynthesisUtterance === 'undefined') { playRecordedSpanish(text, rate, announceAudioUnavailable); return; }
 
   // إيقاف أي صوت شغّال
-  window.speechSynthesis.cancel();
+  synth.cancel();
 
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'es-ES';  // 🇪🇸 إسبانية إسبانيا (Castilian)
@@ -145,9 +173,19 @@ function speakSpanishText(text: string, rate: number = 0.85) {
   utterance.volume = 1.0;
 
   const voice = getBestSpanishVoice();
-  if (voice) utterance.voice = voice;
+  if (!voice) { playRecordedSpanish(text, rate, announceAudioUnavailable); return; }
+  utterance.voice = voice;
 
-  window.speechSynthesis.speak(utterance);
+  let started = false;
+  const guard = window.setTimeout(() => {
+    if (started) return;
+    try { synth.cancel(); } catch {}
+    playRecordedSpanish(text, rate, announceAudioUnavailable);
+  }, 1200);
+  utterance.onstart = () => { started = true; window.clearTimeout(guard); };
+  utterance.onerror = () => { window.clearTimeout(guard); if (!started) playRecordedSpanish(text, rate, announceAudioUnavailable); };
+
+  synth.speak(utterance);
 }
 
 /**

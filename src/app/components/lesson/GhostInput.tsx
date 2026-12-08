@@ -20,7 +20,6 @@ const GhostInput = forwardRef<HTMLInputElement, GhostInputProps>(({
   value,
   onChange,
   onEnter,
-  ghostText,
   color,
   status = 'idle',
   fontSize = '1.8rem',
@@ -75,23 +74,7 @@ const GhostInput = forwardRef<HTMLInputElement, GhostInputProps>(({
         scrollMarginBottom: '120px',
       }}
     >
-      {/* 👻 الكلمة المرجعية - ثابتة دايماً في الخلفية */}
-      <div
-        className="absolute inset-0 flex items-center justify-center font-black pointer-events-none select-none"
-        style={{
-          fontSize,
-          color: color,
-          opacity: 0.25,
-          direction,
-          letterSpacing: '0.05em',
-          textShadow: `0 0 30px ${color}88`,
-          fontFamily: 'inherit',
-          paddingBottom: '4px',
-        }}
-        aria-hidden="true"
-      >
-        {ghostText}
-      </div>
+      {/* The expected answer is never rendered before the learner answers. */}
 
       {/* ✍️ الـ input فوق - شفاف تماماً */}
       <input

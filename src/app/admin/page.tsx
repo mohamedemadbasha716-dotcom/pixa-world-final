@@ -28,6 +28,7 @@ export default function AdminPanelPage() {
   const [emailInput, setEmailInput] = useState('');
   const [selectedPlan, setSelectedPlan] = useState<'monthly' | 'quarterly' | 'yearly'>('monthly');
   const [monthsToAdd, setMonthsToAdd] = useState(1);
+  const [amountInput, setAmountInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
@@ -99,8 +100,11 @@ export default function AdminPanelPage() {
     setSuccessMsg('');
 
     try {
+      const amountText = amountInput.trim().replace(/[٠-٩]/g, d => String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+      const amount = amountText === '' ? null : Number(amountText);
+      if (amount !== null && (!Number.isFinite(amount) || amount <= 0)) { setErrorMsg('❌ المبلغ لازم يكون رقم أكبر من صفر، أو سيبه فاضي لو التفعيل مجاني.'); setIsLoading(false); return; }
       const { error: insertError } = await supabase.rpc('pixa_admin_extend_subscription', {
-        p_user: foundUser.id, p_plan: selectedPlan,
+        p_user: foundUser.id, p_plan: selectedPlan, p_amount_egp: amount,
       });
       if (insertError) throw insertError;
       setSuccessMsg('✅ تم تفعيل الاشتراك بنجاااح! الدروس اتفتحت.');
@@ -242,6 +246,11 @@ export default function AdminPanelPage() {
                     </button>
                   ))}
                 </div>
+
+                <label className="block mb-3 text-sm font-black text-white/80">
+                  المبلغ المحوَّل فعلًا بالجنيه المصري (يظهر في إيصال ولي الأمر). سيبه فاضي لو التفعيل مجاني.
+                  <input value={amountInput} onChange={(e) => setAmountInput(e.target.value)} inputMode="decimal" dir="ltr" placeholder="مثال: 500" aria-label="المبلغ المحوَّل بالجنيه" className="mt-2 w-full rounded-xl bg-white/10 border border-white/20 p-3 text-white" />
+                </label>
 
                 <button
                   onClick={handleActivateSubscription}

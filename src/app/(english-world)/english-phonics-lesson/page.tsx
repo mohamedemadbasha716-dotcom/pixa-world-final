@@ -951,10 +951,6 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
               <div key={`slot-${idx}`}
                 className="rounded-lg flex items-center justify-center flex-shrink-0 border-2 relative overflow-hidden transition-all duration-200"
                 style={{ width: 38, height: 44, background: isFilled ? `linear-gradient(145deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})` : 'rgba(255,255,255,0.05)', borderColor: isFilled ? letterData.color : `${letterData.color}55`, borderStyle: isFilled ? 'solid' : 'dashed', boxShadow: isFilled ? `0 4px 12px ${letterData.color}aa` : 'none' }}>
-                {!isFilled && (
-                  <span className="font-black absolute inset-0 flex items-center justify-center pointer-events-none"
-                    style={{ fontSize: '1.4rem', lineHeight: 1, color: letterData.color, opacity: 0.25 }}>{letter}</span>
-                )}
                 {isFilled && (
                   <motion.span key={`placed-${placedItem.id}`}
                     initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
@@ -1016,7 +1012,7 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
       <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
         <div className="flex flex-col items-center gap-4 h-full justify-center">
           <div className="flex items-center gap-2">
-            <span className="font-black text-white text-lg">Type the Letter</span>
+            <span className="font-black text-white text-lg">اكتب الحرف</span>
             <span className="text-xl">✏️</span>
           </div>
           <div className="w-full max-w-[280px] space-y-2">
@@ -1149,7 +1145,7 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
             <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
               <div className="flex flex-col items-center gap-3 h-full justify-center">
                 <div className="flex items-center gap-2">
-                  <span className="font-black text-white text-lg">Type the Word</span>
+                  <span className="font-black text-white text-lg">اكتب الكلمة</span>
                   <span className="text-xl">✏️</span>
                 </div>
                 <div className="w-full max-w-[280px] space-y-2">

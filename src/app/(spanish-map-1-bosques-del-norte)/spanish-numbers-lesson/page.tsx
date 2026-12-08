@@ -438,7 +438,12 @@ function SpanishNumbersLessonInner() {
               <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} items-center justify-center gap-6`}>
                 
                 {/* الكارت الفخم */}
-                <NumberCard numberData={numberData} size={isMobile ? 200 : 280} />
+                <div className="relative flex items-center justify-center" style={{ width: isMobile ? 200 : 280, height: (isMobile ? 200 : 280) * 1.1 }} data-ask-card="1">
+                  <div className="absolute inset-0 blur-3xl opacity-60 rounded-full" style={{ background: `radial-gradient(circle, ${numberData.color}aa, transparent 70%)` }} />
+                  <div className="relative w-[62%] h-[62%] rounded-full flex items-center justify-center border-4" style={{ background: `linear-gradient(180deg, ${numberData.gradient[0]}, ${numberData.gradient[1]})`, borderColor: numberData.color, boxShadow: `0 0 40px ${numberData.color}66` }}>
+                    <Volume2 size={64} className="text-white/90" aria-hidden="true" />
+                  </div>
+                </div>
                 
                 {/* الجزء التفاعلي */}
                 <div className={`flex flex-col items-center gap-4 ${isMobile ? 'w-full max-w-sm' : 'flex-1 max-w-md'}`}>
@@ -459,10 +464,6 @@ function SpanishNumbersLessonInner() {
                     size={isMobile ? 55 : 70}
                   />
 
-                  {/* النص العربي */}
-                  <div className="text-center">
-                    <div className="text-lg md:text-xl font-black text-white">{numberData.wordAr}</div>
-                  </div>
 
                   {/* الاختيارات */}
                   <div className="flex items-center gap-3 md:gap-4 justify-center mt-2" dir="ltr">
@@ -509,7 +510,12 @@ function SpanishNumbersLessonInner() {
               
               <div className={`flex ${isMobile ? 'flex-col' : 'flex-row'} items-center justify-center gap-6`}>
                 
-                <NumberCard numberData={numberData} size={isMobile ? 200 : 280} />
+                <div className="relative flex items-center justify-center" style={{ width: isMobile ? 200 : 280, height: (isMobile ? 200 : 280) * 1.1 }} data-ask-card="1">
+                  <div className="absolute inset-0 blur-3xl opacity-60 rounded-full" style={{ background: `radial-gradient(circle, ${numberData.color}aa, transparent 70%)` }} />
+                  <div className="relative w-[62%] h-[62%] rounded-full flex items-center justify-center border-4" style={{ background: `linear-gradient(180deg, ${numberData.gradient[0]}, ${numberData.gradient[1]})`, borderColor: numberData.color, boxShadow: `0 0 40px ${numberData.color}66` }}>
+                    <Volume2 size={64} className="text-white/90" aria-hidden="true" />
+                  </div>
+                </div>
                 
                 <div className={`flex flex-col items-center gap-4 ${isMobile ? 'w-full max-w-sm' : 'flex-1 max-w-md'}`}>
                   
@@ -530,7 +536,7 @@ function SpanishNumbersLessonInner() {
                   <div className="w-full space-y-3">
                     <GhostInput 
                       value={input} onChange={(v) => { setInput(v); setStatus('idle'); }} onEnter={handleWriteCheck}
-                      ghostText={numberData.word} color={numberData.color} status={status}
+                      ghostText="" color={numberData.color} status={status}
                       fontSize={isMobile ? '1.5rem' : '1.8rem'}
                     />
                     

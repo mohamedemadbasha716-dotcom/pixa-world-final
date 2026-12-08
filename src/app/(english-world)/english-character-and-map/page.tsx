@@ -422,11 +422,12 @@ export default function EnglishCharacterAndMapPage() {
       setIsSaving(true);
       try {
         await saveEnglishPlayer(heroName, selectedHero);
-        setStep('map');
       } catch (error) {
+        /* a guest has no server row; the map still has to open */
         console.error("Error saving character:", error);
       } finally {
         setIsSaving(false);
+        setStep('map');
       }
     }
   }
@@ -443,6 +444,7 @@ export default function EnglishCharacterAndMapPage() {
     return progressMap[id]?.stars ?? 0;
   }
 
+  const [lockedToast, setLockedToast] = useState<string | null>(null);
   function handleLandmarkClick(landmark: any) {
     if (debugMode) {
       setEditorTarget(landmark.id);
@@ -454,9 +456,7 @@ export default function EnglishCharacterAndMapPage() {
     }
     if (isLocked(landmark.lesson)) {
       playLockedSound();
-      if (userStatus.loaded && !userStatus.isSuperAdmin && !userStatus.isPremium) {
-        setTimeout(() => router.push('/plans'), 200);
-      }
+      setLockedToast(landmark.nameAr); setTimeout(() => setLockedToast(null), 3200);
       return;
     }
     playClickSound();
@@ -625,12 +625,12 @@ export default function EnglishCharacterAndMapPage() {
           <section className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {heroes.map(hero => (
               <div key={hero.id} className="flex flex-col items-center group">
-                <motion.div onClick={() => setSelectedHero(hero.id)} whileHover={{ y: -10 }} className="relative cursor-pointer flex flex-col items-center">
+                <motion.div onClick={() => { setSelectedHero(hero.id); setHeroName(prev => (prev && prev.trim() ? prev : hero.name)); }} whileHover={{ y: -10 }} className="relative cursor-pointer flex flex-col items-center">
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity rounded-full blur-2xl" style={{ backgroundColor: hero.color }} />
                   <img src={hero.img} alt={hero.name} className="w-48 h-56 object-contain relative z-10 drop-shadow-[0_15px_15px_rgba(0,0,0,0.6)]" />
                 </motion.div>
                 <h3 className="text-xl font-black mt-6 mb-4">{hero.name}</h3>
-                <button onClick={() => setSelectedHero(hero.id)}
+                <button onClick={() => { setSelectedHero(hero.id); setHeroName(prev => (prev && prev.trim() ? prev : hero.name)); }}
                   className={`px-8 py-3 rounded-full font-black border-2 transition-all ${selectedHero === hero.id ? 'bg-white text-black' : 'border-white/20 hover:border-white'}`}>
                   اختار بطلك
                 </button>
@@ -639,7 +639,7 @@ export default function EnglishCharacterAndMapPage() {
           </section>
 
           <div className="flex justify-center pt-10 pb-20">
-            <motion.button onClick={handleStartJourney} disabled={!heroName || !selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
+            <motion.button onClick={handleStartJourney} disabled={!selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
               className="group relative px-12 py-5 bg-gradient-to-r from-[#4CC9F0] to-[#7209B7] rounded-full font-black text-2xl flex items-center gap-3 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
               {isSaving ? 'جاري الحفظ...' : 'ابدأ رحلتك مع ليو'}
               {!isSaving && <Sparkles className="text-white group-hover:rotate-12 transition-transform" />}
@@ -898,7 +898,7 @@ export default function EnglishCharacterAndMapPage() {
               src={mapImage}
               alt={`Map ${currentMap}`}
               initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
+              animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="absolute inset-0 w-full h-full pointer-events-none" 
               style={{ objectFit: isMobileView ? 'cover' : 'contain', display: 'block' }}
@@ -927,7 +927,7 @@ export default function EnglishCharacterAndMapPage() {
                       left: `${landmark.clickArea.x}%`,
                       top: `${landmark.clickArea.y}%`,
                       width: `${landmark.clickArea.w}%`,
-                      height: `${landmark.clickArea.h}%`,
+                      height: `${Math.min(landmark.clickArea.h + (isMobileView ? 16 : 11), 100 - landmark.clickArea.y)}%`,
                       cursor: locked ? 'not-allowed' : 'pointer',
                       zIndex: isEditingThis ? 21 : 15,
                       borderColor: isEditingThis ? '#FFF' : (debugMode ? landmark.color : 'transparent'),
@@ -1160,6 +1160,13 @@ export default function EnglishCharacterAndMapPage() {
           </div>
         )}
       </AnimatePresence>
+
+      {lockedToast && (
+        <div className="fixed left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full font-black text-sm"
+          style={{ bottom: 96, background: 'rgba(11,20,43,0.94)', border: '2px solid rgba(237,205,136,0.6)', color: '#ffe0a0', boxShadow: '0 8px 24px rgba(0,0,0,0.45)' }}>
+          🔒 {lockedToast} لسه مقفول · خلّص اللي قبله وهيفتح
+        </div>
+      )}
     </div>
   );
 }
