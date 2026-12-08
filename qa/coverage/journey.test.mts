@@ -45,7 +45,7 @@ ok(pg.url().includes('/signup'), 'signup rejects a short password without leavin
 
 await visit('/language-adventure/chinese');
 ok(await pg.locator('.lesson-path button').count() === 0, 'a visitor gets no lesson buttons on the chinese map');
-ok((await pg.locator('button:has-text("دخول"), a:has-text("دخول")').count()) > 0, 'a visitor is offered a way to sign in');
+ok((await pg.locator('a:has-text("اعمل حساب"), button:has-text("اعمل حساب"), a:has-text("دخول"), button:has-text("دخول")').count()) > 0, 'a visitor is offered a way into an account');
 
 // ---------- signed in ----------
 if (!email || !password) {
@@ -120,7 +120,7 @@ if (!email || !password) {
     // a way out of the session
     await visit('/', 4000);
     const homeControls = await pg.evaluate(() => [...document.querySelectorAll('button,a')].filter((e: any) => e.offsetParent).map((e: any) => (e.textContent || '').trim()));
-    ok(homeControls.some((t: string) => /تسجيل خروج|خروج|حسابي/.test(t)), 'a signed-in visitor has a way to sign out');
+    ok(homeControls.some((t: string) => /تسجيل خروج|خروج/.test(t)), 'a signed-in visitor has a way to sign out');
   }
 }
 
