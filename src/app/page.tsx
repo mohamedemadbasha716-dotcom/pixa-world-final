@@ -267,6 +267,8 @@ export default function PixiHomePage() {
   const reduced=useReducedMotion();
   const [ownerPreview,setOwnerPreview]=useState(false);
   const [gateway,setGateway]=useState(false);
+  const [signedIn,setSignedIn]=useState(false);
+  useEffect(()=>{const real=(x:any)=>!!x&&!x.user?.is_anonymous;supabase.auth.getSession().then(({data})=>setSignedIn(real(data.session)));const {data}=supabase.auth.onAuthStateChange((_e,ses)=>setSignedIn(real(ses)));return()=>data.subscription.unsubscribe();},[]);
   useEffect(()=>{/* بوابة العوالم متوقفة: عالم الكبار متوقف مؤقتًا بقرار المالك */},[]);
   const dismissGateway=()=>{try{localStorage.setItem('pixa-gateway-dismissed','1')}catch{};setGateway(false)};
   const books=[...BOOKS_DATA,{id:7,title:'اللغة الفرنسية',color:'#3b6cbe',img:'/books/french-book.webp',students:'',flag:'🇫🇷',desc:'جزر لوسيان',route:'/language-adventure',available:true,langCode:'fr'},{id:8,title:'اللغة الإيطالية',color:'#55785f',img:'/books/italian-book.webp',students:'',flag:'🇮🇹',desc:'رحلة إليو في إيطاليا',route:'/language-adventure/italian',available:true,langCode:'it'},{id:9,title:'اللغة التركية',color:'#a54d3e',img:'/books/turkish-book.webp',students:'',flag:'🇹🇷',desc:'رحلة دنيز في تركيا',route:'/language-adventure/turkish',available:true,langCode:'tr'}].map(book=>book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة'}:book.langCode==='ru'?{...book,route:'/language-adventure/russian',available:true,desc:'رحلة مير في روسيا'}:book.langCode==='zh'?{...book,route:'/language-adventure/chinese',available:true,desc:'رحلة لان في الصين'}:book.langCode==='ja'?{...book,route:'/language-adventure/japanese',available:true,desc:'رحلة هيكاري في اليابان'}:book);
@@ -303,14 +305,31 @@ export default function PixiHomePage() {
           </button>
 
           {/* 👋 زر تسجيل الدخول */}
-          <button 
+          {signedIn ? (<>
+          <button
+            onClick={() => window.location.href = '/parents'}
+            className="flex items-center justify-center gap-1.5 md:gap-2 text-[11px] md:text-sm font-bold text-gray-300 hover:text-white transition-all duration-300 px-2 sm:px-3 md:px-4 py-2 rounded-xl hover:bg-white/10"
+            title="حسابي"
+          >
+            <span className="hidden md:inline">حسابي</span>
+            <span className="text-base md:text-lg">👤</span>
+          </button>
+          <button
+            onClick={async () => { await supabase.auth.signOut(); window.location.href = '/'; }}
+            className="flex items-center justify-center gap-1.5 md:gap-2 text-[11px] md:text-sm font-bold text-gray-300 hover:text-white transition-all duration-300 px-2 sm:px-3 md:px-4 py-2 rounded-xl hover:bg-white/10"
+            title="تسجيل خروج"
+          >
+            <span className="hidden md:inline">تسجيل خروج</span>
+            <span className="text-base md:text-lg">🚪</span>
+          </button>
+          </>) : (<button
             onClick={() => window.location.href = '/login'}
             className="flex items-center justify-center gap-1.5 md:gap-2 text-[11px] md:text-sm font-bold text-gray-300 hover:text-white transition-all duration-300 px-2 sm:px-3 md:px-4 py-2 rounded-xl hover:bg-white/10"
             title="تسجيل دخول الأبطال"
           >
             <span className="hidden md:inline">تسجيل دخول الأبطال</span>
             <span className="text-base md:text-lg">👋</span>
-          </button>
+          </button>)}
 
           {/* 🚀 الزر الرئيسي */}
           <motion.button

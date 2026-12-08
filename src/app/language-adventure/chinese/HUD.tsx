@@ -7,8 +7,8 @@ type GameStats = {
   energy: number; hints: number; levelProgress: number;
 };
 
-export function TopHUD({ stats, level, currentStep, totalSteps, onHome, isMobile }: {
-  stats: GameStats; level: number; currentStep: number; totalSteps: number; onHome: () => void; isMobile: boolean;
+export function TopHUD({ stats, level, currentStep, totalSteps, onHome, isMobile, hideGems }: {
+  stats: GameStats; level: number; currentStep: number; totalSteps: number; onHome: () => void; isMobile: boolean; hideGems?: boolean;
 }) {
   if (isMobile) {
     return (
@@ -44,12 +44,12 @@ export function TopHUD({ stats, level, currentStep, totalSteps, onHome, isMobile
               <Flame size={12} className="text-orange-400 flex-shrink-0" style={{ filter: 'drop-shadow(0 0 4px rgba(255,77,109,0.8))', fill: stats.streak > 0 ? '#FF4D6D' : 'transparent' }} />
               <span className="font-black text-[10px] text-white truncate">{stats.streak}</span>
             </motion.div>
-            <motion.div key={`gems-${stats.gems}`} animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 0.3 }}
+            {!hideGems&&<motion.div key={`gems-${stats.gems}`} animate={{ scale: [1, 1.05, 1] }} transition={{ duration: 0.3 }}
               className="flex items-center gap-1 px-1.5 py-1 rounded-lg flex-1 justify-center"
               style={{ background: 'rgba(15,10,45,0.7)', backdropFilter: 'blur(10px)', WebkitBackdropFilter: 'blur(10px)', border: '1px solid rgba(157,78,221,0.35)', minWidth: 0 }}>
               <Gem id="gem-target" size={12} className="text-purple-300 flex-shrink-0" style={{ filter: 'drop-shadow(0 0 4px rgba(157,78,221,0.8))', fill: '#9D4EDD' }} />
               <span className="font-black text-[10px] text-white truncate">{stats.gems}</span>
-            </motion.div>
+            </motion.div>}
           </div>
           <motion.button whileHover={{ scale: 1.08 }} whileTap={{ scale: 0.92 }} onClick={onHome}
             className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0"
