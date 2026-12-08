@@ -444,6 +444,7 @@ export default function EnglishCharacterAndMapPage() {
     return progressMap[id]?.stars ?? 0;
   }
 
+  const [lockedToast, setLockedToast] = useState<string | null>(null);
   function handleLandmarkClick(landmark: any) {
     if (debugMode) {
       setEditorTarget(landmark.id);
@@ -455,9 +456,7 @@ export default function EnglishCharacterAndMapPage() {
     }
     if (isLocked(landmark.lesson)) {
       playLockedSound();
-      if (userStatus.loaded && !userStatus.isSuperAdmin && !userStatus.isPremium) {
-        setTimeout(() => router.push('/plans'), 200);
-      }
+      setLockedToast(landmark.nameAr); setTimeout(() => setLockedToast(null), 3200);
       return;
     }
     playClickSound();
@@ -1161,6 +1160,13 @@ export default function EnglishCharacterAndMapPage() {
           </div>
         )}
       </AnimatePresence>
+
+      {lockedToast && (
+        <div className="fixed left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full font-black text-sm"
+          style={{ bottom: 96, background: 'rgba(11,20,43,0.94)', border: '2px solid rgba(237,205,136,0.6)', color: '#ffe0a0', boxShadow: '0 8px 24px rgba(0,0,0,0.45)' }}>
+          🔒 {lockedToast} لسه مقفول · خلّص اللي قبله وهيفتح
+        </div>
+      )}
     </div>
   );
 }

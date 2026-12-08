@@ -147,7 +147,7 @@ function Stepper({ currentStep, totalSteps, isMobile }: { currentStep: number; t
                 fontSize: isMobile ? '6px' : '11px',
                 boxShadow: isActive ? '0 0 8px rgba(255,183,3,0.6)' : isDone ? '0 0 6px rgba(88,204,2,0.4)' : 'none',
               }}>
-              {isLocked ? '🔒' : isDone ? '✓' : stepNum}
+              {isDone ? '✓' : stepNum}
             </motion.div>
             {i < totalSteps - 1 && (<div className={`${isMobile ? 'w-1' : 'w-3 md:w-4'} h-0.5`} style={{ background: isDone ? '#58CC02' : 'rgba(255,255,255,0.2)' }} />)}
           </div>

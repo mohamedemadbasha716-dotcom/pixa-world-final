@@ -1171,7 +1171,7 @@ export default function CharacterAndMapPage() {
     }
     if (isLocked(landmark.lesson)) {
       playLockedSound();
-      setLockedToast(landmark.nameAr); setTimeout(() => setLockedToast(null), 1800);
+      setLockedToast(landmark.nameAr); setTimeout(() => setLockedToast(null), 3200);
       if (userStatus.loaded && !userStatus.isSuperAdmin && !userStatus.isPremium) {
         /* locked: stay on the map and say so - never throw a child into pricing */
       }
@@ -1835,7 +1835,7 @@ export default function CharacterAndMapPage() {
         <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
           className="fixed left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full font-black text-sm"
           style={{ bottom: 96, background: 'rgba(11,20,43,0.94)', border: '2px solid rgba(237,205,136,0.6)', color: '#ffe0a0', boxShadow: '0 8px 24px rgba(0,0,0,0.45)' }}>
-          🔒 مقفول · {lockedToast}
+          🔒 {lockedToast} لسه مقفول · خلّص اللي قبله وهيفتح
         </motion.div>
       )}
 
