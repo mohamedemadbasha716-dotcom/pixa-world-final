@@ -37,7 +37,7 @@ a second, unused one.
 | a locked station tells the child why | pass | on production, the test account's map has four locked stations; tapping one goes to `/plans?from=locked&language=zh` and the page says the first lesson in each language is free and the rest open with a subscription |
 | the account check does not look like a dead end | pass (link) | `دخول المنصة` renders only once the check has finished and failed, in all four worlds. The ~4s itself is not addressed |
 | a failed save says so | pass (copy is raw) | forcing `/api/adventure/attempt` to 500 during a stage shows the error text and an إعادة الاتصال واسترجاع المرحلة control instead of silence. The text shown is the raw error code rather than a sentence a parent would read |
-| an empty map, an empty review, a lesson with no tasks | not covered | nothing exercises these |
+| an empty map, an empty review, a lesson with no tasks | pass (empty map), not covered (the rest) | with the course API forced to return no maps the page used to crash (`Cannot read properties of undefined (reading 'title')`); #34 guards it and production now shows اللغة دي مش جاهزة للمعاينة دلوقتي with a way home. A map with zero stations draws its canvas without an error. An empty review and a lesson with no tasks are still not exercised |
 
 ## 4. Mobile and speed
 
@@ -59,7 +59,7 @@ a second, unused one.
 | what | status | evidence |
 |---|---|---|
 | typecheck, build and the browser suite run on every PR | pass | run [48072484865](https://github.com/mohamedemadbasha716-dotcom/pixa-world/actions/runs/48072484865) on PR #21: typecheck 1m11s pass, build 1m50s pass, browser qa 11m20s fail |
-| a failing check blocks the merge | **advisory, by decision** | a branch protection rule for `main` exists with required checks typecheck and build, but GitHub will not enforce it on a private repository without a Team or Enterprise plan ("Not enforced"). The owner decided to leave it advisory rather than make the repo public or pay. The red run stays visible on every pull request |
+| a failing check blocks the merge | **advisory, by decision** | a branch protection rule for `main` exists with required checks typecheck, build and browser qa, but GitHub will not enforce it on a private repository without a Team or Enterprise plan ("Not enforced"). The owner decided to leave it advisory rather than make the repo public or pay. The red run stays visible on every pull request |
 | the browser suite is honest about what it covers | pass | 2 of 16 scripts pass; 14 are recorded in `qa/known-failures.json` with their cause, and a listed script that starts passing fails the gate |
 | the suite covers the real paths | **fail** | the signed-in journey covers one world; ten scripts still drive a route that does not exist (`/qa-flow`). `journey.test.mts` is 21 passed / 2 failed: the two failures are the landing-page session control and the in-world sign-in offer above, both real gaps rather than test noise |
 
