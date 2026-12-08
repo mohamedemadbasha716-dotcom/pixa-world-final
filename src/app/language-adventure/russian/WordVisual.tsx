@@ -1,9 +1,5 @@
 import type {ReactNode} from 'react';
 import semanticMap from './semantic-map.json';
-const people=['hello','goodbye','thanks','mother','father','sister','brother','grandmother','grandfather','family','head','hand','foot','nose','mouth','eyes'];
-const home=['ears','house','kitchen','bedroom','living-room','bathroom','garden','table','chair','bed','sofa','door','window','book','notebook','pencil'];
-const second=['jump','run','swim','dance','sing','walk','water','milk','juice','glass','dress','hot','cold','happy','sad','hungry'];
-const extras=['thirsty','tired','help','draw','read','music','invite','classroom','introduce','eraser','ruler','box','turtle','polite','calendar','up'];
 const map:Record<string,string>={
 'Bonjour !':'hello','Salut !':'hello','Au revoir !':'goodbye','Merci !':'thanks','Comment tu t’appelles ?':'introduce','Je m’appelle Lina.':'introduce',
 'la mère':'mother','le père':'father','la sœur':'sister','le frère':'brother','la grand-mère':'grandmother','le grand-père':'grandfather','la famille':'family','la tête':'head','la main':'hand','le pied':'foot','le nez':'nose','la bouche':'mouth','les yeux':'eyes','les oreilles':'ears',
@@ -20,7 +16,7 @@ export function WordVisual({text,small=false}:{text:string;small?:boolean}){
  text=(semanticMap as Record<string,string>)[text]||text;
  let content:ReactNode;const key=map[text];const n=numbers.indexOf(text);const day=days.indexOf(text);
  if(art[text])content=<img src={'/api/language-adventure/assets/illustrated/'+art[text]+'.webp'} alt=""/>;
- else if(key){const a=people.includes(key)?people:home.includes(key)?home:extras.includes(key)?extras:second;const i=a.indexOf(key),cols=4;content=<span className="atlas-art" style={{backgroundImage:`url('/api/language-adventure/art/fr/${a===people?'people-atlas':a===home?'home-atlas':a===extras?'extras-atlas':'actions-atlas'}.webp')`,backgroundSize:`${cols*100}% ${cols*100}%`,backgroundPosition:`${i%cols*100/(cols-1)}% ${Math.floor(i/cols)*100/(cols-1)}%`}}/>;}
+ else if(key)content=<img src={'/api/language-adventure/assets/illustrated/'+key+'.webp'} alt=""/>;
  else if(n>=0||text==='J’ai sept ans.')content=<span className="visual-number">{n>=0?n:7}<i>★</i></span>;
  else if(colors[text])content=<span className="color-orb" style={{background:colors[text]}}/>;
  else if(day>=0)content=<span className="visual-calendar"><small>НЕДЕЛЯ</small><b>{day+1}</b><span>{originalText}</span></span>;
