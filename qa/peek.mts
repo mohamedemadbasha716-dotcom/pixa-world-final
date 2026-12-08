@@ -1,0 +1,14 @@
+import {chromium} from 'playwright';
+const base = process.env.QA_BASE || 'https://pixa-world.vercel.app';
+const br = await chromium.launch();
+const ctx = await br.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
+const pg = await ctx.newPage();
+const errs: string[] = [];
+pg.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
+pg.on('console', (m) => { if (m.type() === 'error') errs.push('console: ' + m.text().slice(0, 200)); });
+await pg.goto(base + '/language-adventure/chinese', {waitUntil: 'domcontentloaded', timeout: 60000});
+await pg.waitForTimeout(12000);
+console.log('BODY:', (await pg.locator('body').innerText()).replace(/\n+/g, ' | ').slice(0, 400));
+console.log('ERRS:', JSON.stringify(errs.slice(0, 4)));
+await pg.screenshot({path: '/tmp/peek.png'});
+await br.close();
