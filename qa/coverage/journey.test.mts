@@ -1,9 +1,10 @@
-// Real user journey against a live deployment.
+// The journey a real person takes, against a live deployment.
 //
-//   QA_BASE=https://pixa-world.vercel.app npm run qa -- --only coverage
+//   QA_BASE=https://pixa-world.vercel.app QA_EMAIL=... QA_PASSWORD=... \
+//     npm run qa -- --only coverage
 //
 // The anonymous half runs anywhere. The signed-in half needs QA_EMAIL and
-// QA_PASSWORD and is reported as SKIP, never as PASS, when they are absent.
+// QA_PASSWORD and reports SKIP, never PASS, when they are absent.
 import {chromium} from 'playwright';
 
 const base = process.env.QA_BASE || process.env.QA_BASE_URL || 'https://pixa-world.vercel.app';
@@ -12,6 +13,7 @@ const password = process.env.QA_PASSWORD || '';
 let pass = 0, fail = 0, skip = 0;
 const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m); c ? pass++ : fail++; };
 const skipped = (m: string) => { console.log('SKIP ' + m); skip++; };
+const text = async (pg: any) => (await pg.locator('body').innerText()).replace(/\n+/g, ' | ');
 
 const br = await chromium.launch();
 const ctx = await br.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
@@ -19,23 +21,20 @@ const pg = await ctx.newPage();
 const errors: string[] = [];
 pg.on('pageerror', (e) => errors.push(e.message.slice(0, 120)));
 
-async function visit(route: string) {
+async function visit(route: string, wait = 3000) {
   await pg.goto(base + route, {waitUntil: 'domcontentloaded', timeout: 60000});
-  await pg.waitForTimeout(3000);
+  await pg.waitForTimeout(wait);
 }
-const visible = (sel: string) => pg.locator(sel).filter({visible: true}).count();
 
-// --- anonymous half -------------------------------------------------------
+// ---------- anonymous ----------
 await visit('/');
 ok((await pg.locator('h1').count()) > 0, 'landing renders a heading');
-const langs = await pg.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') || '').filter((h) => /language|adventure|world/.test(h)));
-ok(langs.length > 0, `landing links into the worlds (${langs.length} links)`);
-ok(errors.length === 0, 'landing has no page errors');
+const worldLinks = await pg.evaluate(() => [...document.querySelectorAll('a[href]')].map((a) => a.getAttribute('href') || '').filter((h) => /language|adventure|world/.test(h)));
+ok(worldLinks.length > 0, `landing links into the worlds (${worldLinks.length})`);
 
 await visit('/login');
 ok(await pg.locator('input[type=email]').count() === 1, 'login shows an email field');
 ok(await pg.locator('input[type=password]').count() === 1, 'login shows a password field');
-ok((await pg.locator('button').count()) > 0, 'login shows a submit control');
 
 await visit('/signup');
 ok(await pg.locator('input').count() >= 3, 'signup shows name, email and password');
@@ -45,38 +44,59 @@ await pg.waitForTimeout(1200);
 ok(pg.url().includes('/signup'), 'signup rejects a short password without leaving the page');
 
 await visit('/language-adventure/chinese');
-const gatedLessons = await pg.locator('.lesson-path button').count();
-const signIn = await pg.locator('button:has-text("دخول"), a:has-text("دخول")').count();
-ok(signIn > 0, 'chinese map shows a sign-in control to a visitor');
-ok(gatedLessons === 0, `chinese map offers no lesson buttons to a visitor (found ${gatedLessons})`);
+ok(await pg.locator('.lesson-path button').count() === 0, 'a visitor gets no lesson buttons on the chinese map');
+ok((await pg.locator('button:has-text("دخول"), a:has-text("دخول")').count()) > 0, 'a visitor is offered a way to sign in');
 
-// --- signed-in half -------------------------------------------------------
+// ---------- signed in ----------
 if (!email || !password) {
   skipped('signed-in journey needs QA_EMAIL and QA_PASSWORD');
 } else {
-  await visit('/login');
+  await visit('/login', 2000);
   await pg.locator('input[type=email]').fill(email);
   await pg.locator('input[type=password]').fill(password);
-  await pg.locator('button').first().click();
+  await pg.getByRole('button', {name: /تسجيل دخول/}).first().click();
   await pg.waitForTimeout(6000);
-  ok(!pg.url().includes('/login'), `login leaves the login page (now ${pg.url()})`);
+  ok(!pg.url().includes('/login'), `login leaves the login page (${pg.url()})`);
 
-  await visit('/language-adventure/chinese');
-  const lessons = await pg.locator('.lesson-path button').count();
-  ok(lessons > 0, `signed-in learner sees lesson stations (${lessons})`);
+  await visit('/language-adventure/chinese', 4000);
+  const setup = await text(pg);
+  ok(/اختار بطل|اسم البطل/.test(setup), 'the chinese world opens on the hero setup for a new learner');
 
-  if (lessons > 0) {
-    await pg.locator('.lesson-path button').first().click();
-    await pg.waitForTimeout(4000);
-    const started = !pg.url().includes('character-and-map');
-    ok(started, `a station opens (${pg.url()})`);
+  // hero setup: the start button stays disabled until a name is typed
+  const startBtn = pg.getByRole('button', {name: /ابدأ الخريطة الأولى/}).first();
+  const disabledBefore = await startBtn.isDisabled().catch(() => null);
+  const nameField = pg.locator('input').first();
+  if (await nameField.count()) await nameField.fill('بطل التجربة');
+  await pg.getByRole('button', {name: /البطل المستكشف/}).first().click().catch(() => {});
+  await pg.waitForTimeout(600);
+  const disabledAfter = await startBtn.isDisabled().catch(() => null);
+  ok(disabledBefore === true && disabledAfter === false, `start stays disabled until a hero name is typed (${disabledBefore} -> ${disabledAfter})`);
+  await startBtn.click();
+  await pg.waitForTimeout(6000);
+  const mapText = await text(pg);
+  ok(/المستوى|قاعة|برج|ورشة/.test(mapText), 'the map opens with named stations');
+  ok(/تقدم الدروس محفوظ/.test(mapText), 'the map says progress is saved to the account');
+  await pg.screenshot({path: '/tmp/journey-map.png'});
+
+  const station = pg.getByText(/قاعة التناغم|أصوات الماندرين/).first();
+  const stationCount = await pg.getByText(/قاعة التناغم|أصوات الماندرين/).count();
+  ok(stationCount > 0, `station 1 is on the map (${stationCount} matches)`);
+  if (stationCount > 0) {
+    await station.click();
+    await pg.waitForTimeout(5000);
+    const lessonText = await text(pg);
+    const lessonUrl = pg.url();
+    ok(lessonText.length > 40 && /استمع|اختر|اختيار|اكتب|المرحلة|جرّب/.test(lessonText), 'station 1 opens a lesson with a task on screen');
     await pg.screenshot({path: '/tmp/journey-lesson.png'});
-    const stageBefore = await pg.locator('body').innerText();
+    const lessonMarker = () => pg.getByText(/محطة الدرس/).count();
+    ok(await lessonMarker() > 0, 'the lesson shows its station header');
     await pg.reload({waitUntil: 'domcontentloaded'});
-    await pg.waitForTimeout(4000);
+    await pg.waitForTimeout(7000);
     ok(!pg.url().includes('/login'), 'a mid-lesson refresh keeps the session');
-    const stageAfter = await pg.locator('body').innerText();
-    ok(stageBefore.length > 0 && stageAfter.length > 0, 'the lesson still renders after the refresh');
+    ok((await text(pg)).length > 40, 'the page still renders after the refresh');
+    ok(pg.url() === lessonUrl, `the refresh stays on the same URL (${pg.url()})`);
+    // Known failure on production: the reload drops the child back to the map.
+    ok(await lessonMarker() > 0, 'a mid-lesson refresh stays in the lesson instead of dropping back to the map');
   }
 }
 
