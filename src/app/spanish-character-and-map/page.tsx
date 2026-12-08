@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { currentAccountId } from '@/lib/accountAccess';
 import useLegacyMapGestures from '../english-identity/useLegacyMapGestures';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowLeft, Sparkles, Lock, Star, ChevronRight, X, Trophy, Map as MapIcon } from 'lucide-react';
@@ -826,10 +827,13 @@ export default function SpanishCharacterAndMapPage() {
   }, []);
 
   const [progressMap, setProgressMap] = useState<Record<string, LessonProgress>>({});
+  const authRetries = useRef(0);
   const [unlockedLessonInMap, setUnlockedLessonInMap] = useState(1);
 
   useEffect(() => {
     const loadProgress = async () => {
+      // A fresh device mounts the map before the session is restored; wait for the account instead of drawing an empty map.
+      if (!(await currentAccountId())) { setUserStatus(prev => ({ ...prev, loaded: true, isLoggedIn: false })); if (authRetries.current++ < 8) { setTimeout(() => { void loadProgress(); }, 900); } return; }
       const allProgress = await getAllSpanishProgress();
       
       const map: Record<string, LessonProgress> = {};
@@ -972,18 +976,17 @@ export default function SpanishCharacterAndMapPage() {
     if (heroName && selectedHero) {
       setIsSaving(true);
       const player = await savePlayer(heroName, selectedHero);
-      if (player) {
-        localStorage.setItem('heroName', heroName);
-        localStorage.setItem('heroType', selectedHero);
-        setIsSaving(false);
-        setStep('map');
-      } else {
-        setIsSaving(false);
-        alert('حصلت مشكلة في حفظ البيانات، حاول تاني!');
-      }
+      /* A guest has no server row to save; the map still has to open. Progress is local
+         on these maps, so a failed save is not a reason to keep the child on this screen. */
+      if (!player) console.warn('savePlayer failed; opening the map in local mode');
+      localStorage.setItem('heroName', heroName);
+      localStorage.setItem('heroType', selectedHero);
+      setIsSaving(false);
+      setStep('map');
     }
   };
 
+  const [lockedToast, setLockedToast] = useState<string | null>(null);
   const handleLandmarkClick = (landmark: typeof LANDMARKS[0]) => {
     if (debugMode || brushMode) return;
     if (hasDragged.current) {
@@ -992,8 +995,9 @@ export default function SpanishCharacterAndMapPage() {
     }
     if (isLocked(landmark.lesson)) {
       playLockedSound();
+      setLockedToast(landmark.nameAr); setTimeout(() => setLockedToast(null), 1800);
       if (shouldRedirectToPlans(landmark)) {
-        setTimeout(() => router.push('/plans'), 200);
+        /* locked: stay on the map and say so - never throw a child into pricing */
       }
       return;
     }
@@ -1122,6 +1126,10 @@ export default function SpanishCharacterAndMapPage() {
             </div>
           </header>
 
+          {userStatus.loaded && !userStatus.isLoggedIn && (
+            <p className="text-center text-amber-200 text-xs px-4 pb-4">تجربة بلا حفظ · الاسم والشخصية والنقاط مؤقتة، واعمل حساب عشان تكمّل من مكانك</p>
+          )}
+
           <input
             type="text"
             value={heroName}
@@ -1133,12 +1141,12 @@ export default function SpanishCharacterAndMapPage() {
           <section className="grid grid-cols-1 md:grid-cols-2 gap-12">
             {heroes.map(hero => (
               <div key={hero.id} className="flex flex-col items-center group">
-                <motion.div onClick={() => setSelectedHero(hero.id)} whileHover={{ y: -10 }} className="relative cursor-pointer flex flex-col items-center">
+                <motion.div onClick={() => { setSelectedHero(hero.id); setHeroName(prev => (prev && prev.trim() ? prev : hero.name)); }} whileHover={{ y: -10 }} className="relative cursor-pointer flex flex-col items-center">
                   <div className="absolute inset-0 opacity-0 group-hover:opacity-30 transition-opacity rounded-full blur-2xl" style={{ backgroundColor: hero.color }} />
                   <img src={hero.img} alt={hero.name} className="w-48 h-56 object-contain relative z-10 drop-shadow-[0_15px_15px_rgba(0,0,0,0.6)]" />
                 </motion.div>
                 <h3 className="text-xl font-black mt-6 mb-4">{hero.name}</h3>
-                <button onClick={() => setSelectedHero(hero.id)}
+                <button onClick={() => { setSelectedHero(hero.id); setHeroName(prev => (prev && prev.trim() ? prev : hero.name)); }}
                   className={`px-8 py-3 rounded-full font-black border-2 transition-all ${selectedHero === hero.id ? 'bg-white text-black' : 'border-white/20 hover:border-white'}`}>
                   اختار بطلك
                 </button>
@@ -1147,7 +1155,7 @@ export default function SpanishCharacterAndMapPage() {
           </section>
 
           <div className="flex justify-center pt-10 pb-20">
-            <motion.button onClick={handleStartJourney} disabled={!heroName || !selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
+            <motion.button onClick={handleStartJourney} disabled={!selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
               className="group relative px-12 py-5 bg-gradient-to-r from-[#DC2626] to-[#FFD700] rounded-full font-black text-2xl flex items-center gap-3 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
               {isSaving ? 'جاري الحفظ...' : '¡Vamos! ابدأ رحلتك'}
               {!isSaving && <Sparkles className="text-white group-hover:rotate-12 transition-transform" />}
@@ -1356,8 +1364,8 @@ export default function SpanishCharacterAndMapPage() {
               src={mapImage}
               alt={`خريطة ${currentMap}`}
               initial={{ opacity: 0, scale: 1.1 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.6, ease: 'easeOut' }}
               className="absolute inset-0 w-full h-full pointer-events-none" 
               style={{ objectFit: isMobileView ? 'cover' : 'contain', display: 'block' }}
@@ -1434,7 +1442,7 @@ export default function SpanishCharacterAndMapPage() {
                     left: `${landmark.clickArea.x}%`,
                     top: `${landmark.clickArea.y}%`,
                     width: `${landmark.clickArea.w}%`,
-                    height: `${landmark.clickArea.h}%`,
+                    height: `${Math.min(landmark.clickArea.h + (isMobileView ? 13 : 9), 100 - landmark.clickArea.y)}%`,
                     cursor: locked ? 'not-allowed' : 'pointer',
                     zIndex: 15,
                   }}
@@ -1605,6 +1613,14 @@ export default function SpanishCharacterAndMapPage() {
       </div>
 
       <AnimatePresence>
+      {lockedToast && (
+        <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
+          className="fixed left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full font-black text-sm"
+          style={{ bottom: 96, background: 'rgba(11,20,43,0.94)', border: '2px solid rgba(237,205,136,0.6)', color: '#ffe0a0', boxShadow: '0 8px 24px rgba(0,0,0,0.45)' }}>
+          🔒 مقفول · {lockedToast}
+        </motion.div>
+      )}
+
         {selectedLandmark && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
             className="fixed inset-0 z-50 flex items-end md:items-center justify-center p-4"

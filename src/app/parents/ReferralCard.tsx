@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { SITE_URL } from '@/lib/site';
 import { motion } from 'framer-motion';
 import { Gift, Copy, Check, Users, CalendarPlus } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
@@ -23,8 +24,7 @@ export default function ReferralCard() {
 
   if (!summary) return null;
 
-  const origin = typeof window !== 'undefined' ? window.location.origin : '';
-  const link = `${origin}/signup?ref=${summary.code}`;
+  const link = `${SITE_URL}/signup?ref=${summary.code}`;
 
   const copy = async () => {
     try {

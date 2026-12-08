@@ -1,5 +1,4 @@
 'use client';
-import AppliedUse from '../AppliedUse';
 import {useSavedStage} from '@/lib/adventure/use-stage';
 
 import { useState, useEffect, useRef, useMemo, useCallback, Suspense } from 'react';
@@ -155,7 +154,7 @@ function FlyingItems({ items }: { items: FlyingItem[] }) {
 // ═══════════════════════════════════════
 // 🖼️ Number Display (Floating & Glowing)
 // ═══════════════════════════════════════
-function HeroNumberDisplay({ numData, isMobile, overrideSize }: { numData: EnglishNumberItem; isMobile?: boolean; overrideSize?: number }) {
+function HeroNumberDisplay({ numData, isMobile, overrideSize, hideNumeral }: { numData: EnglishNumberItem; isMobile?: boolean; overrideSize?: number; hideNumeral?: boolean }) {
   const size = overrideSize || (isMobile ? 190 : 260);
   const imgSrc = NUMBER_IMAGES[numData.num];
 
@@ -175,18 +174,23 @@ function HeroNumberDisplay({ numData, isMobile, overrideSize }: { numData: Engli
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} 
         className="relative z-10 w-full h-full flex items-center justify-center"
       >
-        {imgSrc ? (
-          <img 
-            src={imgSrc} 
-            alt={`Number ${numData.num}`} 
+        {hideNumeral ? (
+          <div className="relative z-10 w-[74%] h-[74%] rounded-full flex items-center justify-center border-4" data-ask-card="1"
+            style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color, boxShadow: `0 0 40px ${numData.color}66` }}>
+            <Volume2 size={Math.round(size * 0.4)} className="text-white/90" aria-hidden="true" />
+          </div>
+        ) : imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={`Number ${numData.num}`}
             className="w-full h-full object-contain" 
             style={{ filter: `drop-shadow(0 20px 30px rgba(0,0,0,0.6)) drop-shadow(0 0 20px ${numData.color}66)` }}
           />
         ) : (
           <div className="w-[80%] h-[90%] flex flex-col items-center justify-center rounded-3xl border-4 shadow-2xl"
             style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color }}>
-            <span className="font-black text-white text-7xl">{numData.num}</span>
-            <span className="font-bold text-white/90 text-xl mt-1">{numData.en}</span>
+            {!hideNumeral && <span className="font-black text-white text-7xl">{numData.num}</span>}
+            {!hideNumeral && <span className="font-bold text-white/90 text-xl mt-1">{numData.en}</span>}
           </div>
         )}
       </motion.div>
@@ -244,7 +248,7 @@ function ListenPhase({ numData, allNumbers, onDone, onLeoReact, onCombo, onCorre
 
       {/* الرقم وزرار الصوت */}
       <div className="relative">
-        <HeroNumberDisplay numData={numData} isMobile={isMobile} />
+        <HeroNumberDisplay numData={numData} isMobile={isMobile} hideNumeral />
         <motion.button 
           whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
           onClick={() => speakEnglishNumber(numData.en)} 
@@ -255,7 +259,7 @@ function ListenPhase({ numData, allNumbers, onDone, onLeoReact, onCombo, onCorre
       </div>
 
       {/* الاختيارات الزجاجية */}
-      {!isMobile?<div className="w-full max-w-xs mx-auto mt-8" dir="ltr" data-typed-answer="listen"><GhostInput value={typedVal} onChange={v=>{const c=v.replace(/\D/g,'');setTypedVal(c);const want=String(numData.num);if(c===want){setTypedStatus('correct');void handleSelect(numData.num,{clientX:window.innerWidth/2,clientY:window.innerHeight/2})}else if(c.length>=want.length){setTypedStatus('wrong');playBuzzSound();onLeoReact('sad');setTimeout(()=>{setTypedVal('');setTypedStatus('idle')},600)}else setTypedStatus('idle')}} ghostText={String(numData.num)} color={numData.color} status={typedStatus} fontSize="2.6rem" maxLength={2} inputMode="numeric" numbersOnly/></div>:<div className="flex justify-center gap-4 w-full mt-8" dir="ltr">
+      {!isMobile?<div className="w-full max-w-xs mx-auto mt-8" dir="ltr" data-typed-answer="listen"><GhostInput value={typedVal} onChange={v=>{const c=v.replace(/\D/g,'');setTypedVal(c);const want=String(numData.num);if(c===want){setTypedStatus('correct');void handleSelect(numData.num,{clientX:window.innerWidth/2,clientY:window.innerHeight/2})}else if(c.length>=want.length){setTypedStatus('wrong');playBuzzSound();onLeoReact('sad');setTimeout(()=>{setTypedVal('');setTypedStatus('idle')},600)}else setTypedStatus('idle')}} ghostText="" color={numData.color} status={typedStatus} fontSize="2.6rem" maxLength={2} inputMode="numeric" numbersOnly/></div>:<div className="flex justify-center gap-4 w-full mt-8" dir="ltr">
         {choices.map((choice, i) => (
           <motion.button
             key={`${choice}-${i}`}
@@ -290,9 +294,12 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
   onCorrect: (x: number, y: number) => void; isMobile: boolean;
 }) {
   const persistence=useSavedStage();
-  const word = numData.en.toUpperCase();
+  // Turkish casing: 'bir' upper-cases to 'BİR' (dotted İ), not 'BIR'. The server compares with
+  // toLocaleLowerCase('tr-TR'), so an ASCII uppercase here turns İ into ı and the answer is rejected.
+  const word = numData.en.toLocaleUpperCase('tr-TR');
   const [shuffledLetters, setShuffledLetters] = useState<string[]>([]);
   const [placedLetters, setPlacedLetters] = useState<string[]>([]);
+  const [note, setNote] = useState<{kind:'reject'|'done';text:string}|null>(null);
   const [typedWord,setTypedWord]=useState('');const [typedStatus,setTypedStatus]=useState<'idle'|'correct'|'wrong'>('idle');const typedDone=useRef(false);
   const norm=(x:string)=>x.normalize('NFC').trim().toLocaleLowerCase();
   const submitTyped=async(v:string)=>{if(typedDone.current)return;if(norm(v)!==norm(numData.en)){setTypedStatus('idle');if(norm(v).length>=norm(numData.en).length){setTypedStatus('wrong');playBuzzSound();onLeoReact('sad');setTimeout(()=>{setTypedWord('');setTypedStatus('idle')},600)}return}typedDone.current=true;if(!await persistence.verify(word,undefined,`number:${numData.num}:write`)){typedDone.current=false;return}setTypedStatus('correct');playCoinSound();speakEnglishNumber(numData.en);onCombo();onLeoReact('happy');onCorrect(window.innerWidth/2,window.innerHeight/2);setTimeout(onDone,1200)};
@@ -317,10 +324,13 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
         speakEnglishNumber(numData.en);
         onCombo(); onLeoReact('happy');
         onCorrect(e.clientX, e.clientY);
+        setNote({kind:'done',text:'صح! كده الكلمة تمّت.'});
         setTimeout(onDone, 1200);
       }
     } else {
       playBuzzSound(); onLeoReact('sad');
+      setNote({kind:'reject',text:'الحرف ده مش اللي بعده. جرّب الحرف اللي بعده.'});
+      window.setTimeout(() => setNote(null), 1800);
     }
   };
 
@@ -339,7 +349,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
       </motion.div>
 
       {/* عرض صورة الرقم المصغرة بدلاً من الإيموجي */}
-      <HeroNumberDisplay numData={numData} isMobile={isMobile} overrideSize={isMobile ? 120 : 160} />
+      <HeroNumberDisplay numData={numData} isMobile={isMobile} overrideSize={isMobile ? 120 : 160} hideNumeral />
 
       {!isMobile?<div className="w-full max-w-sm mx-auto mt-2" dir="ltr" data-typed-answer="write"><FrenchGhostInput word={numData.en} value={typedWord} onChange={v=>{setTypedWord(v);void submitTyped(v)}} onEnter={()=>{void submitTyped(typedWord)}} status={typedStatus}/></div>:<>
       {/* أماكن الحروف (مع الحروف الشفافة كدليل) */}
@@ -360,9 +370,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
               }}>
               {filled ? (
                 <span className="text-white drop-shadow-md">{filled}</span>
-              ) : (
-                <span className="text-white/25">{expectedChar}</span>
-              )}
+              ) : null}
             </motion.div>
           );
         })}
@@ -388,7 +396,8 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
         </AnimatePresence>
       </div>
 </>}
-    </motion.div>
+    {note&&<div role="status" aria-live="polite" style={{marginTop:8,fontSize:14,fontWeight:800,color:note.kind==='done'?'#86efac':'#fca5a5'}}>{note.text}</div>}
+      </motion.div>
   );
 }
 
@@ -396,7 +405,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
 function NumberSpeech({numData,onDone,onCorrect}:{numData:EnglishNumberItem;onDone:()=>void;onCorrect:(x:number,y:number)=>void}){
   const persistence=useSavedStage();const outcome=useRef<'matched'|'technical-skip'>('matched');const [ready,setReady]=useState(false);
   const visual=<div className="number-speech-visual" dir="ltr" style={{textAlign:'center'}}><div style={{fontSize:96,lineHeight:1,fontWeight:900,color:numData.color,textShadow:'0 4px 14px #000'}}>{numData.num}</div></div>;
-  return <div className="number-speech-card w-full max-w-lg mx-auto flex flex-col items-center gap-3 relative z-10" data-number-stage="speech"><SpeechPractice target={numData.en} locale="tr-TR" visual={visual} onReady={setReady} onOutcome={o=>{outcome.current=o}}/><AutoClickNext ready={ready}/><button disabled={!ready||persistence.pending} className="primary" onClick={async()=>{if(!persistence.active||await persistence.verify(numData.en,outcome.current==='technical-skip'?'technical-skip':undefined,`number:${numData.num}:speech`)){playCoinSound();onDone()}}}>المرحلة التالية</button></div>;
+  return <div className="number-speech-card w-full max-w-lg mx-auto flex flex-col items-center gap-3 relative z-10" data-number-stage="speech"><SpeechPractice target={numData.en} locale="tr-TR" visual={visual} onReady={setReady} onOutcome={o=>{outcome.current=o}}/><AutoClickNext ready={ready}/><button disabled={!ready||persistence.pending} style={{minHeight:44,height:44,lineHeight:"44px"}} className="primary" onClick={async()=>{if(!persistence.active||await persistence.verify(numData.en,outcome.current==='technical-skip'?'technical-skip':undefined,`number:${numData.num}:speech`)){playCoinSound();onDone()}}}>المرحلة التالية</button></div>;
 }
 
 // ═══════════════════════════════════════
@@ -525,11 +534,11 @@ function SuccessScreen({ groupTitle, onNext }: { groupTitle: string; onNext: () 
   );
 }
 
-function FinalScreen({ onReturn }: { onReturn: () => void }) {
+function FinalScreen({ onReturn, onReplay }: { onReturn: () => void; onReplay: () => void }) {
   return (
     <motion.div 
       initial={{ opacity: 0, scale: 0.9 }} 
-      animate={{ opacity: 1, scale: 1 }}
+      animate={{ opacity: 1, y: 0 }}
       className="max-w-md mx-auto p-8 text-center flex flex-col items-center gap-4 relative z-10"
     >
       <motion.div 
@@ -547,6 +556,14 @@ function FinalScreen({ onReturn }: { onReturn: () => void }) {
       >
         كمّل كلمات الأعداد والألعاب
       </motion.button>
+          <button
+        type="button"
+        onClick={onReplay}
+        className="w-full py-3 bg-white/10 hover:bg-white/20 font-black text-base text-white rounded-2xl border-2 border-white/30"
+        style={{minHeight:44}}
+      >
+        أعِد الدرس من الأول
+      </button>
     </motion.div>
   );
 }
@@ -570,6 +587,7 @@ export default function Numbers({onExit,onCharacter,onComplete}:{onExit:()=>void
   const [confettiPos, setConfettiPos] = useState({ x: 0, y: 0 });
 
   const { stats: baseStats, addPoints, incStreak, addStar, addLevelProgress } = useGameStats();
+  const handleReplay = () => { epoch.current += 1; setGroupIdx(0); setNumIdx(0); setPhase('listen'); setFurthest(0); setRevision(r => r + 1); };
   const hintState=useHints(baseStats.points);const stats={...baseStats,hints:hintState.hints};
 
   const currentGroup = ENGLISH_NUMBER_GROUPS[groupIdx];
@@ -579,7 +597,7 @@ export default function Numbers({onExit,onCharacter,onComplete}:{onExit:()=>void
   const treasureState: 'closed' | 'half' | 'opend' = 
     numIdx < 2 ? 'closed' : numIdx < 4 ? 'half' : 'opend';
 
-  useEffect(()=>{if(!persistence.active||!persistence.ready)return;const m=persistence.resumeStage.match(/^number:(\d+):(listen|write|speech|use|search)$/);if(!m)return;const i=Number(m[1])-1,g=Math.floor(i/5),n=i%5,phase=m[2]==='speech'?'speak':m[2]==='search'?'test':m[2] as Phase;setGroupIdx(g);setNumIdx(n);setPhase(phase);setFurthest(g*21+(phase==='test'?20:n*4+['listen','write','speak','use'].indexOf(phase)))},[persistence.ready,persistence.resumeStage]);
+  useEffect(()=>{if(!persistence.active||!persistence.ready)return;const m=persistence.resumeStage.match(/^number:(\d+):(listen|write|speech|search)$/);if(!m)return;const i=Number(m[1])-1,g=Math.floor(i/5),n=i%5,phase=m[2]==='speech'?'speak':m[2]==='search'?'test':m[2] as Phase;setGroupIdx(g);setNumIdx(n);setPhase(phase);setFurthest(g*16+(phase==='test'?15:n*3+['listen','write','speak'].indexOf(phase)))},[persistence.ready,persistence.resumeStage]);
   const handleLeoReact = (mood: LeoMood) => {
     setLeoMood(mood);
     setTimeout(() => setLeoMood('idle'), 2500);
@@ -594,8 +612,7 @@ export default function Numbers({onExit,onCharacter,onComplete}:{onExit:()=>void
   const handleNextStep = () => {
     if (phase === 'listen') setPhase('write');
     else if (phase === 'write') setPhase('speak');
-    else if (phase === 'speak') setPhase('use');
-    else if (phase === 'use') {
+    else if (phase === 'speak') {
       if (numIdx + 1 < currentGroup.numbers.length) {
         setNumIdx(prev => prev + 1); setPhase('listen');
       } else {
@@ -619,13 +636,13 @@ export default function Numbers({onExit,onCharacter,onComplete}:{onExit:()=>void
   };
 
   const handleHomeClick = ()=>{epoch.current++;stopPracticeAudio();onExit()};
- const rank=groupIdx*21+numIdx*4+(['listen','write','speak','use'].indexOf(phase)>=0?['listen','write','speak','use'].indexOf(phase):20-numIdx*4);
+ const rank=groupIdx*16+numIdx*3+(['listen','write','speak'].indexOf(phase)>=0?['listen','write','speak'].indexOf(phase):15-numIdx*3);
  useEffect(()=>setFurthest(x=>Math.max(x,rank)),[rank]);
- const navigate=(delta:number)=>{const r=Math.max(0,Math.min(furthest,rank+delta)),g=Math.floor(r/21),local=r%21;epoch.current++;setRevision(x=>x+1);stopPracticeAudio();setGroupIdx(g);setNumIdx(Math.min(4,Math.floor(local/4)));setPhase(local===20?'test':(['listen','write','speak','use'] as Phase[])[local%4])};
+ const navigate=(delta:number)=>{const r=Math.max(0,Math.min(furthest,rank+delta)),g=Math.floor(r/16),local=r%16;epoch.current++;setRevision(x=>x+1);stopPracticeAudio();setGroupIdx(g);setNumIdx(Math.min(4,Math.floor(local/3)));setPhase(local===15?'test':(['listen','write','speak'] as Phase[])[local%3])};
 
   return (
     <div className="h-[100dvh] text-white relative overflow-hidden" dir="rtl" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-      <ReturnMenu onBack={handleHomeClick} inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{persistence.active?'درس الأرقام · التقدم محفوظ في حسابك':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{phase==='use'?'استخدم العدد':currentNum?.en} · {phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':phase==='use'?'استخدام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالتركية</p><ScreenBackground activeColor={currentNum?.color || '#FFB703'} />
+      <ReturnMenu onBack={handleHomeClick} inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{persistence.active?'درس الأرقام · التقدم محفوظ في حسابك':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-11 h-11 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{phase==='speak'||phase==='use'?<>{phase==='use'?'استخدم العدد':currentNum?.en} · </>:null}{phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':phase==='use'?'استخدام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-11 h-11 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالتركية</p><ScreenBackground activeColor={currentNum?.color || '#FFB703'} />
       <HintToast text={hintState.text}/>
       <LeoLion mood={leoMood} message={leoMessage} desktopPosition={phase==='speak'?{top:'38%',left:14,right:'auto'}:undefined}/>
       
@@ -647,7 +664,7 @@ export default function Numbers({onExit,onCharacter,onComplete}:{onExit:()=>void
           {phase === 'speak' && (
             <NumberSpeech key={`speak-${numIdx}-${groupIdx}-${revision}`} numData={currentNum} onDone={guard(handleNextStep)} onCorrect={guard(handleCorrect)}/>
           )}
-          {phase === 'use' && <AppliedUse autoDone typed key={`use-${numIdx}-${groupIdx}-${revision}`} taskId={`number:${currentNum.num}:use`} expected={currentNum.en} options={ENGLISH_NUMBERS.filter(x=>x.num!==currentNum.num).slice(0,2).map(x=>x.en)} prompt={isMobile?"اختار اسم العدد اللي قدامك.":"اكتب اسم العدد اللي قدامك."} visual={<div style={{fontSize:72,color:'#fbbf24'}}>{currentNum.num}</div>} onDone={guard(handleNextStep)}/>}
+          
           {phase === 'test' && (
             <NumberWheelTest key={`test-${groupIdx}-${revision}`} groupNumbers={currentGroup.numbers} onPass={guard(handlePassTest)} onLeoReact={handleLeoReact} onCombo={() => {}} onCorrect={guard(handleCorrect)} />
           )}
@@ -655,7 +672,7 @@ export default function Numbers({onExit,onCharacter,onComplete}:{onExit:()=>void
             <SuccessScreen key="success" groupTitle={currentGroup.titleAr} onNext={handleNextGroup} />
           )}
           {phase === 'all-done' && (
-            <FinalScreen key="final" onReturn={() => { saveLessonProgress(LESSON_ID, 3, true);stopPracticeAudio();onComplete(); }} />
+            <FinalScreen key="final" onReplay={handleReplay} onReturn={() => { saveLessonProgress(LESSON_ID, 3, true);stopPracticeAudio();onComplete(); }} />
           )}
         </AnimatePresence></FitStage>
       </div>

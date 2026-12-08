@@ -1,4 +1,5 @@
 'use client';
+import LockedNote from './LockedNote';
 import { ProgressSaveContext } from './ProgressSaveScope';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
@@ -6,6 +7,7 @@ import { supabase } from '@/lib/supabase';
 import { lessonIdForRoute } from '@/lib/lessonRouteMap';
 import { canAccessLesson } from '@/lib/subscription';
 import { isLessonGroupRoute } from '@/lib/lessonRouteGroups';
+import { EGYPT_PLANS } from '@/lib/billing/egyptPlans.mjs';
 
 type State = 'checking' | 'denied' | 'unmapped' | 'error';
 // الإذن مربوط بالحساب والدرس وجيل الطلب الذي صدر فيه، حتى لا يُعاد استخدام
@@ -89,7 +91,12 @@ export default function LessonRouteGate({ children }: { children: React.ReactNod
     return (
       <main style={{ minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#1a1a2e', color: '#fff', fontFamily: 'sans-serif' }}>
         {state === 'denied'
-          ? <div style={{ textAlign: 'center' }}><h1>هذا الدرس مقفل</h1><p>أكمل الدروس السابقة أو اشترك للوصول.</p></div>
+          ? <div style={{ textAlign: 'center', maxWidth: 460 }}>
+              <h1>هذا الدرس مقفل</h1>
+              <LockedNote tone="gate"/>
+              <p style={{ margin: '12px 0' }}>{Object.values(EGYPT_PLANS).map(p => `${p.label}: ${p.amountMinor / 100} جنيه`).join(' · ')}</p>
+              <p><a style={{ color: '#c4b5fd', textDecoration: 'underline' }} href="/plans">الأسعار والباقات</a> · <a style={{ color: '#c4b5fd', textDecoration: 'underline' }} href="/checkout">خطوات الدفع بالتحويل</a></p>
+            </div>
           : state === 'error'
             ? <div style={{ textAlign: 'center' }}><h1>تعذّر التحقق</h1><p>حدث خطأ أثناء التحقق من الصلاحية.</p><button onClick={() => { setAllow(null); setUserKey(null); setState('checking'); checkRef.current?.(); }}>إعادة المحاولة</button></div>
             : <p>جارٍ التحقق…</p>}

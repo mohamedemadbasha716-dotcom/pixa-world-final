@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import semanticMap from './semantic-map.json';
+import chineseArt from './chineseArt';
 const people=['hello','goodbye','thanks','mother','father','sister','brother','grandmother','grandfather','family','head','hand','foot','nose','mouth','eyes'];
 const home=['ears','house','kitchen','bedroom','living-room','bathroom','garden','table','chair','bed','sofa','door','window','book','notebook','pencil'];
 const second=['jump','run','swim','dance','sing','walk','water','milk','juice','glass','dress','hot','cold','happy','sad','hungry'];
@@ -19,7 +20,7 @@ export function WordVisual({text,small=false}:{text:string;small?:boolean}){
  const originalText=text;
  text=(semanticMap as Record<string,string>)[text]||text;
  let content:ReactNode;const key=map[text];const n=numbers.indexOf(text);const day=days.indexOf(text);
- if(['里面','上面','下面'].includes(originalText))content=<svg viewBox="0 0 160 120"><path d="M35 50H130V65H35Z M42 65V110 M123 65V110" fill="#b57e43" stroke="#78512e" strokeWidth="5"/>{originalText==='里面'?<><rect x="53" y="25" width="55" height="42" rx="5" fill="#e6bc7b" stroke="#7c643d" strokeWidth="4"/><circle cx="80" cy="42" r="12" fill="#ee7668"/></>:<circle cx="82" cy={originalText==='上面'?32:88} r="16" fill="#ee7668" stroke="#fff" strokeWidth="3"/>}</svg>;else if(art[text])content=<img src={'/api/language-adventure/assets/illustrated/'+art[text]+'.webp'} alt=""/>;
+ if(chineseArt[originalText])content=<span style={{display:'contents'}} dangerouslySetInnerHTML={{__html:chineseArt[originalText]}}/>;else if(originalText==='里面')content=<svg viewBox="0 0 160 120"><circle cx="80" cy="46" r="20" fill="#ee7668" stroke="#fff" strokeWidth="3"/><path d="M30 58H130L122 108H38Z" fill="#d9a35f" stroke="#78512e" strokeWidth="5" strokeLinejoin="round"/><path d="M30 58H130" stroke="#78512e" strokeWidth="7" strokeLinecap="round"/></svg>;else if(['上面','下面'].includes(originalText))content=<svg viewBox="0 0 160 120"><path d="M35 50H130V65H35Z M42 65V110 M123 65V110" fill="#b57e43" stroke="#78512e" strokeWidth="5"/>{<circle cx="82" cy={originalText==='上面'?32:88} r="16" fill="#ee7668" stroke="#fff" strokeWidth="3"/>}</svg>;else if(art[text])content=<img src={'/api/language-adventure/assets/illustrated/'+art[text]+'.webp'} alt=""/>;
  else if(key){const a=people.includes(key)?people:home.includes(key)?home:extras.includes(key)?extras:second;const i=a.indexOf(key),cols=4;content=<span className="atlas-art" style={{backgroundImage:`url('/api/language-adventure/art/fr/${a===people?'people-atlas':a===home?'home-atlas':a===extras?'extras-atlas':'actions-atlas'}.webp')`,backgroundSize:`${cols*100}% ${cols*100}%`,backgroundPosition:`${i%cols*100/(cols-1)}% ${Math.floor(i/cols)*100/(cols-1)}%`}}/>;}
  else if(n>=0||text==='J’ai sept ans.')content=<span className="visual-number">{n>=0?n:7}<i>★</i></span>;
  else if(colors[text])content=<span className="color-orb" style={{background:colors[text]}}/>;

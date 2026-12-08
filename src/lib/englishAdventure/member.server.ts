@@ -62,6 +62,9 @@ export function memberApp(source:string,mapId:MapId){
  app=must(app,"if(state.index>=l.tasks.length)finish();else {renderTask();heading()}","if(state.index>=l.tasks.length)afterTasks();else {renderTask();heading()}");
  app=must(app,"function finish(){","async function afterTasks(){const l=state.lesson;const done=serverResult?.complete===true;try{const b=await api('bootstrap');initial.allowed=b.allowed||[];saved.done=b.completed||[]}catch{}if(!done&&serverResult?.stage){const nextId=serverResult.stage;const lesson=await api('lesson?id='+encodeURIComponent(l.id)).catch(()=>null);const ch=lesson?.chapters?.find(c=>c.taskIds.includes(nextId));if(ch&&!l.tasks.some(t=>t.id===nextId)){overview(l.id,ch.id);return}}finish()}\nfunction finish(){");
  app="const MAP_ID='"+mapId+"';\n"+app;
+ // The lesson payload is resolved per map; without it the server reads map 1 and rejects every other map's lesson.
+ if(!app.includes("api('lesson?id='+encodeURIComponent(id))"))throw new Error('member_ui_version_mismatch');
+ app=app.replaceAll("api('lesson?id='+encodeURIComponent(id))","api('lesson?id='+encodeURIComponent(id)+'&map='+MAP_ID)").replaceAll("api('lesson?id='+encodeURIComponent(l.id))","api('lesson?id='+encodeURIComponent(l.id)+'&map='+MAP_ID)");
  // Server-confirmed save: the iframe never marks a lesson complete locally.
  app=app.replace("if(passed&&!saved.done.includes(l.id))saved.done.push(l.id);","");
  // Map switcher for learners: only maps the server has opened are links.

@@ -155,7 +155,7 @@ function FlyingItems({ items }: { items: FlyingItem[] }) {
 // ═══════════════════════════════════════
 // 🖼️ Number Display (Floating & Glowing)
 // ═══════════════════════════════════════
-function HeroNumberDisplay({ numData, isMobile, overrideSize }: { numData: EnglishNumberItem; isMobile?: boolean; overrideSize?: number }) {
+function HeroNumberDisplay({ numData, isMobile, overrideSize, hideNumeral }: { numData: EnglishNumberItem; isMobile?: boolean; overrideSize?: number; hideNumeral?: boolean }) {
   const size = overrideSize || (isMobile ? 190 : 260);
   const imgSrc = NUMBER_IMAGES[numData.num];
 
@@ -175,18 +175,23 @@ function HeroNumberDisplay({ numData, isMobile, overrideSize }: { numData: Engli
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} 
         className="relative z-10 w-full h-full flex items-center justify-center"
       >
-        {imgSrc ? (
-          <img 
-            src={imgSrc} 
-            alt={`Number ${numData.num}`} 
+        {hideNumeral ? (
+          <div className="relative z-10 w-[74%] h-[74%] rounded-full flex items-center justify-center border-4" data-ask-card="1"
+            style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color, boxShadow: `0 0 40px ${numData.color}66` }}>
+            <Volume2 size={Math.round(size * 0.4)} className="text-white/90" aria-hidden="true" />
+          </div>
+        ) : imgSrc ? (
+          <img
+            src={imgSrc}
+            alt={`Number ${numData.num}`}
             className="w-full h-full object-contain" 
             style={{ filter: `drop-shadow(0 20px 30px rgba(0,0,0,0.6)) drop-shadow(0 0 20px ${numData.color}66)` }}
           />
         ) : (
           <div className="w-[80%] h-[90%] flex flex-col items-center justify-center rounded-3xl border-4 shadow-2xl"
             style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color }}>
-            <span className="font-black text-white text-7xl">{numData.num}</span>
-            <span className="font-bold text-white/90 text-xl mt-1">{numData.en}</span>
+            {!hideNumeral && <span className="font-black text-white text-7xl">{numData.num}</span>}
+            {!hideNumeral && <span className="font-bold text-white/90 text-xl mt-1">{numData.en}</span>}
           </div>
         )}
       </motion.div>
@@ -244,7 +249,7 @@ function ListenPhase({ numData, allNumbers, onDone, onLeoReact, onCombo, onCorre
 
       {/* الرقم وزرار الصوت */}
       <div className="relative">
-        <HeroNumberDisplay numData={numData} isMobile={isMobile} />
+        <HeroNumberDisplay numData={numData} isMobile={isMobile} hideNumeral />
         <motion.button 
           whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
           onClick={() => speakEnglishNumber(numData.en)} 
@@ -255,7 +260,7 @@ function ListenPhase({ numData, allNumbers, onDone, onLeoReact, onCombo, onCorre
       </div>
 
       {/* الاختيارات الزجاجية */}
-      {!isMobile?<div className="w-full max-w-xs mx-auto mt-8" dir="ltr" data-typed-answer="listen"><GhostInput value={typedVal} onChange={v=>{const c=v.replace(/\D/g,'');setTypedVal(c);const want=String(numData.num);if(c===want){setTypedStatus('correct');void handleSelect(numData.num,{clientX:window.innerWidth/2,clientY:window.innerHeight/2})}else if(c.length>=want.length){setTypedStatus('wrong');playBuzzSound();onLeoReact('sad');setTimeout(()=>{setTypedVal('');setTypedStatus('idle')},600)}else setTypedStatus('idle')}} ghostText={String(numData.num)} color={numData.color} status={typedStatus} fontSize="2.6rem" maxLength={2} inputMode="numeric" numbersOnly/></div>:<div className="flex justify-center gap-4 w-full mt-8" dir="ltr">
+      {!isMobile?<div className="w-full max-w-xs mx-auto mt-8" dir="ltr" data-typed-answer="listen"><GhostInput value={typedVal} onChange={v=>{const c=v.replace(/\D/g,'');setTypedVal(c);const want=String(numData.num);if(c===want){setTypedStatus('correct');void handleSelect(numData.num,{clientX:window.innerWidth/2,clientY:window.innerHeight/2})}else if(c.length>=want.length){setTypedStatus('wrong');playBuzzSound();onLeoReact('sad');setTimeout(()=>{setTypedVal('');setTypedStatus('idle')},600)}else setTypedStatus('idle')}} ghostText="" color={numData.color} status={typedStatus} fontSize="2.6rem" maxLength={2} inputMode="numeric" numbersOnly/></div>:<div className="flex justify-center gap-4 w-full mt-8" dir="ltr">
         {choices.map((choice, i) => (
           <motion.button
             key={`${choice}-${i}`}
@@ -339,7 +344,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
       </motion.div>
 
       {/* عرض صورة الرقم المصغرة بدلاً من الإيموجي */}
-      <HeroNumberDisplay numData={numData} isMobile={isMobile} overrideSize={isMobile ? 120 : 160} />
+      <HeroNumberDisplay numData={numData} isMobile={isMobile} overrideSize={isMobile ? 120 : 160} hideNumeral />
 
       {!isMobile?<div className="w-full max-w-sm mx-auto mt-2" dir="ltr" data-typed-answer="write"><FrenchGhostInput word={numData.en} value={typedWord} onChange={v=>{setTypedWord(v);void submitTyped(v)}} onEnter={()=>{void submitTyped(typedWord)}} status={typedStatus}/></div>:<>
       {/* أماكن الحروف (مع الحروف الشفافة كدليل) */}
@@ -360,9 +365,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
               }}>
               {filled ? (
                 <span className="text-white drop-shadow-md">{filled}</span>
-              ) : (
-                <span className="text-white/25">{expectedChar}</span>
-              )}
+              ) : null}
             </motion.div>
           );
         })}
@@ -396,7 +399,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
 function NumberSpeech({numData,onDone,onCorrect}:{numData:EnglishNumberItem;onDone:()=>void;onCorrect:(x:number,y:number)=>void}){
   const persistence=useSavedStage();const outcome=useRef<'matched'|'technical-skip'>('matched');const [ready,setReady]=useState(false);
   const visual=<div className="number-speech-visual" dir="ltr" style={{textAlign:'center'}}><div style={{fontSize:96,lineHeight:1,fontWeight:900,color:numData.color,textShadow:'0 4px 14px #000'}}>{numData.num}</div></div>;
-  return <div className="number-speech-card w-full max-w-lg mx-auto flex flex-col items-center gap-3 relative z-10" data-number-stage="speech"><SpeechPractice target={numData.en} locale="fr-FR" visual={visual} onReady={setReady} onOutcome={o=>{outcome.current=o}}/><AutoClickNext ready={ready}/><button disabled={!ready||persistence.pending} className="primary" onClick={async()=>{if(!persistence.active||await persistence.verify(numData.en,outcome.current==='technical-skip'?'technical-skip':undefined,`number:${numData.num}:speech`)){playCoinSound();onDone()}}}>المرحلة التالية</button></div>;
+  return <div className="number-speech-card w-full max-w-lg mx-auto flex flex-col items-center gap-3 relative z-10" data-number-stage="speech"><SpeechPractice target={numData.en} locale="fr-FR" visual={visual} onReady={setReady} onOutcome={o=>{outcome.current=o}}/><AutoClickNext ready={ready}/><button disabled={!ready||persistence.pending} ref={(el)=>{if(el){el.style.setProperty("height","44px","important");el.style.setProperty("min-height","44px","important");el.style.setProperty("line-height","44px","important")}}} style={{minHeight:44,height:44,lineHeight:"44px"}} className="primary" onClick={async()=>{if(!persistence.active||await persistence.verify(numData.en,outcome.current==='technical-skip'?'technical-skip':undefined,`number:${numData.num}:speech`)){playCoinSound();onDone()}}}>المرحلة التالية</button></div>;
 }
 
 // ═══════════════════════════════════════
@@ -625,7 +628,7 @@ export default function Numbers({onExit,onCharacter,onComplete}:{onExit:()=>void
 
   return (
     <div className="h-[100dvh] text-white relative overflow-hidden" dir="rtl" style={{ fontFamily: "'Tajawal', sans-serif" }}>
-      <ReturnMenu onBack={handleHomeClick} inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{persistence.active?'درس الأرقام · التقدم محفوظ في حسابك':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{phase==='use'?'استخدم العدد':currentNum?.en} · {phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':phase==='use'?'استخدام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالفرنسية</p><ScreenBackground activeColor={currentNum?.color || '#FFB703'} />
+      <ReturnMenu onBack={handleHomeClick} inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{persistence.active?'درس الأرقام · التقدم محفوظ في حسابك':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-11 h-11 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{phase==='speak'||phase==='use'?<>{phase==='use'?'استخدم العدد':currentNum?.en} · </>:null}{phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':phase==='use'?'استخدام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-11 h-11 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالفرنسية</p><ScreenBackground activeColor={currentNum?.color || '#FFB703'} />
       <HintToast text={hintState.text}/>
       <LeoLion mood={leoMood} message={leoMessage} desktopPosition={phase==='speak'?{top:'38%',left:14,right:'auto'}:undefined}/>
       

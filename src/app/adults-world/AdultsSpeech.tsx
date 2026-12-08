@@ -25,7 +25,7 @@ export default function AdultsSpeech({target,ar,icon,onListen,onPass,onSkip}:{ta
  const start=()=>{if(state.kind==='listening'||state.kind==='success')return;
   stopAdultsAudio();stopSpeaking();document.querySelectorAll('audio').forEach(a=>a.pause());window.speechSynthesis?.cancel();
   setState({kind:'listening',message:'بنفتح المايك... وافق على إذن المتصفح لو ظهر.'});controller.current?.start();};
- const skip=()=>{if(!['skip','blocked'].includes(state.kind))return;controller.current?.cancel();cb.current.onSkip();};
+ const skip=()=>{if(state.kind==='success')return;controller.current?.cancel();cb.current.onSkip();};
  const listening=state.kind==='listening';
  return <div dir="rtl" className="w-full flex flex-col items-center gap-3" data-adults-speech>
   <div aria-hidden style={{width:104,height:104,borderRadius:32,display:'flex',alignItems:'center',justifyContent:'center',fontSize:56,background:'linear-gradient(145deg,#1d4ed8,#0f2a4a)',border:'2px solid rgba(245,166,35,.55)',boxShadow:'0 10px 30px rgba(0,0,0,.45)'}}>{icon}</div>
@@ -42,6 +42,6 @@ export default function AdultsSpeech({target,ar,icon,onListen,onPass,onSkip}:{ta
   <style>{'@keyframes adults-mic-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}'}</style>
   <p role="status" aria-live="polite" data-speech-state={state.kind} style={{fontSize:14,minHeight:22,margin:0,color:state.kind==='success'?'#7ee2a8':'#e5e7eb'}}>{state.message}</p>
   {state.heard&&state.kind!=='success'&&<p lang="de" dir="ltr" style={{fontSize:13,opacity:.75,margin:0}}>سمعت: {state.heard}</p>}
-  {(state.kind==='skip'||state.kind==='blocked')&&<button type="button" onClick={skip} aria-label="تخطّي التدريب بدون نقاط" style={{padding:'12px 22px',minHeight:48,borderRadius:16,border:'2px solid rgba(255,255,255,.35)',background:'rgba(255,255,255,.08)',color:'#fff',fontWeight:800}}>تخطّي، من غير نقاط ⏭️</button>}
+  {state.kind!=='success'&&<button type="button" className="speech-skip" onClick={skip} aria-label="تخطّي التدريب بدون نقاط" style={{padding:'12px 22px',minHeight:48,borderRadius:16,border:'2px solid rgba(255,255,255,.35)',background:'rgba(255,255,255,.08)',color:'#fff',fontWeight:800}}>تخطّي، من غير نقاط ⏭️</button>}
  </div>;
 }

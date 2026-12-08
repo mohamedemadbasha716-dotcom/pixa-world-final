@@ -1,9 +1,11 @@
 import { normalizeProgressRows } from './lessonAliases';
 import { supabase } from './supabase';
 import { activeSubscription } from './accountAccess';
+import lessonIndex from './adventure/lessonIndex.json';
 
 export interface LanguageStats {
-  langCode: 'de' | 'es';
+  langCode: string;
+  kind?: 'adventure';
   langNameAr: string;
   langFlag: string;
   langColor: string;
@@ -91,6 +93,38 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
 
   const progressList = normalizeProgressRows(allProgress || []);
 
+  // The nine-language adventure stores its progress in adventure_progress (own rows, registered accounts only).
+  let adventureRows: { language: string; lesson_id: string; completed: boolean; updated_at: string | null }[] = [];
+  if (user) {
+    const { data: ap } = await supabase.from('adventure_progress').select('language,lesson_id,completed,updated_at').eq('user_id', user.id);
+    adventureRows = (ap || []) as typeof adventureRows;
+  }
+  const adventureLanguages: LanguageStats[] = Object.entries(lessonIndex as Record<string, { name: string; flag: string; color: string; lessons: string[] }>)
+    .map(([code, meta]) => {
+      const ids = new Set(meta.lessons);
+      const done = adventureRows.filter(r => r.language === code && r.completed && ids.has(r.lesson_id));
+      const last = done.slice().sort((a, b) => new Date(b.updated_at || 0).getTime() - new Date(a.updated_at || 0).getTime())[0];
+      const started = adventureRows.some(r => r.language === code);
+      return { code, meta, done, last, started };
+    })
+    .filter(x => x.started)
+    .map(({ code, meta, done, last }) => ({
+      langCode: code,
+      kind: 'adventure' as const,
+      langNameAr: meta.name,
+      langFlag: meta.flag,
+      langColor: meta.color,
+      totalLessons: meta.lessons.length,
+      completedLessons: done.length,
+      totalStars: 0,
+      earnedStars: 0,
+      progressPercent: Math.round((done.length / meta.lessons.length) * 100),
+      lastLessonName: last?.lesson_id || 'لم يبدأ بعد',
+      lastActivity: last?.updated_at || null,
+    }));
+  const adventureCompleted = adventureLanguages.reduce((n, l) => n + l.completedLessons, 0);
+  const adventureDates = adventureRows.filter(r => r.completed && r.updated_at).map(r => r.updated_at as string);
+
   const germanProgress = progressList.filter(p => !p.lesson_id.startsWith('es-'));
   const spanishProgress = progressList.filter(p => p.lesson_id.startsWith('es-'));
 
@@ -106,13 +140,14 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
     .filter(p => p.completed)
     .sort((a, b) => new Date(b.completed_at || 0).getTime() - new Date(a.completed_at || 0).getTime())[0];
 
-  const totalCompleted = germanCompleted + spanishCompleted;
+  const totalCompleted = germanCompleted + spanishCompleted + adventureCompleted;
   const totalStars = germanStars + spanishStars;
   const totalPoints = totalStars * 100;
 
-  const completedDates = progressList
-    .filter(p => p.completed && p.completed_at)
-    .map(p => new Date(p.completed_at!).toDateString());
+  const completedDates = [
+    ...progressList.filter(p => p.completed && p.completed_at).map(p => p.completed_at as string),
+    ...adventureDates,
+  ].map(d => new Date(d).toDateString());
   const uniqueDates = Array.from(new Set(completedDates)).sort((a, b) => new Date(b).getTime() - new Date(a).getTime());
   
   let streak = 0;
@@ -140,7 +175,8 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
     const targetDate = new Date();
     targetDate.setDate(targetDate.getDate() - (6 - i));
     const dateStr = targetDate.toDateString();
-    const count = progressList.filter(p => p.completed_at && new Date(p.completed_at).toDateString() === dateStr).length;
+    const count = progressList.filter(p => p.completed_at && new Date(p.completed_at).toDateString() === dateStr).length
+      + adventureDates.filter(d => new Date(d).toDateString() === dateStr).length;
     return { day, lessons: count };
   });
 
@@ -187,6 +223,7 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
         lastLessonName: spanishLastLesson?.lesson_id || 'لم يبدأ بعد',
         lastActivity: spanishLastLesson?.completed_at || null,
       },
+      ...adventureLanguages,
     ],
     strengths,
     weeklyActivity,
