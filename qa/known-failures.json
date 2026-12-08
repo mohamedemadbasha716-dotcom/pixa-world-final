@@ -16,6 +16,6 @@
     "qa/react-letters.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
     "qa/react-numbers-find.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
     "qa/react-numbers.test.mts": "drives /qa-flow, a route that does not exist in this repo or in its git history.",
-    "qa/coverage/journey.test.mts": "one assertion fails against production: a mid-lesson refresh drops the child back to the map instead of staying in the lesson. The rest of the journey passes."
+    "qa/coverage/journey.test.mts": "two assertions fail against production: a mid-lesson refresh drops the child back to the map, and a signed-in visitor has no sign-out control anywhere on the site. The rest of the journey passes."
   }
 }

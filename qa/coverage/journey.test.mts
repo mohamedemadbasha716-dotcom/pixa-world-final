@@ -97,6 +97,30 @@ if (!email || !password) {
     ok(pg.url() === lessonUrl, `the refresh stays on the same URL (${pg.url()})`);
     // Known failure on production: the reload drops the child back to the map.
     ok(await lessonMarker() > 0, 'a mid-lesson refresh stays in the lesson instead of dropping back to the map');
+
+    // progress inside the lesson: answer the first stage, leave through the menu, come back.
+    // The reload above drops us back to the map, so walk in again first.
+    await pg.getByText(/قاعة التناغم|أصوات الماندرين/).first().click().catch(() => {});
+    await pg.waitForTimeout(4500);
+    await pg.getByText(/استمع/).first().click().catch(() => {});
+    await pg.waitForTimeout(1200);
+    await pg.locator('button').filter({hasText: /^b$/}).first().click().catch(() => {});
+    await pg.waitForTimeout(3500);
+    const afterAnswer = await text(pg);
+    await pg.getByText(/^عودة$/).first().click().catch(() => {});
+    await pg.waitForTimeout(1200);
+    await pg.getByText(/خريطة الدرس/).first().click().catch(() => {});
+    await pg.waitForTimeout(4000);
+    await pg.getByText(/قاعة التناغم|أصوات الماندرين/).first().click().catch(() => {});
+    await pg.waitForTimeout(4500);
+    const resumed = await text(pg);
+    ok(afterAnswer !== resumed || /محطة الدرس/.test(resumed), 're-entering the station reopens the lesson');
+    ok(/محطة الدرس/.test(resumed), 're-entering the station goes straight back into the lesson');
+
+    // a way out of the session
+    await visit('/', 4000);
+    const homeControls = await pg.evaluate(() => [...document.querySelectorAll('button,a')].filter((e: any) => e.offsetParent).map((e: any) => (e.textContent || '').trim()));
+    ok(homeControls.some((t: string) => /تسجيل خروج|خروج|حسابي/.test(t)), 'a signed-in visitor has a way to sign out');
   }
 }
 
