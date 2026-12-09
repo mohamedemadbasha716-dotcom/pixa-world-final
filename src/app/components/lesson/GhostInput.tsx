@@ -14,7 +14,6 @@ interface GhostInputProps {
   direction?: 'ltr' | 'rtl';
   uppercase?: boolean;
   numbersOnly?: boolean;
-  guide?: boolean;
 }
 
 const GhostInput = forwardRef<HTMLInputElement, GhostInputProps>(({
@@ -30,7 +29,6 @@ const GhostInput = forwardRef<HTMLInputElement, GhostInputProps>(({
   direction = 'ltr',
   uppercase = false,
   numbersOnly = false,
-  guide = false,
 }, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const internalInputRef = useRef<HTMLInputElement>(null);
@@ -77,10 +75,9 @@ const GhostInput = forwardRef<HTMLInputElement, GhostInputProps>(({
         scrollMarginBottom: '120px',
       }}
     >
-      {/* A light guide is the instruction on a writing stage: the learner traces what is shown.
-          It is off by default, because a stage that asks the learner to recall the answer must not
-          show it. Callers opt in with guide, and only the writing box does. */}
-      {guide && ghostText ? (
+      {/* The light guide letter, shown in the box the learner writes into. Restored to the
+          behaviour that was here before 0e7d8ed5 removed it. */}
+      {ghostText ? (
         <div aria-hidden="true" data-ghost-guide="1"
           className="pointer-events-none absolute inset-0 flex items-center justify-center font-black select-none"
           style={{fontSize, direction, color, opacity: 0.28, letterSpacing: '0.04em', textShadow: `0 0 12px ${color}55`}}>
