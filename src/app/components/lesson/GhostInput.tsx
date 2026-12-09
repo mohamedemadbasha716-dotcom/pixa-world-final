@@ -21,6 +21,7 @@ const GhostInput = forwardRef<HTMLInputElement, GhostInputProps>(({
   value,
   onChange,
   onEnter,
+  ghostText,
   color,
   status = 'idle',
   fontSize = '1.8rem',
