@@ -1017,7 +1017,7 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
           </div>
           <div className="w-full max-w-[280px] space-y-2">
             <GhostInput ref={inputRef} value={input} onChange={v => onChange(v)} onEnter={onCheck}
-              ghostText={letterData.letter} color={letterData.color} status={status} fontSize="2.2rem" maxLength={1} uppercase />
+              ghostText={letterData.letter} guide color={letterData.color} status={status} fontSize="2.2rem" maxLength={1} uppercase />
           </div>
           <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={onCheck} disabled={!input}
             className="w-full max-w-[280px] py-3 rounded-2xl font-black text-lg text-white disabled:opacity-30 transition-all flex items-center justify-center gap-2"
