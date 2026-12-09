@@ -9,6 +9,7 @@ import {
   Star, Sparkles, Volume2, Home, Flame, Gem, RotateCcw, Trophy, Check, X,
   Mic, SkipForward
 } from 'lucide-react';
+import WordCard from '@/components/WordCard';
 import { useRouter } from 'next/navigation';
 import { saveLessonProgress as saveLessonProgressUnscoped, getLessonProgress as getLessonProgressUnscoped } from '@/lib/playerData';
 
@@ -837,15 +838,14 @@ function HeroItemDisplay({ item, isMobile, showWord = false }: {
               {item.emoji}
             </div>
             {showWord && (
-              <>
-                <div className={`font-black text-white mt-3 ${isMobile ? 'text-lg' : 'text-3xl'}`} style={{ textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
-                  {item.article && <span className="text-white/70 text-sm mr-1">{item.article}</span>}
-                  {item.de}
-                </div>
-                <div className={`font-bold text-white/85 mt-1 ${isMobile ? 'text-sm' : 'text-base'}`}>
-                  {item.ar}
-                </div>
-              </>
+              <WordCard
+                variant="labels"
+                word={item.de}
+                ar={item.ar}
+                article={item.article}
+                color={item.color}
+                isMobile={isMobile}
+              />
             )}
           </div>
         )}
