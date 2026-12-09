@@ -29,6 +29,7 @@ import SpanishCharsKeyboard, { getRequiredSpanishSpecialChars } from '@/app/comp
 
 import type { ToroMood, ToroMessage } from '@/lib/types/spanish-lesson';
 import { SPANISH_ENCOURAGEMENTS, SPANISH_SAD_MESSAGES } from '@/lib/types/spanish-lesson';
+import WordCard from '@/components/WordCard';
 
 const LESSON_ID = 'es-ribera-fruits';
 type Phase = 'listen' | 'write' | 'speak' | 'group-success' | 'all-done';
@@ -125,29 +126,14 @@ function MarketCard({ fruit, size = 280, showSentence = true }: {
         {/* الأسماء */}
         <div className="px-4 pb-2 flex flex-col items-center gap-1.5 z-10">
           {/* أداة التعريف + الكلمة */}
-          <div className="flex items-end gap-1.5" dir="ltr">
-            <div 
-              className="px-2 py-0.5 rounded-lg font-black text-white text-xs"
-              style={{
-                background: 'rgba(0,0,0,0.5)',
-                border: '1px solid rgba(255,255,255,0.3)',
-                marginBottom: '4px',
-              }}
-            >
-              {fruit.article}
-            </div>
-            <div 
-              className="px-5 py-1.5 rounded-xl border-2 font-black text-white text-xl"
-              style={{
-                background: `linear-gradient(135deg, ${fruit.gradient[0]}, ${fruit.gradient[1]})`,
-                borderColor: 'rgba(255,255,255,0.5)',
-                boxShadow: `0 4px 15px ${fruit.color}88`,
-              }}
-            >
-              {fruit.word}
-            </div>
-          </div>
-          <div className="text-base font-bold text-white/90">{fruit.wordAr}</div>
+          <WordCard
+            variant="pill"
+            word={fruit.word}
+            ar={fruit.wordAr}
+            article={fruit.article}
+            color={fruit.color}
+            gradient={fruit.gradient}
+          />
         </div>
 
         {/* جملة المثال */}

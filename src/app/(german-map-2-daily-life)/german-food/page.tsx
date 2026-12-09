@@ -22,6 +22,7 @@ import { ENCOURAGEMENTS, SAD_MESSAGES } from '@/lib/types/lesson';
 
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
 import { speakWord } from '@/lib/audio/speech';
+import WordCard from '@/components/WordCard';
 
 import { 
   FOOD_ITEMS_ALL, 
@@ -582,27 +583,17 @@ function HeroItemDisplay({ item, isMobile, showWord = false }: {
       <motion.div animate={{ y: [0, -6, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
         className="relative w-full h-full select-none"
         style={{ filter: `drop-shadow(0 10px 25px ${item.color}99) drop-shadow(0 0 30px ${item.color}66)` }}>
-        {imgSrc ? (
-          <img src={imgSrc} alt={item.de} className="w-full h-full object-contain" draggable={false} />
-        ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center rounded-2xl p-4"
-            style={{
-              background: `linear-gradient(180deg, ${item.gradient[0]}, ${item.gradient[1]})`,
-              border: `3px solid ${item.color}`,
-              boxShadow: `inset 0 2px 10px rgba(255,255,255,0.2)`,
-            }}>
-            <div className="select-none" style={{ fontSize: isMobile ? '7rem' : '11rem', lineHeight: 1 }}>{item.emoji}</div>
-            {showWord && (
-              <>
-                <div className={`font-black text-white mt-3 ${isMobile ? 'text-lg' : 'text-3xl'}`} style={{ textShadow: '0 2px 8px rgba(0,0,0,0.4)' }}>
-                  {item.article && <span className="text-white/70 text-sm mr-1">{item.article}</span>}
-                  {item.de}
-                </div>
-                <div className={`font-bold text-white/85 mt-1 ${isMobile ? 'text-sm' : 'text-base'}`}>{item.ar}</div>
-              </>
-            )}
-          </div>
-        )}
+        <WordCard
+          word={item.de}
+          ar={item.ar}
+          article={item.article}
+          emoji={item.emoji}
+          imageSrc={imgSrc}
+          color={item.color}
+          gradient={imgSrc ? undefined : item.gradient}
+          isMobile={isMobile}
+          showWord={showWord}
+        />
       </motion.div>
       {[
         { x: '0%', y: '5%', delay: 0, size: 14 },
