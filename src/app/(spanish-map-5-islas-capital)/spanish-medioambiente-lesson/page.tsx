@@ -29,6 +29,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 
 import type { ToroMood, ToroMessage } from '@/lib/types/spanish-lesson';
 import { SPANISH_ENCOURAGEMENTS, SPANISH_SAD_MESSAGES } from '@/lib/types/spanish-lesson';
+import WordCard from '@/components/WordCard';
 
 const LESSON_ID = 'es-teide-medioambiente';
 type Phase = 'listen' | 'build' | 'speak' | 'group-success' | 'all-done';
@@ -239,18 +240,13 @@ function MedioAmbienteCard({
 
         {mode === 'word' ? (
           <div className="px-3 pb-3 flex flex-col items-center gap-1.5 z-10">
-            <div 
-              className="px-4 py-1.5 rounded-xl border-2 font-black text-white text-base md:text-lg max-w-full text-center"
-              style={{
-                background: `linear-gradient(135deg, ${item.gradient[0]}, ${item.gradient[1]})`,
-                borderColor: 'rgba(255,255,255,0.5)',
-                boxShadow: `0 4px 15px ${item.color}88`,
-                direction: 'ltr',
-              }}
-            >
-              {item.word}
-            </div>
-            <div className="text-sm font-bold text-white/90">{item.wordAr}</div>
+            <WordCard
+            variant="pillLg"
+            word={item.word}
+            ar={item.wordAr}
+            color={item.color}
+            gradient={item.gradient}
+          />
           </div>
         ) : (
           <div className="px-3 pb-3 flex flex-col items-center gap-2 z-10 w-full">

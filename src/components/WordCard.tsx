@@ -19,12 +19,30 @@ export type WordCardProps = {
   color: string;
   gradient?: [string, string];
   isMobile?: boolean;
-  variant?: 'card' | 'pill';
+  variant?: 'card' | 'pill' | 'pillLg';
   showWord?: boolean;
   icon?: ReactNode;
 };
 
 export default function WordCard({word, ar, article, emoji, imageSrc, color, gradient, isMobile = false, variant = 'card', showWord = true, icon}: WordCardProps) {
+  if (variant === 'pillLg') {
+    return (
+      <>
+        <div
+          className="px-4 py-1.5 rounded-xl border-2 font-black text-white text-base md:text-lg max-w-full text-center"
+          style={{
+            background: `linear-gradient(135deg, ${gradient?.[0] ?? color}, ${gradient?.[1] ?? color})`,
+            borderColor: 'rgba(255,255,255,0.5)',
+            boxShadow: `0 4px 15px ${color}88`,
+            direction: 'ltr',
+          }}
+        >
+          {word}
+        </div>
+        <div className="text-sm font-bold text-white/90">{ar}</div>
+      </>
+    );
+  }
   if (variant === 'pill') {
     return (
       <>

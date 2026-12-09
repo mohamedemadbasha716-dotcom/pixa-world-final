@@ -29,6 +29,7 @@ import SpanishCharsKeyboard, { getRequiredSpanishSpecialChars } from '@/app/comp
 
 import type { ToroMood, ToroMessage } from '@/lib/types/spanish-lesson';
 import { SPANISH_ENCOURAGEMENTS, SPANISH_SAD_MESSAGES } from '@/lib/types/spanish-lesson';
+import WordCard from '@/components/WordCard';
 
 const LESSON_ID = 'es-guggenheim-greetings';
 type Phase = 'listen' | 'write' | 'speak' | 'group-success' | 'all-done';
@@ -154,18 +155,13 @@ function GreetingCard({ greeting, size = 280, showConversation = true }: {
         </div>
 
         <div className="px-3 pb-2 flex flex-col items-center gap-1.5 z-10">
-          <div 
-            className="px-4 py-1.5 rounded-xl border-2 font-black text-white text-base md:text-lg max-w-full text-center"
-            style={{
-              background: `linear-gradient(135deg, ${greeting.gradient[0]}, ${greeting.gradient[1]})`,
-              borderColor: 'rgba(255,255,255,0.5)',
-              boxShadow: `0 4px 15px ${greeting.color}88`,
-              direction: 'ltr',
-            }}
-          >
-            {greeting.word}
-          </div>
-          <div className="text-sm font-bold text-white/90">{greeting.wordAr}</div>
+          <WordCard
+            variant="pillLg"
+            word={greeting.word}
+            ar={greeting.wordAr}
+            color={greeting.color}
+            gradient={greeting.gradient}
+          />
           
           <div 
             className="px-2 py-0.5 rounded-md text-[9px] font-bold text-white backdrop-blur-md border flex items-center gap-1"
