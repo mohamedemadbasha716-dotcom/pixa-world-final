@@ -22,13 +22,15 @@ export type WordCardProps = {
   variant?: 'card' | 'pill' | 'pillLg' | 'labels';
   showWord?: boolean;
   icon?: ReactNode;
+  wordSpacing?: string;
+  center?: boolean;
 };
 
-export default function WordCard({word, ar, article, emoji, imageSrc, color, gradient, isMobile = false, variant = 'card', showWord = true, icon}: WordCardProps) {
+export default function WordCard({word, ar, article, emoji, imageSrc, color, gradient, isMobile = false, variant = 'card', showWord = true, icon, wordSpacing = 'mt-3', center = false}: WordCardProps) {
   if (variant === 'labels') {
     return (
       <>
-        <div className={`font-black text-white mt-3 ${isMobile ? 'text-lg' : 'text-3xl'}`} style={{textShadow: '0 2px 8px rgba(0,0,0,0.4)'}}>
+        <div className={`font-black text-white ${wordSpacing} ${isMobile ? 'text-lg' : 'text-3xl'}${center ? ' text-center' : ''}`} style={{textShadow: '0 2px 8px rgba(0,0,0,0.4)'}}>
           {article && <span className="text-white/70 text-sm mr-1">{article}</span>}
           {word}
         </div>
