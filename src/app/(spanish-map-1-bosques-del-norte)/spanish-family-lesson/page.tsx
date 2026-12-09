@@ -30,6 +30,7 @@ import SpanishCharsKeyboard, { getRequiredSpanishSpecialChars } from '@/app/comp
 
 import type { ToroMood, ToroMessage } from '@/lib/types/spanish-lesson';
 import { SPANISH_ENCOURAGEMENTS, SPANISH_SAD_MESSAGES } from '@/lib/types/spanish-lesson';
+import WordCard from '@/components/WordCard';
 
 const LESSON_ID = 'es-horreo-family';
 type Phase = 'listen' | 'write' | 'speak' | 'group-success' | 'all-done';
@@ -113,18 +114,13 @@ function FamilyCard({ member, size = 280, showSentence = true }: {
         </div>
 
         <div className="px-4 pb-3 flex flex-col items-center gap-1.5 z-10">
-          <div 
-            className="px-5 py-1.5 rounded-xl border-2 font-black text-white text-xl"
-            style={{
-              background: `linear-gradient(135deg, ${member.gradient[0]}, ${member.gradient[1]})`,
-              borderColor: 'rgba(255,255,255,0.5)',
-              boxShadow: `0 4px 15px ${member.color}88`,
-              direction: 'ltr',
-            }}
-          >
-            {member.word}
-          </div>
-          <div className="text-base font-bold text-white/90">{member.wordAr}</div>
+          <WordCard
+            variant="pill"
+            word={member.word}
+            ar={member.wordAr}
+            color={member.color}
+            gradient={member.gradient}
+          />
         </div>
 
         {showSentence && (

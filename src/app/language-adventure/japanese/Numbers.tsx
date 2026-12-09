@@ -365,7 +365,9 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
               }}>
               {filled ? (
                 <span className="text-white drop-shadow-md">{filled}</span>
-              ) : null}
+              ) : (
+                <span className="text-white/25">{expectedChar}</span>
+              )}
             </motion.div>
           );
         })}

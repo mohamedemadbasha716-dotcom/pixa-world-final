@@ -838,6 +838,10 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
               <div key={`slot-${idx}`}
                 className="rounded-lg flex items-center justify-center flex-shrink-0 border-2 relative overflow-hidden transition-all duration-200"
                 style={{ width: 38, height: 44, background: isFilled ? `linear-gradient(145deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})` : 'rgba(255,255,255,0.05)', borderColor: isFilled ? letterData.color : `${letterData.color}55`, borderStyle: isFilled ? 'solid' : 'dashed', boxShadow: isFilled ? `0 4px 12px ${letterData.color}aa` : 'none' }}>
+                {!isFilled && (
+                  <span className="font-black absolute inset-0 flex items-center justify-center pointer-events-none"
+                    style={{ fontSize: '1.4rem', lineHeight: 1, color: letterData.color, opacity: 0.25 }}>{letter}</span>
+                )}
                 {isFilled && (
                   <motion.span key={`placed-${placedItem.id}`}
                     initial={{ scale: 0.5, opacity: 0 }} animate={{ scale: 1, opacity: 1 }}
