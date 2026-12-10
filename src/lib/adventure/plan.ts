@@ -12,7 +12,7 @@ function alphaStages(lang:string,rows:any[]):Stage[]{
  let offset=0;
  for(const size of sizes[lang]){const group=rows.slice(offset,offset+size);
   group.forEach((r:any[],j:number)=>{const i=offset+j;const word=lang==='ja'?r[3]:lang==='tr'?r[2]:r[1];const symbol=lang==='ja'||lang==='tr'?r[1]:r[0];
-   result.push({id:`alpha:${i}:symbol`,kind:'alphabet-symbol',expected:symbol,...(['fr','it','ru'].includes(lang)?{caseLocale:lang}:{} )},{id:`alpha:${i}:word`,kind:'alphabet-word',expected:word,...(['fr','it','ru'].includes(lang)?{caseLocale:lang}:{} )},{id:`alpha:${i}:speech`,kind:'speech',expected:word,technicalSkip:true},...(['fr','it'].includes(lang)?[{id:`alpha:${i}:use`,kind:'alphabet-use',expected:word}]:[]));
+   result.push({id:`alpha:${i}:symbol`,kind:'alphabet-symbol',expected:symbol,...(['fr','it','ru'].includes(lang)?{caseLocale:lang}:{} )},{id:`alpha:${i}:word`,kind:'alphabet-word',expected:word,...(['fr','it','ru'].includes(lang)?{caseLocale:lang}:{} )},{id:`alpha:${i}:speech`,kind:'speech',expected:word,technicalSkip:true},...(['fr','it','tr'].includes(lang)?[{id:`alpha:${i}:use`,kind:'alphabet-use',expected:word}]:[]));
   });
   group.forEach((r:any[],j:number)=>result.push({id:`alpha:search:${offset+j}`,kind:'alphabet-search',expected:lang==='ja'?r[3]:lang==='tr'?r[2]:r[1]}));offset+=size;
  }
