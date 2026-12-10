@@ -1,200 +1,323 @@
-// Fast lesson walker: acts on the stage that is actually on screen instead of
-// clicking blindly. Stops to test the word-writing card when it appears.
 import {chromium} from 'playwright';
-import fs from 'node:fs';
-const expectedList = (() => { try { return JSON.parse(fs.readFileSync(new URL('./expected.json', import.meta.url), 'utf8')); } catch { return []; } })();
-const expectedFor = (labels) => expectedList.find((e) => { const w = e.split(/\s+/); return w.length === labels.length && w.every((x) => labels.includes(x)); }) || null;
-const base = process.env.QA_BASE || 'https://pixa-world.vercel.app';
-const path = process.env.QA_PATH || 'chinese';
-const maxSteps = Number(process.env.QA_MAX_STEPS || 400);
-const email = process.env.QA_EMAIL, password = process.env.QA_PASSWORD;
-
-const br = await chromium.launch();
-const ctx = await br.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
-const pg = await ctx.newPage();
-pg.setDefaultTimeout(3500);
-const net = [];
-pg.on('response', async r => { if (r.url().includes('/api/adventure/attempt')) { let b = ''; try { b = (await r.text()).slice(0, 160); } catch {} net.push(r.status() + ' ' + b); } });
-
-const sig = () => pg.evaluate(`(() => {
-  const p = document.querySelector('.lesson-panel');
-  const wp = document.querySelector('.word-practice');
-  const fa = document.querySelector('.french-alphabet');
-  const h = p && p.querySelector('h1');
-  const tr = document.querySelector('.alpha-word-track');
-  return [p ? 'P' : 'nopanel', h ? h.textContent.slice(0, 40) : '', p ? p.querySelectorAll('button').length : 0,
-    wp ? 'WP' + wp.getAttribute('data-word-phase') : '', fa ? 'FA' : '', tr ? 'T' + tr.innerText.replace(/\\s+/g, '').length : '',
-    document.querySelectorAll('.letter-choices button').length, document.querySelectorAll('.alpha-tiles button').length,
-    document.querySelectorAll('.answers button').length].join('~');
-})()`);
-async function act(fn, waitMs = 4000) {
-  const before = await sig();
-  await fn();
-  const t0 = Date.now();
-  while (Date.now() - t0 < waitMs) {
-    await pg.waitForTimeout(200);
-    if ((await sig()) !== before) return true;
+import {readFileSync,writeFileSync} from 'fs';
+const plan=JSON.parse(readFileSync('qa/walk-plan.json','utf8'));
+const code=process.env.LANG, lessonId=process.env.LESSON, tag=process.env.TAG||'desktop';
+const L=plan[code].lessons.find(l=>l.id===lessonId);
+if(!L)throw Error('unknown lesson '+lessonId);
+const base='https://pixa-world.vercel.app';
+const vp = tag==='phone'?{viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2}:{viewport:{width:1440,height:900}};
+const log=[]; const api=[]; let attemptResponses=0; const prof={snap:0,snaps:0,wait:0,waits:0,timeouts:0,timeoutMs:0};
+const t0=Date.now();
+const say=(...a)=>{const line=a.join(' ');log.push(line);console.log(((Date.now()-t0)/1000).toFixed(1)+'s '+line)};
+const br=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fake-device-for-media-stream']});
+const ctx=await br.newContext(vp);
+await ctx.addInitScript(([c,id])=>{try{localStorage.setItem('pixa-hero-'+c,JSON.stringify({hero:'boy',name:'تست',age:'8-9'}));localStorage.setItem('pixa-active-lesson-'+c,id)}catch{}}, [code,lessonId]);
+const pg=await ctx.newPage();{const _wt=pg.waitForTimeout.bind(pg);pg.waitForTimeout=async(ms)=>{prof.timeoutMs+=ms;prof.timeouts++;return _wt(ms)}};pg.setDefaultTimeout(12000);
+pg.on('response',r=>{const u=r.url();if(u.includes('/api/adventure/attempt')){const st=r.status();attemptResponses++;api.push({u:'POST attempt',s:st,t:Date.now()});r.text().then(t=>api.push({u:st>=400?'BODY':'OKBODY',s:st,b:t.slice(0,400)})).catch(()=>{});};
+ if(u.includes('/api/adventure/')||u.includes('/api/language-adventure/'))api.push({u:u.replace(base,''),s:r.status()})});
+pg.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/adventure/attempt')){let b='';try{b=(r.postData()||'').slice(0,160)}catch{};api.push({u:'REQ attempt',b,t:Date.now()})}});
+pg.on('pageerror',e=>say('PAGEERROR '+String(e.message).slice(0,160)));
+// login
+await pg.goto(base+'/login',{waitUntil:'domcontentloaded',timeout:60000});await pg.waitForTimeout(1200);
+await pg.locator('input[type=email]').fill(process.env.QA_EMAIL);
+await pg.locator('input[type=password]').fill(process.env.QA_PASSWORD);
+await pg.getByRole('button',{name:/تسجيل دخول/}).first().click();await pg.waitForTimeout(4000);
+await pg.goto(base+plan[code].route,{waitUntil:'domcontentloaded',timeout:60000});
+const _snap=()=>pg.evaluate(()=>{
+ const q=s=>document.querySelector(s), t=s=>(q(s)?.textContent||'').trim();
+ const vis=e=>!!e&&e.offsetParent!==null;
+ const btns=[...document.querySelectorAll('button')].filter(vis).map(b=>({t:(b.textContent||'').trim().slice(0,40),a:b.getAttribute('aria-label'),d:b.disabled}));
+ const inp=[...document.querySelectorAll('input[type=text]')].filter(vis).length;
+ return {url:location.pathname+location.search,
+  gate:!!q('.gate'),mapView:!!q('.lesson-path'),
+  alpha:q('[data-alphabet-stage]')?q('[data-alphabet-stage]').getAttribute('data-alphabet-stage'):'',
+  alphaFin:!!q('.alphabet-finished'),
+  word:q('.word-practice')?q('.word-practice').getAttribute('data-word-stage'):'',
+  sentence:!!q('.sentence-practice'),
+  activity:t('.activity-count'),
+  finished:!!q('.finished'),finH1:t('.finished h1'),finP:[...document.querySelectorAll('.finished p')].map(p=>p.textContent.trim()).join(' | '),
+  prompt:t('.task-prompt'),h1:t('.activity h1'),
+  ghost:(q('[data-ghost-guide]')?.textContent||'').trim(),
+  letterPair:(q('.letter-pair')?.textContent||'').trim(),
+  status:t('[role=status]'),alert:t('[role=alert]'),notice:t('.identity-notice'),
+  inputs:inp,btns:btns.slice(0,14)};
+});
+const snap=async()=>{const t=Date.now();const r=await _snap();prof.snap+=Date.now()-t;prof.snaps++;return r};
+const waitChange=async(before,ms=6000)=>{const _t=Date.now();prof.waits++;try{return await _waitChange(before,ms)}finally{prof.wait+=Date.now()-_t}};
+const _waitChange=async(before,ms=6000)=>{const end=Date.now()+ms;let s;while(Date.now()<end){await pg.waitForTimeout(70);s=await snap();
+ if(s.finished)return s;
+ if(s.activity&&s.activity!==before.activity)return s;
+ if(s.word&&s.word!==before.word)return s;
+ if(s.alpha&&s.alpha!==before.alpha)return s;
+ if(!!s.sentence!==!!before.sentence)return s;
+ if(!s.gate&&before.gate)return s;
+ if(s.status&&/صحيح|أحسنت|جرّب تاني/.test(s.status)&&s.status!==before.status)return s;
+}return s};
+const liveTask=async()=>pg.evaluate(()=>{
+ const els=[...document.querySelectorAll('.activity *')];
+ for(const e of els){const k=Object.keys(e).find(x=>x.startsWith('__reactFiber'));if(!k)continue;let f=e[k],d=0;
+  while(f&&d++<90){const p=f.memoizedProps;
+   if(p&&typeof p==='object'){const t=p.task||p.currentTask||p.activity;
+    if(t&&typeof t==='object'&&t.answer!==undefined)return {type:t.type,answer:t.answer,options:t.options,words:t.words}}
+   f=f.return}}
+ return null});
+const awaitSettle=async(ms=1500)=>{const start=attemptResponses;const end=Date.now()+ms;while(Date.now()<end&&attemptResponses===start){await pg.waitForTimeout(120)}await pg.waitForTimeout(250)};
+const nextActivity=async()=>{const b=pg.locator('button[aria-label="النشاط التالي"]').first();if(await b.count()&&!(await b.isDisabled().catch(()=>true))){await b.click().catch(()=>{});await pg.waitForTimeout(500);return true}return false};
+const clickText=async(re)=>{const b=pg.locator('button').filter({hasText:re}).first();if(await b.count()){await b.click({timeout:5000}).catch(()=>{});return true}return false};
+let steps=0,verdict=null,fail='';let crashed=null;const subCount={};
+let s=await snap();
+while(steps++<1500){try{
+ if(Date.now()-t0>Number(process.env.DEADLINE||85000)){fail='internal deadline';break}
+ if(s.finished){verdict='finished';break}
+ say('S'+steps+' '+JSON.stringify({url:s.url,a:s.alpha,w:s.word,sen:s.sentence,act:s.activity,pin:s.mapView,g:s.gate,lp:(s.letterPair||'').slice(0,14),st:(s.status||'').slice(0,26),b:s.btns.slice(0,7).map(x=>(x.t||('['+x.a+']')).slice(0,18))}))
+ if(s.alert){
+  if(/اتزامنت/.test(s.alert)){globalThis.__sync=(globalThis.__sync||0)+1;
+   if(globalThis.__sync>6){try{writeFileSync('/tmp/dom-'+code+'.html',await pg.content())}catch{};fail='alert repeat: '+s.alert;break}
+   await pg.waitForTimeout(1600);s=await snap();continue}
+  fail='alert: '+s.alert;break}
+ if(/المايك|المايك/.test(s.status||'')){
+  const skip=pg.locator('button').filter({hasText:/تخطّي/}).first();
+  if(await skip.count()&&!(await skip.isDisabled().catch(()=>true))){await skip.click().catch(()=>{});await pg.waitForTimeout(900);s=await snap();continue}
+  const mic=pg.locator('button[aria-label*="ابدأ المايك"],button[aria-label*="المايك"]').first();
+  if(await mic.count()){await mic.click().catch(()=>{});await pg.waitForTimeout(1400);await mic.click().catch(()=>{});await pg.waitForTimeout(700)}
+  const go=pg.locator('button').filter({hasText:/كمّل/}).first();
+  if(await go.count()&&!(await go.isDisabled().catch(()=>true)))await go.click().catch(()=>{});
+  await pg.waitForTimeout(600);s=await snap();continue
+ }
+ if(!s.activity&&!s.alpha&&s.inputs>0&&(s.ghost||true)){
+  const inp3=pg.locator('input[type=text]').first();
+  const shown=await pg.evaluate(()=>{const h=document.querySelector('.word-presentation h2');const t=(h?.textContent||'').trim();return t});
+  const cands=[shown,s.ghost].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  for(const cand of cands){
+   await inp3.fill('').catch(()=>{});
+   await inp3.click({timeout:3000}).catch(()=>{});
+   await inp3.pressSequentially(cand,{delay:50}).catch(()=>{});
+   await pg.waitForTimeout(900);
+   const a3=await snap();s=a3;
+   if(!(a3.status&&/جرّب تاني/.test(a3.status)))break
   }
-  return false;
+  continue
+ }
+ if(s.gate){await clickText(/البطل المستكشف/);await pg.waitForTimeout(300);const sb=pg.locator('button[type=submit]');if(await sb.count())await sb.click().catch(()=>{});await pg.waitForTimeout(1500);s=await snap();continue}
+ if(s.url.startsWith('/plans')){fail='redirected to /plans (locked)';break}
+ if(s.mapView){
+  const pins=pg.locator('.lesson-path button');
+  const n=await pins.count();
+  if(n===0){await pg.waitForTimeout(1200);s=await snap();continue}
+  if(n<L.lesson){fail='only '+n+' pins on map';break}
+  const pin=pins.nth(L.lesson-1);
+  let locked=null;try{locked=await pin.getAttribute('data-locked',{timeout:5000})}catch{await pg.waitForTimeout(800);s=await snap();continue}
+  if(locked==='1'){fail='lesson pin locked';break}
+  await pin.click();await pg.waitForTimeout(1800);s=await snap();continue
+ }
+ if(s.alpha){
+  const stage=s.alpha;
+  const inp=pg.locator('input[type=text]').first();
+  if(await inp.count()&&s.inputs>0){
+   const pair=(s.letterPair||'').replace(/\s+/g,'');
+   const first=(pair.match(/[a-zA-ZğışçöüĞİŞÇÖÜ]/)||[''])[0];
+   const cands=[s.ghost||'',first?first.toUpperCase():'',first?first.toLowerCase():''].filter((v,i,a)=>v&&a.indexOf(v)===i);
+   let ok=false;
+   for(const cand of cands){
+    const k=stage+'|'+cand;subCount[k]=(subCount[k]||0)+1;if(subCount[k]>2)continue;
+    await inp.fill('').catch(()=>{});
+    await inp.click({timeout:3000}).catch(()=>{});
+    await inp.pressSequentially(cand,{delay:50}).catch(()=>{});
+    await pg.waitForTimeout(500);
+    const chk=pg.locator('.primary:not([disabled])').first();
+    if(await chk.count())await chk.click().catch(()=>{});
+    await pg.waitForTimeout(900);const a2=await snap();
+    if(a2.alpha!==stage||(a2.status&&!/جرّب تاني/.test(a2.status))){s=a2;ok=true;break}
+    s=a2
+   }
+   if(ok)continue;
+   await pg.waitForTimeout(800);s=await snap();continue
+  }
+  const lc=pg.locator('.letter-choices button');
+  if(await lc.count()){
+   const target=(s.letterPair||'').replace(/\s+/g,'').charAt(0).toLowerCase();
+   let done=false;
+   for(let i=0;i<await lc.count();i++){const b=lc.nth(i);const txt=((await b.textContent())||'').trim().toLowerCase();if(txt===target){await b.click().catch(()=>{});done=true;break}}
+   if(!done)await lc.first().click().catch(()=>{});
+   await pg.waitForTimeout(900);s=await snap();continue
+  }
+  const tiles=pg.locator('.alpha-tiles button');
+  if(await tiles.count()){
+   const word=s.ghost||'';
+   let tapped=0;
+   for(const ch of Array.from(word)){for(let i=0;i<await tiles.count();i++){const b=tiles.nth(i);const txt=((await b.textContent())||'').trim();if(txt===ch&&!(await b.isDisabled().catch(()=>true))){await b.click().catch(()=>{});tapped++;await pg.waitForTimeout(120);break}}}
+   const sub=pg.locator('.primary:not([disabled])').first();
+   if(await sub.count())await sub.click().catch(()=>{});
+   await pg.waitForTimeout(900);s=await snap();continue
+  }
+  if(stage==='speech'){
+   const skip=pg.locator('button[aria-label="تخطّي التدريب بدون نقاط"]');
+   if(await skip.count()){await skip.click().catch(()=>{});await pg.waitForTimeout(800)}
+   const go=pg.locator('.primary:not([disabled])').first();
+   if(await go.count())await go.click().catch(()=>{});
+   await pg.waitForTimeout(800);s=await snap();continue
+  }
+  if(stage==='test'){
+   const hot=pg.locator('.alphabet-search button, .alphabet-search [role=button]');
+   const n=await hot.count().catch(()=>0);let moved=false;
+   for(let i=0;i<n;i++){
+    const b=hot.nth(i);
+    const lab=await b.getAttribute('aria-label',{timeout:2500}).catch(()=>null);
+    if(!lab)continue;
+    const cls=await b.getAttribute('class',{timeout:2500}).catch(()=>'')||'';
+    if(cls.includes('found'))continue;
+    await b.click({timeout:4000}).catch(()=>{});
+    await pg.waitForTimeout(260);
+    const prim=pg.locator('.primary:not([disabled])').first();
+    if(await prim.count()){await prim.click().catch(()=>{});await pg.waitForTimeout(700)}
+    const a4=await snap();
+    if(a4.alpha!==stage||a4.alpha===stage&&a4.status.includes('أحسنت')){s=a4;moved=true;break}
+   }
+   if(!moved){const nx=pg.locator('button[aria-label="المرحلة التالية"]:not([disabled])').first();if(await nx.count())await nx.click().catch(()=>{});await pg.waitForTimeout(700);s=await snap();}
+   continue
+  }
+  const prim=pg.locator('.primary:not([disabled])').first();
+  if(await prim.count()){await prim.click().catch(()=>{});await pg.waitForTimeout(900);s=await snap();continue}
+  await pg.waitForTimeout(600);s=await snap();continue
+ }
+ if(s.word){
+  if(s.word==='write'||s.word==='use'){
+   const inp=pg.locator('input[type=text]').first();
+   if(await inp.count()){
+    const word=s.ghost||(L.items[0]&&L.items[0].text)||'';
+    await inp.fill(word).catch(()=>{});await pg.waitForTimeout(900);
+    const after=await snap();
+    if(after.word!==s.word||after.sentence||after.activity){s=after;continue}
+    // try explicit check button
+    const chk=pg.locator('button').filter({hasText:/تحقق/}).first();
+    if(await chk.count())await chk.click().catch(()=>{});
+    await pg.waitForTimeout(700);s=await snap();continue
+   }
+   const opts=pg.locator('.answers button');
+   if(await opts.count()){await opts.first().click().catch(()=>{});await pg.waitForTimeout(800);s=await snap();continue}
+  }
+  if(s.word==='speech'){
+   const skip=pg.locator('button[aria-label="تخطّي التدريب بدون نقاط"]');
+   if(await skip.count()){await skip.click().catch(()=>{});await pg.waitForTimeout(900)}
+   const go=pg.locator('button').filter({hasText:/كمّل لتدريب الكلمة/}).first();
+   if(await go.count()&&!(await go.isDisabled().catch(()=>true)))await go.click().catch(()=>{});
+   await pg.waitForTimeout(800);s=await snap();continue
+  }
+  await pg.waitForTimeout(80);s=await snap();continue
+ }
+ if(s.sentence){
+  const skip=pg.locator('button[aria-label="تخطّي التدريب بدون نقاط"]');
+  if(await skip.count()){await skip.click().catch(()=>{});await pg.waitForTimeout(900)}
+  const go=pg.locator('button').filter({hasText:/كمّل للتحدي الجامع/}).first();
+  if(await go.count()&&!(await go.isDisabled().catch(()=>true))){await go.click().catch(()=>{});await pg.waitForTimeout(1000)}
+  s=await snap();continue
+ }
+ if(s.activity){
+  if(s.status&&/^(صحيح|أحسنت|تمام)/.test(s.status.trim())){await nextActivity();s=await snap();continue}
+  const m=s.activity.match(/(\d+)\s*\/\s*(\d+)/);const idx=m?Number(m[1])-1:-1;const total=m?Number(m[2]):0;
+  if(total&&idx>=total-1&&s.status&&/صحيح|أحسنت/.test(s.status)){
+   const nx=pg.locator('button[aria-label="النشاط التالي"]').first();
+   const nxDis=await nx.count()?await nx.isDisabled().catch(()=>true):true;
+   if(nxDis){
+    const key='end|'+s.activity;subCount[key]=(subCount[key]||0)+1;
+    if(subCount[key]>3){try{writeFileSync('/tmp/dom-'+code+'.html',await pg.content())}catch{};fail='drill finished at '+s.activity+' with no forward control';break}
+    const mapNext=pg.locator('button[aria-label="الخريطة التالية"]').first();
+    if(await mapNext.count()&&!(await mapNext.isDisabled().catch(()=>true)))await mapNext.click().catch(()=>{});
+    else await clickText(/عودة/);
+    await pg.waitForTimeout(900);s=await snap();continue
+   }
+  }
+  if(false){
+   const key='end|'+s.activity;subCount[key]=(subCount[key]||0)+1;
+   if(subCount[key]>4){try{writeFileSync('/tmp/dom-'+code+'.html',await pg.content())}catch{};fail='stuck after last task '+s.activity;break}
+   await nextActivity();
+   const stg=pg.locator('button[aria-label="المرحلة التالية"]').first();
+   if(await stg.count()&&!(await stg.isDisabled().catch(()=>true)))await stg.click().catch(()=>{});
+   const cont=pg.locator('button').filter({hasText:/كمّل|بدء|رجوع للكلمات/}).first();
+   if(await cont.count()&&!(await cont.isDisabled().catch(()=>true)))await cont.click({force:true}).catch(()=>{});
+   await pg.waitForTimeout(600);s=await snap();continue
+  }
+  const task=L.tasks[idx];
+  if(!task){fail='task index out of plan at '+s.activity;break}
+  const before=s;
+  if((task.type==='letter'||task.type==='paint')){
+   const inp2=pg.locator('.activity input[type=text]').first();
+   if(await inp2.count()){
+    const pair=(s.letterPair||'').replace(/\s+/g,'');
+    const cands=[s.ghost||'',(pair.match(/[a-zA-ZğışçöüĞİŞÇÖÜàâçéèêëîïôûùüÿœæ]/)||[''])[0]].filter((v,i,a)=>v&&a.indexOf(v)===i);
+    for(const cand of cands){
+     await inp2.fill(cand).catch(()=>{});
+     await pg.waitForTimeout(300);
+     const chk=pg.locator('.primary:not([disabled])').first();
+     if(await chk.count())await chk.click().catch(()=>{});
+     await pg.waitForTimeout(800);const a2=await snap();
+     s=a2;if(!(a2.status&&/جرّب تاني/.test(a2.status)))break
+    }
+    continue
+   }
+  }
+  if(task.type==='order'){
+   const bank=pg.locator('.word-bank button');
+   const bn=await bank.count();const texts=[];
+   for(let i=0;i<bn;i++)texts.push(((await bank.nth(i).textContent())||'').trim());
+   let seq=[];for(const w of (task.words||[])){if(texts.includes(w))seq.push(w)}
+   if(!seq.length){let rest=String(task.answer||'');let guard=0;
+    while(rest.length&&guard++<60){const cand=texts.filter(t=>t&&rest.startsWith(t)).sort((a,b)=>b.length-a.length)[0];if(!cand)break;seq.push(cand);rest=rest.slice(cand.length)}}
+   for(const w of seq){for(let i=0;i<bn;i++){const b=bank.nth(i);const txt=texts[i];if(txt===w&&!(await b.isDisabled().catch(()=>true))){await b.click().catch(()=>{});await pg.waitForTimeout(120);break}}}
+   const sub=pg.locator('button').filter({hasText:/تحقق من الترتيب/}).first();
+   if(await sub.count()&&!(await sub.isDisabled().catch(()=>true)))await sub.click().catch(()=>{});
+  } else if(task.type==='count'){
+   const plus=pg.locator('button[aria-label="أضف نجمة"]');
+   const n=Number(task.answer)||0;for(let i=0;i<n;i++){await plus.click().catch(()=>{});await pg.waitForTimeout(80)}
+   await pg.locator('button').filter({hasText:/تحقق من العدد/}).first().click().catch(()=>{});
+  } else if(task.type==='position'){
+   await pg.locator('button[aria-label="'+task.answer+'"]').first().click().catch(()=>{});
+  } else if(task.type==='clock'){
+   await pg.locator('button[aria-label="الساعة '+task.answer+'"]').first().click().catch(()=>{});
+  } else if(task.type==='pack'||task.type==='sequence'){
+   const opts=task.options.map(o=>Array.isArray(o)?o[0]:o);const chosen=[...opts].sort().join('|');
+   const seq=(task.answer||'').split('|');
+   for(const w of seq){const b=pg.locator('.answers button').filter({hasText:w}).first();if(await b.count()&&!(await b.isDisabled())){await b.click().catch(()=>{});await pg.waitForTimeout(120)}}
+   await pg.locator('button').filter({hasText:/تحقق من الاختيار/}).first().click().catch(()=>{});
+  } else if(task.type==='gallery'){
+   await pg.locator('button[aria-label="'+task.answer+'"]').first().click().catch(()=>{});
+  } else {
+   // meaning/picture/review/letter/paint: click option whose text equals the plan answer,
+   // else click options one by one until the stage actually advances (a real learner path)
+   const opts=pg.locator('.answers button');
+   const n=await opts.count();
+   let clicked=false;
+   for(let i=0;i<n;i++){const b=opts.nth(i);const txt=((await b.textContent())||'').trim();if(txt===String(task.answer).trim()&&!(await b.isDisabled())){await b.click().catch(()=>{});clicked=true;break}}
+   if(!clicked){
+    const base2=await snap();let advanced=false;
+    for(let i=0;i<n;i++){const b=opts.nth(i);if(await b.isDisabled())continue;await b.click().catch(()=>{});const nx=await waitChange(base2,3500);
+     if(!(nx.status&&/جرّب تاني/.test(nx.status))){s=nx;advanced=true;break}}
+    if(!advanced){try{writeFileSync('/tmp/dom-'+code+'.html',await pg.content())}catch{};fail='no option advanced task '+idx+' type '+task.type;break}
+    continue}
+
+  }
+  s=await waitChange(before,7000);
+  if(s.status&&!/جرّب تاني/.test(s.status))await awaitSettle();
+  if(s.activity===before.activity&&s.status&&!/جرّب تاني/.test(s.status)){await nextActivity();s=await snap()}
+  if(s.status&&/جرّب تاني/.test(s.status)){
+   const opts2=pg.locator('.answers button');const n2=await opts2.count();let adv=false;const b2=s;
+   for(let i=0;i<n2;i++){const b=opts2.nth(i);if(await b.isDisabled())continue;await b.click().catch(()=>{});const nx=await waitChange(b2,3500);if(!(nx.status&&/جرّب تاني/.test(nx.status))){s=nx;adv=true;break}}
+   if(!adv){fail='WRONG verdict on task '+idx+' ('+task.type+') plan answer='+task.answer;break}
+  }
+  continue
+ }
+ await pg.waitForTimeout(700);s=await snap();
+}catch(e){crashed=String(e.message).slice(0,160);fail='crash: '+crashed;break}
 }
-const wait = (ms) => pg.waitForTimeout(ms);
-
-await pg.goto(base + '/login', {waitUntil: 'domcontentloaded', timeout: 60000});
-await pg.waitForTimeout(1500);
-await pg.locator('input[type=email]').fill(email);
-await pg.locator('input[type=password]').fill(password);
-await pg.getByRole('button', {name: /تسجيل دخول/}).first().click();
-await pg.waitForTimeout(4500);
-await pg.goto(base + '/language-adventure/' + path, {waitUntil: 'domcontentloaded', timeout: 60000});
-await pg.waitForTimeout(3500);
-if (await pg.getByRole('button', {name: /ابدأ الخريطة الأولى/}).count()) {
-  await pg.locator('input').first().fill('بطل التجربة');
-  await pg.getByRole('button', {name: /البطل المستكشف/}).first().click().catch(() => {});
-  await pg.waitForTimeout(300);
-  await pg.getByRole('button', {name: /ابدأ الخريطة الأولى/}).first().click({timeout: 12000}).catch(() => {});
-  await pg.waitForTimeout(3500);
+let visited=null,finText=s.finH1+' | '+s.finP;
+if(verdict==='finished'){
+ const back=pg.locator('button').filter({hasText:/ارجع للخريطة/}).first();
+ if(await back.count()){await back.click().catch(()=>{});await pg.waitForTimeout(2500);
+  visited=await pg.evaluate(()=>{const pins=[...document.querySelectorAll('.lesson-path button')];return pins.map(p=>p.className)});
+ }
 }
-await pg.waitForSelector('.lesson-path button', {timeout: 30000}).catch(() => {});
-if (!(await pg.locator('.lesson-panel').count())) {
-  await pg.locator('.lesson-path button').first().click({timeout: 12000}).catch(() => {});
-  await pg.waitForTimeout(2500);
-}
-const start = await sig();
-console.log('START ' + JSON.stringify({path, sig: start}));
-
-let writeResult = null;
-let orderTries = 0;
-for (let step = 1; step <= maxSteps; step++) {
-  const s = await sig();
-  console.log('#' + step + ' ' + s.slice(0, 90));
-  const doneInfo = await pg.evaluate(`(() => { const f = document.querySelector('.finished'); const t = /أنهيت مهمة|اكتملت المحطة|خلصت المحطة|محطة مكتملة/.test(document.body.innerText); return f ? 'finished:' + (f.innerText || '').slice(0, 80) : (t ? 'text' : ''); })()`);
-  if (doneInfo) { console.log('STATION_DONE at step ' + step + ' ' + doneInfo.replace(/\s+/g, ' ')); break; }
-
-  if (s.startsWith('nopanel')) {
-    if (await pg.getByRole('button', {name: /ابدأ الخريطة الأولى/}).count()) {
-      await pg.locator('input').first().fill('بطل التجربة').catch(() => {});
-      await pg.getByRole('button', {name: /البطل المستكشف/}).first().click().catch(() => {});
-      await wait(400);
-      await pg.getByRole('button', {name: /ابدأ الخريطة الأولى/}).first().click({timeout: 12000}).catch(() => {});
-      await wait(4000);
-      continue;
-    }
-    const st = pg.locator('.lesson-path button');
-    if (await st.count()) { await st.first().click({timeout: 8000}).catch(() => {}); await wait(4000); continue; }
-    await wait(2000);
-    continue;
-  }
-  // 1. word-writing card
-  if (s.includes('WP0')) {
-    const word = ((await pg.locator('.word-presentation h2').first().textContent().catch(() => '')) || '').trim();
-    const tiles = pg.locator('.alpha-tiles button'); const n = await tiles.count(); const labels = [];
-    for (let k = 0; k < n; k++) labels.push(((await tiles.nth(k).textContent()) || '').trim());
-    for (const ch of Array.from(word)) { const label = ch === ' ' ? '␣' : ch; const i2 = labels.indexOf(label); if (i2 >= 0) { await tiles.nth(i2).click().catch(() => {}); labels[i2] = '__'; await wait(180); } }
-    const strip = ((await pg.locator('.alpha-word-track').first().innerText().catch(() => '')) || '').replace(/\s+/g, '');
-    net.length = 0;
-    await pg.getByRole('button', {name: /تحقق من الكتابة/}).first().click().catch(() => {});
-    let moved = false; const seen = [];
-    for (let t = 0; t < 6; t++) {
-      await wait(900);
-      const now = await sig();
-      const st = await pg.evaluate(`(() => { const p = document.querySelector('.word-challenge p[role=status]'); return p ? p.textContent : 'nostatus'; })()`);
-      seen.push(now.split('~')[3] + ':' + st);
-      if (!now.includes('WP0')) { moved = true; break; }
-      if (st.includes('جرّب')) break;
-    }
-    writeResult = {path, word, strip, moved, seen, net: net.slice(-2)};
-    console.log('WRITE ' + JSON.stringify(writeResult));
-    continue;
-  }
-
-  // 2. tile-building stage (alphabet example / word build)
-  if (Number(s.split('~')[7]) > 0) {
-    const h1 = ((await pg.locator('.lesson-panel h1').first().textContent().catch(() => '')) || '').trim();
-    const target = (h1.split(/\s+/).pop() || '').trim();
-    const tiles = pg.locator('.alpha-tiles button'); const n = await tiles.count(); const labels = [];
-    for (let k = 0; k < n; k++) labels.push(((await tiles.nth(k).textContent()) || '').trim());
-    const wanted = Array.from(target).map(c => c === ' ' ? '␣' : c).filter(c => labels.includes(c));
-    for (const ch of wanted) { const i2 = labels.indexOf(ch); if (i2 >= 0) { await tiles.nth(i2).click().catch(() => {}); labels[i2] = '__'; await wait(160); } }
-    await pg.getByRole('button', {name: /تحقق من الكلمة|تحقق/}).first().click({timeout: 3000}).catch(() => {});
-    await wait(900);
-    continue;
-  }
-
-  // 2b. picture-search stage inside the alphabet: tap the named picture, then the advance button
-  const promptEl = pg.locator('.search-prompt').first();
-  if (await promptEl.count()) {
-    const word = (((await promptEl.textContent()) || '').trim().split(/\s+/)[0] || '');
-    if (word) {
-      const hot = pg.locator(`[aria-label="عنصر ${word}"]`).first();
-      if (await hot.count()) { await hot.click({timeout: 2000}).catch(() => {}); await wait(650); }
-    }
-    const adv = pg.getByRole('button', {name: /العنصر التالي|المجموعة التالية/});
-    if (await adv.count()) { await adv.first().click({timeout: 2500}).catch(() => {}); await wait(750); }
-    continue;
-  }
-
-  if (s.includes('رتّب') && !globalThis.__orderDumped) {
-    globalThis.__orderDumped = 1;
-    const html = await pg.evaluate(() => { const a = document.querySelector('.lesson-panel .activity') || document.querySelector('.lesson-panel'); if (!a) return 'noactivity'; const classes = [...new Set([...a.querySelectorAll('*')].map((e) => String(e.className)).filter(Boolean))]; const texts = [...a.querySelectorAll('button')].map((b) => (b.textContent || '').trim().slice(0, 14)); return JSON.stringify({classes, texts}); });
-    console.log('ORDERDOM ' + html);
-  }
-
-  // 2c. order-the-sentence task: fill the track in the sentence's own order, then verify
-  const bank = pg.locator('.word-bank button');
-  const bankN = await bank.count();
-  if (bankN > 0) {
-    const labels = [];
-    for (let i = 0; i < bankN; i++) labels.push((((await bank.nth(i).textContent()) || '').trim()));
-    const exp = expectedFor(labels);
-    const order = exp ? exp.split(/\s+/) : labels.slice();
-    for (const w of order) {
-      const i2 = labels.indexOf(w);
-      if (i2 >= 0) { await bank.nth(i2).click({timeout: 1500}).catch(() => {}); labels[i2] = '__'; await wait(200); }
-    }
-    const track = await pg.evaluate(() => { const t = document.querySelector('.sentence-track'); return t ? t.innerText.replace(/\s+/g, ' ') : 'notrack'; });
-    const fbox = await pg.evaluate(() => { const b = document.querySelector('.stage-footer button.primary'); if (!b) return 'nofooter'; const r = b.getBoundingClientRect(); return Math.round(r.y) + '+' + Math.round(r.height) + ' vh' + window.innerHeight + ' dis' + (b.hasAttribute('disabled') ? 1 : 0); });
-    const verify = pg.locator('.stage-footer button.primary').first();
-    const enabled = await verify.isEnabled().catch(() => null);
-    await verify.click({timeout: 5000}).catch((e) => console.log('FOOTCLICKERR ' + String(e).slice(0, 120)));
-    await wait(1600);
-    const status = await pg.evaluate(() => { const p = document.querySelector('.activity p[role=status]'); return p ? p.textContent + '/' + p.className : 'nostatus'; });
-    console.log('ORDER ' + JSON.stringify({labels0: order.join('|'), exp, track, enabled, fbox, status}));
-    continue;
-  }
-
-  // 3. choice stages: letter choices, answers, applied use
-  const choices = pg.locator('.letter-choices button, .answers button');
-  const cn = await choices.count();
-  if (cn > 0) {
-    let moved = false;
-    for (let i = 0; i < cn; i++) {
-      moved = await act(async () => { await choices.nth(i).click({timeout: 1500}).catch(() => {}); }, 1800);
-      if (moved) break;
-    }
-    if (!moved) { await wait(400); }
-    continue;
-  }
-
-  // 4. speech / skip / continue
-  const mic = pg.getByText(/المايك/).first();
-  if (await mic.count()) {
-    await mic.click({timeout: 2000}).catch(() => {});
-    await wait(700);
-    await pg.getByRole('button', {name: /تخطّ|تخطي/}).first().click({timeout: 2500}).catch(() => {});
-    await wait(1200);
-    continue;
-  }
-  const skip = pg.getByRole('button', {name: /تخطّ|تخطي|كمّل|متابعة|التالي|المرحلة التالية|كمّل لتدريب/});
-  if (await skip.count()) {
-    await skip.first().click({timeout: 2000}).catch(() => {});
-    await wait(900);
-    continue;
-  }
-  const primary = pg.locator('.lesson-panel button.primary:not([disabled])').first();
-  if (await primary.count()) { await primary.scrollIntoViewIfNeeded().catch(() => {}); await primary.click({timeout: 2500, force: true}).catch(() => {}); await wait(900); continue; }
-  const primaryAny = pg.locator('.lesson-panel button:not([disabled])').last();
-  if (await primaryAny.count()) { await primaryAny.click({timeout: 2000}).catch(() => {}); await wait(900); continue; }
-  await wait(600);
-}
-console.log('RESULT ' + JSON.stringify({path, start, writeResult, net: net.slice(-4)}));
+const out={visited,code,lesson:lessonId,map:L.map,lessonNo:L.lesson,tag,verdict,fail,steps,seconds:Math.round((Date.now()-t0)/1000),finishedP:finText,api,log:log.slice(-40)};
+await pg.screenshot({path:'/tmp/walk-'+code+'-'+lessonId+'-'+tag+'.png'}).catch(()=>{});
+writeFileSync('/tmp/walk-'+code+'-'+lessonId+'-'+tag+'.json',JSON.stringify(out,null,1));
+console.log('RESULT '+JSON.stringify({verdict,fail,steps,seconds:out.seconds,fin:out.finishedP.slice(0,160),api:api.slice(-6),prof:{snap:prof.snap,snaps:prof.snaps,wait:prof.wait,waits:prof.waits,timeouts:prof.timeouts,timeoutMs:prof.timeoutMs,steps,seconds:out.seconds}}));
 await br.close();
