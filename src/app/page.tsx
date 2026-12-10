@@ -854,7 +854,6 @@ export default function PixiHomePage() {
           </div>
 
           <div className="lg:w-1/2 relative min-h-[300px] bg-gradient-to-br from-white/5 to-white/0 p-8 flex items-center justify-center overflow-hidden border-t lg:border-t-0 lg:border-r border-white/10">
-            <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.05]" />
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#06D6A0]/20 rounded-full blur-[80px]" />
             
             <motion.div 
