@@ -11,8 +11,7 @@ const RU:Record<string,Info>={
 Ф:{latin:'F',arabic:'ف'},Х:{latin:'Kh',arabic:'خ',note:'شكلها مثل X لكن صوتها خ'},Ц:{latin:'Ts',arabic:'تس'},Ч:{latin:'Ch',arabic:'تش'},Ш:{latin:'Sh',arabic:'ش'},Щ:{latin:'Shch',arabic:'ش طويلة (شش)'},
 Ъ:{latin:'"',arabic:'بلا صوت',note:'علامة صلبة، تفصل بين صوتين'},Ы:{latin:'Y',arabic:'صوت بين إ وأ من وسط الفم (ɨ)'},Ь:{latin:"'",arabic:'بلا صوت',note:'علامة ليّنة، ترقّق الحرف قبلها'},
 Э:{latin:'E',arabic:'إ (e)',note:'مثل E الإنجليزي'},Ю:{latin:'Yu',arabic:'يُو (yu)'},Я:{latin:'Ya',arabic:'يا (ya)'}};
-const RUL:Record<string,string>={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'yo',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'kh',ц:'ts',ч:'ch',ш:'sh',щ:'shch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'};
-export const ruLatin=(w:string)=>Array.from(w.toLowerCase()).map(c=>RUL[c]??c).join('');
+export {ruLatin} from '@/lib/languageAdventure/ruLatin.mjs';
 const ZH:Record<string,string>={b:'ب (بدون نفَس)',p:'پ (ب مع نفَس)',m:'م',f:'ف',d:'د (بدون نفَس)',t:'ت (مع نفَس)',n:'ن',l:'ل',g:'ك/ج مصرية (بدون نفَس)',k:'ك (مع نفَس)',h:'خ خفيفة',j:'ج (جي)',q:'تش (تشي)',x:'ش (شي)',zh:'ج مفخمة (ج مع لسان مرفوع)',ch:'تش مفخمة',sh:'ش مفخمة',r:'ر مفخمة تشبه ژ',z:'تس',c:'تس مع نفَس',s:'س',a:'آ',o:'أو',e:'صوت بين أ وع خفيف (ɤ)',i:'إي',u:'أو',ü:'ي مضمومة الشفتين (مثل u الفرنسية)',ai:'آي',ei:'إي (ey)',ao:'آو',ou:'أو (ow)',an:'آن',en:'إن',ang:'آنغ',eng:'إنغ',ong:'ونغ'};
 const KV:Record<string,string>={a:'َ',i:'ِي',u:'ُو',e:'ِ',o:'ُ'};
 const KC:Record<string,string>={k:'ك',s:'س',sh:'ش',t:'ت',ch:'تش',ts:'تس',n:'ن',h:'ه',f:'ف',m:'م',y:'ي',r:'ر',w:'و'};

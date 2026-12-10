@@ -1,6 +1,8 @@
 import {russianScenes} from './russianScenes.mjs';
 // Original Russian introductory story. All child identities are fictional.
-const v=(text,ar,art)=>({text,ar,...(art?{art}:{})});const l=(id,title,goal,items,sentence,meaning,note='')=>({id,title,goal,items,sentence,meaning,note});
+import {ruLatin} from './ruLatin.mjs';
+// The Latin line sits in the same slot Chinese and Japanese use for pinyin.
+const v=(text,ar,art)=>({text,ar,...(art?{art}:{}),pinyin:ruLatin(text)});const l=(id,title,goal,items,sentence,meaning,note='')=>({id,title,goal,items,sentence,meaning,note});
 export const russian={id:'ru',locale:'ru-RU',name:'الروسية',title:'Путешествие с Миром',alphabet:'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ',alphabetNote:'٣٣ حرفًا في الأبجدية السيريلية الروسية، ومنها علامتان صامتتان Ъ وЬ. لا نخترع صوتًا لهما، بل نراهما داخل كلمة. Ё حرف مستقل عن Е. اسم الحرف مختلف عن صوته في الكلمة.',maps:[
 {id:'moskva',title:'موسكو',art:'map-1.webp',lessons:[
 l('privet','الحروف والتحية','تقرأ الحروف وتحيّي صديقًا في القصة.',[v('Привет!','أهلًا، لصديق'),v('Здравствуйте!','مرحبًا، بأدب'),v('До свидания!','إلى اللقاء'),v('Спасибо!','شكرًا'),v('Как тебя зовут?','ما اسمك؟ لصديق'),v('Меня зовут Аня.','اسمي آنيا.')],'Меня зовут Аня.','اسمي آنيا.','آنيا شخصية خيالية. Привет غير رسمية، وЗдравствуйте للمخاطبة المهذبة.'),
