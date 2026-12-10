@@ -1026,7 +1026,7 @@ function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, 
   }, [letterData.letter]);
 
   const handleMobileCorrect = async (cx: number, cy: number) => {
-    if(sync.active){const r=await sync.submit('en-alpha:'+letterData.letter+':letter',letterData.letter,undefined,true);if(!r?.correct){onLeoReact('sad');return}}
+    if(sync.active){const r=await sync.submit('en-alpha:'+letterData.letter+':letter',letterData.letter,undefined,true);if(r&&!r.correct){onLeoReact('sad');return}}
     speakLetter(letterData.letter); playCoinSound(); onCombo(); onLeoReact('happy');
     setConfettiPos({ x: cx, y: cy }); setConfettiTrigger(t => t + 1); onCorrect(cx, cy);
     pending.current=setTimeout(onDone, 1400);
