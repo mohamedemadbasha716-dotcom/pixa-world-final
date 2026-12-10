@@ -128,11 +128,13 @@ export default function LeoLion({
                 stiffness: 400,
                 damping: 20,
               }}
-              className="absolute left-1/2 -translate-x-1/2 pointer-events-none"
+              className="absolute right-0 md:left-1/2 md:right-auto md:-translate-x-1/2 pointer-events-none"
               style={{
                 bottom: '100%',
                 marginBottom: '6px',
-                whiteSpace: 'nowrap',
+                whiteSpace: 'normal',
+                maxWidth: 'min(260px, 64vw)',
+                textAlign: 'center',
               }}
             >
               <div
