@@ -630,3 +630,10 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 .write-actions.stage-footer{position:fixed;left:0;right:0;bottom:104px;z-index:60;display:flex;justify-content:center;padding:0 14px;pointer-events:none}
 .write-actions.stage-footer button{pointer-events:auto;font:inherit;font-size:17px;font-weight:bold;min-height:44px;padding:10px 24px;border-radius:15px;border:2px solid #ffe4ac;background:#f3c77f;color:#16373c;cursor:pointer;box-shadow:0 8px 20px #00161a99}
 .write-actions.stage-footer button:disabled{opacity:.6;cursor:default}
+
+/* Helper keys under the write box: one wrapped row inside the card, never a column.
+   Each key carries an inline display:flex, which makes it block-level, so the row
+   stacked; !important is what puts them back on one line. Colours, sizes and the
+   letter-above-hint shape are untouched. */
+.french-special-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:flex-start;max-width:100%;margin-top:6px}
+.french-special-keys button{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center}
