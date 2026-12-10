@@ -25,6 +25,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Pixa World - تعلم اللغات",
   description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Pixa World - تعلم اللغات",
     description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
@@ -32,11 +35,20 @@ export const metadata: Metadata = {
     locale: "ar",
     url: SITE_URL,
     siteName: "Pixa World",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Pixa World - تعلم اللغات",
+      },
+    ],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Pixa World - تعلم اللغات",
     description: "تطبيق تفاعلي لتعلم اللغات بطريقة ممتعة",
+    images: ["/og-image.jpg"],
   },
   manifest: "/manifest.json",
   appleWebApp: {
@@ -64,8 +76,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
+  // Pinch-zoom stays available: blocking it fails WCAG 1.4.4 and locks out
+  // anyone who needs to magnify Arabic text or a small button.
+  maximumScale: 5,
+  userScalable: true,
   viewportFit: "cover",
   themeColor: "#07090D",
 };

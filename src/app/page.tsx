@@ -271,7 +271,7 @@ export default function PixiHomePage() {
   useEffect(()=>{const real=(x:any)=>!!x&&!x.user?.is_anonymous;supabase.auth.getSession().then(({data})=>setSignedIn(real(data.session)));const {data}=supabase.auth.onAuthStateChange((_e,ses)=>setSignedIn(real(ses)));return()=>data.subscription.unsubscribe();},[]);
   useEffect(()=>{/* بوابة العوالم متوقفة: عالم الكبار متوقف مؤقتًا بقرار المالك */},[]);
   const dismissGateway=()=>{try{localStorage.setItem('pixa-gateway-dismissed','1')}catch{};setGateway(false)};
-  const books=[...BOOKS_DATA,{id:7,title:'اللغة الفرنسية',color:'#3b6cbe',img:'/books/french-book.webp',students:'',flag:'🇫🇷',desc:'جزر لوسيان',route:'/language-adventure',available:true,langCode:'fr'},{id:8,title:'اللغة الإيطالية',color:'#55785f',img:'/books/italian-book.webp',students:'',flag:'🇮🇹',desc:'رحلة إليو في إيطاليا',route:'/language-adventure/italian',available:true,langCode:'it'},{id:9,title:'اللغة التركية',color:'#a54d3e',img:'/books/turkish-book.webp',students:'',flag:'🇹🇷',desc:'رحلة دنيز في تركيا',route:'/language-adventure/turkish',available:true,langCode:'tr'}].map(book=>book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة'}:book.langCode==='ru'?{...book,route:'/language-adventure/russian',available:true,desc:'رحلة مير في روسيا'}:book.langCode==='zh'?{...book,route:'/language-adventure/chinese',available:true,desc:'رحلة لان في الصين'}:book.langCode==='ja'?{...book,route:'/language-adventure/japanese',available:true,desc:'رحلة هيكاري في اليابان'}:book);
+  const books=BOOKS_DATA.map(book=>book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة'}:book.langCode==='ru'?{...book,route:'/language-adventure/russian',available:true,desc:'رحلة مير في روسيا'}:book.langCode==='zh'?{...book,route:'/language-adventure/chinese',available:true,desc:'رحلة لان في الصين'}:book.langCode==='ja'?{...book,route:'/language-adventure/japanese',available:true,desc:'رحلة هيكاري في اليابان'}:book);
 
   useEffect(()=>{let active=true,version=0;const check=async()=>{const run=++version;setOwnerPreview(false);const {data}=await supabase.auth.getSession();if(!data.session)return;try{const response=await fetch('/api/english-adventure/owner',{headers:{Authorization:'Bearer '+data.session.access_token},cache:'no-store'});if(active&&run===version&&response.ok)setOwnerPreview(true);}catch{}};void check();const {data}=supabase.auth.onAuthStateChange(()=>{void check()});return()=>{active=false;version++;data.subscription.unsubscribe()};},[]);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -817,7 +817,7 @@ export default function PixiHomePage() {
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* 5.5 قسم الآباء والتوافق مع الأجهزة */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="w-full max-w-6xl mx-auto px-6 mb-24 z-10 relative">
+      <section id="about" className="w-full max-w-6xl mx-auto px-6 mb-24 z-10 relative">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -993,14 +993,14 @@ export default function PixiHomePage() {
             </h2>
 
             <p className="text-white/90 text-sm md:text-base max-w-md mx-auto font-medium leading-relaxed">
-              سجّلوا مجاناً دلوقتي وخلّوا طفلكم يبدأ رحلة تعلم اللغات بأسلوب ممتع ومختلف — مش هيحس إنه بيذاكر!
+              أول درس في كل لغة مجاني تمامًا وبدون بطاقة ائتمان، والاشتراك بعده باقة مدفوعة تختار مدتها وتدفعها مرة واحدة بتحويل على المحفظة، وبدون تجديد تلقائي.
             </p>
 
             <div className="flex flex-wrap justify-center gap-4 text-sm font-bold text-white/90">
               {[
-                '✅ مجاني تماماً للبداية',
+                '✅ أول درس في كل لغة مجاني',
                 '✅ بدون بطاقة ائتمان',
-                '✅ جرّب مع طفلك خطوة بخطوة',
+                '✅ بدون تجديد تلقائي',
               ].map((point, i) => (
                 <span key={i} className="bg-white/15 px-4 py-2 rounded-full backdrop-blur-sm">
                   {point}
@@ -1035,7 +1035,7 @@ export default function PixiHomePage() {
       {/* ═══════════════════════════════════════════════════════════ */}
       {/* 9. FAQ - أسئلة شائعة */}
       {/* ═══════════════════════════════════════════════════════════ */}
-      <section className="w-full max-w-3xl mx-auto px-6 mb-24 z-10 relative">
+      <section id="faq" className="w-full max-w-3xl mx-auto px-6 mb-24 z-10 relative">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -1060,7 +1060,7 @@ export default function PixiHomePage() {
             },
             {
               q: 'هل المنصة مجانية؟',
-              a: 'راجع صفحة الخطط وحالة المحتوى قبل أي اشتراك. بعض الرحلات معاينات خاصة وليست متاحة لكل الحسابات.',
+              a: 'أول درس في كل لغة مجاني تمامًا وبدون بطاقة ائتمان، والاشتراك بعده باقة مدفوعة تختار مدتها وتدفعها مرة واحدة بتحويل على المحفظة، وبدون تجديد تلقائي.',
               color: '#4CC9F0'
             },
             {
@@ -1137,11 +1137,11 @@ export default function PixiHomePage() {
             <div className="space-y-4">
               <h4 className="font-black text-sm text-white">روابط سريعة</h4>
               {[
-                { label: 'عن المنصة', href: '/plans' },
-                { label: 'المنهج التعليمي', href: '/plans' },
+                { label: 'عن المنصة', href: '/#about' },
+                { label: 'المنهج التعليمي', href: '/books' },
                 { label: 'الأسعار والاشتراكات', href: '/plans' },
                 { label: 'لوحة تحكم الآباء', href: '/parents' },
-                { label: 'الأسئلة الشائعة', href: '/plans' },
+                { label: 'الأسئلة الشائعة', href: '/#faq' },
               ].map((link, i) => (
                 <a key={i} href={link.href} className="block text-gray-300 text-sm hover:text-[#4CC9F0] transition-colors font-medium">
                   {link.label}
