@@ -323,7 +323,7 @@ function FlyingItems({ items }: { items: FlyingItem[] }) {
 // ═══════════════════════════════════════
 // 🖼️ Number Display (Floating & Glowing)
 // ═══════════════════════════════════════
-function HeroNumberDisplay({ numData, isMobile, overrideSize, hideNumeral }: { numData: EnglishNumberItem; isMobile?: boolean; overrideSize?: number; hideNumeral?: boolean }) {
+function HeroNumberDisplay({ numData, isMobile, overrideSize }: { numData: EnglishNumberItem; isMobile?: boolean; overrideSize?: number }) {
   const size = overrideSize || (isMobile ? 190 : 260);
   const imgSrc = NUMBER_IMAGES[numData.num];
 
@@ -343,12 +343,7 @@ function HeroNumberDisplay({ numData, isMobile, overrideSize, hideNumeral }: { n
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }} 
         className="relative z-10 w-full h-full flex items-center justify-center"
       >
-        {hideNumeral ? (
-          <div className="relative z-10 w-[74%] h-[74%] rounded-full flex items-center justify-center border-4" data-ask-card="1"
-            style={{ background: `linear-gradient(180deg, ${numData.gradient[0]}, ${numData.gradient[1]})`, borderColor: numData.color, boxShadow: `0 0 40px ${numData.color}66` }}>
-            <Volume2 size={Math.round(size * 0.4)} className="text-white/90" aria-hidden="true" />
-          </div>
-        ) : imgSrc ? (
+        {imgSrc ? (
           <img 
             src={imgSrc} 
             alt={`Number ${numData.num}`} 
@@ -413,7 +408,7 @@ function ListenPhase({ numData, allNumbers, onDone, onLeoReact, onCombo, onCorre
 
       {/* الرقم وزرار الصوت */}
       <div className="relative">
-        <HeroNumberDisplay numData={numData} isMobile={isMobile} hideNumeral />
+        <HeroNumberDisplay numData={numData} isMobile={isMobile} />
         <motion.button 
           whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}
           onClick={() => speakEnglishNumber(numData.en)} 
@@ -503,7 +498,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
       </motion.div>
 
       {/* عرض صورة الرقم المصغرة بدلاً من الإيموجي */}
-      <HeroNumberDisplay numData={numData} isMobile={isMobile} overrideSize={isMobile ? 120 : 160} hideNumeral />
+      <HeroNumberDisplay numData={numData} isMobile={isMobile} overrideSize={isMobile ? 120 : 160} />
 
       {/* أماكن الحروف (مع الحروف الشفافة كدليل) */}
       <div className="flex gap-2.5 justify-center min-h-[60px] mt-2" dir="ltr">
