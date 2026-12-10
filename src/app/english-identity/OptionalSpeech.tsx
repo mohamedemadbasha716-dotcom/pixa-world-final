@@ -38,7 +38,7 @@ export default function OptionalSpeech({word,onNext,visual,color='#9D4EDD'}:{wor
   </div>
   <p role="status" aria-live="polite" data-speech-state={state.kind} style={{fontSize:14,lineHeight:1.7,minHeight:44,margin:'10px 0 4px'}}>{state.message}</p>
   {state.heard&&<p lang="en-GB" dir="ltr" style={{fontSize:13,overflowWrap:'anywhere',margin:'0 0 4px'}}>سمعت: {state.heard}</p>}
-  {state.kind!=='success'&&<button type="button" className="speech-skip" onClick={skip} aria-label="تخطّي التدريب بدون نقاط" style={{padding:'10px 18px',minHeight:44,borderRadius:16,background:'#334155',color:'#fff',fontWeight:800,margin:'2px 0 6px'}}>تخطّي، من غير نقاط ⏭️</button>}
+  {(state.kind==='skip'||state.kind==='blocked')&&<button type="button" onClick={skip} aria-label="تخطّي التدريب بدون نقاط" style={{padding:'10px 18px',minHeight:44,borderRadius:16,background:'#334155',color:'#fff',fontWeight:800,margin:'2px 0 6px'}}>تخطّي، من غير نقاط ⏭️</button>}
   <p style={{fontSize:11,lineHeight:1.6,color:'#cbd5e1',margin:'6px 0 0'}}>المتصفح ممكن يبعت الصوت لخدمة التعرف التابعة له. بيكسا مبتحفظش الصوت ولا النص. ده تدريب على الكلمة المسموعة، مش تقييم لدقة النطق.</p>
  </section>;
 }
