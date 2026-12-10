@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/cf-art.mjs && next build",
+    "build": "node scripts/cf-art.mjs && tsx qa/stage-parity.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
