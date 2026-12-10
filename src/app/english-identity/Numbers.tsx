@@ -925,7 +925,7 @@ function ListenPhase({ numData, allNumbers, groupTitle, onDone, onLeoReact, onCo
   }, [numData.num]);
 
   const handleMobileCorrect = async (cx: number, cy: number) => {
-    if (sync.active) { const r = await sync.submit('en-number:' + numData.num + ':listen', String(numData.num), undefined, true); if (!r?.correct) { onLeoReact('sad'); setRetry(k => k + 1); return; } }
+    if (sync.active) { const r = await sync.submit('en-number:' + numData.num + ':listen', String(numData.num), undefined, true); if (r && !r.correct) { onLeoReact('sad'); setRetry(k => k + 1); return; } }
     speakEnglishNumber(numData.en);
     playCoinSound();
     onCombo();
@@ -944,7 +944,7 @@ function ListenPhase({ numData, allNumbers, groupTitle, onDone, onLeoReact, onCo
     if (busy.current) return;
     const localOk = input.trim() === String(numData.num);
     let accepted = localOk;
-    if (sync.active) { busy.current = true; const r = await sync.submit('en-number:' + numData.num + ':listen', input.trim(), undefined, localOk); busy.current = false; accepted = !!r?.correct; }
+    if (sync.active) { busy.current = true; const r = await sync.submit('en-number:' + numData.num + ':listen', input.trim(), undefined, localOk); busy.current = false; accepted = r ? r.correct === true : localOk; }
     if (accepted) {
       setStatus('correct');
       speakEnglishNumber(numData.en);
@@ -1046,7 +1046,7 @@ function WritePhase({ numData, groupTitle, onDone, onLeoReact, onCombo, onCorrec
   useEffect(() => { setInput(''); setStatus('idle'); busy.current = false; const t = setTimeout(() => speakEnglishNumber(numData.en), 400); return () => clearTimeout(t); }, [numData.num]);
 
   const handleMobileComplete = async (cx: number, cy: number) => {
-    if (sync.active) { const r = await sync.submit('en-number:' + numData.num + ':write', numData.en, undefined, true); if (!r?.correct) { onLeoReact('sad'); setRetry(k => k + 1); return; } }
+    if (sync.active) { const r = await sync.submit('en-number:' + numData.num + ':write', numData.en, undefined, true); if (r && !r.correct) { onLeoReact('sad'); setRetry(k => k + 1); return; } }
     playCoinSound();
     onCombo();
     onLeoReact('happy');
@@ -1064,7 +1064,7 @@ function WritePhase({ numData, groupTitle, onDone, onLeoReact, onCombo, onCorrec
     if (busy.current) return;
     const localOk = input.trim().toLowerCase() === numData.en.toLowerCase();
     let accepted = localOk;
-    if (sync.active) { busy.current = true; const r = await sync.submit('en-number:' + numData.num + ':write', input.trim(), undefined, localOk); busy.current = false; accepted = !!r?.correct; }
+    if (sync.active) { busy.current = true; const r = await sync.submit('en-number:' + numData.num + ':write', input.trim(), undefined, localOk); busy.current = false; accepted = r ? r.correct === true : localOk; }
     if (accepted) {
       setStatus('correct');
       speakEnglishNumber(numData.en);
@@ -1167,7 +1167,7 @@ function LondonEyeTest({ groupNumbers, onPass, onLeoReact, onCombo, onCorrect }:
   const handleCabinClick = async (num: EnglishNumberItem, e: React.MouseEvent) => {
     if(solved.current.has(num.num)||busy.current)return;
     let ok = num.num === targetNum.num;
-    if (sync.active) { busy.current=true; const r = await sync.submit('en-number:'+targetNum.num+':find', String(num.num), undefined, num.num === targetNum.num); busy.current=false; if(!r){return;} ok = r.correct; }
+    if (sync.active) { busy.current=true; const r = await sync.submit('en-number:'+targetNum.num+':find', String(num.num), undefined, num.num === targetNum.num); busy.current=false; if(r) ok = r.correct; }
     if (ok) {solved.current.add(num.num);
       playCoinSound(); onCombo(); onLeoReact('celebrate');
       onCorrect(e.clientX, e.clientY);
@@ -1312,7 +1312,7 @@ function UsePhase({ numData, onDone, onLeoReact, onCorrect }: { numData: English
     const localOk = n === numData.num;
     let accepted = localOk;
     busy.current = true;
-    if (sync.active) { const r = await sync.submit('en-number:' + numData.num + ':use', item.en, undefined, localOk); accepted = !!r?.correct; }
+    if (sync.active) { const r = await sync.submit('en-number:' + numData.num + ':use', item.en, undefined, localOk); accepted = r ? r.correct === true : localOk; }
     busy.current = false;
     if (accepted) { setStatus('correct'); speakEnglishNumber(numData.en); playCoinSound(); onLeoReact('happy'); onCorrect(e.clientX, e.clientY); setTimeout(onDone, 1100); }
     else { setStatus('wrong'); playBuzzSound(); onLeoReact('sad'); }
