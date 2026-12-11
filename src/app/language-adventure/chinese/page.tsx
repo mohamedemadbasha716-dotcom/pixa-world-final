@@ -33,7 +33,7 @@ export default function LanguageAdventure(){
  const [member,setMember]=useState(false),[allowed,setAllowed]=useState<string[]>([]),[anonSession,setAnonSession]=useState(false);
  const missed=useRef<Set<string>>(new Set());
  const [course,setCourse]=useState<Course|null>(null),[message,setMessage]=useState('بنتحقق من دخول حسابك...'),[mapIndex,setMapIndex]=useState(0),[lessonIndex,setLessonIndex]=useState<number|null>(null),[playing,setPlaying]=useState(false),[furthest,setFurthest]=useState(0),[index,setIndex]=useState(0),[selection,setSelection]=useState<number[]>([]),[feedback,setFeedback]=useState<boolean|null>(null),[reviewScore,setReviewScore]=useState(0),[count,setCount]=useState(0),[bag,setBag]=useState<string[]>([]),[completed,setCompleted]=useState<string[]>([]);
- const {goMap,pendingMap}=useMapSwap(setMapIndex,(n:number)=>'/api/language-adventure/art/zh/map-'+n+'.webp',mapIndex+1);
+ const {goMap,pendingMap}=useMapSwap((n:number)=>setMapIndex(n-1),(n:number)=>'/api/language-adventure/art/zh/map-'+n+'.webp',mapIndex+1);
  const [speechReady,setSpeechReady]=useState(false);
  const [wordsDone,setWordsDone]=useState<string[]>([]);
  const [numbersDone,setNumbersDone]=useState(false);
