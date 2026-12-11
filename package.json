@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/stage-parity.mts && next build",
+    "build": "tsx scripts/stage-parity.mts && tsx scripts/lesson-data-check.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
