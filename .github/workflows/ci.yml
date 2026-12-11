@@ -42,6 +42,11 @@ jobs:
     name: browser qa
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      # A confirmed member account, so the signed-in scripts run here instead of
+      # printing SKIP. Stored as repository secrets, never in the repo.
+      QA_EMAIL: ${{ secrets.QA_EMAIL }}
+      QA_PASSWORD: ${{ secrets.QA_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
