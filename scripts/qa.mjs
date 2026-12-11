@@ -164,9 +164,12 @@ for (const script of scripts) {
   process.stdout.write(out.endsWith('\n') || !out ? out : out + '\n');
   const counts = tally(out);
   const audit = AUDITS.has(script);
-  const failed = signal === 'SIGKILL' || code !== 0;
+  // A script that cannot run here (no credentials, for example) says so and exits 2.
+  // That is a skip, not a pass and not a failure: it is reported and counted separately.
+  const skipped = code === 2 && /^SKIP /m.test(out);
+  const failed = !skipped && (signal === 'SIGKILL' || code !== 0);
   const known = knownFailures[script];
-  let status = failed ? 'FAIL' : 'PASS';
+  let status = skipped ? 'SKIP' : failed ? 'FAIL' : 'PASS';
   if (failed && known) status = 'KNOWN-FAIL';
   if (!failed && known) status = 'FIXED';
   if (signal === 'SIGKILL') console.log(`TIMEOUT after ${perScriptTimeoutMs / 1000}s`);
@@ -183,6 +186,7 @@ for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { killS
 process.on('exit', () => killServer());
 killServer();
 
+const skippedScripts = results.filter((r) => r.status === 'SKIP');
 const failedTests = results.filter((r) => r.kind === 'test' && r.status === 'FAIL');
 const failedAudits = results.filter((r) => r.kind === 'audit' && r.status === 'FAIL');
 const fixed = results.filter((r) => r.status === 'FIXED');
@@ -195,7 +199,8 @@ for (const r of results) {
   console.log(`${r.status.padEnd(10)} ${r.kind.padEnd(5)} ${r.seconds}s${counts}  ${r.script}`);
 }
 const unexpected = failedTests.length + failedAudits.length + fixed.length;
-console.log(`\n${passed.length} passed, ${knownFails.length} known failures, ${failedTests.length + failedAudits.length} unexpected failures, ${fixed.length} newly passing, ${results.length} total`);
+console.log(`\n${passed.length} passed, ${skippedScripts.length} skipped, ${knownFails.length} known failures, ${failedTests.length + failedAudits.length} unexpected failures, ${fixed.length} newly passing, ${results.length} total`);
+for (const r of skippedScripts) console.log(`  skipped: ${r.script} - ${r.tail.split('\n')[0]}`);
 for (const r of knownFails) console.log(`  known failure: ${r.script} - ${r.knownFailure}`);
 for (const r of fixed) console.log(`  now passing, remove it from qa/known-failures.json: ${r.script}`);
 

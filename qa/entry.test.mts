@@ -47,5 +47,7 @@ ok(!/معاينة خاصة بلا حفظ/.test(r.text),'no misleading no-save co
  // section 3. What this script owns is the entry routing above.
  await ctx.close();
  const fs=await import('node:fs');const lg=fs.readFileSync('src/app/login/page.tsx','utf8');
- ok(/next'\)==='english-entry'\)\{router\.push\('\/english-entry'\)/.test(lg),'shared login routes next=english-entry to /english-entry (source check, login is owner-owned)');}
+ // Behaviour is covered end to end by qa/login-next.test.mts; here we only assert that the
+ // login page reads the parameter at all and maps exactly the two known values.
+ ok(/searchParams\.get\('next'\)/.test(lg)&&/'english-entry'/.test(lg)&&/'english-preview'/.test(lg),'login reads next and knows the two entry points it will honour');}
 console.log(`${pass} passed, ${fail} failed`);await br.close();process.exit(fail?1:0);
