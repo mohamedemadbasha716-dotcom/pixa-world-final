@@ -647,3 +647,6 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 .identity-map-image.is-painted{opacity:1}
 @media (prefers-reduced-motion:reduce){.identity-map-image{transition:none}}
 .map-painting-cover{object-fit:cover;object-position:center}
+.map-pending{display:inline-block;margin-inline-start:2px;font-size:10px;opacity:.75;animation:map-pending-pulse 1s ease-in-out infinite}
+@keyframes map-pending-pulse{0%,100%{opacity:.35}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.map-pending{animation:none}}
