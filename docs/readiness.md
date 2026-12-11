@@ -52,6 +52,7 @@ a second, unused one.
 | what | status | evidence |
 |---|---|---|
 | one live deploy target | pass | `pages.dev` 302s to `vercel.app`; the Vercel production deployment tracks `main` |
+| a push to `main` deploys | pass | commits must be authored with `mohamedemadbasha716@gmail.com`, the address linked to the Vercel account. A commit authored with any other address is BLOCKED by Vercel with "couldn't find a Git account for the commit author", because Hobby only deploys commits by the team owner |
 | no second deploy path left | pass | the Cloudflare Pages project `pixa-world` and the Worker `pixa-world-test` both had Git disconnected in the Cloudflare dashboard, so pushes no longer deploy anything there. The repo's `wrangler.jsonc`, `open-next.config.ts` and `cf-worker.mjs` are left in place as an unused build config |
 
 ## 6. The CI gate actually blocks
