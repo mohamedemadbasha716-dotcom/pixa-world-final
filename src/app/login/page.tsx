@@ -32,8 +32,13 @@ function LoginContent() {
       return;
     }
 
-    // Always return to language selection after successful authentication.
-    router.replace('/');
+    // Where to land after sign-in: only the two known entry points, matched exactly, so a
+    // crafted ?next= can never send anyone off-site. Anything else falls through to '/'.
+    const next = searchParams.get('next');
+    const destination = next === 'english-entry' ? '/english-entry'
+      : next === 'english-preview' ? '/english-adventure?practice=1&map=1'
+      : '/';
+    router.replace(destination);
   };
 
   return (
