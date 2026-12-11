@@ -637,3 +637,13 @@ html:has(.fr-lesson){overflow-x:hidden!important}
    letter-above-hint shape are untouched. */
 .french-special-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:flex-start;max-width:100%;margin-top:6px}
 .french-special-keys button{display:inline-flex!important;flex-direction:column;align-items:center;justify-content:center}
+
+/* The map painting is 500 to 750 KB and used to appear whenever its bytes arrived, with the
+   pins already drawn on the dark stage. A warm ink base plus a fade in once the painting has
+   decoded means the field is never an empty navy rectangle. */
+.map-painting-base{position:absolute;inset:0;background:linear-gradient(160deg,#241d18 0%,#0d1626 55%,#182436 100%)}
+.map-painting-under{position:absolute;inset:0;object-fit:fill;pointer-events:none;opacity:1}
+.identity-map-image{opacity:0;transition:opacity .3s ease-out}
+.identity-map-image.is-painted{opacity:1}
+@media (prefers-reduced-motion:reduce){.identity-map-image{transition:none}}
+.map-painting-cover{object-fit:cover;object-position:center}
