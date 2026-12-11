@@ -13,7 +13,6 @@ import {supabase} from '@/lib/supabase';
 export default function EnglishEntry(){
  const [message,setMessage]=useState('بنفتح رحلتك...'),[state,setState]=useState<'checking'|'guest'|'login'|'member'|'error'>('checking');
  useEffect(()=>{let active=true;
-  const hasStoredSession=()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('-auth-token'))}catch{return false}};
   const run=async()=>{try{
     const {data,error}=await Promise.race([supabase.auth.getSession(),new Promise((res)=>setTimeout(()=>res({data:{session:null},error:null}),3500))]) as {data:{session:any},error:any};
     if(!active)return;
@@ -26,7 +25,6 @@ export default function EnglishEntry(){
     if(r.status===401){setState('login');setMessage('جلسة الدخول محتاجة تتجدد. سجّل دخولك تاني وكمّل.');return}
     setState('error');setMessage('مقدرناش نفتح رحلتك دلوقتي. بياناتك لم تتغير، جرّب تاني.');
   }catch{if(active){setState('error');setMessage('مقدرناش نتصل دلوقتي. جرّب تاني.')}}};
-  if(!hasStoredSession()){location.replace('/english-adventure?map=1')}
   void run();
   return()=>{active=false};
  },[]);

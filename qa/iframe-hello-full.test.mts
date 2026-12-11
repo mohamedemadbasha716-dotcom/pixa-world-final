@@ -37,8 +37,12 @@ async function runLesson(page:any,map:string,id:string,fake:any,{wrongFirst=true
 {
  const fake=makeFake(true);const {server,port}=await start(fake);const page=await browser.newPage();
  // Resume state exactly as the hosted QA account: real 164-stage plan, cursor 104 (alpha-A-shape), 104 specialized stages already accepted.
- const real=planFor('en','hello').stages.map((x:any)=>x.id);assert.equal(real.length,164);assert.equal(real[104],'alpha-A-shape');
- fake.attempts.set('att0',{id:'att0',lessonId:'hello',index:104,revision:152,review:0,terminal:false,ids:real,lesson:answerOf('1','hello')} as any);
+ const real=planFor('en','hello').stages.map((x:any)=>x.id);
+ // The cursor is where the iframe stages begin, not a fixed number: the alphabet part of
+ // the plan grows and a hard-coded index silently points at a different stage.
+ const cursor=real.indexOf('alpha-A-shape');assert.ok(cursor>0,'the iframe stages start at alpha-A-shape');
+ assert.ok(real.slice(0,cursor).every((id:string)=>/^(learn:|en-)/.test(id)),'everything before the cursor is a taught stage');
+ fake.attempts.set('att0',{id:'att0',lessonId:'hello',index:cursor,revision:152,review:0,terminal:false,ids:real,lesson:answerOf('1','hello')} as any);
  await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1`);await page.waitForSelector('[data-lesson="hello"]');
  const lesson:any=answerOf('1','hello');assert.equal(lesson.tasks.length,60);let wrongRoute=false;page.on('framenavigated',f=>{if(/flow=letters/.test(f.url()))wrongRoute=true});
  await page.click('[data-lesson="hello"]');await page.click('#start');
@@ -51,9 +55,9 @@ async function runLesson(page:any,map:string,id:string,fake:any,{wrongFirst=true
   if(done<60){await page.waitForSelector('.alphabet-chapters');await page.click('#start');await page.waitForSelector('.task-counter')}
  }
  await page.waitForTimeout(1500);
- assert.equal(done,60);assert.ok(fake.completed.has('hello'),'hello completed only after all 60 iframe stages');
+ assert.equal(done,60);assert.equal(real.length-cursor,60,'the plan holds exactly the 60 iframe stages after the cursor');assert.ok(fake.completed.has('hello'),'hello completed only after all 60 iframe stages');
  assert.ok(!wrongRoute,'cursor 104 never routes back to the letters flow');
- ok('hello: from cursor 104 (alpha-A-shape) the 60 iframe stages after specialized reach true completion (server completed only at stage 60, never earlier)');
+ ok('hello: from the plan\'s own cursor ('+cursor+', alpha-A-shape) the 60 iframe stages reach true completion (server completed only at stage 60, never earlier)');
  await page.screenshot({path:'/tmp/shot-hello-complete.png'});
  server.close();await page.close();
 }
