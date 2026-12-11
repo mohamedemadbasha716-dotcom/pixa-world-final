@@ -51,6 +51,8 @@ a second, unused one.
 
 | what | status | evidence |
 |---|---|---|
+| the English adventure children use | pass | the child-facing page is the React page in src/app/english-adventure. Tapping a station pin opens the lesson straight into its first task; there is no start button and no iframe on that page. `qa/english-station.test.mts` walks the guest path: hero gate, map, pin, a letter task, the feedback, the advance, and back to the map |
+| `/api/english-adventure/play` and memberApp | note | this is a legacy render path, embedded only by src/app/english-identity/PracticeLesson.tsx for practice/owner mode. It is not what a child reaches. The older iframe QA scripts drive it, so read them as practice-surface coverage, not as coverage of the live child page |
 | one live deploy target | pass | `pages.dev` 302s to `vercel.app`; the Vercel production deployment tracks `main` |
 | a push to `main` deploys | pass | commits must be authored with `mohamedemadbasha716@gmail.com`, the address linked to the Vercel account. A commit authored with any other address is BLOCKED by Vercel with "couldn't find a Git account for the commit author", because Hobby only deploys commits by the team owner |
 | no second deploy path left | pass | the Cloudflare config is gone from the repo (11 Dec): `wrangler.jsonc`, `open-next.config.ts`, `cf-worker.mjs`, `scripts/cf-art.mjs` and the two dev dependencies were deleted, and `src/lib/readArt.ts` reads artwork from disk only. The Cloudflare Pages project `pixa-world` and the Worker `pixa-world-test` had their Git disconnected, so pushes no longer deploy anything there. The repo's `wrangler.jsonc`, `open-next.config.ts` and `cf-worker.mjs` are left in place as an unused build config |
