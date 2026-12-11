@@ -11,8 +11,12 @@
 // and the speech stage, and it stops on the lesson's own terminal phase. It does NOT yet
 // drive a harbour-style group test, which asks for clicks at positions inside a scene; the
 // page's props do not expose those targets, so the driver stops there and says so rather
-// than guessing.
+// than guessing. Update 11 Dec: the scene positions ARE in src/data/german/harbor-objects.ts
+// and the driver now clicks the polygon centre for the requested letter, which does land a
+// hit (the page shows «هنا في مكانه!») but does not advance the test to the next letter.
+// Parked there deliberately: one human pass with a microphone is cheaper than another run.
 import {chromium} from 'playwright';
+import {getHarborObjects} from '../src/data/german/harbor-objects';
 
 const base = process.env.QA_BASE || 'https://pixa-world.vercel.app';
 const url = process.env.LESSON_URL || base + '/german-letter-lesson';
@@ -92,14 +96,21 @@ for (let i = 0; i < 400; i++) {
     const m = t.match(/ابحث عن حرف\s+(\S+)/);
     if (m) {
       const target = m[1];
-      const grid = pg.locator('button:not([disabled]), [role=button]');
-      for (let j = 0; j < await grid.count(); j++) {
-        const el = grid.nth(j);
-        const s = ((await el.textContent()) || '').trim();
-        if (s !== target) continue;
-        await el.click({timeout: 2500, force: true}).catch(() => {});
-        await pg.waitForTimeout(900);
-        acted = true; steps++; break;
+      // the scene's own data holds the polygon for each letter; click its centre
+      const mobile = (await pg.viewportSize())!.width < 700;
+      const poly = (getHarborObjects(mobile) as Record<string, number[][]>)[target];
+      const img = pg.locator('img[src*="harbor"]').first();
+      const box = await img.boundingBox().catch(() => null);
+      if (poly && poly[0] && box) {
+        const pts = poly[0];
+        let sx = 0, sy = 0;
+        for (let k = 0; k < pts.length; k += 2) { sx += pts[k]; sy += pts[k + 1]; }
+        const n = pts.length / 2;
+        const x = box.x + (sx / n) / 100 * box.width;
+        const y = box.y + (sy / n) / 100 * box.height;
+        await pg.mouse.click(x, y);
+        await pg.waitForTimeout(1200);
+        acted = true; steps++;
       }
     }
   }

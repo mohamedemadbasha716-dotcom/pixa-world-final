@@ -3,10 +3,10 @@
   "recorded_at": "2026-12-11",
   "scripts": {
     "qa/iframe-hello-full.test.mts": "the hard-coded stage count is fixed (it now reads the plan's own cursor). What blocks it now is the iframe harness: after an answer the .feedback.success #next button stays hidden and the script waits forever. That is the harness meeting current markup, not the plan.",
-    "qa/iframe-member.test.mts": "2 checks pass, then a click times out: an element the script expects is not on the page.",
+    "qa/iframe-member.test.mts": "it clicks #start, and no element with id=start exists anywhere in src or public, so the control it drives has moved or gone. Two checks pass before that. Needs one look at the live iframe DOM to say whether the start control moved (our test) or was removed (our code).",
     "qa/numbers-actual-handoff.test.mts": "the hard-coded stage count is fixed (it now reads the plan's own cursor). Not re-run to green yet; if it fails it will be for the same iframe reason as iframe-hello-full.",
     "qa/coverage/journey.test.mts": "two assertions fail against production: a mid-lesson refresh drops the child back to the map, and a signed-in visitor has no sign-out control anywhere on the site. The rest of the journey passes.",
-    "qa/coverage/lesson-full.test.mts": "needs a signed-in member: it signs in, then walks a whole lesson, which takes over two minutes. CI has no account, so the sign-in click times out. Fix: create its own account through the signup page like coverage/journey does, instead of needing a secret.",
+    "qa/coverage/lesson-full.test.mts": "needs a signed-in, email-confirmed member; CI has no account. It cannot create its own: signup does sign the user in, but adventure_access_allowed requires auth.users.email_confirmed_at, so an unconfirmed self-created account cannot open a lesson. Correction to the earlier entry: journey.test.mts does not create accounts either, it uses the same QA_EMAIL/QA_PASSWORD. Fix is a CI secret holding a confirmed QA member, not a code change.",
     "qa/entry.test.mts": "one assertion left: the login page no longer honours ?next=, so a child who signs in from the English world lands on / instead of back where they were. src/app/login/page.tsx does router.replace('/') and never reads the next parameter. Reported as a product defect, not fixed here."
   }
 }
