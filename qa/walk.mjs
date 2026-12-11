@@ -13,7 +13,7 @@ const br=await chromium.launch({args:['--use-fake-ui-for-media-stream','--use-fa
 const ctx=await br.newContext(vp);
 await ctx.addInitScript(([c,id])=>{try{localStorage.setItem('pixa-hero-'+c,JSON.stringify({hero:'boy',name:'تست',age:'8-9'}));localStorage.setItem('pixa-active-lesson-'+c,id)}catch{}}, [code,lessonId]);
 const pg=await ctx.newPage();{const _wt=pg.waitForTimeout.bind(pg);pg.waitForTimeout=async(ms)=>{prof.timeoutMs+=ms;prof.timeouts++;return _wt(ms)}};pg.setDefaultTimeout(12000);
-pg.on('response',r=>{const u=r.url();if(u.includes('/api/adventure/attempt')){const st=r.status();attemptResponses++;api.push({u:'POST attempt',s:st,t:Date.now()});r.text().then(t=>api.push({u:st>=400?'BODY':'OKBODY',s:st,b:t.slice(0,400)})).catch(()=>{});};
+pg.on('response',r=>{const u=r.url();if(u.includes('/api/adventure/attempt')){const st=r.status();attemptResponses++;api.push({u:'POST attempt',s:st,t:Date.now()});r.text().then(t=>{api.push({u:st>=400?'BODY':'OKBODY',s:st,b:t.slice(0,400)});try{const j=JSON.parse(t);if(j&&typeof j.stage==='string')globalThis.__stage=j.stage}catch{}}).catch(()=>{});};
  if(u.includes('/api/adventure/')||u.includes('/api/language-adventure/'))api.push({u:u.replace(base,''),s:r.status()})});
 pg.on('request',r=>{if(r.method()==='POST'&&r.url().includes('/api/adventure/attempt')){let b='';try{b=(r.postData()||'').slice(0,160)}catch{};api.push({u:'REQ attempt',b,t:Date.now()})}});
 pg.on('pageerror',e=>say('PAGEERROR '+String(e.message).slice(0,160)));
@@ -40,7 +40,15 @@ const _snap=()=>pg.evaluate(()=>{
   ghost:(q('[data-ghost-guide]')?.textContent||'').trim(),
   letterPair:(q('.letter-pair')?.textContent||'').trim(),
   status:t('[role=status]'),alert:t('[role=alert]'),notice:t('.identity-notice'),
-  inputs:inp,btns:btns.slice(0,14)};
+  inputs:inp,btns:btns.slice(0,14),
+  numListen:!!q('[data-typed-answer="listen"]'),
+  numSpeech:!!q('[data-number-stage="speech"]'),
+  numSlots:[...document.querySelectorAll('.border-dashed')].map(e=>(e.textContent||'').trim()).join(''),
+  numPlaced:[...document.querySelectorAll('.border-dashed')].filter(e=>{const sp=e.querySelector('span');return !!sp&&/drop-shadow-md/.test(sp.className)}).length,
+  wheel:((document.body.innerText||'').match(/ابحث عن الرقم:\s*\S+\s*\((\d+)\)/)||[])[1]||'',
+  numNext:/المجموعة التالية/.test(document.body.innerText||''),
+  numFinal:/كمّل كلمات الأعداد والألعاب/.test(document.body.innerText||''),
+  curMap:Number((document.querySelector('.current-map-number')?.textContent||'').trim())||0};
 });
 const snap=async()=>{const t=Date.now();const r=await _snap();prof.snap+=Date.now()-t;prof.snaps++;return r};
 const waitChange=async(before,ms=6000)=>{const _t=Date.now();prof.waits++;try{return await _waitChange(before,ms)}finally{prof.wait+=Date.now()-_t}};
@@ -98,10 +106,13 @@ while(steps++<1500){try{
   if(await go.count()&&!(await go.isDisabled().catch(()=>true)))await go.click().catch(()=>{});
   await pg.waitForTimeout(600);s=await snap();continue
  }
- if(!s.activity&&!s.alpha&&s.inputs>0&&(s.ghost||true)){
+ if(!s.activity&&!s.alpha&&!s.numListen&&!s.numSlots&&!s.wheel&&!s.numSpeech&&s.inputs>0&&(s.ghost||true)){
   const inp3=pg.locator('input[type=text]').first();
   const shown=await pg.evaluate(()=>{const h=document.querySelector('.word-presentation h2');const t=(h?.textContent||'').trim();return t});
   const cands=[shown,s.ghost].filter((v,i,a)=>v&&a.indexOf(v)===i);
+  if(!cands.length){const k='emptyinput';subCount[k]=(subCount[k]||0)+1;
+   if(subCount[k]>10){try{writeFileSync('/tmp/dom-'+code+'.html',await pg.content())}catch{};fail='unhandled text-input stage';break}
+   await pg.waitForTimeout(700);s=await snap();continue}
   for(const cand of cands){
    await inp3.fill('').catch(()=>{});
    await inp3.click({timeout:3000}).catch(()=>{});
@@ -113,8 +124,43 @@ while(steps++<1500){try{
   continue
  }
  if(s.gate){await clickText(/البطل المستكشف/);await pg.waitForTimeout(300);const sb=pg.locator('button[type=submit]');if(await sb.count())await sb.click().catch(()=>{});await pg.waitForTimeout(1500);s=await snap();continue}
+ if(s.numFinal){await clickText(/كمّل كلمات الأعداد والألعاب/);await pg.waitForTimeout(2500);s=await snap();continue}
+ if(s.numNext){await clickText(/المجموعة التالية/);await pg.waitForTimeout(1200);s=await snap();continue}
+ if(s.wheel){
+  const n=s.wheel;
+  const ok=await pg.evaluate(n=>{const b=[...document.querySelectorAll('button')].find(b=>{const i=b.querySelector('img');return (i&&i.getAttribute('alt')==='Number '+n)||(b.textContent||'').trim()===String(n)});if(b){b.click();return true}return false},n);
+  if(!ok){fail='wheel: no cabin for '+n;break}
+  await pg.waitForTimeout(1000);s=await snap();continue}
+ if(s.numSlots){
+  const want=s.numSlots.replace(/\s+/g,'');const ch=want[s.numPlaced];
+  if(!ch){await pg.waitForTimeout(600);s=await snap();continue}
+  const key='numwrite|'+ch+'|'+s.numPlaced;subCount[key]=(subCount[key]||0)+1;
+  if(subCount[key]>4){try{writeFileSync('/tmp/dom-'+code+'.html',await pg.content())}catch{};fail='number write: tile for '+ch+' did not take (placed '+s.numPlaced+')';break}
+  const ok=await pg.evaluate(ch=>{const b=[...document.querySelectorAll('button')].find(b=>{const t=(b.textContent||'').trim();return t===ch||t.startsWith(ch)});if(b){b.click();return true}return false},ch);
+  if(!ok){fail='number write: no tile for '+ch;break}
+  await pg.waitForTimeout(900);s=await snap();continue}
+ if(s.numListen){
+  const m=(globalThis.__stage||'').match(/^number:(\d+):listen/);
+  if(!m){const k='listenwait';subCount[k]=(subCount[k]||0)+1;if(subCount[k]>8){fail='number listen: stage unknown ('+globalThis.__stage+')';break}
+   await pg.waitForTimeout(500);s=await snap();continue}
+  subCount.listenwait=0;
+  const inp=pg.locator('[data-typed-answer=\"listen\"] input').first();
+  await inp.fill('').catch(()=>{});
+  await inp.click({timeout:4000}).catch(()=>{});
+  await inp.pressSequentially(m[1],{delay:70}).catch(()=>{});
+  await pg.waitForTimeout(1400);s=await snap();continue}
+ if(s.numSpeech){
+  const skip=pg.locator('button[aria-label="تخطّي التدريب بدون نقاط"]').first();
+  if(await skip.count()&&!(await skip.isDisabled().catch(()=>true))){await skip.click().catch(()=>{});await pg.waitForTimeout(800)}
+  const go=pg.locator('[data-number-stage="speech"] button.primary').first();
+  if(await go.count()&&!(await go.isDisabled().catch(()=>true))){await go.click().catch(()=>{});await pg.waitForTimeout(1300)}
+  else await pg.waitForTimeout(900);
+  s=await snap();continue}
  if(s.url.startsWith('/plans')){fail='redirected to /plans (locked)';break}
  if(s.mapView){
+  if(s.curMap&&s.curMap<L.map){const nxm=pg.locator('button[aria-label="الخريطة التالية"]').first();
+   if(await nxm.count()&&!(await nxm.isDisabled().catch(()=>true))){await nxm.click().catch(()=>{});await pg.waitForTimeout(900);s=await snap();continue}
+   fail='cannot reach map '+L.map+' (on map '+s.curMap+')';break}
   const pins=pg.locator('.lesson-path button');
   const n=await pins.count();
   if(n===0){await pg.waitForTimeout(1200);s=await snap();continue}
