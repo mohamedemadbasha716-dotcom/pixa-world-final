@@ -57,8 +57,9 @@ in a local dev server, unless the line says otherwise.
 - A reload mid-lesson stays in the lesson, on the same stage.
 - Progress survives a brand new browser session for a signed-in account.
 - A save that fails is visible to the child, and the recovery control returns to the
-  last saved stage. (Currently the out_of_sequence path shows a banner with no
-  control: F1, fix ready, waiting on his word)
+  last saved stage. (F1, fixed 11 Dec: an out_of_sequence save now shows
+  «إعادة الاتصال واسترجاع المرحلة» instead of a banner with no control. Proven on
+  production by forcing the 409 with `FORCE409=1 node qa/walk.mjs`)
 
 ## 6. Mobile and speed
 

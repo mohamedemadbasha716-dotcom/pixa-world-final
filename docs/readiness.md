@@ -53,7 +53,7 @@ a second, unused one.
 |---|---|---|
 | one live deploy target | pass | `pages.dev` 302s to `vercel.app`; the Vercel production deployment tracks `main` |
 | a push to `main` deploys | pass | commits must be authored with `mohamedemadbasha716@gmail.com`, the address linked to the Vercel account. A commit authored with any other address is BLOCKED by Vercel with "couldn't find a Git account for the commit author", because Hobby only deploys commits by the team owner |
-| no second deploy path left | pass | the Cloudflare Pages project `pixa-world` and the Worker `pixa-world-test` both had Git disconnected in the Cloudflare dashboard, so pushes no longer deploy anything there. The repo's `wrangler.jsonc`, `open-next.config.ts` and `cf-worker.mjs` are left in place as an unused build config |
+| no second deploy path left | pass | the Cloudflare config is gone from the repo (11 Dec): `wrangler.jsonc`, `open-next.config.ts`, `cf-worker.mjs`, `scripts/cf-art.mjs` and the two dev dependencies were deleted, and `src/lib/readArt.ts` reads artwork from disk only. The Cloudflare Pages project `pixa-world` and the Worker `pixa-world-test` had their Git disconnected, so pushes no longer deploy anything there. The repo's `wrangler.jsonc`, `open-next.config.ts` and `cf-worker.mjs` are left in place as an unused build config |
 
 ## 6. The CI gate actually blocks
 
@@ -61,7 +61,7 @@ a second, unused one.
 |---|---|---|
 | typecheck, build and the browser suite run on every PR | pass | run [48072484865](https://github.com/mohamedemadbasha716-dotcom/pixa-world/actions/runs/48072484865) on PR #21: typecheck 1m11s pass, build 1m50s pass, browser qa 11m20s fail |
 | a failing check blocks the merge | **advisory, by decision** | a branch protection rule for `main` exists with required checks typecheck, build and browser qa, but GitHub will not enforce it on a private repository without a Team or Enterprise plan ("Not enforced"). The owner decided to leave it advisory rather than make the repo public or pay. The red run stays visible on every pull request |
-| the browser suite is honest about what it covers | pass | re-run 10 Dec: 12 of 29 scripts pass, 14 are recorded in `qa/known-failures.json` with their cause, and a listed script that starts passing fails the gate. One script, `qa/coverage/lesson-full.test.mts`, fails for a cause not yet recorded: it signs in and then times out on a click |
+| the browser suite is honest about what it covers | pass | 11 Dec: 19 scripts remain after the ten dead `/qa-flow` scripts were retired. 13 pass, 6 are recorded in `qa/known-failures.json` with their cause, 0 fail unexpectedly, and a listed script that starts passing fails the gate |
 | the suite covers the real paths | **fail** | the signed-in journey covers one world; ten scripts still drive a route that does not exist (`/qa-flow`). `journey.test.mts` is 21 passed / 2 failed: the two failures are the landing-page session control and the in-world sign-in offer above, both real gaps rather than test noise |
 
 ## How each item gets checked
