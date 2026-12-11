@@ -28,7 +28,7 @@ export function useAdventureSession({language,lessonId,enabled=false}:{language:
     try{const result=await send(fresh);if(epoch.current!==run)return null;return apply(result,fresh.attemptId)}
     catch(e2){if(epoch.current!==run)return null;if(code(e2)==='catalog_stale'){block();return null}
      if(code(e2)==='attempt_expired'||code(e2)==='attempt_finished')return restart();
-     setNotice(code(e2)==='out_of_sequence'?'المرحلة اتزامنت مع السيرفر. كمّل من المكان اللي وقفت عنده.':'التقدم ما اتحفظش دلوقتي. المرحلة زي ما هي — جرّب تاني.');return null}
+     setError(code(e2)==='out_of_sequence'?'المرحلة دي مش متزامنة مع السيرفر والتقدم ما اتحفظش. اضغط «إعادة الاتصال واسترجاع المرحلة» ترجع لآخر مرحلة محفوظة وتكمّل منها.':'التقدم ما اتحفظش دلوقتي. المرحلة زي ما هي — جرّب تاني.');return null}
    }
   }catch(e){if(epoch.current===run){if(code(e)==='catalog_stale'){block()}else setNotice('التقدم ما اتحفظش دلوقتي. المرحلة زي ما هي — جرّب تاني.')}return null}
   finally{if(epoch.current===run){busy.current=false;setPending(false)}}

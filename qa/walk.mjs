@@ -64,11 +64,25 @@ const liveTask=async()=>pg.evaluate(()=>{
 const awaitSettle=async(ms=1500)=>{const start=attemptResponses;const end=Date.now()+ms;while(Date.now()<end&&attemptResponses===start){await pg.waitForTimeout(120)}await pg.waitForTimeout(250)};
 const nextActivity=async()=>{const b=pg.locator('button[aria-label="النشاط التالي"]').first();if(await b.count()&&!(await b.isDisabled().catch(()=>true))){await b.click().catch(()=>{});await pg.waitForTimeout(500);return true}return false};
 const clickText=async(re)=>{const b=pg.locator('button').filter({hasText:re}).first();if(await b.count()){await b.click({timeout:5000}).catch(()=>{});return true}return false};
+if(process.env.FORCE409==='1'){
+  let forced409=0;
+  await pg.route('**/api/adventure/attempt',(r)=>{const b=r.request().postData()||'';
+    if(b.includes('"action":"answer"')){forced409++;return r.fulfill({status:409,contentType:'application/json',body:JSON.stringify({error:'out_of_sequence'})})}
+    return r.continue()});
+  globalThis.__forced=()=>forced409;
+}
 let steps=0,verdict=null,fail='';let crashed=null;const subCount={};
 let s=await snap();
 while(steps++<1500){try{
  if(Date.now()-t0>Number(process.env.DEADLINE||85000)){fail='internal deadline';break}
  if(s.finished){verdict='finished';break}
+ if(process.env.FORCE409==='1'&&globalThis.__forced&&globalThis.__forced()>0){
+  const txt=await pg.locator('body').innerText().catch(()=>'');
+  const control=/إعادة الاتصال واسترجاع المرحلة/.test(txt);
+  const oldBanner=/المرحلة اتزامنت مع السيرفر/.test(txt);
+  verdict=control?'f1-control-present':oldBanner?'f1-old-banner-no-control':'f1-no-control';
+  fail='forced409='+globalThis.__forced()+' control='+control+' oldBanner='+oldBanner;
+  break}
  say('S'+steps+' '+JSON.stringify({url:s.url,a:s.alpha,w:s.word,sen:s.sentence,act:s.activity,pin:s.mapView,g:s.gate,lp:(s.letterPair||'').slice(0,14),st:(s.status||'').slice(0,26),b:s.btns.slice(0,7).map(x=>(x.t||('['+x.a+']')).slice(0,18))}))
  if(s.alert){
   if(/اتزامنت/.test(s.alert)){globalThis.__sync=(globalThis.__sync||0)+1;
