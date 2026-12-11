@@ -12,6 +12,7 @@
 // Exit code is 1 if any script failed.
 
 import {spawn} from 'node:child_process';
+import {createConnection} from 'node:net';
 import {readdirSync, readFileSync, writeFileSync, existsSync} from 'node:fs';
 import path from 'node:path';
 
@@ -48,7 +49,7 @@ const scripts = scriptDirs
     const src = readFileSync(path.join(root, f), 'utf8');
     return /from ['"]playwright['"]|require\(['"]playwright['"]\)/.test(src);
   })
-  .filter((f) => !only || typeof only !== 'string' || f.includes(only))
+  .filter((f) => !only || typeof only !== 'string' || only.split(',').some((p) => f.includes(p.trim())))
   .sort();
 
 if (args.includes('--list')) {
@@ -71,6 +72,21 @@ const qaEnv = {
 };
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function portFree(p) {
+  return new Promise((resolve) => {
+    const probe = createConnection({host: '127.0.0.1', port: p});
+    probe.once('connect', () => { probe.destroy(); resolve(false); });
+    probe.once('error', () => resolve(true));
+    setTimeout(() => { probe.destroy(); resolve(true); }, 1000);
+  });
+}
+
+function killServer() {
+  if (!server || server.killed) return;
+  try { process.kill(-server.pid, 'SIGKILL'); } catch { try { server.kill('SIGKILL'); } catch {} }
+  server = null;
+}
 
 async function reachable(url) {
   try {
@@ -116,8 +132,13 @@ function tally(out) {
 let server = null;
 if (typeof urlArg !== 'string') {
   console.log(`starting the app on port ${port} ...`);
+  if (!(await portFree(port))) {
+    console.error(`port ${port} is already in use; stop the process on it or pass --port`);
+    process.exit(2);
+  }
   server = spawn('npx', ['next', 'dev', '-p', String(port)], {
-    cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: {...process.env, ...qaEnv, NEXT_TELEMETRY_DISABLED: '1'},
+    cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true,
+    env: {...process.env, ...qaEnv, NEXT_TELEMETRY_DISABLED: '1'},
   });
   let serverLog = '';
   server.stdout.on('data', (d) => { serverLog += d; });
@@ -158,7 +179,9 @@ for (const script of scripts) {
   console.log(`${script}: ${status} in ${seconds}s` + (counts ? ` (${counts.passed} passed, ${counts.failed} failed)` : '') + (known && failed ? ` - known: ${known}` : ''));
 }
 
-if (server) server.kill('SIGKILL');
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { killServer(); process.exit(130); });
+process.on('exit', () => killServer());
+killServer();
 
 const failedTests = results.filter((r) => r.kind === 'test' && r.status === 'FAIL');
 const failedAudits = results.filter((r) => r.kind === 'audit' && r.status === 'FAIL');
