@@ -4,6 +4,7 @@ import {supabase} from '@/lib/supabase';
 import BookOrbit from './components/BookOrbit';
 import CosmicGateway from './components/CosmicGateway';
 import WorldSwitcher from './components/WorldSwitcher';
+import IntroVideoModal from '@/components/IntroVideoModal';
 import { useState, useEffect, useRef } from 'react';
 import {
   Sparkles, ArrowRight, Sparkle, Globe, Target,
@@ -268,6 +269,7 @@ export default function PixiHomePage() {
   const [ownerPreview,setOwnerPreview]=useState(false);
   const [gateway,setGateway]=useState(false);
   const [signedIn,setSignedIn]=useState(false);
+  const [introOpen,setIntroOpen]=useState(false);
   useEffect(()=>{const real=(x:any)=>!!x&&!x.user?.is_anonymous;supabase.auth.getSession().then(({data})=>setSignedIn(real(data.session)));const {data}=supabase.auth.onAuthStateChange((_e,ses)=>setSignedIn(real(ses)));return()=>data.subscription.unsubscribe();},[]);
   useEffect(()=>{/* بوابة العوالم متوقفة: عالم الكبار متوقف مؤقتًا بقرار المالك */},[]);
   const dismissGateway=()=>{try{localStorage.setItem('pixa-gateway-dismissed','1')}catch{};setGateway(false)};
@@ -1021,7 +1023,7 @@ export default function PixiHomePage() {
               <motion.button
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.href = '/plans'}
+                onClick={() => setIntroOpen(true)}
                 className="bg-white/15 border border-white/30 backdrop-blur-sm text-white px-8 py-4 rounded-2xl font-black text-sm flex items-center gap-2"
               >
                 <Play size={16} />
@@ -1215,7 +1217,8 @@ export default function PixiHomePage() {
           </button>
         </div>
       </motion.div>
-      
+
+      <IntroVideoModal open={introOpen} onClose={()=>setIntroOpen(false)}/>
     </div></MotionConfig>
   );
       }
