@@ -539,7 +539,7 @@ export default function PixiHomePage() {
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(255,77,109,0.5)' }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => window.location.href = '/plans'}
+            onClick={() => window.location.href = '/books'}
             className="bg-gradient-to-r from-[#FF4D6D] to-[#F72585] text-white px-10 py-4 rounded-2xl font-black text-base shadow-2xl shadow-[#FF4D6D]/30 flex items-center gap-3"
           >
             <Rocket size={20} />
@@ -1014,7 +1014,7 @@ export default function PixiHomePage() {
               <motion.button
                 whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(255,255,255,0.4)' }}
                 whileTap={{ scale: 0.95 }}
-                onClick={() => window.location.href = '/plans'}
+                onClick={() => window.location.href = '/books'}
                 className="bg-white text-[#F72585] px-10 py-4 rounded-2xl font-black text-base shadow-2xl flex items-center gap-3"
               >
                 <GraduationCap size={20} />
