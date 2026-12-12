@@ -337,7 +337,7 @@ export default function PixiHomePage() {
           <motion.button
             whileHover={{ scale: 1.05, boxShadow: '0 0 30px rgba(255,77,109,0.5)' }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => window.location.href = '/plans'}
+            onClick={() => window.location.href = '/books'}
             className="bg-gradient-to-r from-[#FF4D6D] to-[#F72585] text-white px-3 sm:px-5 md:px-7 py-2 md:py-3 rounded-xl md:rounded-2xl font-black text-[11px] md:text-sm shadow-lg shadow-[#FF4D6D]/30 flex items-center gap-1.5 md:gap-2 whitespace-nowrap"
           >
             <Rocket size={14} className="hidden sm:block md:w-4 md:h-4" />
@@ -1200,7 +1200,7 @@ export default function PixiHomePage() {
 
           {/* الزر الرئيسي */}
           <button
-            onClick={() => window.location.href = '/plans'}
+            onClick={() => window.location.href = '/books'}
             className="flex-[1.5] bg-gradient-to-r from-[#FF4D6D] to-[#F72585] text-white py-3 rounded-2xl font-black text-sm shadow-[0_0_30px_rgba(255,77,109,0.4)] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all"
           >
             <Rocket size={20} />
