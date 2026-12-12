@@ -550,7 +550,7 @@ export default function PixiHomePage() {
           <motion.button
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            onClick={() => window.location.href = '/plans'}
+            onClick={() => setIntroOpen(true)}
             className="bg-white/10 border border-white/20 backdrop-blur-sm text-white px-8 py-4 rounded-2xl font-bold text-sm flex items-center gap-2 hover:bg-white/15 transition-colors"
           >
             <Play size={16} />
