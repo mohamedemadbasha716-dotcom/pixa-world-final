@@ -40,6 +40,7 @@ export async function GET(req: NextRequest) {
 
   const { searchParams } = new URL(req.url);
   const text = searchParams.get('text');
+  const debug = searchParams.get('usage_debug') === '1';
   const lang = searchParams.get('lang') === 'es' ? 'es' : 'de';
 
   if (!text) {
@@ -71,7 +72,11 @@ export async function GET(req: NextRequest) {
 
       if (response.ok) {
         const buffer = await response.arrayBuffer();
-        after(() => { trackAudioBytes(buffer.byteLength); });
+        if (debug) {
+          const tracked = await trackAudioBytes(buffer.byteLength);
+          return new NextResponse(buffer, { status: 200, headers: { ...AUDIO_HEADERS, 'x-usage-track': tracked, 'Cache-Control': 'no-store' } });
+        }
+        after(() => { void trackAudioBytes(buffer.byteLength); });
         return new NextResponse(buffer, { status: 200, headers: AUDIO_HEADERS });
       }
     }
@@ -99,7 +104,11 @@ export async function GET(req: NextRequest) {
           bytes[i] = binaryString.charCodeAt(i);
         }
 
-        after(() => { trackAudioBytes(bytes.byteLength); });
+        if (debug) {
+          const tracked = await trackAudioBytes(bytes.byteLength);
+          return new NextResponse(bytes, { status: 200, headers: { ...AUDIO_HEADERS, 'x-usage-track': tracked, 'Cache-Control': 'no-store' } });
+        }
+        after(() => { void trackAudioBytes(bytes.byteLength); });
         return new NextResponse(bytes, { status: 200, headers: AUDIO_HEADERS });
       }
     }
