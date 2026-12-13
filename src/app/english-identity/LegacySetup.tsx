@@ -62,7 +62,7 @@ return (
             ))}
           </section>
 
-          {!member&&<p className="text-center text-amber-200 text-sm">معاينة المالك فقط · الاسم والشخصية والنقاط مؤقتة، بلا حفظ</p>}<div className="flex justify-center pt-10 pb-20">
+          <div className="flex justify-center pt-10 pb-20">
             <motion.button onClick={handleStartJourney} disabled={!heroName || !selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
               className="group relative px-12 py-5 bg-gradient-to-r from-[#4CC9F0] to-[#7209B7] rounded-full font-black text-2xl flex items-center gap-3 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
               ابدأ رحلتك مع ليو

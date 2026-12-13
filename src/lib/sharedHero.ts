@@ -4,7 +4,7 @@
 
 export type SharedHero = { hero: 'boy' | 'girl'; name: string; age?: '6-7' | '8-9' | '10-11' };
 
-const LANG_KEYS = ['pixa-hero-fr', 'pixa-hero-it', 'pixa-hero-ru', 'pixa-hero-zh', 'pixa-hero-ja', 'pixa-hero-tr'];
+const LANG_KEYS = ['pixa-en-guest-hero', 'pixa-hero-fr', 'pixa-hero-it', 'pixa-hero-ru', 'pixa-hero-zh', 'pixa-hero-ja', 'pixa-hero-tr'];
 
 function parse(raw: string | null): SharedHero | null {
   if (!raw) return null;
