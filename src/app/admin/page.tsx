@@ -35,6 +35,27 @@ export default function AdminPanelPage() {
 
   // 📊 حالة جلب بيانات المستخدم
   const [foundUser, setFoundUser] = useState<any>(null);
+  const [resetMsg, setResetMsg] = useState('');
+
+  // إرسال لينك استعادة كلمة السر لحساب ظاهر في اللوحة (المدير فقط)
+  const handleSendReset = async () => {
+    if (!foundUser?.email) return;
+    setResetMsg('');
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) { setResetMsg('❌ محتاج تسجيل دخول تاني.'); return; }
+      const res = await fetch('/api/admin/send-password-reset', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${session.access_token}` },
+        body: JSON.stringify({ email: foundUser.email }),
+      });
+      setResetMsg(res.ok
+        ? '✅ اتبعتلهم لينك استعادة كلمة السر، صالح ١٥ دقيقة وبيشتغل مرة واحدة.'
+        : '❌ معرفتش أبعت اللينك، جرّب تاني.');
+    } catch {
+      setResetMsg('❌ معرفتش أبعت اللينك، جرّب تاني.');
+    }
+  };
 
   // 📡 الإنذار المبكر: استهلاك الباقة المجانية
   const [usage, setUsage] = useState<any>(null);
@@ -241,6 +262,11 @@ export default function AdminPanelPage() {
                 <div>
                   <h3 className="font-black text-xl text-white">{foundUser.full_name}</h3>
                   <p className="text-sm text-gray-400 font-medium" dir="ltr">{foundUser.email}</p>
+                  <button onClick={handleSendReset}
+                    className="mt-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white px-3 py-1.5 rounded-lg font-black text-[11px] transition-colors">
+                    ابعتلهم لينك استعادة كلمة السر
+                  </button>
+                  {resetMsg && <p className="mt-2 text-[11px] font-bold text-gray-300">{resetMsg}</p>}
                 </div>
                 
                 {/* حالة الاشتراك الحالية */}

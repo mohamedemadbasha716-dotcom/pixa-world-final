@@ -128,6 +128,12 @@ export default function ParentsDashboardPage() {
               <span>حساب ولي الأمر ({data.parentEmail})</span>
             </div>
 
+            <button onClick={() => router.push('/reset-password')} title="تغيير كلمة السر"
+              className="flex items-center gap-1.5 text-xs font-bold text-[#4CC9F0] hover:text-white bg-[#4CC9F0]/10 hover:bg-[#4CC9F0]/20 border border-[#4CC9F0]/20 px-3 py-2 rounded-xl transition-colors">
+              <Lock size={14} />
+              <span className="hidden md:inline">كلمة السر</span>
+            </button>
+
             <button onClick={handleLogout} title="تسجيل خروج ولي الأمر"
               className="flex items-center gap-1.5 text-xs font-bold text-red-400 hover:text-red-300 bg-red-500/10 hover:bg-red-500/20 border border-red-500/20 px-3 py-2 rounded-xl transition-colors">
               <LogOut size={14} />

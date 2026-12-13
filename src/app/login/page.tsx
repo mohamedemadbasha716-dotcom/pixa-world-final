@@ -140,6 +140,13 @@ function LoginContent() {
               </motion.div>
             )}
 
+            <div className="text-left">
+              <button type="button" onClick={() => router.push('/forgot-password')}
+                className="text-white/70 hover:text-white text-xs font-bold underline underline-offset-4 transition-colors">
+                نسيت كلمة السر؟
+              </button>
+            </div>
+
             <motion.button
               whileHover={{ scale: loading ? 1 : 1.02 }}
               whileTap={{ scale: loading ? 1 : 0.98 }}
