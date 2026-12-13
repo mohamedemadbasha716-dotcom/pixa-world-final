@@ -220,9 +220,9 @@ function ListenPhase({ numData, allNumbers, onDone, onLeoReact, onCombo, onCorre
 
   const handleSelect = async(choice: number, e: {clientX:number;clientY:number}) => {
     if(accepted.current)return;
-    if (choice === numData.num) {if(!await persistence.verify(String(choice),undefined,`number:${numData.num}:listen`))return;accepted.current=true;
+    if (choice === numData.num) {playCoinSound();if(!await persistence.verify(String(choice),undefined,`number:${numData.num}:listen`))return;accepted.current=true;
       speakEnglishNumber(numData.en);
-      playCoinSound(); onCombo(); onLeoReact('happy');
+       onCombo(); onLeoReact('happy');
       onCorrect(e.clientX, e.clientY);
       setTimeout(onDone, 1200);
     } else {
@@ -302,7 +302,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
   const [note, setNote] = useState<{kind:'reject'|'done';text:string}|null>(null);
   const [typedWord,setTypedWord]=useState('');const [typedStatus,setTypedStatus]=useState<'idle'|'correct'|'wrong'>('idle');const typedDone=useRef(false);
   const norm=(x:string)=>x.normalize('NFC').trim().toLocaleLowerCase();
-  const submitTyped=async(v:string)=>{if(typedDone.current)return;if(norm(v)!==norm(numData.en)){setTypedStatus('idle');if(norm(v).length>=norm(numData.en).length){setTypedStatus('wrong');playBuzzSound();onLeoReact('sad');setTimeout(()=>{setTypedWord('');setTypedStatus('idle')},600)}return}typedDone.current=true;if(!await persistence.verify(word,undefined,`number:${numData.num}:write`)){typedDone.current=false;return}setTypedStatus('correct');playCoinSound();speakEnglishNumber(numData.en);onCombo();onLeoReact('happy');onCorrect(window.innerWidth/2,window.innerHeight/2);setTimeout(onDone,1200)};
+  const submitTyped=async(v:string)=>{if(typedDone.current)return;if(norm(v)!==norm(numData.en)){setTypedStatus('idle');if(norm(v).length>=norm(numData.en).length){setTypedStatus('wrong');playBuzzSound();onLeoReact('sad');setTimeout(()=>{setTypedWord('');setTypedStatus('idle')},600)}return}typedDone.current=true;playCoinSound();if(!await persistence.verify(word,undefined,`number:${numData.num}:write`)){typedDone.current=false;return}setTypedStatus('correct');speakEnglishNumber(numData.en);onCombo();onLeoReact('happy');onCorrect(window.innerWidth/2,window.innerHeight/2);setTimeout(onDone,1200)};
 
   useEffect(() => {
     setShuffledLetters(shuffleWordLetters(word));
@@ -431,8 +431,8 @@ function NumberWheelTest({ groupNumbers, onPass, onLeoReact, onCombo, onCorrect 
 
   const handleCabinClick = async(num: EnglishNumberItem, e: React.MouseEvent) => {
     if(solved.current.has(num.num))return;
-    if (num.num === targetNum.num) {if(!await persistence.verify(String(num.num),undefined,`number:${targetNum.num}:search`))return;solved.current.add(num.num);
-      playCoinSound(); onCombo(); onLeoReact('celebrate');
+    if (num.num === targetNum.num) {playCoinSound();if(!await persistence.verify(String(num.num),undefined,`number:${targetNum.num}:search`))return;solved.current.add(num.num);
+       onCombo(); onLeoReact('celebrate');
       onCorrect(e.clientX, e.clientY);
 
       if (targetIdx + 1 >= groupNumbers.length) {

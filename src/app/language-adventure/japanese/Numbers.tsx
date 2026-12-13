@@ -221,9 +221,9 @@ function ListenPhase({ numData, allNumbers, onDone, onLeoReact, onCombo, onCorre
 
   const handleSelect = async(choice: number, e: {clientX:number;clientY:number}) => {
     if(accepted.current)return;
-    if (choice === numData.num) {if(!await persistence.verify(String(choice),undefined,`number:${numData.num}:listen`))return;accepted.current=true;
+    if (choice === numData.num) {playCoinSound();if(!await persistence.verify(String(choice),undefined,`number:${numData.num}:listen`))return;accepted.current=true;
       speakEnglishNumber(numData.en);
-      playCoinSound(); onCombo(); onLeoReact('happy');
+       onCombo(); onLeoReact('happy');
       onCorrect(e.clientX, e.clientY);
       setTimeout(onDone, 1200);
     } else {
@@ -424,8 +424,8 @@ function NumberWheelTest({ groupNumbers, onPass, onLeoReact, onCombo, onCorrect 
 
   const handleCabinClick = async(num: EnglishNumberItem, e: React.MouseEvent) => {
     if(solved.current.has(num.num))return;
-    if (num.num === targetNum.num) {if(!await persistence.verify(String(num.num),undefined,`number:${targetNum.num}:search`))return;solved.current.add(num.num);
-      playCoinSound(); onCombo(); onLeoReact('celebrate');
+    if (num.num === targetNum.num) {playCoinSound();if(!await persistence.verify(String(num.num),undefined,`number:${targetNum.num}:search`))return;solved.current.add(num.num);
+       onCombo(); onLeoReact('celebrate');
       onCorrect(e.clientX, e.clientY);
 
       if (targetIdx + 1 >= groupNumbers.length) {
