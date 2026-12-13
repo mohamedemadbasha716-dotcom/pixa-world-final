@@ -62,6 +62,9 @@ const SPANISH_LESSON_IDS = [
   'es-teide-medioambiente', 'es-america-hispano', 'es-biblioteca-lectura', 'es-palacio-final-test',
 ];
 
+const LAUNCH_ADVENTURE = ['en', 'fr', 'it'];
+const launchRank = (code: string) => { const i = LAUNCH_ADVENTURE.indexOf(code); return i === -1 ? 99 : i; };
+
 export async function getParentDashboardData(): Promise<ParentDashboardData> {
 
   
@@ -106,7 +109,9 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
       const started = adventureRows.some(r => r.language === code);
       return { code, meta, done, last, started };
     })
-    .filter(x => x.started)
+    // The five launch languages always show (0% until started); the coming-soon ones only once started.
+    .filter(x => x.started || LAUNCH_ADVENTURE.includes(x.code))
+    .sort((a, b) => launchRank(a.code) - launchRank(b.code))
     .map(({ code, meta, done, last }) => ({
       langCode: code,
       kind: 'adventure' as const,
