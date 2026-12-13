@@ -494,7 +494,7 @@ function WritePhase({ numData, onDone, onLeoReact, onCombo, onCorrect, isMobile 
         initial={{ y: -20, opacity: 0 }} animate={{ y: 0, opacity: 1 }}
         className="bg-black/40 backdrop-blur-md border border-white/20 px-6 py-2.5 rounded-full text-sm font-black text-white text-center shadow-lg mb-2"
       >
-        Spell the number: <strong style={{ color: numData.color, textShadow: `0 0 10px ${numData.color}` }}>{numData.ar}</strong>
+        اكتب الرقم بالإنجليزي: <strong style={{ color: numData.color, textShadow: `0 0 10px ${numData.color}` }}>{numData.ar}</strong>
       </motion.div>
 
       {/* عرض صورة الرقم المصغرة بدلاً من الإيموجي */}

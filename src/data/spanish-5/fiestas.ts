@@ -258,9 +258,9 @@ export const SPANISH_FIESTAS_ITEMS: SpanishFiestasItem[] = [
     categoryAr: 'جو احتفالي',
     grammarHint: {
       pattern: 'Como + اسم',
-      rule: 'الأسبان بياكلوا 12 عنبة في رأس السنة!',
+      rule: 'الإسبان بياكلوا 12 عنبة في رأس السنة!',
     },
-    note: 'تقليد أسباني: 12 عنبة في رأس السنة',
+    note: 'تقليد إسباني: 12 عنبة في رأس السنة',
     color: '#8B5CF6',
     gradient: ['#A78BFA', '#6D28D9'],
   },
@@ -347,7 +347,7 @@ export const SPANISH_FIESTAS_GROUPS: SpanishFiestasGroup[] = [
     items: SPANISH_FIESTAS_ITEMS.filter(i => i.category === 'Ambiente'),
     grammarFocus: {
       pattern: 'Escucho / Veo / Como + اسم',
-      description: 'وصف جو الاحتفال والتقاليد الأسبانية',
+      description: 'وصف جو الاحتفال والتقاليد الإسبانية',
     },
   },
 ];

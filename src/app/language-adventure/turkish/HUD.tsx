@@ -212,4 +212,4 @@ function FloatingIconButton({ label, color, isMobile, onClick, badge, disabled, 
   );
 }
 
-function RewardNotice(){const session=useSavedStage();return <>{session.active?'نجوم التدريب':'مكافآت مؤقتة للتجربة، غير محفوظة'}</>}
+function RewardNotice(){const session=useSavedStage();return <>{session.active?'نجوم التدريب':'نجوم الرحلة'}</>}

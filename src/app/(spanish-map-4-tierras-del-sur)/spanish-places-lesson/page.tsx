@@ -934,7 +934,7 @@ function SpanishPlacesLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Mezquita completa!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن الأماكن والصفات + 15 جملة كاملة!</p>
               <p className="text-sm text-red-300/80 max-w-md mx-auto">
-                دلوقتي تقدر توصف أي مكان بالأسباني! 🕌🏛️
+                دلوقتي تقدر توصف أي مكان بالإسباني! 🕌🏛️
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

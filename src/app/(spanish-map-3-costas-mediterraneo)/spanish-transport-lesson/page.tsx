@@ -942,7 +942,7 @@ function SpanishTransportLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Metro Valencia completo!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن المواصلات والسفر + 15 جملة كاملة!</p>
               <p className="text-sm text-purple-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تسافر بالمترو والقطر بالأسباني! 🚇🚂
+                دلوقتي تقدر تسافر بالمترو والقطر بالإسباني! 🚇🚂
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

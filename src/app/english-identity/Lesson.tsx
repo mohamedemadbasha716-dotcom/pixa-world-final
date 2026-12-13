@@ -344,17 +344,17 @@ function speakLetter(letter:string){speakWord(letter);}
 // ═══════════════════════════════════════
 
 const LEO_ENCOURAGEMENTS: LeoMessage[] = [
-  { en: "Awesome job! Keep going!", ar: "عمل مذهل! استمر بالطريق!" },
-  { en: "You're a true Explorer!", ar: "أنت مستكشف حقيقي!" },
-  { en: "Brilliant answer!", ar: "إجابة عبقرية ورائعة!" },
-  { en: "Splendid! Leo is proud of you!", ar: "رائع جداً! ليو فخور بك!" },
-  { en: "You're getting so smart!", ar: "أنت تزداد ذكاءً ورعة!" }
+  { en: "Awesome job! Keep going!", ar: "برافو عليك! كمّل!" },
+  { en: "You're a true Explorer!", ar: "إنت مستكشف شاطر!" },
+  { en: "Brilliant answer!", ar: "إجابة جامدة!" },
+  { en: "Splendid! Leo is proud of you!", ar: "ليو فخور بيك!" },
+  { en: "You're getting so smart!", ar: "إنت بتشطر كل يوم!" }
 ];
 
 const LEO_SAD_MESSAGES: LeoMessage[] = [
-  { en: "Oops! Let's try once more!", ar: "أوبس! فلنحاول مرة أخرى!" },
-  { en: "So close! You can do it!", ar: "قريب جداً! يمكنك فعلها!" },
-  { en: "Don't give up! Try again!", ar: "لا تستسلم! جرب مجدداً!" }
+  { en: "Oops! Let's try once more!", ar: "جرب تاني 💪" },
+  { en: "So close! You can do it!", ar: "قربت! حاول مرة كمان" },
+  { en: "Don't give up! Try again!", ar: "متستسلمش! جرب تاني" }
 ];
 
 type FlyingItem = {
@@ -639,7 +639,7 @@ export function BottomHUD({ stats, treasureState, onHint, onMap, isMobile, saved
           style={{ background: 'linear-gradient(135deg, rgba(20,15,55,0.85) 0%, rgba(15,10,45,0.9) 100%)', backdropFilter: 'blur(30px) saturate(180%)', WebkitBackdropFilter: 'blur(30px) saturate(180%)', border: '1.5px solid rgba(255,255,255,0.2)', boxShadow: `0 10px 30px rgba(0,0,0,0.5), 0 0 25px rgba(255,183,3,0.2), inset 0 1px 0 rgba(255,255,255,0.2)` }}>
           <div className="flex items-center justify-center gap-1 mb-0.5">
             <Sparkles size={8} className="text-yellow-300" />
-            <span className="text-[8px] md:text-[9px] font-black text-yellow-200 tracking-wider uppercase">{memberHud?(syncHud.stats?'نقاط الجلسة · محفوظ: '+syncHud.stats.correct+' إجابة صحيحة':'نقاط الجلسة'):'مكافآت مؤقتة للتجربة، غير محفوظة'}</span>
+            <span className="text-[8px] md:text-[9px] font-black text-yellow-200 tracking-wider uppercase">{memberHud?(syncHud.stats?'نقاط الجلسة · محفوظ: '+syncHud.stats.correct+' إجابة صحيحة':'نقاط الجلسة'):'نجوم الرحلة'}</span>
             <Sparkles size={8} className="text-yellow-300" />
           </div>
           <div className="flex items-end justify-around gap-2 md:gap-3">
@@ -807,7 +807,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
         <div className="flex flex-col items-center gap-2.5">
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="px-4 py-1.5 rounded-2xl"
             style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,255,0.9))', border: `2px solid ${letterData.color}66`, boxShadow: `0 4px 15px ${letterData.color}44` }}>
-            <span className="font-black text-xs text-gray-800">Listen carefully & select the letter</span>
+            <span className="font-black text-xs text-gray-800">اسمع الحرف ودوس على نفس الشكل 👂</span>
           </motion.div>
           <motion.div ref={targetBoxRef}
             animate={status === 'correct' ? { scale: [1, 1.2, 1.1] } : { scale: [1, 1.04, 1] }}
@@ -823,7 +823,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
           </motion.div>
           <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={40} />
           <div className="flex items-center gap-1.5">
-            <span className="font-black text-white text-xs">اختر الحرف الصحيح</span>
+            <span className="font-black text-white text-xs">لاقي نفس الحرف تحت</span>
             <ArrowDown size={16} aria-hidden="true"/>
           </div>
           <div className="flex items-center justify-center gap-2.5 w-full" dir="ltr">
@@ -910,7 +910,7 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
       <div className="flex flex-col items-center gap-2">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="px-3 py-1.5 rounded-2xl"
           style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,255,0.9))', border: `2px solid ${letterData.color}66`, boxShadow: `0 4px 15px ${letterData.color}44` }}>
-          <span className="font-black text-xs text-gray-800">Arrange letters to spell the word</span>
+          <span className="font-black text-xs text-gray-800">رتّب الحروف وكوّن الكلمة 🧩</span>
         </motion.div>
         <motion.div animate={{ y: [0, -3, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           className="rounded-2xl flex items-center justify-center border-2 flex-shrink-0 relative overflow-hidden"
@@ -1027,8 +1027,9 @@ function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, 
   }, [letterData.letter]);
 
   const handleMobileCorrect = async (cx: number, cy: number) => {
+    playCoinSound();
     if(sync.active){const r=await sync.submit('en-alpha:'+letterData.letter+':letter',letterData.letter,undefined,true);if(r&&!r.correct){onLeoReact('sad');return}}
-    speakLetter(letterData.letter); playCoinSound(); onCombo(); onLeoReact('happy');
+    speakLetter(letterData.letter); onCombo(); onLeoReact('happy');
     setConfettiPos({ x: cx, y: cy }); setConfettiTrigger(t => t + 1); onCorrect(cx, cy);
     pending.current=setTimeout(onDone, 1400);
   };
@@ -1660,7 +1661,7 @@ function LondonMapTest({ groupLetters, onPass, onFail, onLeoReact, onCombo, onCo
       <div className="relative z-10 px-1.5 py-0.5">
         <div className="flex items-center justify-center gap-1 mb-0.5">
           <Search size={7} style={{ color: currentLetter.color }} />
-          <span className="font-black text-[8px] text-white">Find the {currentLetter.word}</span>
+          <span className="font-black text-[8px] text-white">دوّر على <bdi dir="ltr" lang="en">{currentLetter.word}</bdi></span>
         </div>
         <div className="flex items-center justify-between gap-1">
           <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.92 }} onClick={() => speakWord(currentLetter.word)}
@@ -2040,7 +2041,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   return (
     <div className="text-white relative overflow-hidden"
       style={{ fontFamily: "'Tajawal', sans-serif", height: '100dvh', maxHeight: '100dvh' }} dir="rtl">
-      <div className="fixed top-[58px] md:top-[58px] left-2 z-40 bg-slate-950/85 text-amber-200 rounded-xl px-3 py-1 text-xs">{sync.active?'درس الحروف A–Z':'مراجعة الدرس الأول A–Z · النجوم والطاقة هنا مؤقتة، مش رصيد حسابك'}</div>{hintText&&<button onClick={()=>setHintText('')} className="fixed bottom-28 inset-x-6 z-50 bg-amber-100 text-slate-950 rounded-xl p-4">{hintText} · إغلاق</button>}<nav aria-label="التنقل في المرحلة الحالية" className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex gap-2 items-center justify-center"><button aria-label="المرحلة السابقة" title="المرحلة السابقة" disabled={currentRank===0} onClick={()=>navigateLetter(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">→</button><span className="text-xs bg-slate-950/90 rounded-xl px-2 py-1" dir="ltr">{letterData.letter} · {phase==='learn-letter'?'الحرف':phase==='learn-word'?'الكلمة':phase==='speak-word'?'الكلام':'الاختبار'}</span><button aria-label="المرحلة التالية" title="المرحلة التالية" disabled={currentRank>=furthest} onClick={()=>navigateLetter(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] left-3 right-3 z-40 text-center text-xs text-white bg-slate-950/80 rounded-lg p-1">الصوت المرفق أو صوت الجهاز متاح بزر الاستماع، قد يتضمن التسجيل جملة معلنة هنا.</p><ScreenBackground isMobile={isMobile} activeColor={activeColor} phase={phase} />
+      <div className="fixed top-[58px] md:top-[58px] left-2 z-40 bg-slate-950/85 text-amber-200 rounded-xl px-3 py-1 text-xs">{sync.active?'درس الحروف A–Z':'درس الحروف A–Z'}</div>{hintText&&<button onClick={()=>setHintText('')} className="fixed bottom-28 inset-x-6 z-50 bg-amber-100 text-slate-950 rounded-xl p-4">{hintText} · إغلاق</button>}<nav aria-label="التنقل في المرحلة الحالية" className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex gap-2 items-center justify-center"><button aria-label="المرحلة السابقة" title="المرحلة السابقة" disabled={currentRank===0} onClick={()=>navigateLetter(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">→</button><span className="text-xs bg-slate-950/90 rounded-xl px-2 py-1" dir="ltr">{letterData.letter} · {phase==='learn-letter'?'الحرف':phase==='learn-word'?'الكلمة':phase==='speak-word'?'الكلام':'الاختبار'}</span><button aria-label="المرحلة التالية" title="المرحلة التالية" disabled={currentRank>=furthest} onClick={()=>navigateLetter(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] left-3 right-3 z-40 text-center text-xs text-white bg-slate-950/80 rounded-lg p-1 empty:hidden"></p><ScreenBackground isMobile={isMobile} activeColor={activeColor} phase={phase} />
 
       <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{stopPracticeAudio();if(onCharacter)onCharacter();else location.assign('/english-adventure?practice=1&map=1')}}/><LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" />
 

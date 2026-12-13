@@ -121,7 +121,7 @@ export const SPANISH_ARTE_ITEMS: SpanishArteItem[] = [
     gradient: ['#4ADE80', '#15803D'],
   },
 
-  // ═══════════ Group 2: Cultura Española (الثقافة الأسبانية) ═══════════
+  // ═══════════ Group 2: Cultura Española (الثقافة الإسبانية) ═══════════
   {
     id: 'flamenco',
     word: 'el flamenco',
@@ -333,7 +333,7 @@ export const SPANISH_ARTE_GROUPS: SpanishArteGroup[] = [
   {
     id: 'group-cultura',
     titleEs: 'Cultura Española',
-    titleAr: 'الثقافة الأسبانية',
+    titleAr: 'الثقافة الإسبانية',
     emoji: '🎭',
     items: SPANISH_ARTE_ITEMS.filter(i => i.category === 'Cultura'),
     grammarFocus: {

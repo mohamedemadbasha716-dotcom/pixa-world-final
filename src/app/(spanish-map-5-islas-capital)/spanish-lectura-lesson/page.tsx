@@ -951,7 +951,7 @@ function SpanishLecturaLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Biblioteca completa!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن القراءة والكتابة + 15 جملة كاملة!</p>
               <p className="text-sm text-amber-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تقرا وتكتب بالأسباني! 📚✍️
+                دلوقتي تقدر تقرا وتكتب بالإسباني! 📚✍️
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

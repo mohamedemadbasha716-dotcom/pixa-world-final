@@ -103,7 +103,7 @@ export const SPANISH_HEALTH_ITEMS: SpanishHealthItem[] = [
     categoryAr: 'الأعراض',
     grammarHint: {
       pattern: 'Tengo + إحساس',
-      rule: 'في الأسبانية: Tengo frío مش "أنا بارد"',
+      rule: 'في الإسبانية: Tengo frío مش "أنا بارد"',
     },
     note: 'frío بفتحة على الـ í',
     color: '#0EA5E9',

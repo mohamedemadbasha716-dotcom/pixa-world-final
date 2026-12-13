@@ -1,8 +1,8 @@
 // ═══════════════════════════════════════
-// 🎙️ نطق الأسبانية - أفضل صوت راجل (Web Speech API)
+// 🎙️ نطق الإسبانية - أفضل صوت راجل (Web Speech API)
 // ═══════════════════════════════════════
 
-// قائمة بأفضل الأصوات الأسبانية (راجل) بالترتيب من الأفضل للأقل
+// قائمة بأفضل الأصوات الإسبانية (راجل) بالترتيب من الأفضل للأقل
 const PREFERRED_SPANISH_VOICES = [
   // 🥇 Google - أفضل جودة (متاح في Chrome/Edge)
   'Google español',
@@ -20,8 +20,8 @@ const PREFERRED_SPANISH_VOICES = [
   'Microsoft Helena - Spanish (Spain)',
   
   // 🍎 Apple - جودة ممتازة (Mac/iOS/iPhone)
-  'Diego',            // أفضل صوت راجل أسباني على Apple
-  'Jorge',            // صوت أسباني (إسباني)
+  'Diego',            // أفضل صوت راجل إسباني على Apple
+  'Jorge',            // صوت إسباني (إسباني)
   'Juan',             // بديل
   
   // 🎯 أصوات بديلة
@@ -74,7 +74,7 @@ function ensureSpanishVoicesLoaded(): Promise<void> {
 }
 
 /**
- * اختيار أفضل صوت أسباني (راجل)
+ * اختيار أفضل صوت إسباني (راجل)
  */
 function getBestSpanishVoice(): SpeechSynthesisVoice | null {
   if (cachedSpanishVoice) return cachedSpanishVoice;
@@ -92,7 +92,7 @@ function getBestSpanishVoice(): SpeechSynthesisVoice | null {
     }
   }
 
-  // 2️⃣ ابحث عن أي صوت أسباني فيه أسماء راجل
+  // 2️⃣ ابحث عن أي صوت إسباني فيه أسماء راجل
   const maleKeywords = ['male', 'diego', 'pablo', 'jorge', 'juan', 'alvaro', 'dario', 'teo'];
   const spanishMaleVoice = voices.find(v =>
     v.lang.startsWith('es') &&
@@ -103,7 +103,7 @@ function getBestSpanishVoice(): SpeechSynthesisVoice | null {
     return spanishMaleVoice;
   }
 
-  // 3️⃣ ابحث عن صوت Google أسباني (لو موجود بأي اسم)
+  // 3️⃣ ابحث عن صوت Google إسباني (لو موجود بأي اسم)
   const googleVoice = voices.find(v =>
     v.lang.startsWith('es') && v.name.toLowerCase().includes('google')
   );
@@ -112,14 +112,14 @@ function getBestSpanishVoice(): SpeechSynthesisVoice | null {
     return googleVoice;
   }
 
-  // 4️⃣ ابحث عن صوت أسباني من إسبانيا تحديداً (es-ES)
+  // 4️⃣ ابحث عن صوت إسباني من إسبانيا تحديداً (es-ES)
   const spainVoice = voices.find(v => v.lang === 'es-ES');
   if (spainVoice) {
     cachedSpanishVoice = spainVoice;
     return spainVoice;
   }
 
-  // 5️⃣ أي صوت أسباني
+  // 5️⃣ أي صوت إسباني
   const anySpanishVoice = voices.find(v => v.lang.startsWith('es'));
   if (anySpanishVoice) {
     cachedSpanishVoice = anySpanishVoice;
@@ -189,7 +189,7 @@ function speakSpanishText(text: string, rate: number = 0.85) {
 }
 
 /**
- * 🔤 نطق حرف أسباني (أبطأ للوضوح)
+ * 🔤 نطق حرف إسباني (أبطأ للوضوح)
  */
 export function speakSpanishLetter(letter: string) {
   ensureSpanishVoicesLoaded().then(() => {
@@ -198,7 +198,7 @@ export function speakSpanishLetter(letter: string) {
 }
 
 /**
- * 📝 نطق كلمة أسبانية (سرعة عادية)
+ * 📝 نطق كلمة إسبانية (سرعة عادية)
  */
 export function speakSpanishWord(word: string) {
   ensureSpanishVoicesLoaded().then(() => {
@@ -207,7 +207,7 @@ export function speakSpanishWord(word: string) {
 }
 
 /**
- * 🔢 نطق رقم أسباني
+ * 🔢 نطق رقم إسباني
  */
 export function speakSpanishNumber(text: string) {
   ensureSpanishVoicesLoaded().then(() => {
@@ -216,7 +216,7 @@ export function speakSpanishNumber(text: string) {
 }
 
 /**
- * 💬 نطق جملة أسبانية كاملة (سرعة طبيعية)
+ * 💬 نطق جملة إسبانية كاملة (سرعة طبيعية)
  */
 export function speakSpanishSentence(sentence: string) {
   ensureSpanishVoicesLoaded().then(() => {
@@ -233,7 +233,7 @@ export function stopSpanishSpeaking() {
 }
 
 /**
- * 🛠️ Debug: عرض كل الأصوات الأسبانية المتاحة
+ * 🛠️ Debug: عرض كل الأصوات الإسبانية المتاحة
  * استدعيها من Console: import('./spanishSpeech').then(m => m.debugSpanishVoices())
  */
 export function debugSpanishVoices() {

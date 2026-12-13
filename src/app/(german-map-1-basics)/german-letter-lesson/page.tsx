@@ -688,7 +688,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
         <div className="flex flex-col items-center gap-2.5">
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="px-4 py-1.5 rounded-2xl"
             style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,255,0.9))', border: `2px solid ${letterData.color}66`, boxShadow: `0 4px 15px ${letterData.color}44` }}>
-            <span className="font-black text-xs text-gray-800">استمع جيداً واختر الحرف</span>
+            <span className="font-black text-xs text-gray-800">اسمع الحرف ودوس على نفس الشكل 👂</span>
           </motion.div>
           <motion.div ref={targetBoxRef}
             animate={status === 'correct' ? { scale: [1, 1.2, 1.1] } : { scale: [1, 1.04, 1] }}
@@ -715,7 +715,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
           </motion.div>
           <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={40} />
           <div className="flex items-center gap-1.5">
-            <span className="font-black text-white text-xs">اختر الحرف الصحيح</span>
+            <span className="font-black text-white text-xs">لاقي نفس الحرف تحت</span>
             <span className="text-sm">👇</span>
           </div>
           <div className="flex items-center justify-center gap-2.5 w-full" dir="ltr">

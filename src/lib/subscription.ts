@@ -22,11 +22,11 @@ export interface Subscription {
 // 🎁 قائمة الدروس المجانية لكل اللغات (تفتح بدون قفل أو تسلسل)
 export const FREE_LESSONS = [
   'hamburg',               // الدرس الأول بالألماني
-  'es-muniellos-alphabet', // الدرس الأول بالأسباني
+  'es-muniellos-alphabet', // الدرس الأول بالإسباني
   'london-phonics'         // الدرس الأول بالإنجليزي القديم
 ];
 
-// 🇪🇸 الدروس المجانية للأسباني (أول درس فقط في أول خريطة)
+// 🇪🇸 الدروس المجانية للإسباني (أول درس فقط في أول خريطة)
 export const ES_FREE_LESSONS = [
   'es-muniellos-alphabet'
 ];
@@ -77,7 +77,7 @@ export async function isUserSubscribed(lessonId?: string): Promise<boolean> {
   return true;
 }
 
-// 🔓 دالة التحقق الذكية والديناميكية (تفصل الألماني عن الأسباني)
+// 🔓 دالة التحقق الذكية والديناميكية (تفصل الألماني عن الإسباني)
 export async function canAccessLesson(lessonId: string): Promise<{
   canAccess: boolean;
   reason: 'full_access' | 'free_lesson' | 'subscribed' | 'not_subscribed' | 'locked_sequence';

@@ -8,10 +8,10 @@ interface SpanishCharsKeyboardProps {
 }
 
 // ═══════════════════════════════════════
-// 🇪🇸 كل الحروف الخاصة الأسبانية
+// 🇪🇸 كل الحروف الخاصة الإسبانية
 // ═══════════════════════════════════════
 const ALL_SPANISH_SPECIAL_CHARS = [
-  // 🥇 الحرف الأهم في الأسبانية
+  // 🥇 الحرف الأهم في الإسبانية
   'ñ', 'Ñ',
   
   // 🔤 حروف العلة مع التشكيل (acentos)
@@ -57,7 +57,7 @@ export function getRequiredSpanishSpecialChars(word: string): string[] {
 }
 
 // ═══════════════════════════════════════
-// 🔧 Helper: تطبيع النص الأسباني للمقارنة (تجاهل التشكيل)
+// 🔧 Helper: تطبيع النص الإسباني للمقارنة (تجاهل التشكيل)
 // ═══════════════════════════════════════
 export function normalizeSpanish(text: string): string {
   return text
@@ -70,7 +70,7 @@ export function normalizeSpanish(text: string): string {
 }
 
 // ═══════════════════════════════════════
-// 🎯 Helper: التحقق من تطابق الكلمة الأسبانية
+// 🎯 Helper: التحقق من تطابق الكلمة الإسبانية
 // ═══════════════════════════════════════
 export function isSpanishWordMatch(
   input: string,

@@ -938,7 +938,7 @@ function SpanishCommunicationLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Casa de Correos completa!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن التواصل والرسائل + 15 جملة كاملة!</p>
               <p className="text-sm text-blue-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تتواصل بالأسباني بالرسائل والتليفون! 📮📱
+                دلوقتي تقدر تتواصل بالإسباني بالرسائل والتليفون! 📮📱
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

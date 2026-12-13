@@ -187,7 +187,7 @@ function HispanoCard({
               fontFamily: "'Tajawal', sans-serif",
             }}
           >
-            <Globe size={12} className="text-cyan-300" /> العالم الأسباني
+            <Globe size={12} className="text-cyan-300" /> العالم الإسباني
           </div>
           
           <div 
@@ -949,9 +949,9 @@ function SpanishHispanoLessonInner() {
 
               <div className="text-7xl md:text-8xl">🌍</div>
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Casa de América completa!</h1>
-              <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن العالم الأسباني + 15 جملة كاملة!</p>
+              <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن العالم الإسباني + 15 جملة كاملة!</p>
               <p className="text-sm text-pink-300/80 max-w-md mx-auto">
-                دلوقتي تعرف الدول الأسبانية وثقافتها! 🌍🌎🌏
+                دلوقتي تعرف الدول الإسبانية وثقافتها! 🌍🌎🌏
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

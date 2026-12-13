@@ -937,7 +937,7 @@ function SpanishDeporteLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Estadio Bernabéu completo!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن الرياضة المحترفة + 15 جملة كاملة!</p>
               <p className="text-sm text-yellow-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تشجع فريقك بالأسباني! ¡Vamos, campeón! ⚽🏆
+                دلوقتي تقدر تشجع فريقك بالإسباني! ¡Vamos, campeón! ⚽🏆
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

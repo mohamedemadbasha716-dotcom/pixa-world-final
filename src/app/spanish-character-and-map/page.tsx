@@ -1,5 +1,6 @@
 'use client';
 import { audioEngine } from '@/lib/audio/engine';
+import { readSharedHero } from '@/lib/sharedHero';
 
 import { useState, useEffect, useRef } from 'react';
 import { currentAccountId } from '@/lib/accountAccess';
@@ -36,7 +37,7 @@ const LANDMARKS_MAP_1 = [
     nameEs: 'Bosque de Muniellos',
     emoji: '🌳',
     lesson: 1,
-    description: 'أكبر غابة بلوط في أسبانيا! هنا هتتعلم الأبجدية الأسبانية كاملة.',
+    description: 'أكبر غابة بلوط في إسبانيا! هنا هتتعلم الأبجدية الإسبانية كاملة.',
     color: '#4CC9F0',
     route: '/spanish-alphabet-lesson',
   },
@@ -380,7 +381,7 @@ const LANDMARKS_MAP_5 = [
     nameEs: 'Puerta del Sol',
     emoji: '🕛',
     lesson: 1,
-    description: 'ساحة مدريد الشهيرة حيث يحتفل الأسبان برأس السنة! هنا هتتعلم الأعياد والاحتفالات.',
+    description: 'ساحة مدريد الشهيرة حيث يحتفل الإسبان برأس السنة! هنا هتتعلم الأعياد والاحتفالات.',
     color: '#DC2626',
     route: '/spanish-fiestas-lesson',
   },
@@ -430,7 +431,7 @@ const LANDMARKS_MAP_5 = [
     nameEs: 'Casa de América',
     emoji: '🌍',
     lesson: 6,
-    description: 'قصر رمز للثقافة اللاتينية في مدريد! هنا هتتعلم العالم الناطق بالأسبانية.',
+    description: 'قصر رمز للثقافة اللاتينية في مدريد! هنا هتتعلم العالم الناطق بالإسبانية.',
     color: '#EC4899',
     route: '/spanish-hispano-lesson',
   },
@@ -756,8 +757,9 @@ export default function SpanishCharacterAndMapPage() {
         setSelectedHero(player.hero_type);
         setStep('map');
       } else {
-        const savedName = localStorage.getItem('heroName');
-        const savedHero = localStorage.getItem('heroType');
+        const shared = readSharedHero('heroName');
+        const savedName = localStorage.getItem('heroName') || shared?.name || null;
+        const savedHero = localStorage.getItem('heroType') || shared?.hero || null;
         if (savedName && savedHero) {
           setHeroName(savedName);
           setSelectedHero(savedHero);
@@ -1123,7 +1125,7 @@ export default function SpanishCharacterAndMapPage() {
           <div className="flex justify-center pt-10 pb-20">
             <motion.button onClick={handleStartJourney} disabled={!selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
               className="group relative px-12 py-5 bg-gradient-to-r from-[#DC2626] to-[#FFD700] rounded-full font-black text-2xl flex items-center gap-3 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
-              {isSaving ? 'جاري الحفظ...' : '¡Vamos! ابدأ رحلتك'}
+              {isSaving ? 'جاري الحفظ...' : <><span>ابدأ رحلتك</span> <bdi dir="ltr" lang="es">¡Vamos!</bdi></>}
               {!isSaving && <Sparkles className="text-white group-hover:rotate-12 transition-transform" />}
             </motion.button>
           </div>
@@ -1624,7 +1626,7 @@ export default function SpanishCharacterAndMapPage() {
                   style={{ background: `linear-gradient(135deg, ${selectedLandmark.color}, ${selectedLandmark.color}99)`, borderBottom: `4px solid ${selectedLandmark.color}66` }}>
                   {(() => {
                     const lessonData = progressMap[selectedLandmark.id];
-                    if (!lessonData) return '¡Vamos! ابدأ المغامرة 🚀';
+                    if (!lessonData) return <><span>ابدأ المغامرة</span> <bdi dir="ltr" lang="es">¡Vamos!</bdi> 🚀</>;
                     if (lessonData.completed) return 'العب تاني 🔄';
                     return 'أكمل تقدمك ▶️';
                   })()}
@@ -1827,14 +1829,14 @@ export default function SpanishCharacterAndMapPage() {
                 <div className="flex-1 text-right">
                   <div className="text-[10px] font-bold text-[#DC2626]">Toro الثور</div>
                   <p className="text-[11px] text-white/80 leading-tight font-medium">
-                    ¡Hola <strong className="text-white">{heroName}</strong>! {isMobileView ? 'اضغط على المعالم لتبدأ' : 'اسحب الخريطة وكبّر بالعجلة 🖱️'}
+                    <bdi dir="ltr" lang="es">¡Hola <strong className="text-white">{heroName}</strong>!</bdi> {isMobileView ? 'اضغط على المعالم لتبدأ' : 'اسحب الخريطة وكبّر بالعجلة 🖱️'}
                   </p>
                 </div>
               </div>
               <button onClick={() => setShowIntro(false)}
                 className="w-full mt-2 py-1.5 rounded-lg font-black text-[11px] text-white"
                 style={{ background: 'linear-gradient(135deg, #DC2626, #FFD700)' }}>
-                ¡Entendido! 🚀
+                <bdi dir="ltr" lang="es">¡Entendido!</bdi> 🚀
               </button>
             </div>
           </motion.div>

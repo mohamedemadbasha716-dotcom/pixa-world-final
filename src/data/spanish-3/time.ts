@@ -247,7 +247,7 @@ export const SPANISH_TIME_ITEMS: SpanishTimeItem[] = [
     categoryAr: 'أيام الأسبوع',
     grammarHint: {
       pattern: 'Hoy es + يوم',
-      rule: 'أيام الأسبوع كلها بحرف صغير في الأسبانية',
+      rule: 'أيام الأسبوع كلها بحرف صغير في الإسبانية',
     },
     color: '#DC2626',
     gradient: ['#EF4444', '#991B1B'],

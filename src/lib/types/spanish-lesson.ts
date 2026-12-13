@@ -5,7 +5,7 @@
 export type ToroMood = 'idle' | 'happy' | 'sad' | 'celebrate';
 
 export type ToroMessage = {
-  es: string;  // الأسبانية
+  es: string;  // الإسبانية
   ar: string;  // العربية
 };
 

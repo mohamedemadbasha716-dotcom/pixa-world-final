@@ -4,7 +4,7 @@ import { useState, useEffect, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   User, Mail, Lock, Globe, ArrowRight, Sparkle,
-  Eye, EyeOff, Loader2, CheckCircle
+  Eye, EyeOff, Loader2, CheckCircle, Phone
 } from 'lucide-react';
 import { signUp, SUPPORTED_COUNTRIES } from '@/lib/auth';
 import { supabase } from '@/lib/supabase';
@@ -25,6 +25,7 @@ function SignUpContent() {
   const [fullName, setFullName] = useState('');
   const [countryCode, setCountryCode] = useState('EG');
   const [email, setEmail] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -71,6 +72,7 @@ function SignUpContent() {
       countryCode,
       email: email.trim().toLowerCase(),
       password,
+      whatsapp: whatsapp.replace(/[^\d+]/g, '') || undefined,
     });
 
     setLoading(false);
@@ -235,6 +237,27 @@ function SignUpContent() {
                   </option>
                 ))}
               </select>
+            </div>
+
+            {/* واتساب ولي الأمر (اختياري) */}
+            <div className="space-y-2">
+              <label htmlFor="signup-whatsapp" className="text-xs font-black text-white/80 flex items-center gap-2">
+                <Phone size={14} className="text-[#25D366]" />
+                رقم واتساب (اختياري)
+              </label>
+              <input
+                id="signup-whatsapp"
+                type="tel"
+                inputMode="tel"
+                autoComplete="tel"
+                dir="ltr"
+                value={whatsapp}
+                onChange={(e) => setWhatsapp(e.target.value)}
+                placeholder="01xxxxxxxxx"
+                className="w-full px-4 py-3 rounded-2xl bg-white/[0.06] border-2 border-white/10 text-white font-bold outline-none focus:border-[#25D366] transition-all text-left"
+                disabled={loading}
+              />
+              <p className="text-[11px] text-white/50">عشان نقدر نأكدلك تفعيل الاشتراك بسرعة لو اشتركت.</p>
             </div>
 
             {/* الايميل */}

@@ -28,11 +28,10 @@ export interface ParentDashboardData {
   totalCompletedLessons: number;
   streakDays: number;
   languages: LanguageStats[];
-  strengths: {
-    listening: number;
-    speaking: number;
-    writing: number;
-  };
+  /** Share of stars earned in completed lessons (0-100), or null until there is enough real data. */
+  accuracy: number | null;
+  /** Completed lessons still needed before accuracy is shown. */
+  accuracyNeeds: number;
   weeklyActivity: { day: string; lessons: number }[];
   subscription: {
     planType: string;
@@ -62,6 +61,9 @@ const SPANISH_LESSON_IDS = [
   'es-puertasol-fiestas', 'es-palma-vacaciones', 'es-prado-arte', 'es-bernabeu-deporte',
   'es-teide-medioambiente', 'es-america-hispano', 'es-biblioteca-lectura', 'es-palacio-final-test',
 ];
+
+const LAUNCH_ADVENTURE = ['en', 'fr', 'it'];
+const launchRank = (code: string) => { const i = LAUNCH_ADVENTURE.indexOf(code); return i === -1 ? 99 : i; };
 
 export async function getParentDashboardData(): Promise<ParentDashboardData> {
 
@@ -107,7 +109,9 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
       const started = adventureRows.some(r => r.language === code);
       return { code, meta, done, last, started };
     })
-    .filter(x => x.started)
+    // The five launch languages always show (0% until started); the coming-soon ones only once started.
+    .filter(x => x.started || LAUNCH_ADVENTURE.includes(x.code))
+    .sort((a, b) => launchRank(a.code) - launchRank(b.code))
     .map(({ code, meta, done, last }) => ({
       langCode: code,
       kind: 'adventure' as const,
@@ -162,13 +166,15 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
     }
   }
 
-  const totalPossibleStars = progressList.length * 3;
-  const performanceRatio = totalPossibleStars > 0 ? totalStars / totalPossibleStars : 0;
-  const strengths = {
-    listening: Math.min(100, Math.round(performanceRatio * 100 + 15)),
-    speaking: Math.min(100, Math.round(performanceRatio * 100 + 5)),
-    writing: Math.min(100, Math.round(performanceRatio * 100 + 10)),
-  };
+  // Real data only: stars earned out of stars possible, counted on completed lessons.
+  // No per-skill split is shown, because nothing stored measures listening, speaking
+  // or writing separately.
+  const MIN_LESSONS_FOR_ACCURACY = 3;
+  const completedWithStars = progressList.filter(p => p.completed);
+  const accuracyNeeds = Math.max(0, MIN_LESSONS_FOR_ACCURACY - completedWithStars.length);
+  const accuracy = accuracyNeeds === 0
+    ? Math.round((completedWithStars.reduce((n, p) => n + Math.min(3, p.stars || 0), 0) / (completedWithStars.length * 3)) * 100)
+    : null;
 
   const daysOfWeek = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
   const weeklyActivity = daysOfWeek.map((day, i) => {
@@ -225,7 +231,8 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
       },
       ...adventureLanguages,
     ],
-    strengths,
+    accuracy,
+    accuracyNeeds,
     weeklyActivity,
     subscription: {
       planType: subscription?.plan_type || 'free',

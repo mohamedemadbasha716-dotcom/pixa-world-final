@@ -33,7 +33,7 @@ export interface SpanishHispanoItem {
 // ═══════════════════════════════════════════════════════════
 
 export const SPANISH_HISPANO_ITEMS: SpanishHispanoItem[] = [
-  // ═══════════ Group 1: Países Hispanos (الدول الناطقة بالأسبانية) ═══════════
+  // ═══════════ Group 1: Países Hispanos (الدول الناطقة بالإسبانية) ═══════════
   {
     id: 'mexico',
     word: 'México',
@@ -122,7 +122,7 @@ export const SPANISH_HISPANO_ITEMS: SpanishHispanoItem[] = [
     gradient: ['#60A5FA', '#1D4ED8'],
   },
 
-  // ═══════════ Group 2: Cultura Hispana (الثقافة الأسبانية) ═══════════
+  // ═══════════ Group 2: Cultura Hispana (الثقافة الإسبانية) ═══════════
   {
     id: 'tradicion',
     word: 'la tradición',
@@ -147,7 +147,7 @@ export const SPANISH_HISPANO_ITEMS: SpanishHispanoItem[] = [
     wordAr: 'اللغة',
     emoji: '💬',
     sentenceEs: 'El idioma es español',
-    sentenceAr: 'اللغة أسبانية',
+    sentenceAr: 'اللغة إسبانية',
     sentenceWords: ['El', 'idioma', 'es', 'español'],
     category: 'Cultura',
     categoryAr: 'ثقافة',
@@ -236,7 +236,7 @@ export const SPANISH_HISPANO_ITEMS: SpanishHispanoItem[] = [
     wordAr: 'يتكلم',
     emoji: '🗣️',
     sentenceEs: 'Todos hablan español',
-    sentenceAr: 'الكل بيتكلم أسباني',
+    sentenceAr: 'الكل بيتكلم إسباني',
     sentenceWords: ['Todos', 'hablan', 'español'],
     category: 'Diversidad',
     categoryAr: 'تنوع',
@@ -322,23 +322,23 @@ export const SPANISH_HISPANO_GROUPS: SpanishHispanoGroup[] = [
   {
     id: 'group-paises',
     titleEs: 'Países Hispanos',
-    titleAr: 'الدول الأسبانية',
+    titleAr: 'الدول الإسبانية',
     emoji: '🌎',
     items: SPANISH_HISPANO_ITEMS.filter(i => i.category === 'Paises'),
     grammarFocus: {
       pattern: 'Vivo en / Voy a / [بلد] es + صفة',
-      description: 'وصف الدول الناطقة بالأسبانية',
+      description: 'وصف الدول الناطقة بالإسبانية',
     },
   },
   {
     id: 'group-cultura',
     titleEs: 'Cultura Hispana',
-    titleAr: 'الثقافة الأسبانية',
+    titleAr: 'الثقافة الإسبانية',
     emoji: '🎭',
     items: SPANISH_HISPANO_ITEMS.filter(i => i.category === 'Cultura'),
     grammarFocus: {
       pattern: 'La + اسم + es + صفة / Amo / Estudio',
-      description: 'الثقافة والتقاليد الأسبانية',
+      description: 'الثقافة والتقاليد الإسبانية',
     },
   },
   {

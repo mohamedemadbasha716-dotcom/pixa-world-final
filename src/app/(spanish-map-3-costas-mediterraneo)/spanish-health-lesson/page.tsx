@@ -918,7 +918,7 @@ function SpanishHealthLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Hospital Sant Pau completo!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن الصحة والمستشفى + 15 جملة كاملة!</p>
               <p className="text-sm text-green-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تتكلم مع الدكتور بالأسباني! 🏥💚
+                دلوقتي تقدر تتكلم مع الدكتور بالإسباني! 🏥💚
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (
