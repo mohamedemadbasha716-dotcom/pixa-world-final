@@ -1125,7 +1125,7 @@ export default function SpanishCharacterAndMapPage() {
           <div className="flex justify-center pt-10 pb-20">
             <motion.button onClick={handleStartJourney} disabled={!selectedHero || isSaving} whileHover={{ scale: isSaving ? 1 : 1.05 }}
               className="group relative px-12 py-5 bg-gradient-to-r from-[#DC2626] to-[#FFD700] rounded-full font-black text-2xl flex items-center gap-3 disabled:opacity-30 disabled:cursor-not-allowed transition-all">
-              {isSaving ? 'جاري الحفظ...' : '¡Vamos! ابدأ رحلتك'}
+              {isSaving ? 'جاري الحفظ...' : <><span>ابدأ رحلتك</span> <bdi dir="ltr" lang="es">¡Vamos!</bdi></>}
               {!isSaving && <Sparkles className="text-white group-hover:rotate-12 transition-transform" />}
             </motion.button>
           </div>
@@ -1626,7 +1626,7 @@ export default function SpanishCharacterAndMapPage() {
                   style={{ background: `linear-gradient(135deg, ${selectedLandmark.color}, ${selectedLandmark.color}99)`, borderBottom: `4px solid ${selectedLandmark.color}66` }}>
                   {(() => {
                     const lessonData = progressMap[selectedLandmark.id];
-                    if (!lessonData) return '¡Vamos! ابدأ المغامرة 🚀';
+                    if (!lessonData) return <><span>ابدأ المغامرة</span> <bdi dir="ltr" lang="es">¡Vamos!</bdi> 🚀</>;
                     if (lessonData.completed) return 'العب تاني 🔄';
                     return 'أكمل تقدمك ▶️';
                   })()}
@@ -1829,14 +1829,14 @@ export default function SpanishCharacterAndMapPage() {
                 <div className="flex-1 text-right">
                   <div className="text-[10px] font-bold text-[#DC2626]">Toro الثور</div>
                   <p className="text-[11px] text-white/80 leading-tight font-medium">
-                    ¡Hola <strong className="text-white">{heroName}</strong>! {isMobileView ? 'اضغط على المعالم لتبدأ' : 'اسحب الخريطة وكبّر بالعجلة 🖱️'}
+                    <bdi dir="ltr" lang="es">¡Hola</bdi> <strong className="text-white">{heroName}</strong>! {isMobileView ? 'اضغط على المعالم لتبدأ' : 'اسحب الخريطة وكبّر بالعجلة 🖱️'}
                   </p>
                 </div>
               </div>
               <button onClick={() => setShowIntro(false)}
                 className="w-full mt-2 py-1.5 rounded-lg font-black text-[11px] text-white"
                 style={{ background: 'linear-gradient(135deg, #DC2626, #FFD700)' }}>
-                ¡Entendido! 🚀
+                <bdi dir="ltr" lang="es">¡Entendido!</bdi> 🚀
               </button>
             </div>
           </motion.div>
