@@ -42,7 +42,10 @@ export default function AddToHomeScreen() {
   const lessonFlow = ['/language-adventure', '/english-adventure', '/english-entry', '/review', '/adults-world'].some(
     (prefix) => pathname === prefix || pathname.startsWith(prefix + '/'),
   ) || lessonIdForRoute(pathname) !== null;
-  const noPopup = formPage || lessonFlow;
+  // Not over the pages that sell either: a parent deciding whether to pay should see the
+  // offer, not an install prompt. The home page keeps its own "ثبّت التطبيق" button.
+  const sellingPage = ['/', '/plans', '/pricing', '/checkout', '/books', '/coming-soon'].includes(pathname);
+  const noPopup = formPage || lessonFlow || sellingPage;
   const noPopupRef = useRef(noPopup);
   noPopupRef.current = noPopup;
   const [show, setShow] = useState(false);
