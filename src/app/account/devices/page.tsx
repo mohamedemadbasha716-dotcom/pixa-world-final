@@ -1,7 +1,7 @@
 'use client';
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { listDevices, type DeviceState } from '@/lib/devices';
+import { registerThisDevice, type DeviceState } from '@/lib/devices';
 import { getDeviceId } from '@/lib/deviceIdentity';
 import DevicesPanel from '@/components/DevicesPanel';
 
@@ -12,7 +12,9 @@ export default function AccountDevicesPage() {
 
   const load = useCallback(async () => {
     const id = getDeviceId();
-    const next = await listDevices();
+    // نسجّل الجهاز الحالي هنا كمان: الصفحة دي هي اللي بيفتحها الجهاز الممنوع،
+    // فمحتاجة تعرف إن الجهاز الحالي مش مسموح وتعرض الاستبدال مش الفصل بس.
+    const next = await registerThisDevice();
     setDeviceId(id);
     setState(next);
   }, []);
@@ -51,12 +53,12 @@ export default function AccountDevicesPage() {
 
         {state && !state.failed && state.signedIn && (
           <>
-            {state.primary === false && !state.allowed && (
+            {!state.allowed && (
               <p className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 leading-7 text-amber-200">
                 الجهاز اللي إنت عليه دلوقتي مش مسموح بيه. افصل جهاز قديم من تحت أو استبدله بالجهاز ده.
               </p>
             )}
-            <DevicesPanel state={state} currentId={deviceId} mode="manage" onChanged={load} />
+            <DevicesPanel state={state} currentId={deviceId} mode={state.allowed ? 'manage' : 'blocked'} onChanged={load} />
           </>
         )}
 
