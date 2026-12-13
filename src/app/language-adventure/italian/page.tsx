@@ -1,5 +1,6 @@
 'use client';
 import StageFooter from '../StageFooter';
+import {readSharedHero} from '@/lib/sharedHero';
 import AutoClickNext from '../AutoClickNext';
 import {playRewardCoinSound} from '../rewardSound';
 import {playBuzzSound} from '@/lib/audio/sounds';
@@ -43,7 +44,7 @@ export default function LanguageAdventure(){
  const [numbersDone,setNumbersDone]=useState(false);
  const [alphabetDone,setAlphabetDone]=useState(false);
  const [hero,setHero]=useState<'boy'|'girl'|null>(null),[heroName,setHeroName]=useState(''),[started,setStarted]=useState(false),[ageBand,setAgeBand]=useState<'6-7'|'8-9'|'10-11'>('8-9');
- useEffect(()=>{try{const h=JSON.parse(localStorage.getItem('pixa-hero-it')||'null');if(h&&(h.hero==='boy'||h.hero==='girl')&&typeof h.name==='string'){setHero(h.hero);setHeroName(h.name);if(h.age==='6-7'||h.age==='10-11')setAgeBand(h.age);setStarted(true)}}catch{}},[]);
+ useEffect(()=>{try{const h=readSharedHero('pixa-hero-it');if(h&&(h.hero==='boy'||h.hero==='girl')&&typeof h.name==='string'){setHero(h.hero);setHeroName(h.name);if(h.age==='6-7'||h.age==='10-11')setAgeBand(h.age);setStarted(true)}}catch{}},[]);
  const [mobile,setMobile]=useState(false);useEffect(()=>{const r=()=>setMobile(innerWidth<1024);r();addEventListener('resize',r);return()=>removeEventListener('resize',r)},[]);
  const heading=useRef<HTMLHeadingElement>(null);const player=useRef<HTMLAudioElement|null>(null);const [audioMessage,setAudioMessage]=useState('');
  useEffect(()=>{player.current?.pause();setAudioMessage('');return()=>{player.current?.pause();};},[mapIndex,lessonIndex,playing,index,course]);

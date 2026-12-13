@@ -1,5 +1,6 @@
 'use client';
 import { audioEngine } from '@/lib/audio/engine';
+import { readSharedHero } from '@/lib/sharedHero';
 
 import { useState, useEffect, useRef } from 'react';
 import { currentAccountId } from '@/lib/accountAccess';
@@ -934,8 +935,9 @@ export default function CharacterAndMapPage() {
         setSelectedHero(player.hero_type);
         console.log('✅ تم تحميل اللاعب من Supabase:', player);
       } else {
-        const savedName = localStorage.getItem('heroName');
-        const savedHero = localStorage.getItem('heroType');
+        const shared = readSharedHero('heroName');
+        const savedName = localStorage.getItem('heroName') || shared?.name || null;
+        const savedHero = localStorage.getItem('heroType') || shared?.hero || null;
         if (savedName) setHeroName(savedName);
         if (savedHero) setSelectedHero(savedHero);
       }

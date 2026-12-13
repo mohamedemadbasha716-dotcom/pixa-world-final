@@ -1,5 +1,6 @@
 'use client';
 import { audioEngine } from '@/lib/audio/engine';
+import { readSharedHero } from '@/lib/sharedHero';
 
 import { useState, useEffect, useRef } from 'react';
 import { currentAccountId } from '@/lib/accountAccess';
@@ -756,8 +757,9 @@ export default function SpanishCharacterAndMapPage() {
         setSelectedHero(player.hero_type);
         setStep('map');
       } else {
-        const savedName = localStorage.getItem('heroName');
-        const savedHero = localStorage.getItem('heroType');
+        const shared = readSharedHero('heroName');
+        const savedName = localStorage.getItem('heroName') || shared?.name || null;
+        const savedHero = localStorage.getItem('heroType') || shared?.hero || null;
         if (savedName && savedHero) {
           setHeroName(savedName);
           setSelectedHero(savedHero);
