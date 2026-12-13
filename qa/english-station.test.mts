@@ -45,9 +45,9 @@ else {
 }
 
 // the lesson: a letter task with options
-await pg.waitForFunction(() => /اختر الحرف الصحيح/.test(document.body.innerText), null, {timeout: 20000}).catch(() => {});
+await pg.waitForFunction(() => /لاقي نفس الحرف تحت/.test(document.body.innerText), null, {timeout: 20000}).catch(() => {});
 const taskText = await body();
-if (!/اختر الحرف الصحيح/.test(taskText)) { fail('the station did not open a letter task'); }
+if (!/لاقي نفس الحرف تحت/.test(taskText)) { fail('the station did not open a letter task'); }
 else ok('tapping the pin opens a lesson task');
 
 // the prompt names the letter to pick; answer it from the prompt, not by guessing
