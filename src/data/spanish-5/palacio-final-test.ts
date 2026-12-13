@@ -333,20 +333,20 @@ export function getTestResultMessage(stars: 0 | 1 | 2 | 3): { titleEs: string; t
     case 3:
       return {
         titleEs: '¡Rey del español!',
-        titleAr: 'ملك اللغة الأسبانية!',
+        titleAr: 'ملك اللغة الإسبانية!',
         messageAr: '🏆 مبروك! أنت أكملت المنهج كامل! جاهز لشهادة A2 الرسمية! 👑🇪🇸',
       };
     case 2:
       return {
         titleEs: '¡Príncipe hispano!',
-        titleAr: 'أمير أسباني!',
+        titleAr: 'أمير إسباني!',
         messageAr: '🌟 أداء رائع في القصر الملكي! أنت قريب من الملك! 👑',
       };
     case 1:
       return {
         titleEs: '¡Aventurero!',
         titleAr: 'مغامر!',
-        messageAr: '💪 بداية شجاعة! تدرب أكثر لتصبح ملك الأسبانية!',
+        messageAr: '💪 بداية شجاعة! تدرب أكثر لتصبح ملك الإسبانية!',
       };
     case 0:
       return {

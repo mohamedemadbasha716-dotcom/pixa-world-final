@@ -1180,7 +1180,7 @@ function SpanishVerbsRegularLessonInner() {
                 تعلمت 15 فعل منتظم + طريقة تصريفهم مع Yo!
               </p>
               <p className="text-sm text-orange-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تقول إيه اللي بتعمله بالأسباني! 💪🎉
+                دلوقتي تقدر تقول إيه اللي بتعمله بالإسباني! 💪🎉
               </p>
 
               {/* ملخص القواعد */}

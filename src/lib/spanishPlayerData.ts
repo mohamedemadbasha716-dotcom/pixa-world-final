@@ -6,7 +6,7 @@ import { supabase } from './supabase';
 import { getDeviceId } from './playerData';
 
 // ═══════════════════════════════════════
-// 📝 نوع تقدم الدرس الأسباني
+// 📝 نوع تقدم الدرس الإسباني
 // ═══════════════════════════════════════
 export interface SpanishLessonProgress {
   id?: string;
@@ -22,10 +22,10 @@ export interface SpanishLessonProgress {
 }
 
 // ═══════════════════════════════════════
-// 🗺️ نظام الخرايط الأسبانية
+// 🗺️ نظام الخرايط الإسبانية
 // ═══════════════════════════════════════
 
-// 🌲 الخريطة 1: غابات الشمال الأسباني (Los Bosques del Norte)
+// 🌲 الخريطة 1: غابات الشمال الإسباني (Los Bosques del Norte)
 // المنطقة: Galicia, Asturias, Cantabria, País Vasco
 // المستوى CEFR: Pre-A1
 export const ES_MAP_1_LESSONS = [
@@ -90,12 +90,12 @@ export const ES_MAP_5_LESSONS = [
   'es-prado-arte',              // 3️⃣ الفن والثقافة - Museo del Prado
   'es-bernabeu-deporte',        // 4️⃣ الرياضة المحترفة - Estadio Bernabéu
   'es-teide-medioambiente',     // 5️⃣ البيئة - Teide Tenerife
-  'es-america-hispano',         // 6️⃣ العالم الناطق بالأسبانية - Casa de América
+  'es-america-hispano',         // 6️⃣ العالم الناطق بالإسبانية - Casa de América
   'es-biblioteca-lectura',      // 7️⃣ القراءة والكتابة - Biblioteca Nacional
   'es-palacio-final-test',      // 8️⃣ الاختبار النهائي - Palacio Real
 ];
 
-// 🗺️ كل الدروس الأسبانية مرتبة
+// 🗺️ كل الدروس الإسبانية مرتبة
 export const ES_LESSON_ORDER = [
   ...ES_MAP_1_LESSONS,
   ...ES_MAP_2_LESSONS,
@@ -104,10 +104,10 @@ export const ES_LESSON_ORDER = [
   ...ES_MAP_5_LESSONS,
 ];
 
-// 🗺️ عدد الخرايط الأسبانية
+// 🗺️ عدد الخرايط الإسبانية
 export const ES_TOTAL_MAPS = 5;
 
-// 🗺️ Helper: جلب دروس خريطة أسبانية معينة
+// 🗺️ Helper: جلب دروس خريطة إسبانية معينة
 export function getSpanishMapLessons(mapNumber: number): string[] {
   switch (mapNumber) {
     case 1: return ES_MAP_1_LESSONS;
@@ -120,7 +120,7 @@ export function getSpanishMapLessons(mapNumber: number): string[] {
 }
 
 // ═══════════════════════════════════════
-// 🆕 حفظ تقدم درس أسباني
+// 🆕 حفظ تقدم درس إسباني
 // ═══════════════════════════════════════
 export async function saveSpanishLessonProgress(
   lessonId: string,
@@ -202,7 +202,7 @@ export async function saveSpanishLessonProgress(
       .single();
 
     if (error) {
-      console.error('❌ خطأ في تحديث تقدم الدرس الأسباني:', error);
+      console.error('❌ خطأ في تحديث تقدم الدرس الإسباني:', error);
       return null;
     }
     console.log(`✅ [ES] تم تحديث تقدم ${lessonId}:`, data);
@@ -232,7 +232,7 @@ export async function saveSpanishLessonProgress(
     .single();
 
   if (error) {
-    console.error('❌ خطأ في حفظ تقدم الدرس الأسباني:', error);
+    console.error('❌ خطأ في حفظ تقدم الدرس الإسباني:', error);
     return null;
   }
   console.log(`✅ [ES] تم حفظ تقدم ${lessonId}:`, data);
@@ -240,7 +240,7 @@ export async function saveSpanishLessonProgress(
 }
 
 // ═══════════════════════════════════════
-// 📥 جلب تقدم درس أسباني واحد
+// 📥 جلب تقدم درس إسباني واحد
 // ═══════════════════════════════════════
 export async function getSpanishLessonProgress(lessonId: string, scope?: ProgressScope): Promise<SpanishLessonProgress | null> {
   const bound = scope ? await progressClient(scope) : null;
@@ -260,7 +260,7 @@ export async function getSpanishLessonProgress(lessonId: string, scope?: Progres
 }
 
 // ═══════════════════════════════════════
-// 📥 جلب كل تقدم اللاعب في الأسباني
+// 📥 جلب كل تقدم اللاعب في الإسباني
 // ═══════════════════════════════════════
 export async function getAllSpanishProgress(): Promise<SpanishLessonProgress[]> {
   const userId = await currentAccountId();
@@ -271,10 +271,10 @@ export async function getAllSpanishProgress(): Promise<SpanishLessonProgress[]> 
     .from('lesson_progress')
     .select('*')
     .eq('user_id', userId)
-    .like('lesson_id', 'es-%'); // 🔑 فلتر للأسباني فقط!
+    .like('lesson_id', 'es-%'); // 🔑 فلتر للإسباني فقط!
 
   if (error) {
-    console.error('❌ خطأ في جلب تقدم الأسباني:', error);
+    console.error('❌ خطأ في جلب تقدم الإسباني:', error);
     return [];
   }
 
@@ -282,7 +282,7 @@ export async function getAllSpanishProgress(): Promise<SpanishLessonProgress[]> 
 }
 
 // ═══════════════════════════════════════
-// 🔒 التحقق إذا كان درس أسباني مفتوح
+// 🔒 التحقق إذا كان درس إسباني مفتوح
 // ═══════════════════════════════════════
 export async function isSpanishLessonUnlocked(lessonId: string): Promise<boolean> {
   const lessonIndex = ES_LESSON_ORDER.indexOf(canonicalLessonId(lessonId));
@@ -298,7 +298,7 @@ export async function isSpanishLessonUnlocked(lessonId: string): Promise<boolean
 }
 
 // ═══════════════════════════════════════
-// 🗺️ التحقق إذا كانت خريطة أسبانية مكتملة
+// 🗺️ التحقق إذا كانت خريطة إسبانية مكتملة
 // ═══════════════════════════════════════
 export async function isSpanishMapCompleted(mapNumber: number): Promise<boolean> {
   const mapLessons = getSpanishMapLessons(mapNumber);
@@ -313,7 +313,7 @@ export async function isSpanishMapCompleted(mapNumber: number): Promise<boolean>
 }
 
 // ═══════════════════════════════════════
-// 🗺️ معرفة الخريطة الأسبانية الحالية
+// 🗺️ معرفة الخريطة الإسبانية الحالية
 // ═══════════════════════════════════════
 export async function getCurrentSpanishMap(): Promise<number> {
   const allProgress = await getAllSpanishProgress();
@@ -332,7 +332,7 @@ export async function getCurrentSpanishMap(): Promise<number> {
 }
 
 // ═══════════════════════════════════════
-// 🗺️ حساب نجوم خريطة أسبانية
+// 🗺️ حساب نجوم خريطة إسبانية
 // ═══════════════════════════════════════
 export async function getSpanishMapStars(mapNumber: number): Promise<{ earned: number; total: number }> {
   const mapLessons = getSpanishMapLessons(mapNumber);
@@ -350,7 +350,7 @@ export async function getSpanishMapStars(mapNumber: number): Promise<{ earned: n
 }
 
 // ═══════════════════════════════════════
-// 🗺️ التحقق إذا كانت خريطة أسبانية مفتوحة
+// 🗺️ التحقق إذا كانت خريطة إسبانية مفتوحة
 // ═══════════════════════════════════════
 export async function isSpanishMapUnlocked(mapNumber: number): Promise<boolean> {
   if (mapNumber === 1) return true;

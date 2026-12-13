@@ -295,9 +295,9 @@ export const SPANISH_DEPORTE_ITEMS: SpanishDeporteItem[] = [
     categoryAr: 'مشجعين',
     grammarHint: {
       pattern: '¡Vamos + شخص!',
-      rule: '¡Vamos! = صيحة تشجيع أسبانية شهيرة',
+      rule: '¡Vamos! = صيحة تشجيع إسبانية شهيرة',
     },
-    note: 'صيحة التشجيع الأسبانية الأشهر',
+    note: 'صيحة التشجيع الإسبانية الأشهر',
     color: '#DC2626',
     gradient: ['#EF4444', '#991B1B'],
   },

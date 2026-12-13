@@ -543,7 +543,7 @@ function SpanishPalacioFinalTestInner() {
                   👑 الاختبار الملكي النهائي 👑
                 </p>
                 <p className="text-sm md:text-base text-yellow-200/80 font-bold">
-                  🏆 آخر اختبار في المنهج الأسباني كله! 🏆
+                  🏆 آخر اختبار في المنهج الإسباني كله! 🏆
                 </p>
               </div>
 
@@ -571,7 +571,7 @@ function SpanishPalacioFinalTestInner() {
 
               <div className="bg-gradient-to-r from-yellow-500/20 to-orange-500/20 backdrop-blur-md rounded-2xl p-4 border-2 border-yellow-400/40">
                 <p className="text-sm md:text-base text-yellow-100 font-bold">
-                  👑 هذا الاختبار سيحدد إذا كنت جاهزاً لشهادة <span className="text-yellow-300 font-black">A2</span> الرسمية في اللغة الأسبانية!
+                  👑 هذا الاختبار سيحدد إذا كنت جاهزاً لشهادة <span className="text-yellow-300 font-black">A2</span> الرسمية في اللغة الإسبانية!
                 </p>
               </div>
 
@@ -985,7 +985,7 @@ function SpanishPalacioFinalTestInner() {
                           <Crown size={32} className="text-yellow-300" />
                         </div>
                         <p className="text-sm md:text-base text-white font-bold mb-2">
-                          🎉 مبروك! أنت أكملت المنهج الأسباني بالكامل! 🎉
+                          🎉 مبروك! أنت أكملت المنهج الإسباني بالكامل! 🎉
                         </p>
                         <p className="text-xs md:text-sm text-yellow-100 font-bold">
                           تعلمت <span className="text-yellow-300 font-black">5 خرائط</span> و<span className="text-yellow-300 font-black">40 معلم</span> و<span className="text-yellow-300 font-black">600 كلمة إسبانية</span>!

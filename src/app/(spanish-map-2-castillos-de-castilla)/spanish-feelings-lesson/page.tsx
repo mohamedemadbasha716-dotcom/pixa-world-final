@@ -873,7 +873,7 @@ function SpanishFeelingsLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Museo del Greco completo!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 8 مشاعر + 8 جمل كاملة!</p>
               <p className="text-sm text-pink-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تعبر عن مشاعرك بالأسباني! 💖
+                دلوقتي تقدر تعبر عن مشاعرك بالإسباني! 💖
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

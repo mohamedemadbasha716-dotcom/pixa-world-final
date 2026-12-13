@@ -958,7 +958,7 @@ function SpanishCountriesLessonInner() {
               <h1 className="text-3xl md:text-5xl font-black text-white">¡Mundo completo!</h1>
               <p className="text-lg md:text-xl text-white/60 max-w-md mx-auto">تعلمت 15 كلمة عن الدول والجنسيات واللغات + 15 جملة كاملة!</p>
               <p className="text-sm text-cyan-300/80 max-w-md mx-auto">
-                دلوقتي تقدر تعرّف نفسك وتقول من أنهي بلد بالأسباني! 🌍✈️
+                دلوقتي تقدر تعرّف نفسك وتقول من أنهي بلد بالإسباني! 🌍✈️
               </p>
               <div className="flex justify-center gap-3">
                 {[1,2,3].map(i => (

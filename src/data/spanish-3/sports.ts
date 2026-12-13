@@ -265,7 +265,7 @@ export const SPANISH_SPORTS_ITEMS: SpanishSportsItem[] = [
       pattern: '¡Gol!',
       rule: 'كلمة الفرحة في الملعب!',
     },
-    note: 'من علامات التعجب ¡ ! في الأسبانية',
+    note: 'من علامات التعجب ¡ ! في الإسبانية',
     color: '#EAB308',
     gradient: ['#FDE047', '#A16207'],
   },

@@ -845,7 +845,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
           </motion.div>
           <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={40} />
           <div className="flex items-center gap-1.5">
-            <span className="font-black text-white text-xs">اختر الحرف الصحيح</span>
+            <span className="font-black text-white text-xs">لاقي نفس الحرف تحت</span>
             <span className="text-sm">👇</span>
           </div>
           <div className="flex items-center justify-center gap-2.5 w-full" dir="ltr">
