@@ -7,11 +7,12 @@ export const EGYPT_PLANS = Object.freeze({
 export function egyptPlan(id){if(typeof id!=='string'||!Object.hasOwn(EGYPT_PLANS,id))throw Error('invalid_plan');return EGYPT_PLANS[id]}
 
 /** Extra devices each paid plan opens on, besides the account's own device (owner decision, 13 Dec). */
-export const PLAN_EXTRA_DEVICES = Object.freeze({ monthly: 1, quarterly: 2, yearly: 3 });
+export const PLAN_EXTRA_DEVICES = Object.freeze({ free: 0, monthly: 1, quarterly: 2, yearly: 3 });
 
 /** واحدة لكل الأسطح اللي بتعرض الباقة، عشان الكلام عن الأجهزة يبقى واحد في كل مكان. */
 export function planDevicesText(id){
   switch(id){
+    case 'free': return 'جهازك الأساسي فقط';
     case 'monthly': return 'جهازك الأساسي + جهاز إضافي واحد';
     case 'quarterly': return 'جهازك الأساسي + جهازين إضافيين';
     case 'yearly': return 'جهازك الأساسي + ٣ أجهزة إضافية';

@@ -4,7 +4,7 @@ import { Monitor, Smartphone, ShieldCheck, Unplug, ArrowLeftRight, Loader2 } fro
 import { planDevicesText } from '@/lib/billing/egyptPlans.mjs';
 import { freeDevice, swapToThisDevice, notifyDevicesChanged, type AccountDevice, type DeviceState, type PlanId } from '@/lib/devices';
 
-const PLAN_NAMES: Record<string, string> = { monthly: 'الشهري', quarterly: '٣ شهور', yearly: 'السنوي' };
+const PLAN_NAMES: Record<string, string> = { free: 'المجاني', monthly: 'الشهري', quarterly: '٣ شهور', yearly: 'السنوي' };
 
 function deviceName(d: AccountDevice): string {
   return (d.label && d.label.trim()) || 'جهاز بدون اسم';
@@ -25,8 +25,8 @@ export default function DevicesPanel({ state, currentId, mode, onChanged }: {
 }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState('');
-  const plan = state.plan && state.plan !== 'free' ? state.plan : null;
-  const allowance = plan ? planDevicesText(plan as Exclude<PlanId, 'free'>) : '';
+  const plan = (state.plan || 'free') as PlanId;
+  const allowance = planDevicesText(plan);
 
   const run = async (key: string, action: () => Promise<boolean>) => {
     setBusy(key);
@@ -45,10 +45,10 @@ export default function DevicesPanel({ state, currentId, mode, onChanged }: {
     <div className="space-y-4">
       {mode === 'manage' && (
         <div className="rounded-2xl border border-white/10 bg-white/5 p-4 leading-8">
-          {plan ? (
-            <>باقتك <b>{PLAN_NAMES[plan] || plan}</b> بتفتح على <b>{allowance}</b>.</>
+          {plan === 'free' ? (
+            <>حسابك <b>المجاني</b> بيفتح على <b>{allowance}</b>. اشترك في أي باقة لو عايز تفتحه على أكتر من جهاز.</>
           ) : (
-            <>مفيش باقة مدفوعة نشطة على الحساب ده. الباقة المدفوعة هي اللي بتفتح المنصة على أكتر من جهاز.</>
+            <>باقتك <b>{PLAN_NAMES[plan] || plan}</b> بتفتح على <b>{allowance}</b>.</>
           )}
         </div>
       )}

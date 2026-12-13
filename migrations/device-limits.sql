@@ -1,5 +1,5 @@
 -- Device limits per plan (owner request, Telegram 121158205).
--- Monthly opens on the account's own device plus 1 more, quarterly plus 2, yearly plus 3.
+-- A free account opens on one device only; monthly adds 1 more, quarterly 2, yearly 3.
 -- Adds new objects only. The existing lesson gate keeps working untouched; a wrapper adds the device check.
 -- Apply in the Supabase SQL editor, like adventure-persistence.sql and early-warning.sql.
 
@@ -110,7 +110,6 @@ as $f$
 declare
   v_user uuid := auth.uid();
   v_plan text;
-  v_paid boolean;
   v_limit int;
   v_count int;
   v_owner boolean;
@@ -127,7 +126,6 @@ begin
 
   v_owner := public.pixa_is_owner();
   v_plan := public.pixa_plan_of(v_user);
-  v_paid := v_plan is not null;
   v_limit := public.pixa_device_limit_for(coalesce(v_plan, 'free'));
 
   update public.account_devices d
@@ -143,13 +141,7 @@ begin
 
   select count(*) into v_count from public.account_devices where user_id = v_user;
 
-  -- Free accounts have nothing to protect: record a few devices for the dashboard and let them in.
-  if not v_paid and not v_owner and v_count >= 5 then
-    return jsonb_build_object('signed_in', true, 'allowed', true, 'plan', null, 'limit', null,
-                              'primary', false, 'devices', public.pixa_devices_json(v_user));
-  end if;
-
-  if v_paid and not v_owner and v_count >= v_limit then
+  if not v_owner and v_count >= v_limit then
     return jsonb_build_object(
       'signed_in', true, 'allowed', false, 'reason', 'device_limit',
       'plan', v_plan, 'limit', v_limit, 'primary', false,
@@ -230,16 +222,15 @@ begin
     'signed_in', true,
     'plan', v_plan,
     'limit', case when public.pixa_is_owner() then null
-                  when v_plan is null then null
-                  else public.pixa_device_limit_for(v_plan) end,
+                  else public.pixa_device_limit_for(coalesce(v_plan, 'free')) end,
     'devices', public.pixa_devices_json(v_user));
 end
 $f$;
 
 -- ── The gate ───────────────────────────────────────────────────────────────
--- True when this device may use the account: guests and the owner always pass, an
--- account without a live paid plan passes, a registered device passes, and an
--- unregistered device passes only while the plan still has room for it.
+-- True when this device may use the account: guests and the owner always pass, a
+-- registered device passes, and an unregistered device passes only while the plan
+-- still has room for it (a free account has room for one device).
 create or replace function public.pixa_device_allowed(p_device text)
 returns boolean
 language plpgsql
@@ -260,9 +251,8 @@ begin
     return true;
   end if;
   v_plan := public.pixa_plan_of(v_user);
-  if v_plan is null then return true; end if;
   select count(*) into v_count from public.account_devices where user_id = v_user;
-  return v_count < public.pixa_device_limit_for(v_plan);
+  return v_count < public.pixa_device_limit_for(coalesce(v_plan, 'free'));
 end
 $f$;
 

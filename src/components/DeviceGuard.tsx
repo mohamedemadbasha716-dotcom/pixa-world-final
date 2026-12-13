@@ -52,7 +52,9 @@ export default function DeviceGuard({ children }: { children: React.ReactNode })
 
   if (!blocked) return <>{children}</>;
 
-  const allowance = state?.plan && state.plan !== 'free' ? planDevicesText(state.plan) : '';
+  const plan = state?.plan || 'free';
+  const allowance = planDevicesText(plan);
+  const planName = plan === 'monthly' ? 'الشهري' : plan === 'quarterly' ? '٣ شهور' : plan === 'yearly' ? 'السنوي' : 'المجاني';
 
   return (
     <main dir="rtl" className="min-h-screen bg-[#1a1034] text-white p-6 grid place-items-center">
@@ -63,9 +65,9 @@ export default function DeviceGuard({ children }: { children: React.ReactNode })
           </div>
           <h1 className="text-2xl font-black">الجهاز ده مش مسموح بيه على الحساب</h1>
           <p className="leading-8 text-white/70">
-            {allowance
-              ? <>باقتك <b className="text-white">{state?.plan === 'monthly' ? 'الشهري' : state?.plan === 'quarterly' ? '٣ شهور' : 'السنوي'}</b> بتفتح على <b className="text-white">{allowance}</b>، وكل الأماكن مشغولة بأجهزة تانية.</>
-              : <>الحساب وصل لحد الأجهزة المسموح بيه.</>}
+            {plan === 'free'
+              ? <>حسابك <b className="text-white">المجاني</b> بيفتح على <b className="text-white">{allowance}</b>، والجهاز ده مش هو جهازك المسجّل.</>
+              : <>باقتك <b className="text-white">{planName}</b> بتفتح على <b className="text-white">{allowance}</b>، وكل الأماكن مشغولة بأجهزة تانية.</>}
           </p>
           <p className="text-sm leading-7 text-white/50">
             مش هنقفل الجهاز اللي إنت عليه دلوقتي. اختار جهاز قديم من تحت وافصله، أو استبدله بالجهاز ده.

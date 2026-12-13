@@ -9,6 +9,7 @@ import {
   ShieldCheck, Lock, LogIn, LogOut, Sparkles, Rocket
 } from 'lucide-react';
 import { getParentDashboardData, type ParentDashboardData } from '@/lib/parentsDashboard';
+import { planDevicesText } from '@/lib/billing/egyptPlans.mjs';
 import { signOut } from '@/lib/auth';
 import ReferralCard from './ReferralCard';
 import Link from 'next/link';
@@ -363,6 +364,11 @@ export default function ParentsDashboardPage() {
                     <span>متبقي {data.subscription.daysRemaining} يوم على انتهاء الاشتراك</span>
                   </div>
                 )}
+                <div className="flex items-center gap-2 text-sm text-gray-300 mt-1">
+                  <ShieldCheck size={14} />
+                  <span>الأجهزة: {planDevicesText(data.subscription.planType)}</span>
+                  <a href="/account/devices" className="underline font-bold">إدارة الأجهزة</a>
+                </div>
                 {data.subscription.planType === 'free' && (
                   <p className="text-sm text-gray-400 font-medium">
                     اشترك الآن لفتح كل الدروس لجميع أطفالك!
