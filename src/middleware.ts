@@ -68,20 +68,23 @@ export async function middleware(req: NextRequest) {
     }
   } catch { hasSession = false; }
 
-  let allowed = false, decided = false;
-  // بوابة الدرس + بوابة الجهاز في نداء واحد. معرّف الجهاز ييجي من الكوكي اللي يكتبه
-  // التطبيق عند أول تحميل؛ أول زيارة لجهاز جديد توصل بلا كوكي فيُترك القرار لباقي الفحص.
+  // بوابة الدرس + بوابة الجهاز في نداء واحد يرجّع السبب: 'ok' أو 'locked' أو 'device'.
+  // معرّف الجهاز ييجي من الكوكي اللي يكتبه التطبيق عند أول تحميل؛ أول زيارة لجهاز
+  // جديد توصل بلا كوكي فيُترك القرار لباقي الفحص.
   const deviceCookie = req.cookies.get('pixa_device')?.value;
   const device = deviceCookie ? decodeURIComponent(deviceCookie) : null;
+  let verdict = 'unknown';
   try {
-    const { data, error } = await supabase.rpc('pixa_can_access_lesson_device', { p_lesson: lesson, p_device: device });
-    if (!error) { allowed = data === true; decided = true; }
+    const { data, error } = await supabase.rpc('pixa_lesson_access', { p_lesson: lesson, p_device: device });
+    if (!error && typeof data === 'string') verdict = data;
   } catch { /* غير مؤكد */ }
 
-  if (allowed) return noStore(response);
+  if (verdict === 'ok') return noStore(response);
+  // جهاز فوق حد الباقة: يروح يشوف أجهزته ويفصل واحد بدل ما يتحوّل لصفحة شراء.
+  if (verdict === 'device') return redirect('/account/devices');
   // بلا جلسة كوكيز ومحجوب: قد يكون مستخدمًا قديمًا لم تُرحَّل جلسته بعد. تحويل واحد فقط.
   if (!hasSession && !req.nextUrl.searchParams.has('migrated')) {
     return redirect(`/session-migrate?next=${encodeURIComponent(path)}`);
   }
-  return redirect(decided ? '/plans' : '/');
+  return redirect(verdict === 'locked' ? '/plans' : '/');
 }

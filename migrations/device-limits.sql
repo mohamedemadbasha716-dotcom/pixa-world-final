@@ -266,15 +266,21 @@ begin
 end
 $f$;
 
--- The lesson gate the middleware already calls, with the device check added.
-create or replace function public.pixa_can_access_lesson_device(p_lesson text, p_device text default null)
-returns boolean
-language sql
+-- Why a lesson page was refused, so the app can send the family to the right place:
+-- 'locked' means the account has no access to that lesson, 'device' means this device
+-- is past the plan's limit. One call, one answer, no guessing on the server.
+create or replace function public.pixa_lesson_access(p_lesson text, p_device text default null)
+returns text
+language plpgsql
 stable
 security definer
 set search_path = ''
 as $f$
-  select public.pixa_can_access_lesson(p_lesson) and public.pixa_device_allowed(p_device)
+begin
+  if not public.pixa_can_access_lesson(p_lesson) then return 'locked'; end if;
+  if not public.pixa_device_allowed(p_device) then return 'device'; end if;
+  return 'ok';
+end
 $f$;
 
 -- ── Owner dashboard ────────────────────────────────────────────────────────
@@ -324,6 +330,6 @@ grant execute on function public.pixa_device_free(text) to authenticated;
 grant execute on function public.pixa_device_swap(text, text, text) to authenticated;
 grant execute on function public.pixa_devices() to authenticated;
 grant execute on function public.pixa_device_allowed(text) to anon, authenticated;
-grant execute on function public.pixa_can_access_lesson_device(text, text) to anon, authenticated;
+grant execute on function public.pixa_lesson_access(text, text) to anon, authenticated;
 grant execute on function public.pixa_admin_devices(uuid) to authenticated;
 grant execute on function public.pixa_admin_device_free(uuid, text) to authenticated;
