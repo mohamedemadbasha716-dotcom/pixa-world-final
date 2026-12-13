@@ -7,7 +7,7 @@ import GhostInput from '@/app/components/lesson/GhostInput';
 import {useAutoSymbol} from '../useAutoSymbol';
 import {useSavedStage} from '@/lib/adventure/use-stage';
 import {useEffect,useRef,useState} from 'react';
-import {playBuzzSound} from '@/lib/audio/sounds';
+import {playCoinSound,playBuzzSound} from '@/lib/audio/sounds';
 import ItalianGhostInput from './ItalianGhostInput';
 import {italianAlphabet,alphaAtlas,italianLetterNames} from './alphabet';
 import SpeechPractice from './ItalianSpeech';
@@ -32,7 +32,7 @@ export default function ItalianAlphabet({mobile,onComplete,onProgress}:{mobile:b
  const next=()=>{if(rank===109){setFinished(true);return}setFurthest(x=>Math.max(x,rank+1));navigate(rank+1)};
  const listen=(letter=false)=>{player.current?.pause();const name=letter?'it-letter-'+data[0].toLowerCase()+'-iso2.mp3':'it-alpha-'+data[0].toLowerCase()+'.mp3';setAudioStatus('التسجيل صوت اصطناعي.');const a=new Audio('/api/language-adventure/assets/audio/'+name);player.current=a;void a.play().catch(()=>setAudioStatus('الصوت لم يعمل. حاول تاني، أو كمّل بالنص الظاهر.'))};
  const autoSymbol=useAutoSymbol(`alpha:${start+Math.floor(local/4)}:symbol`,data[0],!test&&phase===0,next,'it-IT');
-const check=async (value:string,expected:string)=>{if(phase===0){if(value.normalize('NFC').trim().toLocaleLowerCase('it-IT')!==expected.toLocaleLowerCase('it-IT')){playBuzzSound();setFeedback(null);setTimeout(()=>setFeedback(false),80);return}await autoSymbol.submit(value);return;}if(feedback===true||persistence.pending)return;const matched=value.normalize('NFC').trim().toLocaleLowerCase('it-IT')===expected.toLocaleLowerCase('it-IT');const ok=matched&&(!persistence.active||await persistence.verify(value,undefined,`alpha:${start+Math.floor(local/4)}:${phase===0?"symbol":"word"}`));if(ok)setFeedback(true);else{playBuzzSound();setFeedback(null);setTimeout(()=>setFeedback(false),80)}};
+const check=async (value:string,expected:string)=>{if(phase===0){if(value.normalize('NFC').trim().toLocaleLowerCase('it-IT')!==expected.toLocaleLowerCase('it-IT')){playBuzzSound();setFeedback(null);setTimeout(()=>setFeedback(false),80);return}await autoSymbol.submit(value);return;}if(feedback===true||persistence.pending)return;const matched=value.normalize('NFC').trim().toLocaleLowerCase('it-IT')===expected.toLocaleLowerCase('it-IT');if(matched)playCoinSound();const ok=matched&&(!persistence.active||await persistence.verify(value,undefined,`alpha:${start+Math.floor(local/4)}:${phase===0?"symbol":"word"}`));if(ok)setFeedback(true);else{playBuzzSound();setFeedback(null);setTimeout(()=>setFeedback(false),80)}};
  useEffect(()=>{if(feedback!==true||test)return;const t0=setTimeout(next,1000);return()=>clearTimeout(t0)},[feedback,rank]);
  useEffect(()=>{return setHintHandler(()=>{if(test){const cur=italianAlphabet[start+Math.min(target,groups[g]-1)];sayWord(cur[0]);setHint(true);setTimeout(()=>setHint(false),4500);return 'دور على '+cur[2]+'. الشيء بيلمع.'}if(phase===0){listen(true);return 'اسمع الحرف تاني. الحرف الباهت قدامك بيساعدك.'}listen(false);if(phase===1)return 'الكلمة '+Array.from(data[1]).length+' حروف وبتبدأ بحرف '+Array.from(data[1])[0];if(phase===2)return 'اسمع الكلمة تاني وقلها في المايك.';return 'الكلمة بتبدأ بحرف '+Array.from(data[1])[0]})});
  if(finished)return <section className="alphabet-finished"><h1>برافو! خلصت حروف الإيطالي</h1><p>٢١ حرف أساسي و٥ حروف إضافية ومجموعات بحث بالصور.</p><button className="primary" onClick={onComplete}>كمّل التحية والكلمات</button></section>;

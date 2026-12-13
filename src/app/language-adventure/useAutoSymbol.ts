@@ -12,12 +12,14 @@ export function useAutoSymbol(key:string,expected:string,active:boolean,next:()=
  const submit=async(value:string)=>{
   const current=latest.current;if(!current.active||busy.current||current.persistence.pending||!current.persistence.ready||normalize(value)!==normalize(expected))return;
   busy.current=true;const run=epoch.current,replay=current.persistence.isStageAccepted(key);
+  // the coin answers the tap at once; the server check below only decides saving and advancing
+  if((!current.persistence.active||!replay)&&!awarded.current.has(key)){awarded.current.add(key);setCelebrating(true);sound();}
   const accepted=!current.persistence.active||await current.persistence.verify(value,undefined,key);
   if(epoch.current!==run||latest.current.key!==key||!latest.current.active)return;
   if(!accepted){busy.current=false;return;}
   // verify() can allow an already-saved replay: advance it, but never award it twice.
   const fresh=!current.persistence.active||!replay;
-  if(fresh&&!awarded.current.has(key)){awarded.current.add(key);setCelebrating(true);sound();}
+  void fresh;
   timer.current=setTimeout(()=>{if(epoch.current===run&&latest.current.key===key&&latest.current.active)latest.current.next()},450);
  };
  return {submit,celebrating};
