@@ -51,7 +51,7 @@ if (!/لاقي نفس الحرف تحت|اختر الحرف الصحيح/.test(t
 else ok('tapping the pin opens a lesson task');
 
 // the prompt names the letter to pick; answer it from the prompt, not by guessing
-const named = taskText.match(/select the letter\s+([A-Za-zÄÖÜäöüß])/i);
+const named = taskText.match(/(?:select the letter|ودوس على نفس الشكل\s*👂?)\s+([A-Za-zÄÖÜäöüß])/i);
 const target = named ? named[1] : '';
 if (!target) { fail('the task prompt does not name the letter to select'); }
 else {
