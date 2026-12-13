@@ -1,4 +1,5 @@
 'use client';
+import { audioEngine } from '@/lib/audio/engine';
 import manifest from '@/lib/adultsWorld/audio/de-manifest.json';
 
 let audio:HTMLAudioElement|null=null;
@@ -15,11 +16,7 @@ export async function speakGerman(text:string){
  try{await audio.play()}catch(err){const why=(err as DOMException|undefined)?.name;if(why==='AbortError'||why==='NotAllowedError'){if(status)status.textContent='';return}if(status)status.textContent='الصوت لم يعمل. حاول مرة تانية أو كمّل بالنص الظاهر.'}
 }
 
-/** Reward chime on every correct answer (real mp3, cached for instant replay). */
-let chime:HTMLAudioElement|null=null;
+/** Reward chime on every correct answer, on the shared engine (mute aware, ducks the music). */
 export function playAdultsChime(){
- try{
-  if(!chime){chime=new Audio('/api/adults-world/assets/audio/de-sfx-correct.mp3');chime.preload='auto'}
-  chime.currentTime=0;void chime.play().catch(()=>{})
- }catch{/* audio unavailable */}
+  audioEngine.playSfx('correct');
 }

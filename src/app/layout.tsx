@@ -8,6 +8,7 @@ import AdminInit from "@/components/AdminInit";
 import ReceiptNotice from "@/components/ReceiptNotice";
 import GlobalReturnFix from "./components/GlobalReturnFix";
 import ChunkHeal from "./components/ChunkHeal";
+import PixaAudioProvider from "@/components/PixaAudioProvider";
 import AddToHomeScreen from "@/app/components/AddToHomeScreen"; // 🆕 استيراد بوب أب الإضافة للشاشة
 
 const geistSans = Geist({
@@ -98,6 +99,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <AdminInit /><MigrateOnLoad /><ProgressSaveNotice /><ReceiptNotice /> {/* هيشتغل في كل الصفحات */}
         <ChunkHeal />
+        <PixaAudioProvider /> {/* 🎵 موسيقى الدرس + أصوات الأزرار، مع زر كتم واحد */}
         <GlobalReturnFix /> {/* يظبط كل الدروس تلقائي - يرجع لنفس الخريطة */}
         
         {children}
