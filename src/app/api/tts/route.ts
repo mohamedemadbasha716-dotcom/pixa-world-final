@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextRequest, NextResponse, after } from 'next/server';
 import { trackAudioBytes } from '@/lib/usageTracking';
 
 export const runtime = 'edge';
@@ -71,7 +71,7 @@ export async function GET(req: NextRequest) {
 
       if (response.ok) {
         const buffer = await response.arrayBuffer();
-        trackAudioBytes(buffer.byteLength);
+        after(() => { trackAudioBytes(buffer.byteLength); });
         return new NextResponse(buffer, { status: 200, headers: AUDIO_HEADERS });
       }
     }
@@ -99,7 +99,7 @@ export async function GET(req: NextRequest) {
           bytes[i] = binaryString.charCodeAt(i);
         }
 
-        trackAudioBytes(bytes.byteLength);
+        after(() => { trackAudioBytes(bytes.byteLength); });
         return new NextResponse(bytes, { status: 200, headers: AUDIO_HEADERS });
       }
     }
