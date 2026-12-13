@@ -55,6 +55,7 @@ class PixaAudioEngine {
   private switchTimer: number | null = null;
   private subscribers = new Set<() => void>();
   private watchedMedia = new WeakSet<HTMLMediaElement>();
+  private blocked: { el: HTMLMediaElement; at: number } | null = null;
 
   constructor() {
     if (typeof window === 'undefined') return;
@@ -187,6 +188,31 @@ class PixaAudioEngine {
       this.emit();
     }
     if (!this.muted && this.wantedTrack) this.startWanted();
+    this.replayBlocked();
+  }
+
+  /**
+   * A lesson that speaks on mount (before any tap) is blocked by the browser's
+   * autoplay rule and the child hears nothing. Keep the newest blocked clip and
+   * play it as soon as the page gets its first real gesture.
+   */
+  queueBlocked(el: HTMLMediaElement) {
+    if (el.dataset?.pixaMusic === '1') return;
+    this.blocked = { el, at: nowMs() };
+  }
+
+  private replayBlocked() {
+    const item = this.blocked;
+    this.blocked = null;
+    if (!item || this.muted) return;
+    if (nowMs() - item.at > 15000) return; // stale: the lesson has moved on
+    try {
+      item.el.currentTime = 0;
+      const played = item.el.play();
+      if (played) played.catch(() => {});
+    } catch {
+      /* nothing to replay */
+    }
   }
 
   // ── music ────────────────────────────────────────────────────────────────
@@ -539,7 +565,13 @@ class PixaAudioEngine {
       } catch {
         /* ignore */
       }
-      return play.call(this);
+      const result = play.call(this);
+      if (result && typeof result.catch === 'function') {
+        result.catch((err: DOMException) => {
+          if (err?.name === 'NotAllowedError') engine.queueBlocked(this);
+        });
+      }
+      return result;
     };
   }
 

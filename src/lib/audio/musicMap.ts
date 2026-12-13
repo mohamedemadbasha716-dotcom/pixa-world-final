@@ -129,6 +129,45 @@ export function trackForRoute(pathname: string | null | undefined): MusicTrack |
   return MUSIC_TRACKS[`${lang}-${variant}`] ?? null;
 }
 
+/**
+ * Colours taken from each world's own buttons, so the sound control looks like it
+ * was made by the lesson it sits in rather than dropped on top of it.
+ * German lessons: the purple speaker button (#9D4EDD → #7209B7).
+ * Spanish: the red-pink listen button. English: the amber primary button.
+ * Language Adventure (French, Italian, Russian, Japanese, Chinese, Turkish): gold on teal.
+ */
+export interface AudioTheme {
+  from: string;
+  to: string;
+  border: string;
+  glow: string;
+  ink: string;
+}
+
+const TEAL_GOLD: AudioTheme = {
+  from: '#f3c77f',
+  to: '#e0a94e',
+  border: '#ffe7b0',
+  glow: 'rgba(243,199,127,.5)',
+  ink: '#16373c',
+};
+
+const THEME: Record<MusicLang, AudioTheme> = {
+  de: { from: '#9D4EDD', to: '#7209B7', border: 'rgba(255,255,255,.4)', glow: 'rgba(157,78,221,.6)', ink: '#ffffff' },
+  es: { from: '#FF4D6D', to: '#DC2626', border: 'rgba(255,255,255,.45)', glow: 'rgba(255,77,109,.55)', ink: '#ffffff' },
+  en: { from: '#FFB703', to: '#FB8500', border: 'rgba(255,255,255,.5)', glow: 'rgba(255,183,3,.55)', ink: '#3a2400' },
+  fr: TEAL_GOLD,
+  it: TEAL_GOLD,
+  ru: TEAL_GOLD,
+  ja: TEAL_GOLD,
+  zh: TEAL_GOLD,
+  tr: TEAL_GOLD,
+};
+
+export function themeFor(track: MusicTrack | null): AudioTheme {
+  return track ? THEME[track.lang] : THEME.de;
+}
+
 export function allTracks(): MusicTrack[] {
   return Object.values(MUSIC_TRACKS);
 }
