@@ -21,7 +21,7 @@ return (
 
         <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full max-w-5xl mx-auto px-6 relative z-10 mt-4 space-y-16">
           <header className="flex flex-wrap gap-3 justify-between items-center py-6">
-            <button onClick={() => location.assign('/')} className="flex items-center gap-2 text-xs font-bold text-gray-500 hover:text-white transition-colors bg-white/5 px-4 py-2 rounded-xl border border-white/5">
+            <button onClick={() => location.assign('/')} className="flex items-center gap-2 text-xs font-bold text-gray-200 hover:text-white transition-colors bg-black/45 px-4 py-2 rounded-xl border border-white/15 backdrop-blur-sm">
               <ArrowLeft size={14} /> العودة للرئيسية
             </button>
             <div className="flex items-center gap-2 bg-gradient-to-r from-blue-500/20 to-red-500/20 px-4 py-2 rounded-xl border border-white/10">
