@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
 import { identity, safeMutation, errorStatus } from '@/lib/englishAdventure/server';
+import { recoveryClient } from '@/lib/recoveryClient';
 
 export const runtime = 'nodejs';
 
@@ -25,12 +26,20 @@ export async function POST(request: Request) {
     }
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!url || !anonKey) throw new Error('configuration_unavailable');
+    const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (!url || !serviceKey) throw new Error('configuration_unavailable');
+
+    // Same per-email and per-IP window as the public route, so the dashboard
+    // cannot be used to mail-bomb an address.
+    const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 64);
+    const admin = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
+    const { data: allowed } = await admin.rpc('pixa_reset_request_allow', { p_email: email, p_ip: ip });
+    if (allowed !== true) {
+      return NextResponse.json({ error: 'rate_limited' }, { status: 429, headers: privateHeaders });
+    }
 
     const origin = `https://${request.headers.get('host')}`;
-    const anon = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { error } = await anon.auth.resetPasswordForEmail(email, {
+    const { error } = await recoveryClient().auth.resetPasswordForEmail(email, {
       redirectTo: `${origin}/reset-password`,
     });
     if (error) {

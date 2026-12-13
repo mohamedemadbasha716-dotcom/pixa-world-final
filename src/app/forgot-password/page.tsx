@@ -18,6 +18,8 @@ export default function ForgotPasswordPage() {
 
     setLoading(true);
     try {
+      // The route rate-limits per email and per IP, then sends the mail itself.
+      // Its answer is the same whether or not the address has an account.
       await fetch('/api/auth/forgot-password', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

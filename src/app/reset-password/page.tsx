@@ -42,6 +42,30 @@ export default function ResetPasswordPage() {
         return;
       }
 
+      // Default Supabase recovery mail: the link comes back as ?code= (PKCE) or
+      // as a #access_token hash. Both end in a recovery session.
+      const code = params.get('code');
+      if (code) {
+        const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+        if (!alive) return;
+        window.history.replaceState({}, '', '/reset-password');
+        if (exchangeError) { setReason('اللينك ده انتهت صلاحيته أو استخدمته قبل كده.'); setPhase('invalid'); return; }
+        setPhase('ready');
+        return;
+      }
+
+      const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      const accessToken = hash.get('access_token');
+      const refreshToken = hash.get('refresh_token');
+      if (accessToken && refreshToken) {
+        const { error: sessionError } = await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken });
+        if (!alive) return;
+        window.history.replaceState({}, '', '/reset-password');
+        if (sessionError) { setReason('اللينك ده انتهت صلاحيته أو استخدمته قبل كده.'); setPhase('invalid'); return; }
+        setPhase('ready');
+        return;
+      }
+
       // No token in the URL: a signed-in user changing their own password.
       const { data } = await supabase.auth.getSession();
       if (!alive) return;

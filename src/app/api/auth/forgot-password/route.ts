@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
+import { recoveryClient } from '@/lib/recoveryClient';
 
 export const runtime = 'nodejs';
 
@@ -40,9 +41,8 @@ export async function POST(request: Request) {
     }
 
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
     const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!url || !anonKey || !serviceKey) {
+    if (!url || !serviceKey) {
       console.error('[reset] supabase env missing');
       return NextResponse.json(SAME_ANSWER, { headers: privateHeaders });
     }
@@ -65,8 +65,7 @@ export async function POST(request: Request) {
     }
 
     const origin = `https://${request.headers.get('host')}`;
-    const anon = createClient(url, anonKey, { auth: { persistSession: false, autoRefreshToken: false } });
-    const { error } = await anon.auth.resetPasswordForEmail(email, {
+    const { error } = await recoveryClient().auth.resetPasswordForEmail(email, {
       redirectTo: `${origin}/reset-password`,
     });
     if (error) {

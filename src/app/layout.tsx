@@ -11,6 +11,7 @@ import ChunkHeal from "./components/ChunkHeal";
 import PixaAudioProvider from "@/components/PixaAudioProvider";
 import DeviceGuard from "@/components/DeviceGuard";
 import AddToHomeScreen from "@/app/components/AddToHomeScreen"; // 🆕 استيراد بوب أب الإضافة للشاشة
+import RecoveryLanding from "@/components/RecoveryLanding";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -106,6 +107,7 @@ export default function RootLayout({
         <DeviceGuard>{children}</DeviceGuard>
         
         <AddToHomeScreen /> {/* 🆕 البوب أب بتاع تثبيت المنصة على الموبايل */}
+        <RecoveryLanding />
       </body>
     </html>
   );
