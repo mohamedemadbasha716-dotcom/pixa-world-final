@@ -48,6 +48,14 @@ const LANGUAGES_INFO: Record<string, {
     emoji: '🐉',
     bgGradient: 'from-cyan-900 via-blue-900 to-teal-900'
   },
+  turkish: {
+    name: 'التركية',
+    nameEn: 'Turkish',
+    flag: '🇹🇷',
+    color: '#EF6678',
+    emoji: '🧿',
+    bgGradient: 'from-rose-900 via-red-900 to-orange-900'
+  },
 };
 
 function ComingSoonContent() {
