@@ -6,7 +6,8 @@ import WhatsAppIcon from './WhatsAppIcon';
 // Shown to parents on the selling and account pages only, never inside a lesson or a map,
 // so a child playing does not tap it by accident.
 // /checkout has its own big "send the receipt" button, so the float stays off it.
-const PARENT_PAGES = ['/', '/plans', '/pricing', '/parents', '/books', '/signup', '/login', '/receipt', '/coming-soon'];
+// Not on forms either (signup/login): it would sit over the fields on a phone.
+const PARENT_PAGES = ['/', '/plans', '/pricing', '/parents', '/books', '/receipt', '/coming-soon'];
 
 export default function WhatsAppFloat() {
   const path = usePathname() || '/';
