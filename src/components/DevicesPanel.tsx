@@ -17,11 +17,13 @@ function lastSeen(d: AccountDevice): string {
 }
 
 // قائمة أجهزة الحساب: تُستخدم في صفحة الأجهزة وفي شاشة المنع، بنفس الشكل والكلام.
-export default function DevicesPanel({ state, currentId, mode, onChanged }: {
+export default function DevicesPanel({ state, currentId, mode, onChanged, showReason = true }: {
   state: DeviceState;
   currentId: string;
   mode: 'manage' | 'blocked';
   onChanged: () => void;
+  /** false when the page around it already explains why the device is blocked. */
+  showReason?: boolean;
 }) {
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState('');
@@ -49,6 +51,24 @@ export default function DevicesPanel({ state, currentId, mode, onChanged }: {
             <>حسابك <b>المجاني</b> بيفتح على <b>{allowance}</b>. اشترك في أي باقة لو عايز تفتحه على أكتر من جهاز.</>
           ) : (
             <>باقتك <b>{PLAN_NAMES[plan] || plan}</b> بتفتح على <b>{allowance}</b>.</>
+          )}
+        </div>
+      )}
+
+      {/* الجهاز الممنوع: يقول السبب اللي يخص باقته هو، ويوري الطريق: يستبدل جهاز قديم، أو يرقّي الباقة. */}
+      {mode === 'blocked' && showReason && (
+        <div className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 leading-8 text-amber-100">
+          {plan === 'free' ? (
+            <>
+              حسابك <b>المجاني</b> بيفتح على <b>{allowance}</b>، والجهاز ده مش هو جهازك المسجّل. تقدر تستبدل جهازك المسجّل بالجهاز ده من تحت،
+              أو تفتح حسابك على أكتر من جهاز بباقة مدفوعة:{' '}
+              <a href="/plans" className="font-black underline">الباقات والأسعار</a>.
+            </>
+          ) : (
+            <>
+              باقتك <b>{PLAN_NAMES[plan] || plan}</b> بتفتح على <b>{allowance}</b>، وكل الأماكن مشغولة. افصل جهاز قديم من تحت أو استبدله بالجهاز ده،
+              أو <a href="/plans" className="font-black underline">ارفع باقتك</a> عشان تفتح على أجهزة أكتر.
+            </>
           )}
         </div>
       )}

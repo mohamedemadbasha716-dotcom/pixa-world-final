@@ -75,7 +75,7 @@ export default function DeviceGuard({ children }: { children: React.ReactNode })
         </div>
 
         {state && (
-          <DevicesPanel state={state} currentId={deviceId} mode="blocked" onChanged={check} />
+          <DevicesPanel state={state} currentId={deviceId} mode="blocked" showReason={false} onChanged={check} />
         )}
 
         <div className="flex flex-wrap items-center justify-center gap-4 text-sm">

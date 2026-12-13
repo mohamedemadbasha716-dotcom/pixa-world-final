@@ -53,11 +53,6 @@ export default function AccountDevicesPage() {
 
         {state && !state.failed && state.signedIn && (
           <>
-            {!state.allowed && (
-              <p className="rounded-2xl border border-amber-400/30 bg-amber-400/10 p-4 leading-7 text-amber-200">
-                الجهاز اللي إنت عليه دلوقتي مش مسموح بيه. افصل جهاز قديم من تحت أو استبدله بالجهاز ده.
-              </p>
-            )}
             <DevicesPanel state={state} currentId={deviceId} mode={state.allowed ? 'manage' : 'blocked'} onChanged={load} />
           </>
         )}
