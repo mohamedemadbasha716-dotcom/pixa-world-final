@@ -1829,7 +1829,7 @@ export default function SpanishCharacterAndMapPage() {
                 <div className="flex-1 text-right">
                   <div className="text-[10px] font-bold text-[#DC2626]">Toro الثور</div>
                   <p className="text-[11px] text-white/80 leading-tight font-medium">
-                    <bdi dir="ltr" lang="es">¡Hola</bdi> <strong className="text-white">{heroName}</strong>! {isMobileView ? 'اضغط على المعالم لتبدأ' : 'اسحب الخريطة وكبّر بالعجلة 🖱️'}
+                    <bdi dir="ltr" lang="es">¡Hola <strong className="text-white">{heroName}</strong>!</bdi> {isMobileView ? 'اضغط على المعالم لتبدأ' : 'اسحب الخريطة وكبّر بالعجلة 🖱️'}
                   </p>
                 </div>
               </div>
