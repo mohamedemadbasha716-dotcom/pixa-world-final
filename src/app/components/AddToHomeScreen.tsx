@@ -6,9 +6,14 @@ import { lessonIdForRoute } from '@/lib/lessonRouteMap';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Share, Plus, Download, Smartphone, Monitor } from 'lucide-react';
 
-const STORAGE_KEY = 'pixa_a2hs_done';
-const DISMISS_KEY = 'pixa_a2hs_dismissed_at';
-const DISMISS_DAYS = 7;
+// His rules: once right after signup, once when someone closes the platform and comes
+// back, and otherwise a reminder about every three hours while they are online, on
+// whatever page they are on. A real install ends it for good.
+const INSTALLED_KEY = 'pixa_a2hs_installed';
+const LAST_KEY = 'pixa_a2hs_last_shown';
+const SIGNUP_KEY = 'pixa_a2hs_signup';
+const SESSION_KEY = 'pixa_a2hs_session';
+const REMIND_MS = 3 * 60 * 60 * 1000;
 
 function isStandalone(): boolean {
   if (typeof window === 'undefined') return false;
@@ -31,55 +36,86 @@ function getPlatform(): 'ios' | 'android' | 'desktop' {
 
 export default function AddToHomeScreen() {
   const pathname = usePathname();
-  const lessonReviewFlow=['/language-adventure','/english-adventure','/english-entry','/books','/review'].some(prefix=>pathname===prefix||pathname.startsWith(prefix+'/'));
-  const protectedFlow = lessonReviewFlow || ['/login', '/signup', '/register', '/session-migrate'].includes(pathname) || lessonIdForRoute(pathname) !== null;
+  // A modal over the sign-up form would block the form itself; every other page is fair
+  // game, including lessons, which is what he asked for.
+  const formPage = ['/login', '/signup', '/register', '/session-migrate'].includes(pathname);
   const [show, setShow] = useState(false);
   const [platform, setPlatform] = useState<'ios' | 'android' | 'desktop'>('desktop');
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [step, setStep] = useState<'main' | 'guide'>('main');
 
   useEffect(() => {
-    setShow(false);
-    if (protectedFlow) return;
-    if (isStandalone()) {
-      localStorage.setItem(STORAGE_KEY, '1');
-      return;
+    const isInstalled = () => {
+      if (isStandalone()) {
+        try { localStorage.setItem(INSTALLED_KEY, '1'); } catch { /* storage blocked */ }
+        return true;
+      }
+      try { return localStorage.getItem(INSTALLED_KEY) === '1'; } catch { return false; }
+    };
+    if (isInstalled()) { setShow(false); return; }
+
+    // Without a service worker the browser never offers a real install, so «تنزيل» could
+    // only ever fall back to manual instructions. This is what had been missing.
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js').catch(() => { /* installability is a bonus, never a blocker */ });
     }
 
-    if (localStorage.getItem(STORAGE_KEY) === '1') return;
-
-    const dismissedAt = localStorage.getItem(DISMISS_KEY);
-    if (dismissedAt) {
-      const days = (Date.now() - Number(dismissedAt)) / (1000 * 60 * 60 * 24);
-      if (days < DISMISS_DAYS) return;
-    }
-
-    setPlatform(getPlatform());
-
-    const onBeforeInstall = (e: Event) => {
-      e.preventDefault();
-      setDeferredPrompt(e);
+    const onBeforeInstall = (e: Event) => { e.preventDefault(); setDeferredPrompt(e); };
+    const onInstalled = () => {
+      try { localStorage.setItem(INSTALLED_KEY, '1'); } catch { /* storage blocked */ }
+      setDeferredPrompt(null);
+      setShow(false);
     };
     window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    setPlatform(getPlatform());
 
-    // Installation help opens only after an explicit click.
+    const offer = () => {
+      try { localStorage.setItem(LAST_KEY, String(Date.now())); } catch { /* storage blocked */ }
+      setShow(true);
+    };
+
+    let fromSignup = false;
+    try {
+      fromSignup = localStorage.getItem(SIGNUP_KEY) === '1';
+      if (fromSignup) localStorage.removeItem(SIGNUP_KEY);
+    } catch { /* storage blocked */ }
+
+    let freshSession = false;
+    try {
+      freshSession = sessionStorage.getItem(SESSION_KEY) !== '1';
+      sessionStorage.setItem(SESSION_KEY, '1');
+    } catch { /* storage blocked */ }
+
+    let due = true;
+    try {
+      const last = Number(localStorage.getItem(LAST_KEY) || 0);
+      due = !last || Date.now() - last >= REMIND_MS;
+    } catch { /* storage blocked */ }
+
+    if (fromSignup || freshSession || due) offer();
+
+    const timer = window.setInterval(() => {
+      if (isInstalled()) { setShow(false); return; }
+      let last = 0;
+      try { last = Number(localStorage.getItem(LAST_KEY) || 0); } catch { /* storage blocked */ }
+      if (!last || Date.now() - last >= REMIND_MS) offer();
+    }, 60_000);
 
     return () => {
-
+      window.clearInterval(timer);
       window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
     };
-  }, [pathname, protectedFlow]);
+  }, []);
 
   const markDone = () => {
-    localStorage.setItem(STORAGE_KEY, '1');
-    localStorage.removeItem(DISMISS_KEY);
+    try { localStorage.setItem(INSTALLED_KEY, '1'); } catch { /* storage blocked */ }
     setShow(false);
   };
 
-  const dismiss = () => {
-    localStorage.setItem(DISMISS_KEY, String(Date.now()));
-    setShow(false);
-  };
+  // «لاحقاً» only closes it: the three hour clock already started when it was offered.
+  const dismiss = () => setShow(false);
 
   const handleInstallClick = async () => {
     if (deferredPrompt) {
@@ -100,7 +136,7 @@ export default function AddToHomeScreen() {
     <>
     {!show && pathname === "/" && <div style={{background:"#100d23",padding:"20px",textAlign:"center"}}><button onClick={()=>{setPlatform(getPlatform());setShow(true)}} style={{border:"1px solid #b796e566",borderRadius:16,padding:"12px 20px",color:"#fff",background:"#35205c"}}>تثبيت Pixa World على الجهاز</button></div>}
     <AnimatePresence>
-      {show && !protectedFlow && (
+      {show && !formPage && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}

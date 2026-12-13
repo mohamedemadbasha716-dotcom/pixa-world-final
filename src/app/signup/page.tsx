@@ -89,6 +89,8 @@ function SignUpContent() {
       try { await supabase.rpc('pixa_referral_claim', { p_code: code }); } catch { /* a rejected claim never blocks signup */ }
       try { localStorage.removeItem('pixa_ref'); } catch { /* ignore */ }
     }
+    // The install popup shows itself once, right after a new account lands on the map.
+    try { localStorage.setItem('pixa_a2hs_signup', '1'); } catch { /* storage blocked */ }
     router.replace('/');
   };
 
