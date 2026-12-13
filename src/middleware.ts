@@ -86,5 +86,7 @@ export async function middleware(req: NextRequest) {
   if (!hasSession && !req.nextUrl.searchParams.has('migrated')) {
     return redirect(`/session-migrate?next=${encodeURIComponent(path)}`);
   }
-  return redirect(verdict === 'locked' ? '/plans' : '/');
+  if (verdict !== 'locked') return redirect('/');
+  const lang = path.startsWith('/german-') ? 'de' : path.startsWith('/spanish-') ? 'es' : path.startsWith('/english-') ? 'en' : '';
+  return redirect('/plans?from=locked' + (lang ? '&language=' + lang : ''));
 }
