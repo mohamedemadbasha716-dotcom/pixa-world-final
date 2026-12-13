@@ -12,10 +12,12 @@ export function useMapSwap(setMap:(n:number)=>void, srcFor:(n:number)=>string, c
   const [pending,setPending]=useState<number|null>(null);
   const srcRef=useRef(srcFor);srcRef.current=srcFor;
   useEffect(()=>{
-    for(const n of [current-1,current+1]){
+    // Warm the neighbours a few seconds later, so on a phone they don't compete with the map the child is looking at.
+    const t=setTimeout(()=>{for(const n of [current-1,current+1]){
       if(n<1||n>5)continue;
       const warm=new Image();warm.decoding='async';warm.src=srcRef.current(n);
-    }
+    }},4000);
+    return()=>clearTimeout(t);
   },[current]);
   const goMap=useCallback((target:number)=>{
     if(target<1||target>5)return;
