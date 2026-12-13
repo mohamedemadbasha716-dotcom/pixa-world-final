@@ -251,7 +251,6 @@ function GlobalReturnFixContent() {
 
   return (
     <>
-      {isLesson && <div data-session-stats-label dir="rtl" style={{position:'fixed',top:58,left:8,zIndex:99998,padding:'3px 7px',fontSize:10,color:'#fff',background:'#111827e8',borderRadius:8,pointerEvents:'none'}}>نقاط وأدوات الجلسة الحالية، مش رصيد الحساب</div>}
       {/* ✅ إخفاء أزرار الهوم القديمة فقط، مع حماية أزرار القائمة المنسدلة */}
       <style>{`
         button:has(svg.lucide-home):not(.global-nav-dropdown-item) {
