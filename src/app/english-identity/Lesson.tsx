@@ -807,7 +807,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
         <div className="flex flex-col items-center gap-2.5">
           <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="px-4 py-1.5 rounded-2xl"
             style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,255,0.9))', border: `2px solid ${letterData.color}66`, boxShadow: `0 4px 15px ${letterData.color}44` }}>
-            <span className="font-black text-xs text-gray-800">اسمع الحرف واختاره 👂</span>
+            <span className="font-black text-xs text-gray-800">اسمع الحرف ودوس على نفس الشكل 👂</span>
           </motion.div>
           <motion.div ref={targetBoxRef}
             animate={status === 'correct' ? { scale: [1, 1.2, 1.1] } : { scale: [1, 1.04, 1] }}
@@ -818,12 +818,12 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
             <div className="absolute inset-0 pointer-events-none rounded-[1.2rem]" style={{ background: `linear-gradient(135deg, ${letterData.gradient[0]}55, ${letterData.gradient[1]}66)` }} />
             <span className="font-black relative z-10"
               style={{ fontSize: '3.5rem', background: `linear-gradient(180deg, ${letterData.gradient[0]}, ${letterData.gradient[1]})`, WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text', filter: `drop-shadow(0 3px 12px ${letterData.color}cc)`, lineHeight: 1 }}>
-              {status === 'correct' ? letterData.letter : '?'}
+              {letterData.letter}
             </span>
           </motion.div>
           <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={40} />
           <div className="flex items-center gap-1.5">
-            <span className="font-black text-white text-xs">مين فيهم الحرف اللي سمعته؟</span>
+            <span className="font-black text-white text-xs">لاقي نفس الحرف تحت</span>
             <ArrowDown size={16} aria-hidden="true"/>
           </div>
           <div className="flex items-center justify-center gap-2.5 w-full" dir="ltr">
