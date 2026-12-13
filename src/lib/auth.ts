@@ -21,6 +21,8 @@ export interface SignUpData {
   countryCode: string;
   email: string;
   password: string;
+  /** Optional parent WhatsApp number, kept in the account's metadata for activation and reports. */
+  whatsapp?: string;
 }
 
 export interface SignInData {
@@ -42,7 +44,7 @@ export async function signUp(data: SignUpData): Promise<{
     const { data: authData, error: authError } = await withAuthOperation(() => supabase.auth.signUp({
       email: data.email,
       password: data.password,
-      options: { data: { full_name: data.fullName, country_code: data.countryCode } },
+      options: { data: { full_name: data.fullName, country_code: data.countryCode, ...(data.whatsapp ? { whatsapp: data.whatsapp } : {}) } },
     }));
 
     if (authError) {
