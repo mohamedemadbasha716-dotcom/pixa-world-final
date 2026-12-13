@@ -651,3 +651,4 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 @keyframes map-pending-pulse{0%,100%{opacity:.35}50%{opacity:.95}}
 @media (prefers-reduced-motion:reduce){.map-pending{animation:none}}
 .parent-tip{margin:6px auto;max-width:520px;font-size:13px;opacity:.85;text-align:center}.parent-tip summary{cursor:pointer;list-style:none;display:inline-block;padding:2px 10px;border-radius:999px;background:#ffffff1a}.parent-tip summary::-webkit-details-marker{display:none}.parent-tip p{margin-top:6px;line-height:1.7}
+@media (max-width:767px){.lesson-panel>.voice-disclosure,.lesson-panel .place-learning-label{margin-right:84px}}
