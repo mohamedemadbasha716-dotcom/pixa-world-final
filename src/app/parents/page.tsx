@@ -148,7 +148,7 @@ export default function ParentsDashboardPage() {
           <h1 className="text-2xl md:text-4xl font-black mb-2">
             تقرير متابعة <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#FF4D6D] to-[#9D4EDD]">{data.playerName}</span> 🌟
           </h1>
-          <p className="text-gray-400 font-medium text-sm">مربوط بحسابك كولي أمر ومحدث مباشرة من السيرفر.</p>
+          <p className="text-gray-400 font-medium text-sm">بيتحدّث أول بأول مع كل درس طفلك بيخلّصه.</p>
         </motion.div>
 
         {/* الإحصائيات الرئيسية */}
