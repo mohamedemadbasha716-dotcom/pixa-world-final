@@ -5,22 +5,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Info, Volume2, VolumeX } from 'lucide-react';
 import { audioEngine } from '@/lib/audio/engine';
-import { themeFor, trackForRoute, type MusicTrack } from '@/lib/audio/musicMap';
+import { trackForRoute, type MusicTrack } from '@/lib/audio/musicMap';
 
 /**
  * Mounted once in the root layout. It decides which loop belongs to the open lesson,
  * starts it on the first tap (browsers block sound before that), and renders the one
  * sound control a child or parent needs: mute everything.
- *
- * The control borrows its colours from the world it sits in — German lessons get the
- * same purple gradient as their own speaker button, Spanish the red-pink listen
- * button, English the amber primary, Language Adventure the gold-on-teal — so it reads
- * as part of the lesson design instead of an overlay on top of it.
  */
 export default function PixaAudioProvider() {
   const pathname = usePathname();
   const track: MusicTrack | null = trackForRoute(pathname);
-  const theme = themeFor(track);
   const [muted, setMuted] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
@@ -41,7 +35,8 @@ export default function PixaAudioProvider() {
   }, [track?.src]);
 
   useEffect(() => {
-    if (unlocked) setHintGone(true);
+    if (!unlocked) return;
+    setHintGone(true);
   }, [unlocked]);
 
   useEffect(() => {
@@ -76,10 +71,10 @@ export default function PixaAudioProvider() {
             pointerEvents: 'auto',
             maxWidth: 250,
             padding: '10px 12px',
-            borderRadius: 16,
-            background: 'rgba(10,10,26,.94)',
-            border: `1.5px solid ${theme.border}`,
-            boxShadow: `0 12px 32px rgba(0,0,0,.45), 0 0 22px ${theme.glow}`,
+            borderRadius: 14,
+            background: 'rgba(8,20,28,.92)',
+            border: '1px solid rgba(245,166,35,.45)',
+            boxShadow: '0 12px 32px rgba(0,0,0,.45)',
             color: '#fff',
             fontFamily: 'inherit',
             fontSize: 12,
@@ -95,12 +90,12 @@ export default function PixaAudioProvider() {
             href={track.licenceUrl}
             target="_blank"
             rel="noreferrer"
-            style={{ color: theme.from, textDecoration: 'underline' }}
+            style={{ color: '#f5a623', textDecoration: 'underline' }}
           >
             {track.licence}
           </a>
           <div style={{ marginTop: 6 }}>
-            <Link href="/credits" style={{ color: theme.from, textDecoration: 'underline' }}>
+            <Link href="/credits" style={{ color: '#f5a623', textDecoration: 'underline' }}>
               كل مصادر الصوت والتراخيص
             </Link>
           </div>
@@ -111,14 +106,13 @@ export default function PixaAudioProvider() {
         <div
           style={{
             pointerEvents: 'none',
-            padding: '7px 12px',
-            borderRadius: 999,
-            background: 'rgba(10,10,26,.9)',
-            border: `1.5px solid ${theme.border}`,
-            boxShadow: `0 0 18px ${theme.glow}`,
+            padding: '6px 10px',
+            borderRadius: 12,
+            background: 'rgba(8,20,28,.85)',
+            border: '1px solid rgba(255,255,255,.18)',
             color: '#fff',
             fontSize: 11,
-            fontWeight: 800,
+            fontWeight: 700,
           }}
         >
           الموسيقى هتبدأ أول ما تلمس الشاشة
@@ -134,26 +128,22 @@ export default function PixaAudioProvider() {
           title={label}
           style={{
             pointerEvents: 'auto',
-            width: 46,
-            height: 46,
-            minWidth: 46,
-            minHeight: 46,
-            borderRadius: '999px',
+            width: 44,
+            height: 44,
+            minWidth: 44,
+            minHeight: 44,
+            borderRadius: 999,
             display: 'grid',
             placeItems: 'center',
-            border: `2px solid ${theme.border}`,
-            background: muted
-              ? 'rgba(18,18,38,.92)'
-              : `linear-gradient(135deg, ${theme.from}, ${theme.to})`,
-            color: muted ? 'rgba(255,255,255,.72)' : theme.ink,
+            border: `2px solid ${muted ? 'rgba(255,255,255,.35)' : 'rgba(245,166,35,.75)'}`,
+            background: muted ? 'rgba(8,20,28,.82)' : 'rgba(8,20,28,.9)',
+            color: muted ? 'rgba(255,255,255,.75)' : '#f5a623',
             cursor: 'pointer',
-            boxShadow: muted
-              ? '0 6px 18px rgba(0,0,0,.4)'
-              : `0 6px 20px ${theme.glow}, 0 0 25px ${theme.glow}`,
+            boxShadow: '0 8px 22px rgba(0,0,0,.35)',
             WebkitTapHighlightColor: 'transparent',
           }}
         >
-          {muted ? <VolumeX size={22} /> : <Volume2 size={22} />}
+          {muted ? <VolumeX size={20} /> : <Volume2 size={20} />}
         </button>
         <button
           type="button"
@@ -165,14 +155,13 @@ export default function PixaAudioProvider() {
             pointerEvents: 'auto',
             width: 28,
             height: 28,
-            borderRadius: '999px',
+            borderRadius: 999,
             display: 'grid',
             placeItems: 'center',
-            border: `1.5px solid ${theme.border}`,
-            background: 'rgba(10,10,26,.82)',
-            color: theme.from,
+            border: '1px solid rgba(255,255,255,.28)',
+            background: 'rgba(8,20,28,.7)',
+            color: 'rgba(255,255,255,.75)',
             cursor: 'pointer',
-            boxShadow: `0 0 12px ${theme.glow}`,
           }}
         >
           <Info size={14} />
