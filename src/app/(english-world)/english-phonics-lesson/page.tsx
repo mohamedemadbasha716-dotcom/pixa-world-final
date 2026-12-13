@@ -932,7 +932,7 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
       <div className="flex flex-col items-center gap-2">
         <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="px-3 py-1.5 rounded-2xl"
           style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,255,0.9))', border: `2px solid ${letterData.color}66`, boxShadow: `0 4px 15px ${letterData.color}44` }}>
-          <span className="font-black text-xs text-gray-800">Arrange letters to spell the word</span>
+          <span className="font-black text-xs text-gray-800">رتّب الحروف وكوّن الكلمة 🧩</span>
         </motion.div>
         <motion.div animate={{ y: [0, -3, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
           className="rounded-2xl flex items-center justify-center border-2 flex-shrink-0 relative overflow-hidden"
@@ -1622,7 +1622,7 @@ function LondonMapTest({ groupLetters, onPass, onFail, onLeoReact, onCombo, onCo
       <div className="relative z-10 px-1.5 py-0.5">
         <div className="flex items-center justify-center gap-1 mb-0.5">
           <Search size={7} style={{ color: currentLetter.color }} />
-          <span className="font-black text-[8px] text-white">Find the {currentLetter.word}</span>
+          <span className="font-black text-[8px] text-white">دوّر على <bdi dir="ltr" lang="en">{currentLetter.word}</bdi></span>
         </div>
         <div className="flex items-center justify-between gap-1">
           <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.92 }} onClick={() => speakWord(currentLetter.word)}
