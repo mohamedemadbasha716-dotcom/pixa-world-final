@@ -50,6 +50,7 @@ class PixaAudioEngine {
   private unlocked = false;
   private speechHolds = 0;
   private lastSfxAt = 0;
+  private sfxPlays = 0;
   private installed = false;
   private switchTimer: number | null = null;
   private subscribers = new Set<() => void>();
@@ -89,6 +90,28 @@ class PixaAudioEngine {
 
   isUnlocked(): boolean {
     return this.unlocked;
+  }
+
+  /** Live audio state, used by the settings panel and by signed-in checks. */
+  stats() {
+    const el = this.music;
+    return {
+      muted: this.muted,
+      unlocked: this.unlocked,
+      track: this.playingTrack,
+      sfxPlays: this.sfxPlays,
+      speechHolds: this.speechHolds,
+      ctxState: this.ctx?.state ?? null,
+      musicGain: this.musicBus ? Math.round(this.musicBus.gain.value * 1000) / 1000 : null,
+      music: el
+        ? {
+            src: el.currentSrc || el.src,
+            paused: el.paused,
+            time: Math.round(el.currentTime * 10) / 10,
+            loop: el.loop,
+          }
+        : null,
+    };
   }
 
   currentTrack(): string | null {
@@ -309,6 +332,7 @@ class PixaAudioEngine {
     if (!ctx || !bus) return;
     if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
     this.lastSfxAt = nowMs();
+    this.sfxPlays += 1;
     switch (name) {
       case 'click':
         this.click(ctx, bus);
