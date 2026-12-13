@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
           const tracked = await trackAudioBytes(buffer.byteLength);
           return new NextResponse(buffer, { status: 200, headers: { ...AUDIO_HEADERS, 'x-usage-track': tracked, 'Cache-Control': 'no-store' } });
         }
-        after(() => { void trackAudioBytes(buffer.byteLength); });
+        after(async () => { await trackAudioBytes(buffer.byteLength); });
         return new NextResponse(buffer, { status: 200, headers: AUDIO_HEADERS });
       }
     }
@@ -108,7 +108,7 @@ export async function GET(req: NextRequest) {
           const tracked = await trackAudioBytes(bytes.byteLength);
           return new NextResponse(bytes, { status: 200, headers: { ...AUDIO_HEADERS, 'x-usage-track': tracked, 'Cache-Control': 'no-store' } });
         }
-        after(() => { void trackAudioBytes(bytes.byteLength); });
+        after(async () => { await trackAudioBytes(bytes.byteLength); });
         return new NextResponse(bytes, { status: 200, headers: AUDIO_HEADERS });
       }
     }

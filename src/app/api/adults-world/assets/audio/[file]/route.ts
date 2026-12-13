@@ -21,7 +21,7 @@ export async function GET(request:Request,{params}:{params:Promise<{file:string}
   const clip=(deAudio as Record<string,string>)[name];
   if(!clip)return new Response('Not found',{status:404,headers:privateHeaders});
   const bytes=Buffer.from(clip,'base64');
-  after(()=>{trackAudioBytes(bytes.length)});
+  after(async () => { await trackAudioBytes(bytes.length); });
   return new Response(bytes,{headers:{...privateHeaders,'Content-Type':'audio/mpeg'}});
  }catch(error){
   return new Response('Unavailable',{status:errorStatus(error),headers:privateHeaders});
