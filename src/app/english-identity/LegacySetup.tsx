@@ -8,6 +8,15 @@ const heroes=[{id:'boy',name:'البطل الشجاع',color:'#4CC9F0',img:'/cha
 const handleStartJourney=()=>{if(heroName.trim()&&(selectedHero==='boy'||selectedHero==='girl'))onStart(heroName.trim(),selectedHero)};
 return (
       <div dir="rtl" className="relative w-full min-h-screen bg-[#07090D] text-white pb-20 overflow-hidden" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+        {/* خلفية الخطوة: عالم الإنجليزية نفسه، بنفس أسلوب خطوات باقي اللغات */}
+        <div className="fixed inset-0 pointer-events-none" aria-hidden="true">
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/api/english-adventure/identity-art/map-1-portrait.webp" />
+            <img src="/api/english-adventure/identity-art/map.webp" alt="" className="h-full w-full object-cover" />
+          </picture>
+          <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(7,9,13,.55) 0%, rgba(7,9,13,.72) 42%, rgba(7,9,13,.9) 100%)' }} />
+          <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 78% 62% at 50% 46%, rgba(7,9,13,.62) 0%, rgba(7,9,13,.3) 55%, rgba(7,9,13,0) 100%)' }} />
+        </div>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-to-b from-[#4CC9F0]/15 to-transparent blur-[140px] pointer-events-none" />
 
         <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full max-w-5xl mx-auto px-6 relative z-10 mt-4 space-y-16">
@@ -34,7 +43,7 @@ return (
             value={heroName}
             onChange={e => setHeroName(e.target.value.slice(0,24))}
             placeholder="...اكتب اسمك الشجاع هنا"
-            className="w-full max-w-lg mx-auto block bg-transparent border-b-2 border-white/20 focus:border-[#4CC9F0] text-center font-black text-2xl py-4 outline-none transition-all placeholder:text-white/20"
+            className="w-full max-w-lg mx-auto block bg-transparent border-b-2 border-white/20 focus:border-[#4CC9F0] text-center font-black text-2xl py-4 outline-none transition-all placeholder:text-white/40"
           />
 
           <section className="grid grid-cols-1 md:grid-cols-2 gap-12">
