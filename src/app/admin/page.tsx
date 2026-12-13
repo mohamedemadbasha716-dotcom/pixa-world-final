@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
   ShieldCheck, Search, CheckCircle2, UserPlus, 
   CalendarClock, Zap, Lock, AlertCircle, ArrowLeft,
-  Crown, Gauge, RefreshCw
+  Crown, Gauge, RefreshCw, Monitor, Unplug
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
 import { isPlatformOwner } from '@/lib/accountAccess';
@@ -55,6 +55,36 @@ export default function AdminPanelPage() {
   };
   useEffect(() => { if (isAuthenticated) loadUsage(); }, [isAuthenticated]);
 
+  // 🖥️ أجهزة الحساب: المدير يشوف الأجهزة المسجّلة على أي حساب ويفصل واحد لو احتاج.
+  type AdminDevice = { device_id: string; label: string | null; primary: boolean; first_seen: string; last_seen: string };
+  type AdminDevices = { plan: string | null; limit: number; devices: AdminDevice[] };
+  const [devices, setDevices] = useState<AdminDevices | null>(null);
+  const [devicesError, setDevicesError] = useState('');
+  const [devicesBusy, setDevicesBusy] = useState<string | null>(null);
+  const loadDevices = async (userId: string) => {
+    setDevicesError('');
+    try {
+      const { data, error } = await supabase.rpc('pixa_admin_devices', { p_user: userId });
+      if (error) throw error;
+      setDevices(data);
+    } catch {
+      setDevices(null);
+      setDevicesError('تعذر تحميل أجهزة الحساب - هل تم تطبيق migrations/device-limits.sql؟');
+    }
+  };
+  const freeAccountDevice = async (userId: string, deviceId: string) => {
+    setDevicesBusy(deviceId);
+    try {
+      const { error } = await supabase.rpc('pixa_admin_device_free', { p_user: userId, p_device: deviceId });
+      if (error) throw error;
+      await loadDevices(userId);
+    } catch {
+      setDevicesError('تعذر فصل الجهاز، جرب تاني.');
+    } finally {
+      setDevicesBusy(null);
+    }
+  };
+
   // -------------------------------------------------------------
   // 1. تسجيل دخول الأدمن
   // -------------------------------------------------------------
@@ -67,6 +97,8 @@ export default function AdminPanelPage() {
     setErrorMsg('');
     setSuccessMsg('');
     setFoundUser(null);
+    setDevices(null);
+    setDevicesError('');
 
     if (!emailInput.trim()) {
       setErrorMsg('اكتب الإيميل الأول يا بطل!');
@@ -94,6 +126,8 @@ export default function AdminPanelPage() {
         ...profileData,
         subscription: profileData.subscription || null
       });
+      setDevices(null);
+      loadDevices(profileData.id);
 
     } catch (err) {
       console.error('admin search crashed:', err);
@@ -278,6 +312,59 @@ export default function AdminPanelPage() {
                     className="mt-4 p-4 rounded-xl bg-green-500/10 border border-green-500/20 text-green-400 text-sm font-black text-center flex items-center justify-center gap-2">
                     <CheckCircle2 size={20} /> {successMsg}
                   </motion.div>
+                )}
+              </div>
+
+              {/* 5. 🖥️ أجهزة الحساب */}
+              <div className="mt-8 border-t border-white/10 pt-6">
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-base font-black flex items-center gap-2 text-cyan-400">
+                    <Monitor size={18} /> أجهزة الحساب
+                  </h3>
+                  <button onClick={() => loadDevices(foundUser.id)}
+                    className="flex items-center gap-1.5 text-xs font-bold text-gray-400 hover:text-white bg-white/5 hover:bg-white/10 border border-white/10 rounded-xl px-3 py-2 transition-all">
+                    <RefreshCw size={14} /> تحديث
+                  </button>
+                </div>
+
+                {devicesError && (
+                  <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm font-bold flex items-center gap-2">
+                    <AlertCircle size={16} /> {devicesError}
+                  </div>
+                )}
+
+                {!devices && !devicesError && <p className="text-gray-500 text-sm font-bold py-4">جاري تحميل الأجهزة...</p>}
+
+                {devices && (
+                  <div className="space-y-3">
+                    <p className="text-xs font-bold text-gray-400">
+                      الباقة الحالية: {devices.plan === 'monthly' ? 'شهري' : devices.plan === 'quarterly' ? '3 شهور' : devices.plan === 'yearly' ? 'سنوي' : 'مجاني'}
+                      {' · '}الحد: {devices.limit} جهاز
+                      {' · '}المسجّل: {(devices.devices || []).length}
+                    </p>
+                    {(devices.devices || []).length === 0 && (
+                      <p className="text-gray-500 text-sm font-bold">مفيش أجهزة مسجّلة على الحساب.</p>
+                    )}
+                    <ul className="space-y-2">
+                      {(devices.devices || []).map((d) => (
+                        <li key={d.device_id} className="flex items-center gap-3 rounded-2xl border border-white/10 bg-black/30 p-3">
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <b className="text-sm">{d.label || 'جهاز بدون اسم'}</b>
+                              {d.primary && <span className="rounded-full bg-green-500/15 px-2 py-0.5 text-[10px] font-black text-green-400">جهاز الحساب</span>}
+                            </div>
+                            <div className="text-[11px] text-gray-500" dir="ltr">
+                              {d.device_id.slice(-8)} · {new Date(d.last_seen).toLocaleDateString('ar-EG')}
+                            </div>
+                          </div>
+                          <button onClick={() => freeAccountDevice(foundUser.id, d.device_id)} disabled={devicesBusy === d.device_id}
+                            className="flex items-center gap-1.5 rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-[11px] font-black text-white/80 disabled:opacity-50">
+                            <Unplug size={13} /> {devicesBusy === d.device_id ? '...' : 'افصل'}
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 )}
               </div>
 

@@ -9,6 +9,7 @@ import ReceiptNotice from "@/components/ReceiptNotice";
 import GlobalReturnFix from "./components/GlobalReturnFix";
 import ChunkHeal from "./components/ChunkHeal";
 import PixaAudioProvider from "@/components/PixaAudioProvider";
+import DeviceGuard from "@/components/DeviceGuard";
 import AddToHomeScreen from "@/app/components/AddToHomeScreen"; // 🆕 استيراد بوب أب الإضافة للشاشة
 
 const geistSans = Geist({
@@ -102,7 +103,7 @@ export default function RootLayout({
         <PixaAudioProvider /> {/* 🎵 موسيقى الدرس + أصوات الأزرار، مع زر كتم واحد */}
         <GlobalReturnFix /> {/* يظبط كل الدروس تلقائي - يرجع لنفس الخريطة */}
         
-        {children}
+        <DeviceGuard>{children}</DeviceGuard>
         
         <AddToHomeScreen /> {/* 🆕 البوب أب بتاع تثبيت المنصة على الموبايل */}
       </body>

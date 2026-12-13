@@ -69,8 +69,12 @@ export async function middleware(req: NextRequest) {
   } catch { hasSession = false; }
 
   let allowed = false, decided = false;
+  // بوابة الدرس + بوابة الجهاز في نداء واحد. معرّف الجهاز ييجي من الكوكي اللي يكتبه
+  // التطبيق عند أول تحميل؛ أول زيارة لجهاز جديد توصل بلا كوكي فيُترك القرار لباقي الفحص.
+  const deviceCookie = req.cookies.get('pixa_device')?.value;
+  const device = deviceCookie ? decodeURIComponent(deviceCookie) : null;
   try {
-    const { data, error } = await supabase.rpc('pixa_can_access_lesson', { p_lesson: lesson });
+    const { data, error } = await supabase.rpc('pixa_can_access_lesson_device', { p_lesson: lesson, p_device: device });
     if (!error) { allowed = data === true; decided = true; }
   } catch { /* غير مؤكد */ }
 

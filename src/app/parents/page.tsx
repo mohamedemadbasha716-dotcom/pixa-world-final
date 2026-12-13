@@ -390,6 +390,7 @@ export default function ParentsDashboardPage() {
 
         <ReferralCard />
         <Link href="/receipt" className="block rounded-2xl border border-purple-300/40 bg-white/5 p-4 text-center underline">إيصال الاشتراك</Link>
+        <Link href="/account/devices" className="block rounded-2xl border border-purple-300/40 bg-white/5 p-4 text-center underline">أجهزة الحساب</Link>
 
       </main>
     </div>

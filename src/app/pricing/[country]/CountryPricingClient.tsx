@@ -2,6 +2,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { useState, useEffect, Suspense } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
+import { planDevicesText } from '@/lib/billing/egyptPlans.mjs';
 import {
   Sparkles, ArrowRight, Globe, Star, Zap, BookOpen,
   Trophy, Heart, Shield, Rocket, Brain, Gamepad2,
@@ -339,6 +340,7 @@ function PricingContent() {
   const quarterlyPerMonth = Math.round(country.plans.quarterly / 3);
 
   const monthlyFeatures: PlanFeature[] = [
+    { text: 'الأجهزة: ' + planDevicesText('monthly'), included: true },
     { text: 'لغة واحدة من اختيارك (ألماني أو إسباني)', included: true, highlight: true },
     { text: 'أو أي لغة جديدة فور توفرها', included: true },
     { text: 'كل دروس وخرائط وألعاب اللغة بالكامل', included: true },
@@ -347,6 +349,7 @@ function PricingContent() {
   ];
 
   const quarterlyFeatures: PlanFeature[] = [
+    { text: 'الأجهزة: ' + planDevicesText('quarterly'), included: true },
     { text: '🇩🇪 الألماني + 🇪🇸 الإسباني بالكامل', included: true, highlight: true },
     { text: '🎁 لغة ثالثة مجاناً عند إضافتها', included: true, bonus: true },
     { text: 'كل دروس وخرائط وألعاب اللغات المفتوحة', included: true },
@@ -355,6 +358,7 @@ function PricingContent() {
   ];
 
   const yearlyFeatures: PlanFeature[] = [
+    { text: 'الأجهزة: ' + planDevicesText('yearly'), included: true },
     { text: '🇩🇪 الألماني + 🇪🇸 الإسباني بالكامل', included: true, highlight: true },
     { text: '🎁 كل اللغات القادمة مجاناً مدى الحياة:', included: true, bonus: true },
     { text: '(إنجليزي، فرنساوي، إيطالي، روسي، ياباني، صيني، تركي، كوري)', included: true },
