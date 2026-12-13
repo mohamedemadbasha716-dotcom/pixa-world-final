@@ -28,11 +28,10 @@ export interface ParentDashboardData {
   totalCompletedLessons: number;
   streakDays: number;
   languages: LanguageStats[];
-  strengths: {
-    listening: number;
-    speaking: number;
-    writing: number;
-  };
+  /** Share of stars earned in completed lessons (0-100), or null until there is enough real data. */
+  accuracy: number | null;
+  /** Completed lessons still needed before accuracy is shown. */
+  accuracyNeeds: number;
   weeklyActivity: { day: string; lessons: number }[];
   subscription: {
     planType: string;
@@ -162,13 +161,15 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
     }
   }
 
-  const totalPossibleStars = progressList.length * 3;
-  const performanceRatio = totalPossibleStars > 0 ? totalStars / totalPossibleStars : 0;
-  const strengths = {
-    listening: Math.min(100, Math.round(performanceRatio * 100 + 15)),
-    speaking: Math.min(100, Math.round(performanceRatio * 100 + 5)),
-    writing: Math.min(100, Math.round(performanceRatio * 100 + 10)),
-  };
+  // Real data only: stars earned out of stars possible, counted on completed lessons.
+  // No per-skill split is shown, because nothing stored measures listening, speaking
+  // or writing separately.
+  const MIN_LESSONS_FOR_ACCURACY = 3;
+  const completedWithStars = progressList.filter(p => p.completed);
+  const accuracyNeeds = Math.max(0, MIN_LESSONS_FOR_ACCURACY - completedWithStars.length);
+  const accuracy = accuracyNeeds === 0
+    ? Math.round((completedWithStars.reduce((n, p) => n + Math.min(3, p.stars || 0), 0) / (completedWithStars.length * 3)) * 100)
+    : null;
 
   const daysOfWeek = ['السبت', 'الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
   const weeklyActivity = daysOfWeek.map((day, i) => {
@@ -225,7 +226,8 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
       },
       ...adventureLanguages,
     ],
-    strengths,
+    accuracy,
+    accuracyNeeds,
     weeklyActivity,
     subscription: {
       planType: subscription?.plan_type || 'free',

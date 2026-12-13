@@ -5,6 +5,7 @@ import BookOrbit from './components/BookOrbit';
 import CosmicGateway from './components/CosmicGateway';
 import WorldSwitcher from './components/WorldSwitcher';
 import IntroVideoModal from '@/components/IntroVideoModal';
+import { EGYPT_PLANS } from '@/lib/billing/egyptPlans.mjs';
 import { useState, useEffect, useRef } from 'react';
 import {
   Sparkles, ArrowRight, Sparkle, Globe, Target,
@@ -93,12 +94,12 @@ const BOOKS_DATA = [
 ];
 
 const MARKETING_MESSAGES = [
- {icon:Brain,color:'#FF4D6D',title:'ممارسة تناسب الأطفال',desc:'كلمات وجمل قصيرة بدعم عربي، مع فرصة للتكرار والمحاولة من جديد. نطوّر التجربة للأطفال من 6 إلى 11 سنة.',stat:'خطوة',statLabel:'بعد خطوة'},
- {icon:Globe,color:'#4CC9F0',title:'اختار رحلة اللغة',desc:'كل كتاب يوضح رحلته وحالته. بعض اللغات متاحة، وبعض الرحلات ما زال قيد التجربة أو الإعداد.',stat:'لغات',statLabel:'ورحلات مختلفة'},
+ {icon:Brain,color:'#FF4D6D',title:'ممارسة تناسب الأطفال',desc:'كلمات وجمل قصيرة بشرح عربي، يسمعها ويعيدها براحته. معمولة مخصوص للأطفال من 6 لـ 11 سنة.',stat:'خطوة',statLabel:'بعد خطوة'},
+ {icon:Globe,color:'#4CC9F0',title:'اختار رحلة اللغة',desc:'إنجليزي وألماني وفرنساوي وإيطالي وإسباني، كل لغة رحلة في مدينتها، وباقي اللغات جاية قريباً.',stat:'لغات',statLabel:'ورحلات مختلفة'},
  {icon:Gamepad2,color:'#9D4EDD',title:'كلمات وصور وتفاعل',desc:'تختار بطاقات وتكوّن كلمات وجملًا وتجرب أنشطة تعليمية. تقدر تعيد المحاولة وترجع للكلمات.',stat:'جرّب',statLabel:'وكرر براحتك'},
  {icon:Shield,color:'#06D6A0',title:'شارك طفلك التجربة',desc:'اختاروا الدرس سوا، واسمعوا واقرؤوا الكلمات. إشراف ولي الأمر مهم، خصوصًا عند استخدام الميكروفون الاختياري.',stat:'معًا',statLabel:'في رحلة التعلم'},
- {icon:Trophy,color:'#FFD700',title:'تقدّم واضح داخل اللعبة',desc:'أنشطة قصيرة وتغذية راجعة بعد المحاولة. حفظ التقدم والمكافآت يختلف حسب المسار، ومعاينات المالك لا تحفظ التقدم.',stat:'حاول',statLabel:'واتعلم من الرد'},
- {icon:Rocket,color:'#FF6B35',title:'محتوى تمهيدي قيد التطوير',desc:'نراجع الكلمات والجمل والأنشطة ونختبر استخدامها. الممارسة ليست شهادة مستوى أو اعتمادًا أكاديميًا.',stat:'تعلّم',statLabel:'بالتجربة والمراجعة'},
+ {icon:Trophy,color:'#FFD700',title:'تقدّم واضح داخل اللعبة',desc:'أنشطة قصيرة ورد فوري بعد كل إجابة. النجوم والتقدم بيتحفظوا في حساب طفلك، وتتابعهم من لوحة ولي الأمر.',stat:'حاول',statLabel:'واتعلم من الرد'},
+ {icon:Rocket,color:'#FF6B35',title:'تأسيس خطوة بخطوة',desc:'يبدأ بالحروف والتحية والأرقام والألوان، وكل محطة بتبني على اللي قبلها، بمراجعة في الآخر.',stat:'تعلّم',statLabel:'بالتجربة والمراجعة'},
 ];
 
 const HOW_IT_WORKS_STEPS = [
@@ -422,7 +423,7 @@ export default function PixiHomePage() {
             className="text-2xl md:text-4xl font-black text-white/90"
             style={{ textShadow: '0 2px 20px rgba(255,255,255,0.15)' }}
           >
-            ابنك ممكن يتكلم ألماني وصيني
+            ابنك يتعلم إنجليزي وألماني وفرنساوي
           </motion.h2>
 
           <motion.div
@@ -525,7 +526,7 @@ export default function PixiHomePage() {
           className="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium"
         >
           مع <span className="text-[#FF4D6D] font-black" dir="ltr">PIXA WORLD</span> طفلكم هيتأسس في{' '}
-          <span className="text-[#FFD700] font-black">الألماني، الصيني، الياباني، الإسباني، والروسي</span>{' '}
+          <span className="text-[#FFD700] font-black">الإنجليزي، الألماني، الفرنساوي، الإيطالي، والإسباني</span>{' '}
           بنظام مستويات تدريجي وأسلوب ألعاب يخليه عايز يكمل كل يوم
         </motion.p>
 
@@ -558,6 +559,10 @@ export default function PixiHomePage() {
           </motion.button>
         </motion.div>
 
+        <p className="text-sm text-white/80 font-bold pt-1">
+          أول درس في كل لغة مجاني · بعدها {EGYPT_PLANS.monthly.amountMinor / 100} جنيه في الشهر، أقل من تمن حصة خصوصي واحدة
+        </p>
+
         {/* الإحصائيات */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -569,7 +574,7 @@ export default function PixiHomePage() {
             { icon: Languages, value: 'لغات', label: 'اختار كتاب الرحلة', color: '#4CC9F0' },
             { icon: Gamepad2, value: 'أنشطة', label: 'للمحاولة والتكرار', color: '#9D4EDD' },
             { icon: Shield, value: 'مع طفلك', label: 'شارك التجربة', color: '#06D6A0' },
-            { icon: Star, value: 'خطوة بخطوة', label: 'ممارسة تمهيدية', color: '#FFD700' },
+            { icon: Star, value: 'خطوة بخطوة', label: 'تأسيس من الصفر', color: '#FFD700' },
           ].map((stat, i) => (
             <motion.div
               key={i}
@@ -866,7 +871,7 @@ export default function PixiHomePage() {
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF4D6D] to-[#9D4EDD] p-0.5"><img src="/characters/boy-3d.webp" alt="Avatar" className="w-full h-full object-cover rounded-full bg-black" /></div>
-                  <div><div className="text-xs font-black text-white">عمر محمد</div><div className="text-[9px] text-[#06D6A0] font-bold">شخصية توضيحية، مش نتيجة حقيقية</div></div>
+                  <div><div className="text-xs font-black text-white">لوحة ولي الأمر</div><div className="text-[9px] text-[#06D6A0] font-bold">كده بتتابع تقدم طفلك</div></div>
                 </div>
                 <div className="text-right"><div className="text-xs font-black text-white">اللغة الألمانية</div><div className="text-[10px] text-gray-400">المستوى 2</div></div>
               </div>
@@ -876,7 +881,7 @@ export default function PixiHomePage() {
                   <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[85%] h-full bg-[#06D6A0] rounded-full" /></div>
                 </div>
                 <div>
-                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>مثال لشريط التقدم</span><span>92%</span></div>
+                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>النجوم اللي جمعها</span><span>92%</span></div>
                   <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[92%] h-full bg-[#4CC9F0] rounded-full" /></div>
                 </div>
               </div>
@@ -1057,7 +1062,7 @@ export default function PixiHomePage() {
           {[
             {
               q: 'المنصة مناسبة لأي عمر؟',
-              a: 'نطوّر التجربة للأطفال من 6 إلى 11 سنة، بدعم عربي. جرّب الدرس مع طفلك وحدد إذا كانت القراءة والتعليمات مناسبة له.',
+              a: 'معمولة للأطفال من 6 لـ 11 سنة، والتعليمات بالعربي. جرّبوا الدرس الأول مجاناً سوا وشوف طفلك هيتبسط قد إيه.',
               color: '#FF4D6D'
             },
             {
@@ -1067,17 +1072,17 @@ export default function PixiHomePage() {
             },
             {
               q: 'إزاي طفلي هيتعلم نطق صح؟',
-              a: 'في الرحلات الجديدة تسجيلات صوت اصطناعي، وبعض العبارات لها صوت جهاز أو بديل قراءة. تدريب المايك اختياري، وليس تقييمًا موثّقًا للنطق.',
+              a: 'كل حرف وكلمة ليهم صوت بلغتهم، والطفل يسمعه ويعيده كذا مرة براحته. وفيه تدريب نطق بالمايك لو حابب، وهو اختياري.',
               color: '#9D4EDD'
             },
             {
               q: 'المنصة آمنة لأطفالنا؟',
-              a: 'شارك طفلك الاستخدام وراجع إعدادات الجهاز. المايك اختياري ويحتاج موافقة، وقد يعالج المتصفح الصوت بخدمته. معاينات المالك لا تحفظ التقدم.',
+              a: 'مفيش أي إعلانات ولا شات مع حد جوه المنصة. والمايك اختياري ومبيشتغلش غير بموافقتك، وتفاصيله في صفحة الخصوصية.',
               color: '#06D6A0'
             },
             {
               q: 'هل يوجد إنجليزي؟',
-              a: 'نعم، يوجد كتاب إنجليزي بجانب كتب اللغات الأخرى. افتح مكتبة اللغات لمعرفة المسارات المتاحة لحسابك.',
+              a: 'أيوه، ومعاه الألماني والفرنساوي والإيطالي والإسباني. وباقي اللغات جاية قريباً.',
               color: '#FFD700'
             },
           ].map((faq, i) => (
@@ -1121,7 +1126,7 @@ export default function PixiHomePage() {
                 <span className="text-xl font-black" dir="ltr">PIXA WORLD</span>
               </div>
               <p className="text-gray-300 text-sm leading-relaxed max-w-sm">
-                مغامرات لغات بدعم عربي للأطفال من 6 إلى 11 سنة. كلمات وصور وأنشطة للممارسة، مع رحلات متاحة وأخرى قيد التجربة.
+                مغامرات لغات بشرح عربي للأطفال من 6 لـ 11 سنة. كلمات وصور وألعاب، ولوحة متابعة لولي الأمر.
               </p>
               <div className="flex gap-3">
                 {['🐦', '📘', '📸', '🎵'].map((icon, i) => (

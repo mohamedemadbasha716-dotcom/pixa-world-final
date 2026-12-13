@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft, Star, Flame, Trophy, BookOpen, TrendingUp,
-  Calendar, Crown, Clock, Zap, Ear, Mic, PenTool,
+  Calendar, Crown, Clock, Zap,
   ShieldCheck, Lock, LogIn, LogOut, Sparkles, Rocket
 } from 'lucide-react';
 import { getParentDashboardData, type ParentDashboardData } from '@/lib/parentsDashboard';
@@ -246,53 +246,38 @@ export default function ParentsDashboardPage() {
           </div>
         </motion.section>
 
-        {/* المهارات ونقاط القوة: تظهر فقط لو فيه نجوم مسجلة، ما نخترعش أرقام */}
-        {data.totalStars > 0 && <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
+        {/* دقة الإجابات: من النجوم الحقيقية في الدروس المكتملة بس، ما نخترعش أرقام */}
+        <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.4 }}
           className="mb-10">
           <h2 className="text-lg font-black mb-5 flex items-center gap-2">
             <TrendingUp size={20} className="text-[#06D6A0]" />
-            نقاط قوة طفلك
+            دقة إجابات طفلك
           </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {[
-              { icon: Ear, label: 'الاستماع', value: data.strengths.listening, color: '#4CC9F0', desc: 'يفهم الكلمات بوضوح' },
-              { icon: Mic, label: 'النطق', value: data.strengths.speaking, color: '#FF6B35', desc: 'ينطق بلغة صحيحة' },
-              { icon: PenTool, label: 'الكتابة', value: data.strengths.writing, color: '#9D4EDD', desc: 'يكتب الكلمات بدقة' },
-            ].map((skill, i) => (
-              <motion.div key={i} whileHover={{ y: -3 }}
-                className="p-5 rounded-3xl border backdrop-blur-md"
-                style={{
-                  background: `linear-gradient(135deg, ${skill.color}12, ${skill.color}02)`,
-                  borderColor: `${skill.color}30`,
-                }}>
-                <div className="flex items-center gap-3 mb-3">
-                  <div className="w-10 h-10 rounded-xl flex items-center justify-center"
-                    style={{ backgroundColor: `${skill.color}25`, border: `1px solid ${skill.color}50` }}>
-                    <skill.icon size={18} style={{ color: skill.color }} />
-                  </div>
-                  <div>
-                    <div className="font-black text-sm">{skill.label}</div>
-                    <div className="text-[10px] text-gray-400 font-medium">{skill.desc}</div>
-                  </div>
+          <div className="p-5 rounded-3xl border backdrop-blur-md"
+            style={{ background: 'linear-gradient(135deg, #06D6A012, #06D6A002)', borderColor: '#06D6A030' }}>
+            {data.accuracy === null ? (
+              <div className="text-sm text-gray-300 font-medium leading-relaxed">
+                {data.accuracyNeeds === 3
+                  ? 'هتظهر هنا بعد ما يخلّص أول 3 دروس، عشان الرقم يبقى حقيقي.'
+                  : `فاضل ${data.accuracyNeeds} ${data.accuracyNeeds === 1 ? 'درس' : 'دروس'} وتظهر دقة إجاباته هنا.`}
+              </div>
+            ) : (
+              <div className="flex items-center gap-3">
+                <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
+                  <motion.div
+                    initial={{ width: 0 }}
+                    animate={{ width: `${data.accuracy}%` }}
+                    transition={{ duration: 1, delay: 0.6 }}
+                    className="h-full rounded-full"
+                    style={{ backgroundColor: '#06D6A0', boxShadow: '0 0 10px #06D6A080' }}
+                  />
                 </div>
-                
-                <div className="flex items-center gap-2">
-                  <div className="flex-1 h-2 bg-white/10 rounded-full overflow-hidden">
-                    <motion.div
-                      initial={{ width: 0 }}
-                      animate={{ width: `${skill.value}%` }}
-                      transition={{ duration: 1, delay: 0.6 + i * 0.15 }}
-                      className="h-full rounded-full"
-                      style={{ backgroundColor: skill.color, boxShadow: `0 0 10px ${skill.color}80` }}
-                    />
-                  </div>
-                  <span className="font-black text-sm" style={{ color: skill.color }}>{skill.value}%</span>
-                </div>
-              </motion.div>
-            ))}
+                <span className="font-black text-sm text-[#06D6A0]">{data.accuracy}%</span>
+              </div>
+            )}
+            <div className="text-[11px] text-gray-400 font-medium mt-3">محسوبة من النجوم اللي جمعها في الدروس اللي خلّصها.</div>
           </div>
-        </motion.section>}
+        </motion.section>
 
         {/* النشاط الأسبوعي */}
         <motion.section initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5 }}
@@ -303,6 +288,11 @@ export default function ParentsDashboardPage() {
           </h2>
           
           <div className="p-6 rounded-3xl bg-white/[0.05] border border-white/[0.10] backdrop-blur-md">
+            {data.weeklyActivity.every(d => d.lessons === 0) && (
+              <div className="mb-4 text-sm text-gray-300 font-medium leading-relaxed">
+                {data.playerName} لسه مخلّصش دروس الأسبوع ده. 10 دقايق في اليوم كفاية يبدأ ويجمع نجوم 🌟
+              </div>
+            )}
             <div className="flex items-end justify-between gap-2 h-40">
               {data.weeklyActivity.map((day, i) => (
                 <div key={i} className="flex-1 flex flex-col items-center gap-2 h-full">
