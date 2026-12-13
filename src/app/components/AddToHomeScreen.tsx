@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { lessonIdForRoute } from '@/lib/lessonRouteMap';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -36,9 +36,15 @@ function getPlatform(): 'ios' | 'android' | 'desktop' {
 
 export default function AddToHomeScreen() {
   const pathname = usePathname();
-  // A modal over the sign-up form would block the form itself; every other page is fair
-  // game, including lessons, which is what he asked for.
+  // Never over a form, and never inside a lesson: a popup in the middle of a lesson
+  // interrupts the child, which he asked me to stop. Everything else is fair game.
   const formPage = ['/login', '/signup', '/register', '/session-migrate'].includes(pathname);
+  const lessonFlow = ['/language-adventure', '/english-adventure', '/english-entry', '/review', '/adults-world'].some(
+    (prefix) => pathname === prefix || pathname.startsWith(prefix + '/'),
+  ) || lessonIdForRoute(pathname) !== null;
+  const noPopup = formPage || lessonFlow;
+  const noPopupRef = useRef(noPopup);
+  noPopupRef.current = noPopup;
   const [show, setShow] = useState(false);
   const [platform, setPlatform] = useState<'ios' | 'android' | 'desktop'>('desktop');
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
@@ -70,10 +76,9 @@ export default function AddToHomeScreen() {
     window.addEventListener('appinstalled', onInstalled);
     setPlatform(getPlatform());
 
-    const offer = () => {
-      try { localStorage.setItem(LAST_KEY, String(Date.now())); } catch { /* storage blocked */ }
-      setShow(true);
-    };
+    // Offering is what raises it; the three hour clock is stamped below, when it is
+    // actually in front of someone, so a lesson it stayed out of never starts the clock.
+    const offer = () => { if (!noPopupRef.current) setShow(true); };
 
     let fromSignup = false;
     try {
@@ -114,7 +119,12 @@ export default function AddToHomeScreen() {
     setShow(false);
   };
 
-  // «لاحقاً» only closes it: the three hour clock already started when it was offered.
+  useEffect(() => {
+    if (!show || noPopup) return;
+    try { localStorage.setItem(LAST_KEY, String(Date.now())); } catch { /* storage blocked */ }
+  }, [show, noPopup]);
+
+  // «لاحقاً» only closes it: the three hour clock already started when it was shown.
   const dismiss = () => setShow(false);
 
   const handleInstallClick = async () => {
@@ -136,7 +146,7 @@ export default function AddToHomeScreen() {
     <>
     {!show && pathname === "/" && <div style={{background:"#100d23",padding:"20px",textAlign:"center"}}><button onClick={()=>{setPlatform(getPlatform());setShow(true)}} style={{border:"1px solid #b796e566",borderRadius:16,padding:"12px 20px",color:"#fff",background:"#35205c"}}>تثبيت Pixa World على الجهاز</button></div>}
     <AnimatePresence>
-      {show && !formPage && (
+      {show && !noPopup && (
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -234,7 +244,7 @@ export default function AddToHomeScreen() {
                     }}
                   >
                     <Download size={20} />
-                    {deferredPrompt ? 'تثبيت الآن ✨' : 'كيف تثبّته؟ 📲'}
+                    تنزيل التطبيق
                   </motion.button>
 
                   <button
