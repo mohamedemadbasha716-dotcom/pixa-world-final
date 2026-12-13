@@ -76,14 +76,27 @@ export default function AdminPanelPage() {
 
     try {
       const { data: profileData, error: profileError } = await supabase.rpc('pixa_admin_find_account', { p_email: emailInput.trim() });
-      if (profileError || !profileData) throw new Error('Account not found');
-      const subData = profileData.subscription;
+
+      // فشل الاتصال أو صلاحية: مشكلة حقيقية
+      if (profileError) {
+        console.error('admin search failed:', profileError);
+        setErrorMsg('حصلت مشكلة في البحث، جرب تاني.');
+        return;
+      }
+
+      // مفيش حساب بالإيميل ده: مش خطأ، لازم نقولها بوضوح
+      if (!profileData) {
+        setErrorMsg('مفيش حساب بالإيميل ده. راجع الإيميل، أو اطلب من ولي الأمر يسجّل حساب جديد.');
+        return;
+      }
+
       setFoundUser({
         ...profileData,
-        subscription: subData || null
+        subscription: profileData.subscription || null
       });
 
     } catch (err) {
+      console.error('admin search crashed:', err);
       setErrorMsg('حصلت مشكلة في البحث، جرب تاني.');
     } finally {
       setIsLoading(false);
