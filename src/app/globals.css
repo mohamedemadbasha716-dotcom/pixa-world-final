@@ -106,3 +106,6 @@ button {
   button[aria-label="عودة"]{min-height:44px!important;padding-top:9px!important;padding-bottom:9px!important}
   .stage-controls button{min-width:44px!important;min-height:44px!important}
 }
+
+/* No page may scroll sideways on a phone: a stray wide glow once left a dark band on the right. clip (not hidden) keeps position:sticky working. */
+html, body { overflow-x: clip; }

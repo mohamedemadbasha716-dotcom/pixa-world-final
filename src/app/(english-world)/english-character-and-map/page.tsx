@@ -569,7 +569,7 @@ export default function EnglishCharacterAndMapPage() {
   // ═══════════════════════════════════════
   if (step === 'setup') {
     return (
-      <div className="min-h-screen bg-[#07090D] text-white pb-20 overflow-hidden" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+      <div className="relative w-full min-h-screen bg-[#07090D] text-white pb-20 overflow-hidden" style={{ fontFamily: "'Tajawal', sans-serif" }}>
         {/* خلفية الخطوة: عالم الإنجليزية نفسه، بنفس أسلوب خطوات باقي اللغات */}
         <div className="fixed inset-0 pointer-events-none" aria-hidden="true">
           <picture>
@@ -579,7 +579,7 @@ export default function EnglishCharacterAndMapPage() {
           <div className="absolute inset-0" style={{ background: 'linear-gradient(180deg, rgba(7,9,13,.55) 0%, rgba(7,9,13,.72) 42%, rgba(7,9,13,.9) 100%)' }} />
           <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 78% 62% at 50% 46%, rgba(7,9,13,.62) 0%, rgba(7,9,13,.3) 55%, rgba(7,9,13,0) 100%)' }} />
         </div>
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[500px] bg-gradient-to-b from-[#4CC9F0]/15 to-transparent blur-[140px] pointer-events-none" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[min(600px,100%)] h-[500px] bg-gradient-to-b from-[#4CC9F0]/15 to-transparent blur-[140px] pointer-events-none" />
 
         <motion.main initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="w-full max-w-5xl mx-auto px-6 relative z-10 mt-4 space-y-16">
           <header className="flex justify-between items-center py-6">
