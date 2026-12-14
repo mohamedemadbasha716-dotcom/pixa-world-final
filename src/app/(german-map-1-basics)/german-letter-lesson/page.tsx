@@ -110,6 +110,9 @@ function useGameStats() {
   return { stats, addPoints, incStreak, resetStreak, addGems, useHint, addStar, addLevelProgress };
 }
 
+// أول درس مجاني: الطفل الصغير بيجاوب باللمس والاختيار على كل الأجهزة، من غير كيبورد.
+const TAP_ANSWERS = true;
+
 function useIsMobile(breakpoint: number = 1024): boolean {
   const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
@@ -1000,7 +1003,7 @@ function LearnLetterPhase({ letterData, onDone, onKarlReact, onCombo, onCorrect,
       <motion.div key={`learn-letter-${letterData.letter}`}
         initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
         transition={{ type: 'spring', stiffness: 300, damping: 28 }} className="w-full">
-        {isMobile ? (
+        {TAP_ANSWERS || isMobile ? (
           <LetterChoiceMobile letterData={letterData} onCorrect={handleMobileCorrect} onWrong={handleMobileWrong} />
         ) : (
           <LearnLetterDesktop letterData={letterData} input={input} status={status} onChange={handleChange} onCheck={handleCheck} inputRef={inputRef} />
@@ -1058,7 +1061,7 @@ function LearnWordPhase({ letterData, onDone, onKarlReact, onCombo, onCorrect, i
       <motion.div key={`learn-word-${letterData.letter}`}
         initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
         transition={{ type: 'spring', stiffness: 300, damping: 28 }} className="w-full">
-        {isMobile ? (
+        {TAP_ANSWERS || isMobile ? (
           <WordBuilderMobile letterData={letterData} onComplete={handleMobileComplete} onWrong={handleMobileWrong} />
         ) : (
           <div className="flex items-stretch justify-center gap-5 w-full max-w-4xl mx-auto">
