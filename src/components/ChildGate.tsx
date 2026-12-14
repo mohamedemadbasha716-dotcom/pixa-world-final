@@ -20,6 +20,13 @@ function nameFrom(key: string, value: string): string {
   try { const v = JSON.parse(value); return typeof v?.name === 'string' ? v.name : ''; } catch { return ''; }
 }
 
+// Reload for the new child, minus "?selectCharacter": that page was just used to type the name.
+function reloadForChild() {
+  const u = new URL(location.href);
+  u.searchParams.delete('selectCharacter');
+  location.replace(u.toString());
+}
+
 let hooked = false;
 function hookHeroWrites() {
   if (hooked || typeof window === 'undefined') return;
@@ -49,7 +56,7 @@ export default function ChildGate() {
       if (!alive) return;
       if (r.state === 'limit') { setFull({children: r.children, limit: r.limit}); return; }
       // reload only if another child's progress may be on screen
-      if (r.state === 'linked' && r.changed && (before || !r.child.is_primary)) location.reload();
+      if (r.state === 'linked' && r.changed && (before || !r.child.is_primary)) reloadForChild();
     };
     const fromStorage = () => {
       try { return localStorage.getItem(NAME_KEY) || readSharedHero('')?.name || ''; } catch { return ''; }
@@ -64,7 +71,7 @@ export default function ChildGate() {
   if (!full) return null;
   const choose = (c: Child) => {
     try { localStorage.setItem(NAME_KEY, c.name); } catch { /* ignore */ }
-    setActiveChild(pick(c)); location.reload();
+    setActiveChild(pick(c)); reloadForChild();
   };
   return (
     <div role="dialog" aria-modal="true" aria-label="أسماء الأطفال" dir="rtl" style={{position: 'fixed', inset: 0, zIndex: 1000001, display: 'grid', placeItems: 'center', padding: 20, background: 'linear-gradient(140deg,#183d48f2,#151a35f2)'}}>
