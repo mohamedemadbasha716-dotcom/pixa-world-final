@@ -1,4 +1,5 @@
 'use client';
+import { signOut as signOutAccount } from '@/lib/auth';
 import { motion, AnimatePresence, MotionConfig, useReducedMotion } from 'framer-motion';
 import {supabase} from '@/lib/supabase';
 import BookOrbit from './components/BookOrbit';
@@ -95,7 +96,7 @@ const BOOKS_DATA = [
 
 const MARKETING_MESSAGES = [
  {icon:Brain,color:'#FF4D6D',title:'ممارسة تناسب الأطفال',desc:'كلمات وجمل قصيرة بشرح عربي، يسمعها ويعيدها براحته. معمولة مخصوص للأطفال من 6 لـ 11 سنة.',stat:'خطوة',statLabel:'بعد خطوة'},
- {icon:Globe,color:'#4CC9F0',title:'اختار رحلة اللغة',desc:'إنجليزي وألماني وفرنساوي وإيطالي وإسباني، كل لغة رحلة في مدينتها، وباقي اللغات جاية قريباً.',stat:'لغات',statLabel:'ورحلات مختلفة'},
+ {icon:Globe,color:'#4CC9F0',title:'اختار رحلة اللغة',desc:'9 لغات: إنجليزي وفرنساوي وألماني وإيطالي وإسباني وروسي وصيني وياباني وتركي، وكل لغة رحلة في بلدها.',stat:'لغات',statLabel:'ورحلات مختلفة'},
  {icon:Gamepad2,color:'#9D4EDD',title:'كلمات وصور وتفاعل',desc:'تختار بطاقات وتكوّن كلمات وجملًا وتجرب أنشطة تعليمية. تقدر تعيد المحاولة وترجع للكلمات.',stat:'جرّب',statLabel:'وكرر براحتك'},
  {icon:Shield,color:'#06D6A0',title:'شارك طفلك التجربة',desc:'اختاروا الدرس سوا، واسمعوا واقرؤوا الكلمات. إشراف ولي الأمر مهم، خصوصًا عند استخدام الميكروفون الاختياري.',stat:'معًا',statLabel:'في رحلة التعلم'},
  {icon:Trophy,color:'#FFD700',title:'تقدّم واضح داخل اللعبة',desc:'أنشطة قصيرة ورد فوري بعد كل إجابة. النجوم والتقدم بيتحفظوا في حساب طفلك، وتتابعهم من لوحة ولي الأمر.',stat:'حاول',statLabel:'واتعلم من الرد'},
@@ -321,7 +322,7 @@ export default function PixiHomePage() {
             <span className="text-base md:text-lg">👤</span>
           </button>
           <button
-            onClick={async () => { await supabase.auth.signOut(); window.location.href = '/'; }}
+            onClick={async () => { await signOutAccount(); window.location.href = '/'; }}
             className="flex items-center justify-center gap-1.5 md:gap-2 text-[11px] md:text-sm font-bold text-gray-300 hover:text-white transition-all duration-300 px-2 sm:px-3 md:px-4 py-2 rounded-xl hover:bg-white/10"
             title="تسجيل خروج"
           >
@@ -1085,7 +1086,7 @@ export default function PixiHomePage() {
             },
             {
               q: 'هل يوجد إنجليزي؟',
-              a: 'أيوه، ومعاه الألماني والفرنساوي والإيطالي والإسباني. وباقي اللغات جاية قريباً.',
+              a: 'أيوه، ومعاه 8 لغات تانية: فرنساوي وألماني وإيطالي وإسباني وروسي وصيني وياباني وتركي.',
               color: '#FFD700'
             },
           ].map((faq, i) => (
@@ -1212,16 +1213,16 @@ export default function PixiHomePage() {
             className="flex-[1.5] bg-gradient-to-r from-[#FF4D6D] to-[#F72585] text-white py-3 rounded-2xl font-black text-sm shadow-[0_0_30px_rgba(255,77,109,0.4)] flex flex-col items-center justify-center gap-1 active:scale-95 transition-all"
           >
             <Rocket size={20} />
-            <span>ابدأ مجاناً</span>
+            <span>{signedIn ? 'كمّل رحلتك' : 'ابدأ مجاناً'}</span>
           </button>
 
-          {/* زر دخول الأبطال */}
+          {/* زر دخول الأبطال، ولو الحساب داخل أصلاً يبقى زر خروج */}
           <button
-            onClick={() => window.location.href = '/login'}
+            onClick={signedIn ? async () => { await signOutAccount(); window.location.href = '/'; } : () => window.location.href = '/login'}
             className="flex-1 bg-white/10 backdrop-blur-md border border-white/20 text-white py-2.5 rounded-2xl font-bold text-[11px] flex flex-col items-center justify-center gap-1 shadow-lg hover:bg-white/20 active:scale-95 transition-all"
           >
-            <span className="text-xl leading-none">👋</span>
-            <span>دخول</span>
+            <span className="text-xl leading-none">{signedIn ? '🚪' : '👋'}</span>
+            <span>{signedIn ? 'خروج' : 'دخول'}</span>
           </button>
         </div>
       </motion.div>
