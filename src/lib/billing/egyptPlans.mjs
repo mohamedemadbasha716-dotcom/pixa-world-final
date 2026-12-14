@@ -1,8 +1,16 @@
-/** Egypt prices authorized Nov25. Product coverage is deliberately not implied here. */
+/**
+ * Egypt prices. Full prices 99 / 249 / 799 (owner decision, 14 Dec 2026). The first 100
+ * subscribers keep the launch prices 50 / 135 / 500 as founders; when the hundredth one is
+ * activated, set NEXT_PUBLIC_PIXA_FOUNDER_PRICES=off in Vercel and redeploy.
+ * amountMinor is always what the parent actually pays today.
+ */
+export const FOUNDER_PRICING = process.env.NEXT_PUBLIC_PIXA_FOUNDER_PRICES !== 'off';
+export const FOUNDER_SEATS = 100;
+const plan = (id, founderMinor, fullMinor, months, label) => Object.freeze({ id, currency: 'EGP', amountMinor: FOUNDER_PRICING ? founderMinor : fullMinor, fullMinor, founderMinor, months, label });
 export const EGYPT_PLANS = Object.freeze({
- monthly: Object.freeze({id:'monthly',currency:'EGP',amountMinor:5000,months:1,label:'شهر واحد'}),
- quarterly: Object.freeze({id:'quarterly',currency:'EGP',amountMinor:13500,months:3,label:'٣ شهور'}),
- yearly: Object.freeze({id:'yearly',currency:'EGP',amountMinor:50000,months:12,label:'سنة كاملة'}),
+ monthly: plan('monthly', 5000, 9900, 1, 'شهر واحد'),
+ quarterly: plan('quarterly', 13500, 24900, 3, '٣ شهور'),
+ yearly: plan('yearly', 50000, 79900, 12, 'سنة كاملة'),
 });
 export function egyptPlan(id){if(typeof id!=='string'||!Object.hasOwn(EGYPT_PLANS,id))throw Error('invalid_plan');return EGYPT_PLANS[id]}
 
