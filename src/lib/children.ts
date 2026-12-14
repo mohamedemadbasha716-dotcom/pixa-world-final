@@ -60,3 +60,31 @@ export async function ensureChild(defaultName: () => Promise<string>): Promise<{
   if (kids.length === 1) { setActiveChild(pick(kids[0])); return {state: 'ready', children: kids}; }
   return {state: 'pick', children: kids};
 }
+
+/** Same child whatever the spacing, letter case, hamza (أ/إ/آ/ا), ة/ه or ى/ي. */
+export function sameName(a: string, b: string) {
+  const n = (s: string) => s.normalize('NFKC').toLowerCase()
+    .replace(/[ً-ْـ]/g, '').replace(/[أإآ]/g, 'ا').replace(/ة/g, 'ه').replace(/ى/g, 'ي')
+    .replace(/\s+/g, ' ').trim();
+  return n(a) === n(b);
+}
+
+export type LinkResult = {state: 'linked'; child: Child; changed: boolean} | {state: 'limit'; children: Child[]; limit: number} | {state: 'none'};
+/**
+ * The name the child typed on the character screen decides who is playing on this device:
+ * an existing name = that child (continues their progress), a new name = a new child (if the plan allows).
+ */
+export async function linkChildByName(name: string): Promise<LinkResult> {
+  const clean = name.trim();
+  if (!clean || !(await currentAccountId())) return {state: 'none'};
+  const kids = await listChildren();
+  const before = activeChild()?.id || null;
+  let child = kids.find(k => sameName(k.name, clean)) || null;
+  if (!child) {
+    const made = await addChild(clean);
+    if (!made.ok) return made.reason === 'limit' ? {state: 'limit', children: kids, limit: await childrenLimit()} : {state: 'none'};
+    child = made.child;
+  }
+  setActiveChild(pick(child));
+  return {state: 'linked', child, changed: before !== child.id};
+}

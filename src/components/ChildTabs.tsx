@@ -54,7 +54,7 @@ export default function ChildTabs({selected, onSelect}: {selected: string | null
         </div>
       )}
       {note && <p role="alert" className="text-sm text-red-300 mt-2">{note}</p>}
-      {kids.length > 1 && <p className="text-xs text-gray-400 mt-2">كل طفل بيختار اسمه أول ما يفتح الدروس على جهازه، وتقدمه بيتحسب له لوحده.</p>}
+      {kids.length > 1 && <p className="text-xs text-gray-400 mt-2">كل طفل بيكتب اسمه في شاشة الشخصية، وتقدمه بيتحسب له لوحده. نفس الاسم يعني نفس الطفل.</p>}
     </section>
   );
 }
