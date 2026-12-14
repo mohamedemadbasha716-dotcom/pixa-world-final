@@ -1,4 +1,5 @@
 'use client';
+import MapSwitcher from '@/components/MapSwitcher';
 import { audioEngine } from '@/lib/audio/engine';
 import { readSharedHero } from '@/lib/sharedHero';
 
@@ -751,11 +752,13 @@ export default function SpanishCharacterAndMapPage() {
 
   useEffect(() => {
     const loadPlayer = async () => {
+      // "اختيار الشخصية" من القائمة: افتح شاشة البطل حتى لو فيه بطل محفوظ
+      const forceSetup = new URLSearchParams(window.location.search).has('selectCharacter');
       const player = await getPlayer();
       if (player) {
         setHeroName(player.hero_name);
         setSelectedHero(player.hero_type);
-        setStep('map');
+        if (!forceSetup) setStep('map');
       } else {
         const shared = readSharedHero('heroName');
         const savedName = localStorage.getItem('heroName') || shared?.name || null;
@@ -763,7 +766,7 @@ export default function SpanishCharacterAndMapPage() {
         if (savedName && savedHero) {
           setHeroName(savedName);
           setSelectedHero(savedHero);
-          setStep('map');
+          if (!forceSetup) setStep('map');
         }
       }
     };
@@ -1175,86 +1178,7 @@ export default function SpanishCharacterAndMapPage() {
           </div>
         </div>
 
-        {/* 🎯 الوسط: سهمين للتنقل بين الخرايط + مؤشر المرحلة */}
-        <div className="flex items-center" style={{ gap: 'clamp(4px, 0.8vw, 8px)' }}>
-          {/* ⬅️ سهم شمال (المرحلة السابقة) */}
-          <motion.button
-            whileHover={{ scale: currentMap > 1 ? 1.1 : 1 }}
-            whileTap={{ scale: currentMap > 1 ? 0.9 : 1 }}
-            onClick={handleGoToPreviousMap}
-            disabled={currentMap <= 1}
-            className={`flex items-center justify-center rounded-2xl border-2 transition-all ${
-              currentMap > 1
-                ? 'bg-red-500/20 hover:bg-red-500/40 border-red-400/50 text-red-200 cursor-pointer shadow-lg shadow-red-500/20'
-                : 'bg-white/5 border-white/10 text-white/20 cursor-not-allowed'
-            }`}
-            style={{
-              width: 'clamp(32px, 4.5vw, 48px)',
-              height: 'clamp(32px, 4.5vw, 48px)',
-            }}
-            title="المرحلة السابقة">
-            <ChevronRight 
-              strokeWidth={3} 
-              style={{ width: 'clamp(14px, 1.8vw, 20px)', height: 'clamp(14px, 1.8vw, 20px)' }} 
-            />
-          </motion.button>
-
-          {/* 🗺️ مؤشر رقم المرحلة */}
-          <motion.div 
-            key={currentMap}
-            initial={{ scale: 0.8, opacity: 0 }} 
-            animate={{ scale: 1, opacity: 1 }}
-            className="flex items-center bg-gradient-to-r from-red-500/30 to-yellow-500/30 border border-yellow-400/40 rounded-2xl"
-            style={{
-              gap: 'clamp(4px, 0.6vw, 8px)',
-              padding: 'clamp(6px, 1vw, 10px) clamp(8px, 1.4vw, 14px)',
-              height: 'clamp(32px, 4.5vw, 48px)',
-            }}
-          >
-            <MapIcon 
-              className="text-yellow-300" 
-              style={{ width: 'clamp(12px, 1.4vw, 16px)', height: 'clamp(12px, 1.4vw, 16px)' }}
-            />
-            <span 
-              className="font-black text-white whitespace-nowrap"
-              style={{ fontSize: 'clamp(11px, 1.3vw, 14px)' }}
-            >
-              {currentMap}/{TOTAL_MAPS_COUNT}
-            </span>
-          </motion.div>
-
-          {/* ➡️ سهم يمين (المرحلة التالية) */}
-          <motion.button
-            whileHover={{ scale: currentMap < TOTAL_MAPS_COUNT ? 1.1 : 1 }}
-            whileTap={{ scale: currentMap < TOTAL_MAPS_COUNT ? 0.9 : 1 }}
-            onClick={() => {
-              if (currentMap < TOTAL_MAPS_COUNT) {
-                playClickSound();
-                setCurrentMap(prev => (prev + 1) as MapNumber);
-              }
-            }}
-            disabled={currentMap >= TOTAL_MAPS_COUNT}
-            className={`flex items-center justify-center rounded-2xl border-2 transition-all ${
-              currentMap < TOTAL_MAPS_COUNT
-                ? 'bg-red-500/20 hover:bg-red-500/40 border-red-400/50 text-red-200 cursor-pointer shadow-lg shadow-red-500/20'
-                : 'bg-white/5 border-white/10 text-white/20 cursor-not-allowed'
-            }`}
-            style={{
-              width: 'clamp(32px, 4.5vw, 48px)',
-              height: 'clamp(32px, 4.5vw, 48px)',
-            }}
-            title="المرحلة التالية">
-            <ChevronRight 
-              strokeWidth={3} 
-              style={{ 
-                width: 'clamp(14px, 1.8vw, 20px)', 
-                height: 'clamp(14px, 1.8vw, 20px)',
-                transform: 'rotate(180deg)' 
-              }} 
-            />
-          </motion.button>
-        </div>
-
+        <MapSwitcher current={currentMap} total={TOTAL_MAPS_COUNT} onPrev={handleGoToPreviousMap} onNext={() => { if (currentMap < TOTAL_MAPS_COUNT) { playClickSound(); setCurrentMap(prev => (prev + 1) as MapNumber); } }} />
         {/* 📊 الجهة الشمال: زرار الريست + التقدم */}
         <div className="flex items-center" style={{ gap: 'clamp(4px, 0.8vw, 8px)' }}>
           {!isMobileView && (

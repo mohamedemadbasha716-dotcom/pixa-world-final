@@ -1,8 +1,7 @@
 'use client';
 import { useEffect, useState, Suspense } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Home, Map, User, ChevronDown, ArrowLeft } from 'lucide-react';
+import ReturnMenu from '@/app/english-identity/ReturnMenu';
 
 // 🇩🇪 خريطة كل درس ألماني في انهي خريطة
 const GERMAN_LESSON_TO_MAP: Record<string, string> = {
@@ -98,7 +97,6 @@ function GlobalReturnFixContent() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [open, setOpen] = useState(false);
   const [currentMapLabel, setCurrentMapLabel] = useState('1');
 
   // 🎯 تمييز دقيق بين صفحات الدروس وصفحات الخريطة
@@ -244,107 +242,19 @@ function GlobalReturnFixContent() {
       : '/character-and-map?selectCharacter=true';
   };
 
-  // نص الزرار: على الخريطة "قائمة" — جوه الدرس "عودة"
-  const buttonLabel = isMapPage
-    ? 'قائمة'
-    : `عودة${currentMapLabel !== '1' ? ` (خريطة ${currentMapLabel})` : ''}`;
 
   return (
     <>
-      {/* ✅ إخفاء أزرار الهوم القديمة فقط، مع حماية أزرار القائمة المنسدلة */}
+      {/* إخفاء أزرار الهوم القديمة جوه الدروس، القائمة الموحدة بتعمل نفس الشغل */}
       <style>{`
         button:has(svg.lucide-home):not(.global-nav-dropdown-item) {
           opacity: 0 !important;
           pointer-events: none !important;
         }
       `}</style>
-
-      <div className="fixed top-[75px] left-3 z-[999999] md:top-[80px] md:left-4">
-        <motion.button
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.95 }}
-          onClick={() => setOpen(!open)}
-          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-bold text-[11px] md:text-xs text-white bg-black/85 backdrop-blur-xl border border-white/30 hover:bg-black/95 transition-all shadow-2xl"
-          dir="rtl"
-        >
-          <ArrowLeft size={12} />
-          <span>{buttonLabel}</span>
-          <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ duration: 0.2 }}>
-            <ChevronDown size={10} />
-          </motion.div>
-        </motion.button>
-
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ opacity: 0, y: -8, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -8, scale: 0.95 }}
-              transition={{ duration: 0.15 }}
-              className="absolute top-full mt-2 left-0 w-64 rounded-xl overflow-hidden bg-[#0f0a2a]/95 backdrop-blur-xl border border-white/20 shadow-2xl"
-              dir="rtl"
-            >
-              {/* ✅ جوه الدرس فقط: خيار الرجوع للخريطة */}
-              {isLesson && (
-                <button
-                  onClick={() => {
-                    const url = getReturnMapUrl();
-                    router.push(url);
-                    setOpen(false);
-                  }}
-                  className="global-nav-dropdown-item w-full flex items-center gap-2.5 px-4 py-3 text-right hover:bg-white/10 transition-all border-b border-white/10"
-                >
-                  <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-blue-600 flex items-center justify-center flex-shrink-0">
-                    <Map size={16} className="text-white" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-bold text-[13px] text-white">
-                      خريطة الدرس {currentMapLabel !== '1' ? currentMapLabel : ''}
-                    </div>
-                    <div className="text-[10px] text-white/50">
-                      ارجع لنفس الخريطة
-                      {currentMapLabel !== '1' ? ` (خريطة ${currentMapLabel})` : ''}
-                    </div>
-                  </div>
-                </button>
-              )}
-
-              {/* ✅ الصفحة الرئيسية (في الدروس والخرائط) */}
-              <button
-                onClick={() => {
-                  router.push('/');
-                  setOpen(false);
-                }}
-                className="global-nav-dropdown-item w-full flex items-center gap-2.5 px-4 py-3 text-right hover:bg-white/10 transition-all border-b border-white/10"
-              >
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center flex-shrink-0">
-                  <Home size={16} className="text-white" />
-                </div>
-                <div className="flex-1">
-                  <div className="font-bold text-[13px] text-white">الصفحة الرئيسية</div>
-                  <div className="text-[10px] text-white/50">القائمة الرئيسية</div>
-                </div>
-              </button>
-
-              {/* ✅ اختيار الشخصية (في الدروس والخرائط) */}
-              <button
-                onClick={() => {
-                  router.push(getCharacterSelectionUrl());
-                  setOpen(false);
-                }}
-                className="global-nav-dropdown-item w-full flex items-center gap-2.5 px-4 py-3 text-right hover:bg-white/10 transition-all"
-              >
-                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-400 to-pink-600 flex items-center justify-center flex-shrink-0">
-                  <User size={16} className="text-white" />
-                </div>
-                <div className="flex-1">
-                  <div className="font-bold text-[13px] text-white">اختيار الشخصية</div>
-                  <div className="text-[10px] text-white/50">غير اسمك</div>
-                </div>
-              </button>
-            </motion.div>
-          )}
-        </AnimatePresence>
+      {/* نفس قائمة الفرنساوي وباقي اللغات: خريطة الدرس، الرئيسية، اختيار الشخصية، تسجيل خروج */}
+      <div style={{ position: 'relative', zIndex: 999999 }}>
+        <ReturnMenu inLesson={isLesson} onMap={() => router.push(getReturnMapUrl())} onCharacter={() => router.push(getCharacterSelectionUrl())} />
       </div>
     </>
   );

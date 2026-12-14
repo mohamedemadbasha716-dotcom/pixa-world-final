@@ -48,7 +48,7 @@ const _snap=()=>pg.evaluate(()=>{
   wheel:((document.body.innerText||'').match(/ابحث عن الرقم:\s*\S+\s*\((\d+)\)/)||[])[1]||'',
   numNext:/المجموعة التالية/.test(document.body.innerText||''),
   numFinal:/كمّل كلمات الأعداد والألعاب/.test(document.body.innerText||''),
-  curMap:Number((document.querySelector('.current-map-number')?.textContent||'').trim())||0};
+  curMap:Number((document.querySelector('.current-map-number')?.textContent||'').replace(/\D/g,''))||0};
 });
 const snap=async()=>{const t=Date.now();const r=await _snap();prof.snap+=Date.now()-t;prof.snaps++;return r};
 const waitChange=async(before,ms=6000)=>{const _t=Date.now();prof.waits++;try{return await _waitChange(before,ms)}finally{prof.wait+=Date.now()-_t}};
