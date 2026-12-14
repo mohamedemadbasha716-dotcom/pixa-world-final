@@ -75,7 +75,10 @@ export async function middleware(req: NextRequest) {
   const device = deviceCookie ? decodeURIComponent(deviceCookie) : null;
   let verdict = 'unknown';
   try {
-    const { data, error } = await supabase.rpc('pixa_lesson_access', { p_lesson: lesson, p_device: device });
+    // طفل غير الأساسي على الجهاز ده (ميزة الأطفال): نتحقق من تسلسل دروسه هو
+    const childId = process.env.PIXA_CHILD_PROFILES === 'on' ? req.cookies.get('pixa_child')?.value : undefined;
+    const childArg = childId && /^[0-9a-f-]{36}$/i.test(childId) ? { p_child: childId } : {};
+    const { data, error } = await supabase.rpc('pixa_lesson_access', { p_lesson: lesson, p_device: device, ...childArg });
     if (!error && typeof data === 'string') verdict = data;
   } catch { /* غير مؤكد */ }
 

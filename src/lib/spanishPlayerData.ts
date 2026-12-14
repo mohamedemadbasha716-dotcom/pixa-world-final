@@ -1,3 +1,4 @@
+import { childRpcArg, scopeToChild } from './childProfile';
 import { progressClient } from './progressClient';
 import type { ProgressScope } from './progressScope';
 import { canonicalLessonId, equivalentLessonIds, normalizeProgressRows } from './lessonAliases';
@@ -148,12 +149,13 @@ export async function saveSpanishLessonProgress(
     p_stars: stars,
     p_completed: completed,
     p_position: position ?? null,
+    ...childRpcArg(),
   });
   if (!rpcError) {
     if (!scope.isCurrent()) return null;
     // A committed RPC is saved even when its optional readback is unavailable.
     try {
-      const { data: rows, error } = await client.from('lesson_progress').select('*').eq('user_id', userId).in('lesson_id', equivalentLessonIds(lessonId));
+      const { data: rows, error } = await scopeToChild(client.from('lesson_progress').select('*').eq('user_id', userId)).in('lesson_id', equivalentLessonIds(lessonId));
       if (!scope.isCurrent()) return null;
       if (!error && rows?.length) return normalizeProgressRows<SpanishLessonProgress>(rows)[0];
     } catch { if (!scope.isCurrent()) return null; }
@@ -165,10 +167,10 @@ export async function saveSpanishLessonProgress(
     return null;
   }
 
-  const { data: priorRows, error: priorError } = await client
+  const { data: priorRows, error: priorError } = await scopeToChild(client
     .from('lesson_progress')
     .select('*')
-    .eq('user_id', userId)
+    .eq('user_id', userId))
     .in('lesson_id', equivalentLessonIds(lessonId));
   if (priorError) return null;
   const prior = normalizeProgressRows<SpanishLessonProgress>(priorRows || [])[0];
@@ -250,9 +252,9 @@ export async function getSpanishLessonProgress(lessonId: string, scope?: Progres
   const query = bound ? bound.client.from('lesson_progress') : supabase.from('lesson_progress');
   const deviceId = 'account_' + userId;
 
-  const { data, error } = await query
+  const { data, error } = await scopeToChild(query
     .select('*')
-    .eq('user_id', userId)
+    .eq('user_id', userId))
     .in('lesson_id', equivalentLessonIds(lessonId));
 
   if ((scope && !scope.isCurrent()) || error || !data?.length) return null;
@@ -267,10 +269,10 @@ export async function getAllSpanishProgress(): Promise<SpanishLessonProgress[]> 
   if (!userId) return [];
   const deviceId = 'account_' + userId;
 
-  const { data, error } = await supabase
+  const { data, error } = await scopeToChild(supabase
     .from('lesson_progress')
     .select('*')
-    .eq('user_id', userId)
+    .eq('user_id', userId))
     .like('lesson_id', 'es-%'); // 🔑 فلتر للإسباني فقط!
 
   if (error) {

@@ -1,3 +1,4 @@
+import { setActiveChild } from './childProfile';
 import { supabase } from './supabase';
 import { withAuthOperation } from './authCoordination';
 
@@ -106,6 +107,7 @@ export async function signOut(): Promise<{ success: boolean; error?: string }> {
       return { success: false, error: error.message };
     }
     console.log('✅ تم تسجيل الخروج');
+    setActiveChild(null); // الطفل المختار يخص الحساب اللي خرج
     return { success: true };
   } catch (err: any) {
     return { success: false, error: 'حدث خطأ في تسجيل الخروج' };

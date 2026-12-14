@@ -13,16 +13,20 @@ import { planDevicesText } from '@/lib/billing/egyptPlans.mjs';
 import { signOut } from '@/lib/auth';
 import ReferralCard from './ReferralCard';
 import Link from 'next/link';
+import ChildTabs from '@/components/ChildTabs';
+import type { Child } from '@/lib/children';
 
 export default function ParentsDashboardPage() {
   const router = useRouter();
   const [data, setData] = useState<ParentDashboardData | null>(null);
   const [loading, setLoading] = useState(true);
 
+  const childMode = process.env.NEXT_PUBLIC_PIXA_CHILD_PROFILES === 'on';
+  const [child, setChild] = useState<Child | null>(null);
   useEffect(() => {
     const load = async () => {
       try {
-        const result = await getParentDashboardData();
+        const result = await getParentDashboardData(child ? { id: child.id, name: child.name, primary: child.is_primary } : undefined);
         setData(result);
       } catch (err) {
         console.error(err);
@@ -31,7 +35,7 @@ export default function ParentsDashboardPage() {
       }
     };
     load();
-  }, []);
+  }, [child, childMode]);
 
   const handleLogout = async () => {
     await signOut();
@@ -141,6 +145,8 @@ export default function ParentsDashboardPage() {
             </button>
           </div>
         </motion.header>
+
+        {childMode && <ChildTabs selected={child?.id || null} onSelect={c => { if (c) { setChild(c); } }} />}
 
         {/* الترحيب */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}

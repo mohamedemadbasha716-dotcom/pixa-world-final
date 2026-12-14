@@ -1,3 +1,4 @@
+import {activeChild,childArg} from '../childProfile.server';
 import 'server-only';
 import {database} from '@/lib/englishAdventure/server';
 import french from './french.mjs';
@@ -43,7 +44,7 @@ const alphabetClips:Record<string,Set<string>>={};
  put('ja',rows(japaneseAlphabet).flatMap(([, , , w])=>[(jaAudio as Record<string,{file:string}>)[w]?.file]));
 }
 export function languageCode(file:string){return file.split('-')[0]}
-export async function allowedLessons(userId:string,language:string){const {data,error}=await database().rpc('adventure_allowed_lessons',{p_user:userId,p_language:language});if(error||!Array.isArray(data))throw Error('storage_unavailable');return new Set<string>(data.map((r:{lesson_id:string})=>r.lesson_id))}
+export async function allowedLessons(userId:string,language:string){const {data,error}=await database().rpc('adventure_allowed_lessons',{p_user:userId,p_language:language,...childArg(await activeChild(userId))});if(error||!Array.isArray(data))throw Error('storage_unavailable');return new Set<string>(data.map((r:{lesson_id:string})=>r.lesson_id))}
 export function audioAllowed(language:string,file:string,allowed:Set<string>){if(alphabetClips[language]?.has(file))return true;const o=owners[language]?.get(file);return !o||[...o].some(id=>allowed.has(id))}
 /** Same maps/lessons order and ids. Locked lessons keep only id, title and locked:true: no goal, items, sentence, meaning, note, scenes or tasks. */
 export function filterCourse<T extends {maps:{lessons:{id:string;title?:string}[]}[];audio?:Record<string,{file:string}>}>(language:string,course:T,allowed:Set<string>){

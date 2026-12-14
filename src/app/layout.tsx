@@ -12,6 +12,7 @@ import PixaAudioProvider from "@/components/PixaAudioProvider";
 import DeviceGuard from "@/components/DeviceGuard";
 import AddToHomeScreen from "@/app/components/AddToHomeScreen"; // 🆕 استيراد بوب أب الإضافة للشاشة
 import RecoveryLanding from "@/components/RecoveryLanding";
+import ChildGate from "@/components/ChildGate";
 import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 const geistSans = Geist({
@@ -107,6 +108,7 @@ export default function RootLayout({
         
         <DeviceGuard>{children}</DeviceGuard>
         <WhatsAppFloat />
+        <ChildGate />
         
         <AddToHomeScreen /> {/* 🆕 البوب أب بتاع تثبيت المنصة على الموبايل */}
         <RecoveryLanding />
