@@ -65,7 +65,9 @@ const SPANISH_LESSON_IDS = [
 const LAUNCH_ADVENTURE = ['en', 'fr', 'it', 'ru', 'zh', 'ja', 'tr'];
 const launchRank = (code: string) => { const i = LAUNCH_ADVENTURE.indexOf(code); return i === -1 ? 99 : i; };
 
-export async function getParentDashboardData(): Promise<ParentDashboardData> {
+/** child: the child whose report to show (child profiles). Omitted = the account as before. */
+export async function getParentDashboardData(child?: { id: string; name: string; primary: boolean }): Promise<ParentDashboardData> {
+  const byChild = !!child && process.env.NEXT_PUBLIC_PIXA_CHILD_PROFILES === 'on';
 
   
   // 1️⃣ التحقق من تسجيل دخول ولي الأمر
@@ -81,6 +83,7 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
   if (user) {
     playerQuery = playerQuery.eq('user_id', user.id);
     progressQuery = progressQuery.eq('user_id', user.id);
+    if (byChild) progressQuery = child!.primary ? progressQuery.not('device_id', 'like', 'child\\_%') : progressQuery.eq('device_id', 'child_' + child!.id);
     subscriptionQuery = subscriptionQuery.eq('user_id', user.id);
   } else {
     // A guest has no server-side account data. RLS independently enforces this.
@@ -98,7 +101,9 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
   // The nine-language adventure stores its progress in adventure_progress (own rows, registered accounts only).
   let adventureRows: { language: string; lesson_id: string; completed: boolean; updated_at: string | null }[] = [];
   if (user) {
-    const { data: ap } = await supabase.from('adventure_progress').select('language,lesson_id,completed,updated_at').eq('user_id', user.id);
+    let apQuery = supabase.from('adventure_progress').select('language,lesson_id,completed,updated_at').eq('user_id', user.id);
+    if (byChild) apQuery = apQuery.eq('child_id', child!.primary ? '00000000-0000-0000-0000-000000000000' : child!.id);
+    const { data: ap } = await apQuery;
     adventureRows = (ap || []) as typeof adventureRows;
   }
   const adventureLanguages: LanguageStats[] = Object.entries(lessonIndex as Record<string, { name: string; flag: string; color: string; lessons: string[] }>)
@@ -196,7 +201,7 @@ export async function getParentDashboardData(): Promise<ParentDashboardData> {
   return {
     isLoggedIn,
     parentEmail,
-    playerName: player?.hero_name || 'بطلنا الصغير',
+    playerName: (byChild ? child!.name : '') || player?.hero_name || 'بطلنا الصغير',
     playerType: player?.hero_type || 'boy',
     totalPoints,
     totalStars,

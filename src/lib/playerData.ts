@@ -1,3 +1,4 @@
+import { childRpcArg, scopeToChild } from './childProfile';
 import { progressClient } from './progressClient';
 import type { ProgressScope } from './progressScope';
 import { currentAccountId, isPlatformOwner, activeSubscription } from './accountAccess';
@@ -247,12 +248,13 @@ export async function saveLessonProgress(
     p_stars: stars,
     p_completed: completed,
     p_position: position ?? null,
+    ...childRpcArg(),
   });
   if (!rpcError) {
     if (!scope.isCurrent()) return null;
     // A committed RPC is saved even when its optional readback is unavailable.
     try {
-      const { data: rows, error } = await client.from('lesson_progress').select('*').eq('user_id', userId).in('lesson_id', equivalentLessonIds(lessonId));
+      const { data: rows, error } = await scopeToChild(client.from('lesson_progress').select('*').eq('user_id', userId)).in('lesson_id', equivalentLessonIds(lessonId));
       if (!scope.isCurrent()) return null;
       if (!error && rows?.length) return normalizeProgressRows<LessonProgress>(rows)[0];
     } catch { if (!scope.isCurrent()) return null; }
@@ -265,10 +267,10 @@ export async function saveLessonProgress(
     return null;
   }
 
-  const { data: existing } = await client
+  const { data: existing } = await scopeToChild(client
     .from('lesson_progress')
     .select('*')
-    .eq('user_id', userId)
+    .eq('user_id', userId))
     .eq('lesson_id', lessonId)
     .order('created_at', { ascending: false }).limit(1).maybeSingle();
 
@@ -347,9 +349,9 @@ export async function getLessonProgress(lessonId: string, scope?: ProgressScope)
   const deviceId = 'account_' + userId;
 
   // نقرأ كل المعرفات المكافئة (القانوني + القديمة) وندمجها
-  const { data, error } = await query
+  const { data, error } = await scopeToChild(query
     .select('*')
-    .eq('user_id', userId)
+    .eq('user_id', userId))
     .in('lesson_id', equivalentLessonIds(lessonId));
 
   if ((scope && !scope.isCurrent()) || error || !data || data.length === 0) {
@@ -367,10 +369,10 @@ export async function getAllProgress(): Promise<LessonProgress[]> {
   if (!userId) return [];
   const deviceId = 'account_' + userId;
 
-  const { data, error } = await supabase
+  const { data, error } = await scopeToChild(supabase
     .from('lesson_progress')
     .select('*')
-    .eq('user_id', userId);
+    .eq('user_id', userId));
 
   if (error) {
     console.error('❌ خطأ في جلب التقدم:', error);
