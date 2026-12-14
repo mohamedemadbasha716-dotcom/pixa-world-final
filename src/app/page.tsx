@@ -840,30 +840,28 @@ export default function PixiHomePage() {
               <ShieldCheck size={14} /> راحة بال للآباء
             </div>
             <h2 className="text-3xl md:text-4xl font-black text-white leading-tight">
-              أنت الموجه.. <br /> وطفلك هو البطل!
+              تقرير لكل طفل.. <br /> وانت عارف هو وصل لفين
             </h2>
             <p className="text-gray-300 text-sm md:text-base font-medium leading-relaxed">
-              ابدأوا بدرس قصير، واسأل طفلك عن الكلمات اللي شافها وسمعها. تقدروا تعيدوا النشاط وترجعوا للكلمات في أي وقت.
+              مع الاشتراك بتفتح لوحة ولي الأمر: كل طفل ليه تقرير باسمه، بيتحدّث مع كل درس بيخلّصه.
             </p>
-            
             <div className="space-y-4 pt-2">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#4CC9F0]/20 flex items-center justify-center"><LineChart className="text-[#4CC9F0]" size={18} /></div>
                 <div>
-                  <h4 className="text-white font-black text-sm">مراجعة الكلمات معًا</h4>
-                  <p className="text-gray-400 text-xs font-bold">اسأل طفلك يشرح لك كلمة أو يختار صورة مناسبة.</p>
+                  <h4 className="text-white font-black text-sm">الدروس والنجوم في كل لغة</h4>
+                  <p className="text-gray-400 text-xs font-bold">كام درس خلّص، وكام نجمة جمع، ونشاطه في أيام الأسبوع.</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[#9D4EDD]/20 flex items-center justify-center"><MonitorSmartphone className="text-[#9D4EDD]" size={18} /></div>
                 <div>
-                  <h4 className="text-white font-black text-sm">من المتصفح</h4>
-                  <p className="text-gray-400 text-xs font-bold">استخدم الماوس أو اللمس. أداء الصوت والحركة قد يختلف حسب الجهاز.</p>
+                  <h4 className="text-white font-black text-sm">أكتر من طفل في نفس الحساب</h4>
+                  <p className="text-gray-400 text-xs font-bold">كل طفل يكتب اسمه وهو بيلعب، وتقدمه بيتحسب له لوحده. لحد 4 أطفال في الباقة السنوية.</p>
                 </div>
               </div>
             </div>
           </div>
-
           <div className="lg:w-1/2 relative min-h-[300px] bg-gradient-to-br from-white/5 to-white/0 p-8 flex items-center justify-center overflow-hidden border-t lg:border-t-0 lg:border-r border-white/10">
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-[#06D6A0]/20 rounded-full blur-[80px]" />
             
@@ -875,18 +873,18 @@ export default function PixiHomePage() {
               <div className="flex justify-between items-center mb-4">
                 <div className="flex items-center gap-2">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-[#FF4D6D] to-[#9D4EDD] p-0.5"><img src="/characters/boy-3d.webp" alt="Avatar" className="w-full h-full object-cover rounded-full bg-black" /></div>
-                  <div><div className="text-xs font-black text-white">لوحة ولي الأمر</div><div className="text-[9px] text-[#06D6A0] font-bold">كده بتتابع تقدم طفلك</div></div>
+                  <div><div className="text-xs font-black text-white">لوحة ولي الأمر</div><div className="text-[9px] text-[#06D6A0] font-bold">مثال لتقرير طفل</div></div>
                 </div>
-                <div className="text-right"><div className="text-xs font-black text-white">اللغة الألمانية</div><div className="text-[10px] text-gray-400">المستوى 2</div></div>
+                <div className="text-right"><div className="text-xs font-black text-white">اللغة الألمانية</div><div className="text-[10px] text-gray-400">الخريطة الأولى</div></div>
               </div>
               <div className="space-y-3">
                 <div>
-                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>إتمام الكلمات</span><span>85%</span></div>
-                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[85%] h-full bg-[#06D6A0] rounded-full" /></div>
+                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>الدروس اللي خلّصها</span><span>4 من 6</span></div>
+                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[67%] h-full bg-[#06D6A0] rounded-full" /></div>
                 </div>
                 <div>
-                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>النجوم اللي جمعها</span><span>92%</span></div>
-                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[92%] h-full bg-[#4CC9F0] rounded-full" /></div>
+                  <div className="flex justify-between text-[10px] text-white/80 font-bold mb-1"><span>النجوم اللي جمعها</span><span>11 من 18</span></div>
+                  <div className="w-full h-1.5 bg-white/10 rounded-full overflow-hidden"><div className="w-[61%] h-full bg-[#4CC9F0] rounded-full" /></div>
                 </div>
               </div>
             </motion.div>
