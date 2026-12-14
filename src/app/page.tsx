@@ -275,7 +275,7 @@ export default function PixiHomePage() {
   useEffect(()=>{/* بوابة العوالم متوقفة: عالم الكبار متوقف مؤقتًا بقرار المالك */},[]);
   const dismissGateway=()=>{try{localStorage.setItem('pixa-gateway-dismissed','1')}catch{};setGateway(false)};
   // Launch set: five ready languages first, the other four shown as "قريبًا" (owner decision, 14 Dec).
-  const SOON:Record<string,string>={ru:'russian',ja:'japanese',zh:'chinese',tr:'turkish'};
+  const SOON:Record<string,string>={};
   const allBooks=BOOKS_DATA.map(book=>book.langCode==='en'?{...book,route:'/english-entry',desc:'المغامرة الجديدة'}:book.langCode==='ru'?{...book,route:'/language-adventure/russian',available:true,desc:'رحلة مير في روسيا'}:book.langCode==='zh'?{...book,route:'/language-adventure/chinese',available:true,desc:'رحلة لان في الصين'}:book.langCode==='ja'?{...book,route:'/language-adventure/japanese',available:true,desc:'رحلة هيكاري في اليابان'}:book);
   const books=[...allBooks.filter(b=>!SOON[b.langCode]),...allBooks.filter(b=>SOON[b.langCode]).map(b=>({...b,available:false,route:'/coming-soon?lang='+SOON[b.langCode]}))];
 
@@ -529,7 +529,7 @@ export default function PixiHomePage() {
           className="text-gray-300 text-sm md:text-base max-w-2xl mx-auto leading-relaxed font-medium"
         >
           مع <span className="text-[#FF4D6D] font-black" dir="ltr">PIXA WORLD</span> طفلكم هيتأسس في{' '}
-          <span className="text-[#FFD700] font-black">الإنجليزي، الألماني، الفرنساوي، الإيطالي، والإسباني</span>{' '}
+          <span className="text-[#FFD700] font-black">9 لغات: الإنجليزي، الألماني، الفرنساوي، الإيطالي، الإسباني، الروسي، الصيني، الياباني، والتركي</span>{' '}
           بنظام مستويات تدريجي وأسلوب ألعاب يخليه عايز يكمل كل يوم
         </motion.p>
 

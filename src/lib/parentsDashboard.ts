@@ -62,7 +62,7 @@ const SPANISH_LESSON_IDS = [
   'es-teide-medioambiente', 'es-america-hispano', 'es-biblioteca-lectura', 'es-palacio-final-test',
 ];
 
-const LAUNCH_ADVENTURE = ['en', 'fr', 'it'];
+const LAUNCH_ADVENTURE = ['en', 'fr', 'it', 'ru', 'zh', 'ja', 'tr'];
 const launchRank = (code: string) => { const i = LAUNCH_ADVENTURE.indexOf(code); return i === -1 ? 99 : i; };
 
 export async function getParentDashboardData(): Promise<ParentDashboardData> {
