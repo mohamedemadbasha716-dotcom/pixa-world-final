@@ -72,14 +72,18 @@ create unique index adventure_attempts_one_open on public.adventure_attempts(use
 -- 3. adventure functions with a child; the old signatures call them with the primary child ---------------
 create or replace function public.adventure_access_allowed(p_user uuid, p_language text, p_lesson text, p_child uuid)
 returns boolean language plpgsql stable security definer set search_path = '' as $$
-declare v_ver text; v_ord int; v_key uuid := public.pixa_child_key(p_user, p_child);
+-- Same rule as the live function (2026-12-14), including guests (anonymous sessions: first lesson only);
+-- the sequence check now reads the given child's progress.
+declare v_ver text; v_ord int; v_anon boolean; v_key uuid := public.pixa_child_key(p_user, p_child);
 begin
   if p_user is null or v_key is null then return false; end if;
-  if not exists (select 1 from auth.users u where u.id=p_user and u.email_confirmed_at is not null and not u.is_anonymous) then return false; end if;
+  select u.is_anonymous into v_anon from auth.users u where u.id=p_user and (u.is_anonymous or u.email_confirmed_at is not null);
+  if v_anon is null then return false; end if;
   select catalog_version into v_ver from public.adventure_catalog_active;
   if not public.adventure_catalog_verified(v_ver) then return false; end if;
   select c.ord into v_ord from public.adventure_catalog c where c.catalog_version=v_ver and c.language=p_language and c.lesson_id=p_lesson;
   if v_ord is null then return false; end if;
+  if v_anon then return v_ord = 1; end if;
   if public.pixa_is_owner_id(p_user) then return true; end if;
   if v_ord = 1 then return true; end if;
   if not exists (select 1 from public.subscriptions s where s.user_id=p_user and public.pixa_sub_active(s)) then return false; end if;
@@ -148,7 +152,7 @@ begin
   if a.abandoned then raise exception 'attempt_expired' using errcode='42501'; end if;
   if a.completed then raise exception 'attempt_finished' using errcode='42501'; end if;
   if not public.adventure_access_allowed(p_user,a.language,a.lesson_id,case when a.child_id='00000000-0000-0000-0000-000000000000'::uuid then null else a.child_id end) then raise exception 'lesson_locked' using errcode='42501'; end if;
-  update public.adventure_attempts t set state=coalesce(p_state,t.state), revision=t.revision+1, completed=v_done where t.id=a.id;
+  update public.adventure_attempts t set state=coalesce(p_state,t.state), revision=t.revision+1, completed=v_done, expires_at=greatest(t.expires_at, now() + interval '120 minutes') where t.id=a.id;
   if v_done then
     insert into public.adventure_progress(user_id,child_id,language,lesson_id,completed,best_score,position)
       values(p_user,a.child_id,a.language,a.lesson_id,true,v_score,'{}'::jsonb)
