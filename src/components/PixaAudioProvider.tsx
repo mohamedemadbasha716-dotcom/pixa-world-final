@@ -104,6 +104,7 @@ export default function PixaAudioProvider() {
 
       {showHint && (
         <div
+          data-audio-hint=""
           style={{
             pointerEvents: 'none',
             padding: '6px 10px',
