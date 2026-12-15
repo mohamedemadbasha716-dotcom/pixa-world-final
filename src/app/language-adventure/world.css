@@ -666,4 +666,5 @@ body:has(.language-world.gate) .pixa-audio-dock{top:12px!important;bottom:auto!i
   .language-world.gate h1{font-size:24px;margin:10px 0}
   .language-world.gate .hero-choices{margin:10px auto}
   .language-world.gate form>label,.language-world.gate form>input{margin-top:6px}
+  body:has(.language-world.gate) .return-menu-dock{top:12px!important}
 }
