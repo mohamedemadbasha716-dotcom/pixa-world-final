@@ -657,3 +657,4 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 body:has(.language-world.gate) [data-audio-hint]{display:none!important}
 .language-world .gate-audio-hint{margin:10px auto 0;max-width:520px;font-size:12px;font-weight:700;line-height:1.6;color:#ffe6b8;background:#08141cd9;border:1px solid #ffffff2e;border-radius:12px;padding:6px 12px;text-align:center}
 .language-world.gate{padding-bottom:26px}
+@media(max-width:400px){.language-world .gate-audio-hint{padding-left:64px}}
