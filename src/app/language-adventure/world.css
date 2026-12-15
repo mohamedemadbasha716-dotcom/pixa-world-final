@@ -658,3 +658,12 @@ body:has(.language-world.gate) [data-audio-hint]{display:none!important}
 .language-world .gate-audio-hint{margin:10px auto 0;max-width:520px;font-size:12px;font-weight:700;line-height:1.6;color:#ffe6b8;background:#08141cd9;border:1px solid #ffffff2e;border-radius:12px;padding:6px 12px;text-align:center}
 /* على شاشة البداية زر الصوت في الركن الأعلى، عشان ميجيش فوق زر البدء */
 body:has(.language-world.gate) .pixa-audio-dock{top:12px!important;bottom:auto!important;left:auto!important;right:10px!important;align-items:flex-end!important}
+
+/* موبايل ضيق: صور الأبطال أقصر عشان زر البدء يبان من غير تمرير */
+@media(max-width:430px){
+  .language-world.gate .hero-choices img{height:110px}
+  .language-world.gate .gate-guide{height:80px}
+  .language-world.gate h1{font-size:24px;margin:10px 0}
+  .language-world.gate .hero-choices{margin:10px auto}
+  .language-world.gate form>label,.language-world.gate form>input{margin-top:6px}
+}
