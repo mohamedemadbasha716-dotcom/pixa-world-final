@@ -53,6 +53,7 @@ export default function PixaAudioProvider() {
   return (
     <div
       dir="rtl"
+      className="pixa-audio-dock"
       style={{
         position: 'fixed',
         left: 10,

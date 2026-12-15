@@ -657,3 +657,5 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 body:has(.language-world.gate) [data-audio-hint]{display:none!important}
 .language-world .gate-audio-hint{margin:10px auto 0;max-width:520px;font-size:12px;font-weight:700;line-height:1.6;color:#ffe6b8;background:#08141cd9;border:1px solid #ffffff2e;border-radius:12px;padding:6px 12px;text-align:center}
 @media(max-width:400px){.language-world.gate{padding:16px 12px}}
+/* على شاشة البداية زر الصوت في الركن الأعلى، عشان ميجيش فوق زر البدء */
+body:has(.language-world.gate) .pixa-audio-dock{top:12px!important;bottom:auto!important;left:auto!important;right:10px!important;align-items:flex-end!important}
