@@ -653,8 +653,7 @@ html:has(.fr-lesson){overflow-x:hidden!important}
 .parent-tip{margin:6px auto;max-width:520px;font-size:13px;opacity:.85;text-align:center}.parent-tip summary{cursor:pointer;list-style:none;display:inline-block;padding:2px 10px;border-radius:999px;background:#ffffff1a}.parent-tip summary::-webkit-details-marker{display:none}.parent-tip p{margin-top:6px;line-height:1.7}
 @media (max-width:767px){.lesson-panel>.voice-disclosure,.lesson-panel .place-learning-label{margin-right:84px}}
 
-/* شاشة البداية: تنبيه الموسيقى سطر داخل الصفحة فوق زر البدء، ومش عائم فوق الزر */
+/* شاشة البداية: تنبيه الموسيقى سطر داخل الصفحة فوق صور الأبطال، بعيد عن زر البدء وعن زر الصوت */
 body:has(.language-world.gate) [data-audio-hint]{display:none!important}
 .language-world .gate-audio-hint{margin:10px auto 0;max-width:520px;font-size:12px;font-weight:700;line-height:1.6;color:#ffe6b8;background:#08141cd9;border:1px solid #ffffff2e;border-radius:12px;padding:6px 12px;text-align:center}
-.language-world.gate{padding-bottom:26px}
-@media(max-width:400px){.language-world .gate-audio-hint{padding-left:64px}.language-world.gate{padding-bottom:8px}}
+@media(max-width:400px){.language-world.gate{padding:16px 12px}}
