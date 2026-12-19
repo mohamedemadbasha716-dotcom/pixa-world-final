@@ -96,6 +96,11 @@ function trackMedia() {
   };
 }
 
+// Install at import time: the lesson's pronunciation can start before the guide
+// ever asks who else is playing, and an element played before the patch exists
+// would never be tracked.
+trackMedia();
+
 function stopAll() {
   if (typeof window === 'undefined') return;
   if (currentAudio) {
