@@ -22,6 +22,8 @@ const saveLessonProgress=async (..._args:unknown[])=>null;
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
+import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
+import { speakGuideLine, stopGuide, unlockGuideAudio } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -754,10 +756,11 @@ function CircularSoundButton({ onClick, color, size = 48 }: { onClick: () => voi
   );
 }
 
-function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
+function LetterChoiceMobile({ letterData, onCorrect, onWrong, onListen }: {
   letterData: EnglishLetter;
   onCorrect: (clientX: number, clientY: number) => void;
   onWrong: () => void;
+  onListen?: () => void;
 }) {
   const [choices, setChoices] = useState<string[]>([]);
   const [hiddenLetters, setHiddenLetters] = useState<Set<string>>(new Set());
@@ -821,7 +824,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
               {letterData.letter}
             </span>
           </motion.div>
-          <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={40} />
+          <CircularSoundButton onClick={() => { onListen?.(); speakLetter(letterData.letter); }} color={letterData.color} size={40} />
           <div className="flex items-center gap-1.5">
             <span className="font-black text-white text-xs">لاقي نفس الحرف تحت</span>
             <ArrowDown size={16} aria-hidden="true"/>
@@ -972,9 +975,10 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
 
 function SpeakingPractice({letterData,onSkip}:{letterData:EnglishLetter;isMobile:boolean;onSuccess:(x:number,y:number)=>void;onSkip:()=>void}){return <OptionalSpeech word={letterData.word} color={letterData.color} onNext={onSkip} visual={<div aria-hidden="true" style={{width:96,height:96,borderRadius:20,display:'flex',alignItems:'center',justifyContent:'center',fontSize:58,background:'rgba(255,255,255,.1)',border:`2px solid ${letterData.color}88`}}>{letterData.emoji}</div>}/>}
 
-function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inputRef }: {
+function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inputRef, onListen }: {
   letterData: EnglishLetter; input: string; status: 'idle' | 'correct' | 'wrong';
   onChange: (v: string) => void; onCheck: (e?: React.MouseEvent) => void; inputRef: InputRefType;
+  onListen?: () => void;
 }) {
   return (
     <div className="flex items-stretch justify-center gap-5 w-full max-w-4xl mx-auto">
@@ -985,7 +989,7 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
             <span className="font-black text-sm text-gray-800">اكتب الحرف اللي بتسمعه</span>
           </motion.div>
           <LetterBox letterData={letterData} size={140} />
-          <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={48} />
+          <CircularSoundButton onClick={() => { onListen?.(); speakLetter(letterData.letter); }} color={letterData.color} size={48} />
         </div>
       </GlassCard>
       <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
@@ -1009,9 +1013,10 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
   );
 }
 
-function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, isMobile }: {
+function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, isMobile, onListen }: {
   letterData: EnglishLetter; onDone: () => void; onLeoReact: (mood: LeoMood) => void;
   onCombo: () => void; onCorrect: (clientX: number, clientY: number) => void; isMobile: boolean;
+  onListen?: () => void;
 }) {
   const sync=useStageSync();
   const pending=useRef<ReturnType<typeof setTimeout>|null>(null);useEffect(()=>()=>{if(pending.current)clearTimeout(pending.current)},[]);
@@ -1055,9 +1060,9 @@ function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, 
         initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
         className="w-full animate-fade-in">
         {isMobile ? (
-          <LetterChoiceMobile letterData={letterData} onCorrect={handleMobileCorrect} onWrong={() => onLeoReact('sad')} />
+          <LetterChoiceMobile letterData={letterData} onCorrect={handleMobileCorrect} onWrong={() => onLeoReact('sad')} onListen={onListen} />
         ) : (
-          <LearnLetterDesktop letterData={letterData} input={input} status={status} onChange={setInput} onCheck={handleCheck} inputRef={inputRef} />
+          <LearnLetterDesktop letterData={letterData} input={input} status={status} onChange={setInput} onCheck={handleCheck} inputRef={inputRef} onListen={onListen} />
         )}
       </motion.div>
     </>
@@ -1909,6 +1914,36 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const [flyingItems, setFlyingItems] = useState<FlyingItem[]>([]);
   const [leoMood, setLeoMood] = useState<LeoMood>('idle');
   const [leoMessage, setLeoMessage] = useState<LeoMessage | null>(null);
+
+  // 🦁 دليل الدرس: ليو بيشرح كل مرحلة بصوته، مرة واحدة لكل نوع مرحلة
+  const explainedRef = useRef<Set<string>>(new Set());
+  const introDoneRef = useRef(false);
+  const introPendingRef = useRef<GuideEntry | null>(null);
+  const lastGuideRef = useRef<GuideEntry | null>(null);
+  const [guideText, setGuideText] = useState<string | null>(null);
+  const [guideSpeaking, setGuideSpeaking] = useState(false);
+  const childName = useMemo(() => {
+    try {
+      for (const key of ['englishHeroName', 'heroName', 'pixa-en-hero']) {
+        const v = localStorage.getItem(key);
+        if (v) return v;
+      }
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith('pixa-hero-')) continue;
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed?.name) return String(parsed.name);
+        } catch {
+          return raw;
+        }
+      }
+    } catch {
+      /* storage unavailable */
+    }
+    return undefined;
+  }, []);
   const [combo, setCombo] = useState(0);
 
   const group = ENGLISH_LETTER_GROUPS[groupIdx];
@@ -1926,6 +1961,62 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     }
     setTimeout(() => { setLeoMood('idle'); setLeoMessage(null); }, 2500);
   };
+
+  const playGuide = useCallback((entry: GuideEntry | null, markId?: string) => {
+    if (!entry) return;
+    lastGuideRef.current = entry;
+    setGuideText(entry.text);
+    setGuideSpeaking(true);
+    if (markId) explainedRef.current.add(markId);
+    void speakGuideLine(entry, englishLettersGuide.voiceLocale).finally(() => setGuideSpeaking(false));
+  }, []);
+
+  const sayStage = useCallback((stageId: string, force = false) => {
+    if (!force && explainedRef.current.has(stageId)) return;
+    playGuide(lineFor(englishLettersGuide, stageId, { name: childName, letter: letterData?.letter }), stageId);
+  }, [childName, letterData?.letter, playGuide]);
+
+  const repeatGuide = useCallback(() => {
+    if (lastGuideRef.current) playGuide(lastGuideRef.current);
+  }, [playGuide]);
+
+  const handleFirstTapRef = useRef<() => void>(() => {});
+  const handleFirstTap = useCallback(() => {
+    unlockGuideAudio();
+    const pending = introPendingRef.current;
+    if (pending) {
+      introPendingRef.current = null;
+      playGuide(pending);
+    }
+  }, [playGuide]);
+  handleFirstTapRef.current = handleFirstTap;
+
+  // أول لمسة في الدرس بتفتح الصوت (iOS) وبتشغل ترحيب ليو
+  useEffect(() => {
+    const onFirstTap = () => handleFirstTapRef.current();
+    window.addEventListener('pointerdown', onFirstTap, { once: true, passive: true });
+    return () => window.removeEventListener('pointerdown', onFirstTap);
+  }, []);
+
+  // كل مرحلة بتتشرح أول مرة بس، وبعد كده ليو ساكت لحد ما الطفل يدوس عليه
+  useEffect(() => {
+    if (isLoading) return;
+    if (!['learn-letter', 'learn-word', 'speak-word', 'use-word', 'test'].includes(phase)) return;
+    stopGuide();
+    sayStage(phase);
+  }, [phase, groupIdx, letterIdx, isLoading, sayStage]);
+
+  // الترحيب باسم الطفل في أول الدرس
+  useEffect(() => {
+    if (isLoading || introDoneRef.current) return;
+    if (phase !== 'learn-letter' || groupIdx !== 0 || letterIdx !== 0) return;
+    introDoneRef.current = true;
+    // iOS will not play audio that no tap started: show the line, speak it on the first tap.
+    const intro = lineFor(englishLettersGuide, 'intro', { name: childName, letter: letterData?.letter });
+    lastGuideRef.current = intro;
+    setGuideText(intro?.text ?? null);
+    introPendingRef.current = intro;
+  }, [isLoading, phase, groupIdx, letterIdx, childName, letterData?.letter]);
 
   const handleCombo = () => {
     setCombo(c => {
@@ -1974,16 +2065,19 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
 
   useEffect(()=>{setFurthest(x=>Math.max(x,stageRank(groupIdx,letterIdx,phase)))},[groupIdx,letterIdx,phase]);
   const handleLetterDone = () => {
+    stopGuide();
     setPhase('learn-word');
     savePosition(groupIdx, letterIdx, 'learn-word');
   };
 
   const handleWordDone = () => {
+    stopGuide();
     setPhase('speak-word');
     savePosition(groupIdx, letterIdx, 'speak-word');
   };
 
   const handleSpeakWordDone = async (outcome?: 'success' | 'skip') => {
+    stopGuide();
     if (sync.active) {
       // Genuine recognised success is submitted as the target word (graded by the server). Skip or unavailable mic is a technical skip with no credit.
       const r = outcome === 'success' ? await sync.submit('en-alpha:' + letterData.letter + ':speech', letterData.word, undefined, true) : await sync.submit('en-alpha:' + letterData.letter + ':speech', '', 'technical-skip', true);
@@ -1993,6 +2087,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   };
 
   const handleUseWordDone = () => {
+    stopGuide();
     const nextIdx = letterIdx + 1;
     if (nextIdx < group.letters.length) {
       setLetterIdx(nextIdx); setPhase('learn-letter');
@@ -2043,7 +2138,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       style={{ fontFamily: "'Tajawal', sans-serif", height: '100dvh', maxHeight: '100dvh' }} dir="rtl">
       <div className="fixed top-[58px] md:top-[58px] left-2 z-40 bg-slate-950/85 text-amber-200 rounded-xl px-3 py-1 text-xs">{sync.active?'درس الحروف A–Z':'درس الحروف A–Z'}</div>{hintText&&<button onClick={()=>setHintText('')} className="fixed bottom-28 inset-x-6 z-50 bg-amber-100 text-slate-950 rounded-xl p-4">{hintText} · إغلاق</button>}<nav aria-label="التنقل في المرحلة الحالية" className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex gap-2 items-center justify-center"><button aria-label="المرحلة السابقة" title="المرحلة السابقة" disabled={currentRank===0} onClick={()=>navigateLetter(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">→</button><span className="text-xs bg-slate-950/90 rounded-xl px-2 py-1" dir="ltr">{letterData.letter} · {phase==='learn-letter'?'الحرف':phase==='learn-word'?'الكلمة':phase==='speak-word'?'الكلام':'الاختبار'}</span><button aria-label="المرحلة التالية" title="المرحلة التالية" disabled={currentRank>=furthest} onClick={()=>navigateLetter(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] left-3 right-3 z-40 text-center text-xs text-white bg-slate-950/80 rounded-lg p-1 empty:hidden"></p><ScreenBackground isMobile={isMobile} activeColor={activeColor} phase={phase} />
 
-      <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{stopPracticeAudio();if(onCharacter)onCharacter();else location.assign('/english-adventure?practice=1&map=1')}}/><LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" />
+      <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{stopPracticeAudio();if(onCharacter)onCharacter();else location.assign('/english-adventure?practice=1&map=1')}}/><LeoLion mood={leoMood} message={guideText ? {en: guideText, ar: guideText} : leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />
 
       <FlyingItems items={flyingItems} />
       <TopHUD stats={stats} level={stats.level} currentStep={letterIdx} totalSteps={totalStepsInGroup} onHome={handleHomeClick} isMobile={isMobile} />
@@ -2055,7 +2150,8 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
             {phase === 'learn-letter' && (
               <LearnLetterPhase key={`ll-${groupIdx}-${letterIdx}-${epoch}`} letterData={letterData}
                 onDone={guard(handleLetterDone)} onLeoReact={guard(handleLeoReact)} onCombo={guard(()=>{if(currentRank>=furthest)handleCombo()})}
-                onCorrect={guard((x:number,y:number)=>{if(currentRank>=furthest)handleCorrect(x,y)})} isMobile={isMobile} />
+                onCorrect={guard((x:number,y:number)=>{if(currentRank>=furthest)handleCorrect(x,y)})} isMobile={isMobile}
+                onListen={() => sayStage('learn-letter-next')} />
             )}
             {phase === 'learn-word' && (
               <LearnWordPhase key={`lw-${groupIdx}-${letterIdx}-${epoch}`} letterData={letterData}

@@ -69,6 +69,7 @@ export const englishLettersGuide: GuideScript = {
       line('learn-letter-next', 'دلوقتي اكتب الحرف في الخانة، أو اختار من الاختيارات.'),
     'learn-word': () => line('learn-word', 'الكلمة دي بتبدأ بالحرف ده. اسمعها وشوف الصورة.'),
     'speak-word': () => line('speak-word', 'دورك انت. قول الكلمة بصوتك.'),
+    'use-word': () => line('use-word', 'دلوقتي استخدم الكلمة في جملة. اختار الإجابة الصح.'),
     test: () => line('test', 'آخر حاجة في المجموعة. جاوب لوحدك، وأنا معاك.'),
     'next-after-letter': () => line('next-after-letter', 'تمام! يلا نشوف كلمة بتبدأ بالحرف ده.'),
     'next-after-word': () => line('next-after-word', 'حلو! دلوقتي هسمعك انت.'),
