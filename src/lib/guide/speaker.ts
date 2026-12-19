@@ -19,6 +19,27 @@ import type { GuideEntry } from './script';
 let currentAudio: HTMLAudioElement | null = null;
 let currentToken = 0;
 
+// iOS and Android only allow audio that a tap started. The first tap on the
+// lesson unlocks one shared element; every later line reuses it, so a line can
+// play after a stage change without a fresh gesture.
+let sharedAudio: HTMLAudioElement | null = null;
+let audioUnlocked = false;
+const SILENT_WAV =
+  'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
+
+/** Call from a real tap: unlocks playback for every later guide line. */
+export function unlockGuideAudio() {
+  if (typeof window === 'undefined' || audioUnlocked) return;
+  try {
+    sharedAudio = sharedAudio ?? new Audio();
+    sharedAudio.src = SILENT_WAV;
+    void sharedAudio.play().catch(() => {});
+    audioUnlocked = true;
+  } catch {
+    /* device refuses; the device voice still works */
+  }
+}
+
 function stopAll() {
   if (typeof window === 'undefined') return;
   if (currentAudio) {
@@ -65,7 +86,8 @@ function speakWithDevice(text: string, locale: string, token: number): Promise<b
 async function playUrl(url: string, token: number): Promise<boolean> {
   if (typeof window === 'undefined') return false;
   try {
-    const audio = new Audio(url);
+    const audio = audioUnlocked && sharedAudio ? sharedAudio : new Audio();
+    audio.src = url;
     currentAudio = audio;
     audio.onended = () => {
       if (currentAudio === audio) currentAudio = null;

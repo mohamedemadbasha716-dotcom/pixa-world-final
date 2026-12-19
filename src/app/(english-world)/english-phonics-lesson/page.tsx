@@ -20,7 +20,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, { type LeoMood, type LeoMessage } from '@/app/components/lesson/LeoLion';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -1848,6 +1848,7 @@ function EnglishLetterLessonPageInner() {
   // 🦁 دليل الدرس: ليو بيشرح كل مرحلة بصوته، مرة واحدة لكل نوع مرحلة
   const explainedRef = useRef<Set<string>>(new Set());
   const introDoneRef = useRef(false);
+  const introPendingRef = useRef<GuideEntry | null>(null);
   const lastGuideRef = useRef<GuideEntry | null>(null);
   const [guideText, setGuideText] = useState<string | null>(null);
   const [guideSpeaking, setGuideSpeaking] = useState(false);
@@ -1908,6 +1909,25 @@ function EnglishLetterLessonPageInner() {
     if (lastGuideRef.current) playGuide(lastGuideRef.current);
   }, [playGuide]);
 
+  const handleFirstTapRef = useRef<() => void>(() => {});
+  const handleFirstTap = useCallback(() => {
+    unlockGuideAudio();
+    const pending = introPendingRef.current;
+    if (pending) {
+      introPendingRef.current = null;
+      playGuide(pending);
+    }
+  }, [playGuide]);
+
+  handleFirstTapRef.current = handleFirstTap;
+
+  // أول لمسة في الدرس بتفتح الصوت (iOS) وبتشغل ترحيب ليو
+  useEffect(() => {
+    const onFirstTap = () => handleFirstTapRef.current();
+    window.addEventListener('pointerdown', onFirstTap, { once: true, passive: true });
+    return () => window.removeEventListener('pointerdown', onFirstTap);
+  }, []);
+
   // كل مرحلة بتتشرح أول مرة بس، وبعد كده ليو ساكت لحد ما الطفل يدوس عليه
   useEffect(() => {
     if (isLoading) return;
@@ -1921,7 +1941,11 @@ function EnglishLetterLessonPageInner() {
     if (isLoading || introDoneRef.current) return;
     if (phase !== 'learn-letter' || groupIdx !== 0 || letterIdx !== 0) return;
     introDoneRef.current = true;
-    playGuide(lineFor(englishLettersGuide, 'intro', { name: childName, letter: letterData?.letter }));
+    // iOS will not play audio that no tap started: show the line, speak it on the first tap.
+    const intro = lineFor(englishLettersGuide, 'intro', { name: childName, letter: letterData?.letter });
+    lastGuideRef.current = intro;
+    setGuideText(intro?.text ?? null);
+    introPendingRef.current = intro;
   }, [isLoading, phase, groupIdx, letterIdx, childName, letterData?.letter, playGuide]);
 
   const handleCombo = () => {
