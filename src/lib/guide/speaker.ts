@@ -253,7 +253,10 @@ export function holdGuideForOtherSound(maxMs = 12000) {
   trackMedia();
   const others = () =>
     Boolean(window.speechSynthesis?.speaking) ||
-    Array.from(knownMedia).some((a) => a !== el && !a.paused && !a.ended && a.currentTime > 0);
+    // currentTime is still 0 in the instant after play() resolves, so the test
+    // must not depend on it: an element that is playing but not yet advanced
+    // would be missed and Leo would talk over it.
+    Array.from(knownMedia).some((a) => a !== el && !a.paused && !a.ended);
   if (!others()) return;
   try {
     el.pause();
