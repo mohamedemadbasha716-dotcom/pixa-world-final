@@ -139,7 +139,7 @@ export default function LeoLion({
                 bottom: '100%',
                 marginBottom: '6px',
                 whiteSpace: 'normal',
-                maxWidth: 'min(260px, 64vw)',
+                maxWidth: 'min(228px, 56vw)',
                 textAlign: 'center',
               }}
             >
@@ -161,22 +161,32 @@ export default function LeoLion({
                       : '0 6px 20px rgba(255,107,107,0.4)',
                 }}
               >
-                {/* النص الإنجليزي */}
-                <div
-                  className="text-xs font-black text-white text-center leading-tight"
-                  style={{ textShadow: '0 1px 3px rgba(0,0,0,0.4)' }}
-                  dir="ltr"
-                >
-                  {message.en}
-                </div>
-
-                {/* النص العربي التوضيحي */}
-                <div
-                  className="text-[9px] font-bold text-white/95 text-center leading-tight mt-0.5"
-                  style={{ textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}
-                >
-                  {message.ar}
-                </div>
+                {message.en === message.ar ? (
+                  /* سطر الدليل: عربي واحد، من غير تكرار */
+                  <div
+                    className="text-[11px] font-bold text-white text-right leading-snug"
+                    style={{ textShadow: '0 1px 2px rgba(0,0,0,0.35)' }}
+                    dir="rtl"
+                  >
+                    {message.ar}
+                  </div>
+                ) : (
+                  <>
+                    <div
+                      className="text-xs font-black text-white text-center leading-tight"
+                      style={{ textShadow: '0 1px 3px rgba(0,0,0,0.4)' }}
+                      dir="ltr"
+                    >
+                      {message.en}
+                    </div>
+                    <div
+                      className="text-[9px] font-bold text-white/95 text-center leading-tight mt-0.5"
+                      style={{ textShadow: '0 1px 2px rgba(0,0,0,0.3)' }}
+                    >
+                      {message.ar}
+                    </div>
+                  </>
+                )}
 
                 {/* السهم الموجه للأسد */}
                 <div
