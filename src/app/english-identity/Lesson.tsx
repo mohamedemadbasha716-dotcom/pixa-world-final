@@ -2092,6 +2092,15 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     });
   }, [childName, letterData?.letter, enqueue, speakStage, armUnlock]);
 
+  // ليو بينطق الحرف نفسه بعد سطره، مش بيشاور على السماعة وبس
+  const speakLetterInGuide = useCallback((letter?: string) => {
+    if (!letter) return;
+    enqueue(async (gen) => {
+      await speakWord(letter);
+      if (gen !== queueGenRef.current) return;
+    });
+  }, [enqueue]);
+
   // دوسة على ليو بتعيد آخر سطر بس، مش بتفتح الشرح
   const repeatGuide = useCallback(() => {
     unlockGuideAudio();
@@ -2129,8 +2138,14 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     // The child moved on while Leo was talking: the old line stops here.
     introStateRef.current = 'done';
     cutGuide();
-    if (GUIDE_STAGES.includes(phase)) speakStage(phase);
-  }, [phase, groupIdx, letterIdx, isLoading, runIntro, speakStage, cutGuide]);
+    if (GUIDE_STAGES.includes(phase)) {
+      // Leo closes the letter he finished and opens the next one before it starts.
+      if (phase === 'learn-letter' && !opening) speakStage('next-letter', true);
+      speakStage(phase);
+      // Then he names the letter himself, before the child presses the speaker.
+      if (phase === 'learn-letter') speakLetterInGuide(letterData?.letter);
+    }
+  }, [phase, groupIdx, letterIdx, isLoading, runIntro, speakStage, cutGuide, speakLetterInGuide, letterData?.letter]);
 
   // لو الطفل دخل الدرس من غير أي لمسة، أول لمسة في أي مكان بتشغل ليو
   useEffect(() => {

@@ -75,6 +75,27 @@ export function unlockGuideAudio() {
   }
 }
 
+// The lesson's own pronunciation uses `new Audio(...)`, which is never in the
+// document, so querySelectorAll cannot see it. Track every element the page
+// plays instead.
+const knownMedia = new Set<HTMLMediaElement>();
+function trackMedia() {
+  if (typeof window === 'undefined') return;
+  const proto = window.HTMLMediaElement?.prototype as (HTMLMediaElement & { __pixaGuideTracked?: boolean }) | undefined;
+  if (!proto || proto.__pixaGuideTracked) return;
+  proto.__pixaGuideTracked = true;
+  const play = proto.play;
+  proto.play = function patchedPlay(this: HTMLMediaElement) {
+    try {
+      if (knownMedia.size > 40) knownMedia.clear();
+      knownMedia.add(this);
+    } catch {
+      /* tracking is best effort */
+    }
+    return play.call(this);
+  };
+}
+
 function stopAll() {
   if (typeof window === 'undefined') return;
   if (currentAudio) {
@@ -229,9 +250,10 @@ export function holdGuideForOtherSound(maxMs = 12000) {
   if (typeof window === 'undefined') return;
   const el = currentAudio;
   if (!el || el.paused || el.ended) return;
+  trackMedia();
   const others = () =>
     Boolean(window.speechSynthesis?.speaking) ||
-    Array.from(document.querySelectorAll('audio')).some((a) => a !== el && !a.paused && !a.ended);
+    Array.from(knownMedia).some((a) => a !== el && !a.paused && !a.ended && a.currentTime > 0);
   if (!others()) return;
   try {
     el.pause();
