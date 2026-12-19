@@ -1920,6 +1920,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const introDoneRef = useRef(false);
   const introPendingRef = useRef<GuideEntry | null>(null);
   const introSecondRef = useRef<GuideEntry | null>(null);
+  const introPlayedRef = useRef(false);
   const lastGuideRef = useRef<GuideEntry | null>(null);
   const [guideText, setGuideText] = useState<string | null>(null);
   const [guideSpeaking, setGuideSpeaking] = useState(false);
@@ -1996,7 +1997,11 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
         await speakGuideLine(pending, englishLettersGuide.voiceLocale);
         if (childName) await speakChildName(childName, englishLettersGuide.voiceLocale);
         if (second) await speakGuideLine(second, englishLettersGuide.voiceLocale);
-      })().finally(() => setGuideSpeaking(false));
+      })().finally(() => {
+        setGuideSpeaking(false);
+        introPlayedRef.current = true;
+        sayStage(phase);
+      });
     }
   }, [playGuide]);
   handleFirstTapRef.current = handleFirstTap;
@@ -2012,6 +2017,8 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   useEffect(() => {
     if (isLoading) return;
     if (!['learn-letter', 'learn-word', 'speak-word', 'use-word', 'test'].includes(phase)) return;
+    // The intro comes first: a stage line never plays before Leo has greeted the child.
+    if (!introPlayedRef.current) return;
     stopGuide();
     sayStage(phase);
   }, [phase, groupIdx, letterIdx, isLoading, sayStage]);
