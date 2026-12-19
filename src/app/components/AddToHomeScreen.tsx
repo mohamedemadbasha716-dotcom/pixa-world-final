@@ -39,7 +39,7 @@ export default function AddToHomeScreen() {
   // Never over a form, and never inside a lesson: a popup in the middle of a lesson
   // interrupts the child, which he asked me to stop. Everything else is fair game.
   const formPage = ['/login', '/signup', '/register', '/session-migrate'].includes(pathname);
-  const lessonFlow = ['/language-adventure', '/english-adventure', '/english-entry', '/review', '/adults-world', '/g/'].some(
+  const lessonFlow = ['/language-adventure', '/english-adventure', '/english-entry', '/review', '/adults-world', '/g'].some(
     (prefix) => pathname === prefix || pathname.startsWith(prefix + '/'),
   ) || lessonIdForRoute(pathname) !== null;
   // Not over the pages that sell either: a parent deciding whether to pay should see the
