@@ -2099,6 +2099,9 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     }
   }, [phase, groupIdx, letterIdx, isLoading, speakStage, cutGuide, speakLetterInGuide, letterData?.letter]);
 
+  // الخروج من الدرس بيسكّت ليو: مفيش سطر بيكمّل على الخريطة
+  useEffect(() => () => stopGuide(), []);
+
   // لو الطفل دخل الدرس من غير أي لمسة، أول لمسة في أي مكان بتشغل ليو
   useEffect(() => {
     if (isLoading) return;
