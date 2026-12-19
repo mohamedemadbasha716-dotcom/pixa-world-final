@@ -11,32 +11,67 @@ import type { GuideEntry } from './script';
  *   3. the device voice (speechSynthesis), which is what the lesson already
  *      uses for pronunciation.
  *
+ * Autoplay. Browsers refuse sound that no gesture started. The guide asks to
+ * speak the moment a stage begins and reports back when the browser blocks it,
+ * so the lesson can retry the same line on the first touch anywhere on the
+ * page. Every line shares ONE audio element: the gesture that opens it opens it
+ * for the whole session, so no line after the first one needs a tap - never on
+ * the character, never on the speaker.
+ *
  * Only one line is ever audible: starting a new line, or calling stop(), cuts
- * the previous one. The lesson calls stop() whenever the child moves on, so the
- * guide can never hold a child who taps ahead.
+ * the previous one.
  */
+
+/** What happened when the guide tried to speak. */
+export type GuidePlayResult = 'played' | 'blocked' | 'failed';
 
 let currentAudio: HTMLAudioElement | null = null;
 let currentToken = 0;
 
-// iOS and Android only allow audio that a tap started. The first tap on the
-// lesson unlocks one shared element; every later line reuses it, so a line can
-// play after a stage change without a fresh gesture.
+// One element for every line, so a gesture that lets it play once lets every
+// later line play without another.
 let sharedAudio: HTMLAudioElement | null = null;
 let audioUnlocked = false;
 const SILENT_WAV =
   'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 
-/** Call from a real tap: unlocks playback for every later guide line. */
+function guideAudio(): HTMLAudioElement | null {
+  if (typeof window === 'undefined') return null;
+  if (!sharedAudio) {
+    const el = new Audio();
+    el.preload = 'auto';
+    el.setAttribute('playsinline', 'true');
+    // The audio engine keeps its own "blocked clip" queue for one-shot sounds.
+    // The guide retries its own lines, so it stays out of that queue.
+    el.dataset.pixaGuide = '1';
+    sharedAudio = el;
+    (window as unknown as { __pixaGuideEl?: HTMLAudioElement }).__pixaGuideEl = el;
+  }
+  return sharedAudio;
+}
+
+/** True once a real tap has opened playback for this page. */
+export function isGuideAudioUnlocked(): boolean {
+  return audioUnlocked;
+}
+
+/**
+ * Call from inside a real tap: opens playback for every later guide line on
+ * this page. Safe to call more than once.
+ */
 export function unlockGuideAudio() {
-  if (typeof window === 'undefined' || audioUnlocked) return;
+  const el = guideAudio();
+  if (!el) return;
+  audioUnlocked = true;
+  // A single silent frame played inside the gesture is what iOS needs; after
+  // that the same element may play any source without another tap.
+  if (currentAudio && !currentAudio.paused) return;
   try {
-    sharedAudio = sharedAudio ?? new Audio();
-    sharedAudio.src = SILENT_WAV;
-    void sharedAudio.play().catch(() => {});
-    audioUnlocked = true;
+    el.src = SILENT_WAV;
+    const started = el.play();
+    if (started && typeof started.catch === 'function') started.catch(() => {});
   } catch {
-    /* device refuses; the device voice still works */
+    /* the device voice still works */
   }
 }
 
@@ -68,43 +103,72 @@ export function stopGuide() {
 function speakWithDevice(text: string, locale: string, token: number): Promise<boolean> {
   return new Promise((resolve) => {
     if (typeof window === 'undefined' || !window.speechSynthesis) return resolve(false);
+    const synth = window.speechSynthesis;
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = locale;
     utterance.rate = 0.95;
-    const voices = window.speechSynthesis.getVoices?.() ?? [];
+    const voices = synth.getVoices?.() ?? [];
     const match = voices.find((v) => v.lang?.toLowerCase().startsWith(locale.slice(0, 2).toLowerCase()));
     if (match) utterance.voice = match;
-    utterance.onend = () => resolve(true);
-    utterance.onerror = () => resolve(false);
-    if (token !== currentToken) return resolve(false);
-    window.speechSynthesis.speak(utterance);
-    // If the device never reports back (some mobile browsers), do not hang.
-    setTimeout(() => resolve(true), 8000);
-  });
-}
-
-function playUrl(url: string, token: number): Promise<boolean> {
-  if (typeof window === 'undefined') return Promise.resolve(false);
-  return new Promise((resolve) => {
-    const audio = audioUnlocked && sharedAudio ? sharedAudio : new Audio();
-    audio.src = url;
-    currentAudio = audio;
     let settled = false;
     const done = (ok: boolean) => {
       if (settled) return;
       settled = true;
-      if (currentAudio === audio) currentAudio = null;
       resolve(ok);
     };
-    audio.onended = () => done(true);
-    audio.onerror = () => done(false);
+    utterance.onend = () => done(true);
+    utterance.onerror = () => done(false);
     if (token !== currentToken) return done(false);
-    audio.play().then(() => {
-      // A very short clip can end before the promise resolves.
-      if (audio.ended) done(true);
-    }).catch(() => done(false));
+    try {
+      synth.speak(utterance);
+    } catch {
+      return done(false);
+    }
+    // A blocked device voice never reports back at all: catch that early.
+    setTimeout(() => {
+      if (!synth.speaking && !synth.pending) done(false);
+    }, 800);
+    // Some mobile browsers never fire onend; do not hang the caller.
+    setTimeout(() => done(true), 8000);
+  });
+}
+
+function playUrl(url: string, token: number): Promise<GuidePlayResult> {
+  if (typeof window === 'undefined') return Promise.resolve('failed');
+  const audio = guideAudio();
+  if (!audio) return Promise.resolve('failed');
+  return new Promise((resolve) => {
+    audio.src = url;
+    currentAudio = audio;
+    let settled = false;
+    const done = (result: GuidePlayResult) => {
+      if (settled) return;
+      settled = true;
+      if (currentAudio === audio) currentAudio = null;
+      resolve(result);
+    };
+    audio.onended = () => done('played');
+    audio.onerror = () => done('failed');
+    if (token !== currentToken) return done('failed');
+    let started: Promise<void> | void;
+    try {
+      started = audio.play();
+    } catch {
+      return done('failed');
+    }
+    if (started && typeof started.then === 'function') {
+      started
+        .then(() => {
+          audioUnlocked = true;
+          // A very short clip can end before the promise resolves.
+          if (audio.ended) done('played');
+        })
+        .catch((err: DOMException) => {
+          done(err?.name === 'NotAllowedError' ? 'blocked' : 'failed');
+        });
+    }
     // Never hang a caller if the element stalls.
-    setTimeout(() => done(!audio.paused), 15000);
+    setTimeout(() => done(audio.paused ? 'blocked' : 'played'), 15000);
   });
 }
 
@@ -113,7 +177,7 @@ export function speakChildName(name: string, locale: string): Promise<boolean> {
   return speakWithDevice(name, locale, currentToken);
 }
 
-async function speakThroughPipe(text: string, locale: string, token: number): Promise<boolean> {
+async function speakThroughPipe(text: string, locale: string, token: number): Promise<GuidePlayResult> {
   try {
     const lang = locale.slice(0, 2).toLowerCase();
     const controller = new AbortController();
@@ -122,32 +186,37 @@ async function speakThroughPipe(text: string, locale: string, token: number): Pr
       signal: controller.signal,
     });
     clearTimeout(timer);
-    if (!res.ok) return false;
+    if (!res.ok) return 'failed';
     const blob = await res.blob();
-    if (!blob.size) return false;
-    if (token !== currentToken) return false;
-    return playUrl(URL.createObjectURL(blob), token);
+    if (!blob.size) return 'failed';
+    if (token !== currentToken) return 'failed';
+    return await playUrl(URL.createObjectURL(blob), token);
   } catch {
-    return false;
+    return 'failed';
   }
 }
 
 /**
- * Speak one line. Resolves true when something actually played.
+ * Speak one line. Resolves when the line finishes, with what happened.
  * A new call cancels the previous line.
  */
-export async function speakGuideLine(entry: GuideEntry, voiceLocale: string): Promise<boolean> {
+export async function speakGuideLine(entry: GuideEntry, voiceLocale: string): Promise<GuidePlayResult> {
   const token = (currentToken += 1);
   stopAll();
   const locale = entry.voiceLocale ?? voiceLocale;
 
   if (entry.audio) {
-    if (await playUrl(entry.audio, token)) return true;
+    const recorded = await playUrl(entry.audio, token);
+    // Blocked is not a fallback case: every route is blocked the same way, and
+    // the lesson retries this exact line on the first tap.
+    if (recorded === 'played' || recorded === 'blocked') return recorded;
   }
-  if (token !== currentToken) return false;
-  if (await speakThroughPipe(entry.text, locale, token)) return true;
-  if (token !== currentToken) return false;
-  return speakWithDevice(entry.text, locale, token);
+  if (token !== currentToken) return 'failed';
+  const piped = await speakThroughPipe(entry.text, locale, token);
+  if (piped === 'played' || piped === 'blocked') return piped;
+  if (token !== currentToken) return 'failed';
+  const device = await speakWithDevice(entry.text, locale, token);
+  return device ? 'played' : 'failed';
 }
 
 /** True while something is speaking, for the bubble's speaking indicator. */

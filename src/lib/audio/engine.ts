@@ -198,6 +198,9 @@ class PixaAudioEngine {
    */
   queueBlocked(el: HTMLMediaElement) {
     if (el.dataset?.pixaMusic === '1') return;
+    // The lesson guide retries its own lines on the first tap, in order; replaying
+    // one clip from here would talk over the line the guide is about to speak.
+    if (el.dataset?.pixaGuide === '1') return;
     this.blocked = { el, at: nowMs() };
   }
 

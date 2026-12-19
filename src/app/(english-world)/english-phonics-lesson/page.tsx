@@ -20,7 +20,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, { type LeoMood, type LeoMessage } from '@/app/components/lesson/LeoLion';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio, isSpeaking, speakChildName } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, speakChildName, type GuidePlayResult } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -1821,6 +1821,9 @@ function FailScreen({ onRetry }: { onRetry: () => void }) {
 
 type Phase = 'learn-letter' | 'learn-word' | 'speak-word' | 'test' | 'group-success' | 'group-fail' | 'all-done';
 
+// المراحل اللي ليو بيشرحها بصوته
+const GUIDE_STAGES: Phase[] = ['learn-letter', 'learn-word', 'speak-word', 'test'];
+
 function EnglishLetterLessonPageInner() {
   const saveLessonProgress = useProgressSave(saveLessonProgressUnscoped);
   const getLessonProgress = useProgressRead(getLessonProgressUnscoped);
@@ -1861,13 +1864,15 @@ function EnglishLetterLessonPageInner() {
   const [leoMessage, setLeoMessage] = useState<LeoMessage | null>(null);
   const [combo, setCombo] = useState(0);
 
-  // 🦁 دليل الدرس: ليو بيشرح كل مرحلة بصوته، مرة واحدة لكل نوع مرحلة
+  // 🦁 دليل الدرس: ليو بيشرح كل مرحلة بصوته لوحده، من غير ما الطفل يدوس عليه
   const explainedRef = useRef<Set<string>>(new Set());
-  const introDoneRef = useRef(false);
-  const introPendingRef = useRef<GuideEntry | null>(null);
-  const introSecondRef = useRef<GuideEntry | null>(null);
-  const introPlayedRef = useRef(false);
+  const introStateRef = useRef<'idle' | 'running' | 'done'>('idle');
+  const stageKeyRef = useRef('');
+  const unlockArmedRef = useRef(false);
+  const pendingGuideRef = useRef(false);
   const lastGuideRef = useRef<GuideEntry | null>(null);
+  const phaseRef = useRef<Phase>(phase);
+  phaseRef.current = phase;
   const [guideText, setGuideText] = useState<string | null>(null);
   const [guideSpeaking, setGuideSpeaking] = useState(false);
   const childName = useMemo(() => {
@@ -1909,79 +1914,147 @@ function EnglishLetterLessonPageInner() {
     setTimeout(() => { setLeoMood('idle'); setLeoMessage(null); }, 2500);
   };
 
-  const playGuide = useCallback((entry: GuideEntry | null, markId?: string) => {
-    if (!entry) return;
+  const runGuideLine = useCallback(async (entry: GuideEntry | null): Promise<GuidePlayResult> => {
+    if (!entry) return 'failed';
     lastGuideRef.current = entry;
     setGuideText(entry.text);
     setGuideSpeaking(true);
-    if (markId) explainedRef.current.add(markId);
-    void speakGuideLine(entry, englishLettersGuide.voiceLocale).finally(() => setGuideSpeaking(false));
+    const result = await speakGuideLine(entry, englishLettersGuide.voiceLocale);
+    setGuideSpeaking(false);
+    return result;
   }, []);
 
-  const sayStage = useCallback((stageId: string, force = false) => {
+  // سطر واحد في المرة، بالترتيب اللي الدرس بيطلبه: ليو ما بيتكلمش فوق نفسه
+  const queueGenRef = useRef(0);
+  const queueRef = useRef<Promise<void>>(Promise.resolve());
+  const enqueue = useCallback((job: (gen: number) => Promise<void>) => {
+    const gen = queueGenRef.current;
+    queueRef.current = queueRef.current
+      .then(() => (gen === queueGenRef.current ? job(gen) : undefined))
+      .catch(() => {});
+  }, []);
+
+  // الطفل سبق ليو: السطر بيقف فورًا واللي بعده بيبدأ
+  const cutGuide = useCallback(() => {
+    queueGenRef.current += 1;
+    queueRef.current = Promise.resolve();
+    stopGuide();
+    setGuideSpeaking(false);
+  }, []);
+
+  // المتصفح بيمنع الصوت قبل أول لمسة في الصفحة. أول لمسة في أي مكان بتفتح
+  // الصوت وليو بيكمل سطره فورًا، من غير ما الطفل يدوس على ليو ولا على السماعة.
+  const retryAfterUnlockRef = useRef<() => void>(() => {});
+  const armUnlock = useCallback(() => {
+    if (unlockArmedRef.current || isGuideAudioUnlocked()) return;
+    unlockArmedRef.current = true;
+    const open = () => {
+      unlockGuideAudio();
+      window.removeEventListener('pointerdown', open, true);
+      window.removeEventListener('touchstart', open, true);
+      window.removeEventListener('keydown', open, true);
+      unlockArmedRef.current = false;
+      retryAfterUnlockRef.current();
+    };
+    window.addEventListener('pointerdown', open, true);
+    window.addEventListener('touchstart', open, true);
+    window.addEventListener('keydown', open, true);
+  }, []);
+
+  const speakStage = useCallback((stageId: string, force = false) => {
     if (!force && explainedRef.current.has(stageId)) return;
-    playGuide(lineFor(englishLettersGuide, stageId, { name: childName, letter: letterData?.letter }), stageId);
-  }, [childName, letterData?.letter, playGuide]);
+    explainedRef.current.add(stageId);
+    const entry = lineFor(englishLettersGuide, stageId, { name: childName, letter: letterData?.letter });
+    if (!entry) return;
+    enqueue(async (gen) => {
+      const result = await runGuideLine(entry);
+      if (gen !== queueGenRef.current) return;
+      pendingGuideRef.current = result === 'blocked';
+      if (result === 'blocked') armUnlock();
+    });
+  }, [childName, letterData?.letter, enqueue, runGuideLine, armUnlock]);
 
-  const repeatGuide = useCallback(() => {
-    if (lastGuideRef.current) playGuide(lastGuideRef.current);
-  }, [playGuide]);
-
-  const handleFirstTapRef = useRef<() => void>(() => {});
-  const handleFirstTap = useCallback(() => {
-    unlockGuideAudio();
-    const pending = introPendingRef.current;
-    const second = introSecondRef.current;
-    if (pending) {
-      introPendingRef.current = null;
-      introSecondRef.current = null;
-      lastGuideRef.current = pending;
-      setGuideText(`${pending.text}${childName ? ` ${childName}! ` : '! '}${second?.text ?? ''}`.trim());
-      setGuideSpeaking(true);
-      void (async () => {
-        await speakGuideLine(pending, englishLettersGuide.voiceLocale);
-        if (childName) await speakChildName(childName, englishLettersGuide.voiceLocale);
-        if (second) await speakGuideLine(second, englishLettersGuide.voiceLocale);
-      })().finally(() => {
-        setGuideSpeaking(false);
-        introPlayedRef.current = true;
-        sayStage(phase);
-      });
+  const runIntro = useCallback(() => {
+    if (introStateRef.current === 'running') return;
+    introStateRef.current = 'running';
+    const first = lineFor(englishLettersGuide, 'intro-a', { name: childName, letter: letterData?.letter });
+    const second = lineFor(englishLettersGuide, 'intro-b', { name: childName, letter: letterData?.letter });
+    if (!first) {
+      introStateRef.current = 'done';
+      return;
     }
-  }, [playGuide]);
+    lastGuideRef.current = first;
+    setGuideText(`${first.text}${childName ? ` ${childName}! ` : '! '}${second?.text ?? ''}`.trim());
+    enqueue(async (gen) => {
+      setGuideSpeaking(true);
+      const spoke = await speakGuideLine(first, englishLettersGuide.voiceLocale);
+      if (gen !== queueGenRef.current) return;
+      if (spoke !== 'played') {
+        // The page has not been touched yet: keep the greeting and say it on the first touch.
+        introStateRef.current = 'idle';
+        pendingGuideRef.current = true;
+        setGuideSpeaking(false);
+        armUnlock();
+        return;
+      }
+      pendingGuideRef.current = false;
+      if (childName) {
+        await speakChildName(childName, englishLettersGuide.voiceLocale);
+        if (gen !== queueGenRef.current) return;
+      }
+      if (second) {
+        await speakGuideLine(second, englishLettersGuide.voiceLocale);
+        if (gen !== queueGenRef.current) return;
+      }
+      introStateRef.current = 'done';
+      setGuideSpeaking(false);
+      if (GUIDE_STAGES.includes(phaseRef.current)) speakStage(phaseRef.current, true);
+    });
+  }, [childName, letterData?.letter, enqueue, speakStage, armUnlock]);
 
-  handleFirstTapRef.current = handleFirstTap;
+  // دوسة على ليو بتعيد آخر سطر بس، مش بتفتح الشرح
+  const repeatGuide = useCallback(() => {
+    unlockGuideAudio();
+    const entry = lastGuideRef.current;
+    if (!entry) return;
+    cutGuide();
+    enqueue(async () => {
+      await runGuideLine(entry);
+    });
+  }, [cutGuide, enqueue, runGuideLine]);
 
-  // أول لمسة في الدرس بتفتح الصوت (iOS) وبتشغل ترحيب ليو
-  useEffect(() => {
-    const onFirstTap = () => handleFirstTapRef.current();
-    window.addEventListener('pointerdown', onFirstTap, { once: true, passive: true });
-    return () => window.removeEventListener('pointerdown', onFirstTap);
-  }, []);
+  retryAfterUnlockRef.current = () => {
+    if (!pendingGuideRef.current) return;
+    pendingGuideRef.current = false;
+    if (introStateRef.current === 'idle') {
+      runIntro();
+      return;
+    }
+    if (GUIDE_STAGES.includes(phaseRef.current)) speakStage(phaseRef.current, true);
+  };
 
-  // كل مرحلة بتتشرح أول مرة بس، وبعد كده ليو ساكت لحد ما الطفل يدوس عليه
+  // كل مرحلة بتتشرح لوحدها: السطر القديم بيسكت، وسطر المرحلة الجديدة بيبدأ فورًا
   useEffect(() => {
     if (isLoading) return;
-    if (!['learn-letter', 'learn-word', 'speak-word', 'test'].includes(phase)) return;
-    // The intro comes first: a stage line never plays before Leo has greeted the child.
-    if (!introPlayedRef.current) return;
-    stopGuide();
-    sayStage(phase);
-  }, [phase, groupIdx, letterIdx, isLoading, sayStage]);
+    const key = `${groupIdx}:${letterIdx}:${phase}`;
+    if (stageKeyRef.current === key) return;
+    stageKeyRef.current = key;
+    const opening = phase === 'learn-letter' && groupIdx === 0 && letterIdx === 0;
+    if (opening && introStateRef.current !== 'done') {
+      runIntro();
+      return;
+    }
+    // The child moved on while Leo was talking: the old line stops here.
+    introStateRef.current = 'done';
+    cutGuide();
+    if (GUIDE_STAGES.includes(phase)) speakStage(phase);
+  }, [phase, groupIdx, letterIdx, isLoading, runIntro, speakStage, cutGuide]);
 
-  // الترحيب باسم الطفل في أول الدرس
+  // لو الطفل دخل الدرس من غير أي لمسة، أول لمسة في أي مكان بتشغل ليو
   useEffect(() => {
-    if (isLoading || introDoneRef.current) return;
-    if (phase !== 'learn-letter' || groupIdx !== 0 || letterIdx !== 0) return;
-    introDoneRef.current = true;
-    // iOS will not play audio that no tap started: show the line, speak it on the first tap.
-    const introA = lineFor(englishLettersGuide, 'intro-a', { name: childName, letter: letterData?.letter });
-    const introB = lineFor(englishLettersGuide, 'intro-b', { name: childName, letter: letterData?.letter });
-    lastGuideRef.current = introA;
-    setGuideText(`${introA?.text ?? ''}${childName ? ` ${childName}! ` : '! '}${introB?.text ?? ''}`.trim());
-    introPendingRef.current = introA;
-    introSecondRef.current = introB;
-  }, [isLoading, phase, groupIdx, letterIdx, childName, letterData?.letter, playGuide]);
+    if (isLoading) return;
+    if (!isGuideAudioUnlocked()) armUnlock();
+  }, [isLoading, armUnlock]);
 
   const handleCombo = () => {
     setCombo(c => {
@@ -2106,7 +2179,7 @@ function EnglishLetterLessonPageInner() {
               <LearnLetterPhase key={`ll-${groupIdx}-${letterIdx}`} letterData={letterData}
                 onDone={handleLetterDone} onLeoReact={handleLeoReact} onCombo={handleCombo}
                 onCorrect={handleCorrect} isMobile={isMobile}
-                onListen={() => sayStage('learn-letter-next')} />
+                onListen={() => speakStage('learn-letter-next')} />
             )}
             {phase === 'learn-word' && (
               <LearnWordPhase key={`lw-${groupIdx}-${letterIdx}`} letterData={letterData}
