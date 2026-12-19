@@ -41,7 +41,8 @@ export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
   const text = searchParams.get('text');
   const debug = searchParams.get('usage_debug') === '1';
-  const lang = searchParams.get('lang') === 'es' ? 'es' : 'de';
+  const requested = (searchParams.get('lang') || '').toLowerCase();
+  const lang = requested === 'es' ? 'es' : requested === 'ar' ? 'ar' : 'de';
 
   if (!text) {
     return NextResponse.json({ error: 'No text' }, { status: 400 });
@@ -57,6 +58,9 @@ export async function GET(req: NextRequest) {
   const VOICES: Record<string, string[]> = {
     de: ['Hans'],
     es: ['Enrique', 'Penelope', 'Miguel', 'Conchita'],
+    // Arabic guide voice for the lesson character. Falls through to the device
+    // voice on the client when the provider has no Arabic voice available.
+    ar: ['Zeina'],
   };
   try {
     for (const voice of VOICES[lang] ?? VOICES.de) {

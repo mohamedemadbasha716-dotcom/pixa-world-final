@@ -19,6 +19,8 @@ import { getLessonProgress as getLessonProgressUnscoped, saveLessonProgress as s
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, { type LeoMood, type LeoMessage } from '@/app/components/lesson/LeoLion';
+import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
+import { speakGuideLine, stopGuide } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -1843,6 +1845,35 @@ function EnglishLetterLessonPageInner() {
   const [leoMessage, setLeoMessage] = useState<LeoMessage | null>(null);
   const [combo, setCombo] = useState(0);
 
+  // 🦁 دليل الدرس: ليو بيشرح كل مرحلة بصوته، مرة واحدة لكل نوع مرحلة
+  const explainedRef = useRef<Set<string>>(new Set());
+  const introDoneRef = useRef(false);
+  const lastGuideRef = useRef<GuideEntry | null>(null);
+  const [guideText, setGuideText] = useState<string | null>(null);
+  const [guideSpeaking, setGuideSpeaking] = useState(false);
+  const childName = useMemo(() => {
+    try {
+      for (const key of ['englishHeroName', 'heroName', 'pixa-en-hero']) {
+        const v = localStorage.getItem(key);
+        if (v) return v;
+      }
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith('pixa-hero-')) continue;
+        const raw = localStorage.getItem(key);
+        if (!raw) continue;
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed?.name) return String(parsed.name);
+        } catch {
+          return raw;
+        }
+      }
+    } catch {
+      /* storage unavailable */
+    }
+    return undefined;
+  }, []);
+
   const group = ENGLISH_LETTER_GROUPS[groupIdx];
   const letterData = group?.letters[letterIdx];
 
@@ -1858,6 +1889,40 @@ function EnglishLetterLessonPageInner() {
     }
     setTimeout(() => { setLeoMood('idle'); setLeoMessage(null); }, 2500);
   };
+
+  const playGuide = useCallback((entry: GuideEntry | null, markId?: string) => {
+    if (!entry) return;
+    lastGuideRef.current = entry;
+    setGuideText(entry.text);
+    setGuideSpeaking(true);
+    if (markId) explainedRef.current.add(markId);
+    void speakGuideLine(entry, englishLettersGuide.voiceLocale).finally(() => setGuideSpeaking(false));
+  }, []);
+
+  const sayStage = useCallback((stageId: string, force = false) => {
+    if (!force && explainedRef.current.has(stageId)) return;
+    playGuide(lineFor(englishLettersGuide, stageId, { name: childName, letter: letterData?.letter }), stageId);
+  }, [childName, letterData?.letter, playGuide]);
+
+  const repeatGuide = useCallback(() => {
+    if (lastGuideRef.current) playGuide(lastGuideRef.current);
+  }, [playGuide]);
+
+  // كل مرحلة بتتشرح أول مرة بس، وبعد كده ليو ساكت لحد ما الطفل يدوس عليه
+  useEffect(() => {
+    if (isLoading) return;
+    if (!['learn-letter', 'learn-word', 'speak-word', 'test'].includes(phase)) return;
+    stopGuide();
+    sayStage(phase);
+  }, [phase, groupIdx, letterIdx, isLoading, sayStage]);
+
+  // الترحيب باسم الطفل في أول الدرس
+  useEffect(() => {
+    if (isLoading || introDoneRef.current) return;
+    if (phase !== 'learn-letter' || groupIdx !== 0 || letterIdx !== 0) return;
+    introDoneRef.current = true;
+    playGuide(lineFor(englishLettersGuide, 'intro', { name: childName, letter: letterData?.letter }));
+  }, [isLoading, phase, groupIdx, letterIdx, childName, letterData?.letter, playGuide]);
 
   const handleCombo = () => {
     setCombo(c => {
@@ -1905,16 +1970,19 @@ function EnglishLetterLessonPageInner() {
   };
 
   const handleLetterDone = () => { 
+    stopGuide();
     setPhase('learn-word'); 
     savePosition(groupIdx, letterIdx, 'learn-word'); 
   };
 
   const handleWordDone = () => {
+    stopGuide();
     setPhase('speak-word');
     savePosition(groupIdx, letterIdx, 'speak-word');
   };
 
   const handleSpeakWordDone = () => {
+    stopGuide();
     const nextIdx = letterIdx + 1;
     if (nextIdx < group.letters.length) {
       setLetterIdx(nextIdx); setPhase('learn-letter');
@@ -1964,7 +2032,7 @@ function EnglishLetterLessonPageInner() {
       style={{ fontFamily: "'Tajawal', sans-serif", height: '100vh', maxHeight: '100vh' }} dir="rtl">
       <ScreenBackground isMobile={isMobile} activeColor={activeColor} phase={phase} />
       
-      <LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" />
+      <LeoLion mood={leoMood} message={guideText ? { en: guideText, ar: guideText } : leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />
 
       <FlyingItems items={flyingItems} />
       <TopHUD stats={stats} level={stats.level} currentStep={letterIdx} totalSteps={totalStepsInGroup} onHome={handleHomeClick} isMobile={isMobile} />
