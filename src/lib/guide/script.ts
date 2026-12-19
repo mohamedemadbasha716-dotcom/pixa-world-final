@@ -101,12 +101,10 @@ export const englishLettersGuide: GuideScript = {
           ),
     // After Leo names the letter: how to hear it again, and what to do next.
     // One generic sentence for every letter, so nothing here is spliced.
-    // Caption and take must match, so the text here is the text of the take that
-    // exists. When the new generic take lands, both change in one commit.
     'learn-letter-guide': () => ({
       id: 'learn-letter-guide',
-      text: 'دلوقتي اكتب الحرف في الخانة، أو اختار من الاختيارات.',
-      audio: '/guide/en/letters/learn-letter-next.mp3',
+      text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الحرف.',
+      audio: '/guide/en/letters/learn-letter-guide.mp3',
       recordedOnly: true,
     }),
     'learn-letter-next': () =>
@@ -116,8 +114,8 @@ export const englishLettersGuide: GuideScript = {
     // for every word, so nothing is spliced.
     'learn-word': () => ({
       id: 'learn-word',
-      text: 'الكلمة دي بتبدأ بالحرف ده. اسمعها وشوف الصورة.',
-      audio: '/guide/en/letters/learn-word.mp3',
+      text: 'دوس على السماعة تسمعها تاني. وبعدين اكتب الكلمة.',
+      audio: '/guide/en/letters/learn-word-guide.mp3',
       recordedOnly: true,
     }),
     'speak-word': () => line('speak-word', 'دورك انت. قول الكلمة بصوتك.'),
