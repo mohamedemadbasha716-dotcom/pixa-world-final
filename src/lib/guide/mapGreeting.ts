@@ -1,17 +1,18 @@
 'use client';
 
 import { englishLettersGuide, lineFor } from './script';
-import { isGuideAudioUnlocked, speakChildName, speakGuideLine, unlockGuideAudio } from './speaker';
+import { isGuideAudioUnlocked, speakGuideLine, unlockGuideAudio } from './speaker';
 
 /**
- * Leo greets the child on the map, once per arrival, and then stays quiet: the
- * greeting is the child's first contact with the guide, and the tap that opens
- * the lesson keeps the same audio element unlocked, so the lesson starts
- * talking without anyone poking the screen.
+ * Leo greets the child on the map, once per arrival, and then stays quiet.
+ *
+ * One line, in his own voice, end to end. The child's name is not spoken here:
+ * we cannot say a name in Leo's voice, and a name in the device voice sounds
+ * broken next to him. The greeting does not need it.
  *
  * A page that has not been touched yet cannot play sound. When that happens the
  * greeting waits for the document's first activation (which also counts when
- * the tap happens inside the map's own frame) and then speaks.
+ * the tap happens inside a frame) and then speaks.
  */
 
 let greeted = false;
@@ -34,21 +35,16 @@ function waitForActivation(then: () => void) {
   }, 500);
 }
 
-export function greetOnMap(name?: string) {
+export function greetOnMap() {
   if (typeof window === 'undefined' || greeted) return;
   greeted = true;
-  const first = lineFor(englishLettersGuide, 'intro-a', { name });
-  const second = lineFor(englishLettersGuide, 'map-intro-b', { name });
+  const greeting = lineFor(englishLettersGuide, 'map-intro');
+  if (!greeting) return;
   const locale = englishLettersGuide.voiceLocale;
 
   const attempt = async (): Promise<boolean> => {
-    if (!first) return true;
     unlockGuideAudio();
-    const spoke = await speakGuideLine(first, locale);
-    if (spoke !== 'played') return false;
-    if (name) await speakChildName(name, locale);
-    if (second) await speakGuideLine(second, locale);
-    return true;
+    return (await speakGuideLine(greeting, locale)) === 'played';
   };
 
   void attempt().then((ok) => {

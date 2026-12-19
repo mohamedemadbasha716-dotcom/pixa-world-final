@@ -23,7 +23,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, speakChildName, holdGuideForOtherSound, type GuidePlayResult } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, holdGuideForOtherSound, type GuidePlayResult } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -1941,7 +1941,6 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
 
   // 🦁 دليل الدرس: ليو بيشرح كل مرحلة بصوته لوحده، من غير ما الطفل يدوس عليه
   const explainedRef = useRef<Set<string>>(new Set());
-  const introStateRef = useRef<'idle' | 'running' | 'done'>('idle');
   const stageKeyRef = useRef('');
   const unlockArmedRef = useRef(false);
   const pendingGuideRef = useRef(false);
@@ -2054,44 +2053,6 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     });
   }, [childName, letterData?.letter, groupIdx, letterIdx, enqueue, runGuideLine, armUnlock]);
 
-  const runIntro = useCallback(() => {
-    if (introStateRef.current === 'running') return;
-    introStateRef.current = 'running';
-    const first = lineFor(englishLettersGuide, 'intro-a', { name: childName, letter: letterData?.letter });
-    const second = lineFor(englishLettersGuide, 'intro-b', { name: childName, letter: letterData?.letter });
-    if (!first) {
-      introStateRef.current = 'done';
-      return;
-    }
-    lastGuideRef.current = first;
-    setGuideText(`${first.text}${childName ? ` ${childName}! ` : '! '}${second?.text ?? ''}`.trim());
-    enqueue(async (gen) => {
-      setGuideSpeaking(true);
-      const spoke = await speakGuideLine(first, englishLettersGuide.voiceLocale);
-      if (gen !== queueGenRef.current) return;
-      if (spoke !== 'played') {
-        // The page has not been touched yet: keep the greeting and say it on the first touch.
-        introStateRef.current = 'idle';
-        pendingGuideRef.current = true;
-        setGuideSpeaking(false);
-        armUnlock();
-        return;
-      }
-      pendingGuideRef.current = false;
-      if (childName) {
-        await speakChildName(childName, englishLettersGuide.voiceLocale);
-        if (gen !== queueGenRef.current) return;
-      }
-      if (second) {
-        await speakGuideLine(second, englishLettersGuide.voiceLocale);
-        if (gen !== queueGenRef.current) return;
-      }
-      introStateRef.current = 'done';
-      setGuideSpeaking(false);
-      if (GUIDE_STAGES.includes(phaseRef.current)) speakStage(phaseRef.current, true);
-    });
-  }, [childName, letterData?.letter, enqueue, speakStage, armUnlock]);
-
   // ليو بينطق الحرف نفسه بعد سطره، مش بيشاور على السماعة وبس
   const speakLetterInGuide = useCallback((letter?: string) => {
     if (!letter) return;
@@ -2115,10 +2076,6 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   retryAfterUnlockRef.current = () => {
     if (!pendingGuideRef.current) return;
     pendingGuideRef.current = false;
-    if (introStateRef.current === 'idle') {
-      runIntro();
-      return;
-    }
     if (GUIDE_STAGES.includes(phaseRef.current)) speakStage(phaseRef.current, true);
   };
 
@@ -2130,22 +2087,17 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     stageKeyRef.current = key;
     // كل دخول لمرحلة بيتشرح من جديد: ليو ما بيسكتش عند الحرف اللي بعده
     explainedRef.current.clear();
-    const opening = phase === 'learn-letter' && groupIdx === 0 && letterIdx === 0;
-    if (opening && introStateRef.current !== 'done') {
-      runIntro();
-      return;
-    }
-    // The child moved on while Leo was talking: the old line stops here.
-    introStateRef.current = 'done';
+    // Leo carries straight on from the map: the lesson opens on its own line,
+    // with no second greeting and no name.
     cutGuide();
     if (GUIDE_STAGES.includes(phase)) {
       // Leo closes the letter he finished and opens the next one before it starts.
-      if (phase === 'learn-letter' && !opening) speakStage('next-letter', true);
+      if (phase === 'learn-letter' && !(groupIdx === 0 && letterIdx === 0)) speakStage('next-letter', true);
       speakStage(phase);
       // Then he names the letter himself, before the child presses the speaker.
       if (phase === 'learn-letter') speakLetterInGuide(letterData?.letter);
     }
-  }, [phase, groupIdx, letterIdx, isLoading, runIntro, speakStage, cutGuide, speakLetterInGuide, letterData?.letter]);
+  }, [phase, groupIdx, letterIdx, isLoading, speakStage, cutGuide, speakLetterInGuide, letterData?.letter]);
 
   // لو الطفل دخل الدرس من غير أي لمسة، أول لمسة في أي مكان بتشغل ليو
   useEffect(() => {

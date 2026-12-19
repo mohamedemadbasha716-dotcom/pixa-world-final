@@ -73,11 +73,11 @@ export const englishLettersGuide: GuideScript = {
     // On the map, before the first lesson: Leo introduces himself, points at the
     // lesson and stops. The lesson's own name is on screen, so the take stays
     // generic and the label carries the specific.
-    'map-intro-b': () =>
+    'map-intro': () =>
       line(
-        'map-intro-b',
-        'أنا ليو، صاحبك في رحلة الإنجليزي. قدامك أول درس. دوس عليه عشان نبدأ مع بعض.',
-        '/guide/en/map_intro_b.mp3',
+        'map-intro',
+        'أهلاً بيك! أنا ليو، هكون صديقك في رحلة تعلم الإنجليزي. ادخل الدرس الأول عشان نبدأ مع بعض.',
+        '/guide/en/map_intro.mp3',
       ),
     'learn-letter': ({ letter, first }) =>
       first
