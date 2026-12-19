@@ -20,6 +20,14 @@ export interface GuideEntry {
   audio?: string;
   /** BCP-47 locale for the spoken line. Defaults to the script's voiceLocale. */
   voiceLocale?: string;
+  /** Another recorded take to use when `audio` is missing. */
+  audioFallback?: string;
+  /**
+   * Never fall through to the device voice for this line. A guide line must
+   * sound like the character or not speak at all; a line in a different voice
+   * in the middle of a lesson is worse than a moment of quiet.
+   */
+  recordedOnly?: boolean;
 }
 
 export interface GuideContext {
@@ -93,7 +101,16 @@ export const englishLettersGuide: GuideScript = {
           ),
     'learn-letter-next': () =>
       line('learn-letter-next', 'دلوقتي اكتب الحرف في الخانة، أو اختار من الاختيارات.'),
-    'learn-word': () => line('learn-word', 'الكلمة دي بتبدأ بالحرف ده. اسمعها وشوف الصورة.'),
+    // The word stage is where the child types, so the line says so. It waits on
+    // its own take (learn-word-write.mp3); until that exists it uses the older
+    // recorded line rather than the device voice.
+    'learn-word': () => ({
+      id: 'learn-word',
+      text: 'دلوقتي دورك تكتب. اكتب الكلمة اللي بتبدأ بالحرف ده في الخانة.',
+      audio: '/guide/en/letters/learn-word-write.mp3',
+      audioFallback: '/guide/en/letters/learn-word.mp3',
+      recordedOnly: true,
+    }),
     'speak-word': () => line('speak-word', 'دورك انت. قول الكلمة بصوتك.'),
     'use-word': () => line('use-word', 'دلوقتي اختار الكلمة الصح.', '/guide/en/letters/use-word.mp3'),
     test: () => line('test', 'آخر حاجة في المجموعة. جاوب لوحدك، وأنا معاك.'),

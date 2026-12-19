@@ -238,6 +238,12 @@ export async function speakGuideLine(entry: GuideEntry, voiceLocale: string): Pr
     if (recorded === 'played' || recorded === 'blocked') return recorded;
   }
   if (token !== currentToken) return 'failed';
+  if (entry.audioFallback) {
+    const fallback = await playUrl(entry.audioFallback, token);
+    if (fallback === 'played' || fallback === 'blocked') return fallback;
+  }
+  if (token !== currentToken) return 'failed';
+  if (entry.recordedOnly) return 'failed';
   const piped = await speakThroughPipe(entry.text, locale, token);
   if (piped === 'played' || piped === 'blocked') return piped;
   if (token !== currentToken) return 'failed';
