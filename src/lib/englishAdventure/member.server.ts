@@ -48,10 +48,21 @@ const MAP_NAMES=['جزيرة البدايات','بيت الاكتشافات','ا
 
 function must(app:string,from:string,to:string){if(!app.includes(from))throw new Error('member_ui_version_mismatch');return app.replace(from,to)}
 
+// Hand the lesson to the page that owns this map instead of navigating away.
+// The child's tap then keeps its audio permission: the same document opens the
+// lesson, so the guide speaks with no further touch. If the page does not answer
+// (an older cached shell, a frame that is not embedded), we navigate exactly as
+// before, so a stale shell can never leave a child on a dead button.
+const START_LESSON_JS=`function startLesson(flow){var go=function(){location.href='/english-adventure?flow='+flow+'&map='+MAP_ID};var parentWin=null;try{parentWin=window.parent}catch(e){parentWin=null}if(!parentWin||parentWin===window){go();return}var done=false;var timer=null;var ok=function(e){if(e&&e.data&&e.data.type==='pixa:lesson-mounted'){done=true;window.removeEventListener('message',ok);if(timer)clearTimeout(timer)}};window.addEventListener('message',ok);timer=setTimeout(function(){window.removeEventListener('message',ok);if(!done)go()},700);try{parentWin.postMessage({type:'pixa:start-lesson',flow:flow,map:MAP_ID},location.origin)}catch(e){window.removeEventListener('message',ok);if(timer)clearTimeout(timer);go()}}\n`;
+
 export function memberApp(source:string,mapId:MapId){
  let app=mapId==='1'?mapOneApp(source,true):mapId==='2'?mapTwoApp(source,true):advancedApp(source,mapId,true);
  // Module and asset URLs: owner preview flags are not used by learners.
  app=app.replaceAll('practice=1&map=','map=').replaceAll('?practice=1','');
+ // The lesson opens in this page, not by a full navigation, when the page answers.
+ app=app.replaceAll("location.href='/english-adventure?flow=letters&map='+MAP_ID;","startLesson('letters');")
+       .replaceAll("location.href='/english-adventure?flow=numbers&map='+MAP_ID;","startLesson('numbers');");
+ if(!app.includes("startLesson('letters')"))throw new Error('member_ui_version_mismatch');
  // Unlocking comes from the server's allowed list, not from local completion.
  app=app.replaceAll("!initial.admin&&lessons.slice(0,i).some(p=>!saved.done.includes(p.id))","!(initial.allowed||[]).includes(l.id)");
  app=must(app,"if(!initial.admin&&allLessons.slice(0,ix).some(l=>!saved.done.includes(l.id))){","if(!(initial.allowed||[]).includes(id)){");
@@ -61,7 +72,7 @@ export function memberApp(source:string,mapId:MapId){
  // After the last task of a chapter, continue to the next chapter until the server says the lesson is done.
  app=must(app,"if(state.index>=l.tasks.length)finish();else {renderTask();heading()}","if(state.index>=l.tasks.length)afterTasks();else {renderTask();heading()}");
  app=must(app,"function finish(){","async function afterTasks(){const l=state.lesson;const done=serverResult?.complete===true;try{const b=await api('bootstrap');initial.allowed=b.allowed||[];saved.done=b.completed||[]}catch{}if(!done&&serverResult?.stage){const nextId=serverResult.stage;const lesson=await api('lesson?id='+encodeURIComponent(l.id)).catch(()=>null);const ch=lesson?.chapters?.find(c=>c.taskIds.includes(nextId));if(ch&&!l.tasks.some(t=>t.id===nextId)){overview(l.id,ch.id);return}}finish()}\nfunction finish(){");
- app="const MAP_ID='"+mapId+"';\n"+app;
+ app="const MAP_ID='"+mapId+"';\n"+START_LESSON_JS+app;
  // The lesson payload is resolved per map; without it the server reads map 1 and rejects every other map's lesson.
  if(!app.includes("api('lesson?id='+encodeURIComponent(id))"))throw new Error('member_ui_version_mismatch');
  app=app.replaceAll("api('lesson?id='+encodeURIComponent(id))","api('lesson?id='+encodeURIComponent(id)+'&map='+MAP_ID)").replaceAll("api('lesson?id='+encodeURIComponent(l.id))","api('lesson?id='+encodeURIComponent(l.id)+'&map='+MAP_ID)");

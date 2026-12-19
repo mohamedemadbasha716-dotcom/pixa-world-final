@@ -70,6 +70,15 @@ export const englishLettersGuide: GuideScript = {
     // The first letter introduces the journey; every letter after it gets the
     // short line, so a child on B is not told "we'll start with the first
     // letter" while B is on screen. Each take carries its own caption.
+    // On the map, before the first lesson: Leo introduces himself, points at the
+    // lesson and stops. The lesson's own name is on screen, so the take stays
+    // generic and the label carries the specific.
+    'map-intro-b': () =>
+      line(
+        'map-intro-b',
+        'أنا ليو، صاحبك في رحلة الإنجليزي. قدامك أول درس. دوس عليه عشان نبدأ مع بعض.',
+        '/guide/en/map_intro_b.mp3',
+      ),
     'learn-letter': ({ letter, first }) =>
       first
         ? line(
