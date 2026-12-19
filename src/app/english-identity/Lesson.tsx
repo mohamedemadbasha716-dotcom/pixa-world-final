@@ -2005,7 +2005,9 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const enqueue = useCallback((job: (gen: number) => Promise<void>) => {
     const gen = queueGenRef.current;
     queueRef.current = queueRef.current
-      .then(() => (gen === queueGenRef.current ? job(gen) : undefined))
+      // A line waiting for the first touch stops the rest of the stage: the
+      // retry re-enters the whole stage in order once the page is unlocked.
+      .then(() => (gen === queueGenRef.current && !pendingGuideRef.current ? job(gen) : undefined))
       .catch(() => {});
   }, []);
 
