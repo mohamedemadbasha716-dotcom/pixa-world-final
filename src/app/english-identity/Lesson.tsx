@@ -23,7 +23,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, holdGuideForOtherSound, type GuidePlayResult } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, holdGuideForOtherSound, waitForOtherSound, type GuidePlayResult } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -2058,6 +2058,8 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     if (!letter) return;
     enqueue(async (gen) => {
       await speakWord(letter);
+      // the guiding sentence comes after the letter has been heard, not over it
+      await waitForOtherSound();
       if (gen !== queueGenRef.current) return;
     });
   }, [enqueue]);
@@ -2094,8 +2096,12 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       // Leo closes the letter he finished and opens the next one before it starts.
       if (phase === 'learn-letter' && !(groupIdx === 0 && letterIdx === 0)) speakStage('next-letter', true);
       speakStage(phase);
-      // Then he names the letter himself, before the child presses the speaker.
-      if (phase === 'learn-letter') speakLetterInGuide(letterData?.letter);
+      // Then he names the letter himself, then says how to hear it again and
+      // what to do - one generic sentence, the same for every letter.
+      if (phase === 'learn-letter') {
+        speakLetterInGuide(letterData?.letter);
+        speakStage('learn-letter-guide');
+      }
     }
   }, [phase, groupIdx, letterIdx, isLoading, speakStage, cutGuide, speakLetterInGuide, letterData?.letter]);
 

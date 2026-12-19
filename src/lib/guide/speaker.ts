@@ -286,6 +286,25 @@ export function holdGuideForOtherSound(maxMs = 12000) {
   }, 200);
 }
 
+/**
+ * Wait until no other sound is audible (the lesson's own pronunciation, or the
+ * device voice), so the next guide line starts after it instead of on top of it.
+ */
+export function waitForOtherSound(maxMs = 8000): Promise<void> {
+  return new Promise((resolve) => {
+    if (typeof window === 'undefined') return resolve();
+    const startedAt = Date.now();
+    const busy = () =>
+      Boolean(window.speechSynthesis?.speaking) ||
+      Array.from(knownMedia).some((a) => !a.paused && !a.ended);
+    const tick = () => {
+      if (!busy() || Date.now() - startedAt > maxMs) return resolve();
+      setTimeout(tick, 150);
+    };
+    setTimeout(tick, 250);
+  });
+}
+
 /** True while something is speaking, for the bubble's speaking indicator. */
 export function isSpeaking(): boolean {
   if (typeof window === 'undefined') return false;

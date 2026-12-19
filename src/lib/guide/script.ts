@@ -99,6 +99,15 @@ export const englishLettersGuide: GuideScript = {
             'شايف الحرف ده؟ دوس على السماعة تسمع نطقه.',
             '/guide/en/letters/learn_letter_generic.mp3',
           ),
+    // After Leo names the letter: how to hear it again, and what to do next.
+    // One generic sentence for every letter, so nothing here is spliced.
+    'learn-letter-guide': () => ({
+      id: 'learn-letter-guide',
+      text: 'لو عايز تسمع الحرف تاني، دوس على السماعة واسمع النطق تاني. واكتب الحرف.',
+      audio: '/guide/en/letters/learn-letter-guide.mp3',
+      audioFallback: '/guide/en/letters/learn-letter-next.mp3',
+      recordedOnly: true,
+    }),
     'learn-letter-next': () =>
       line('learn-letter-next', 'دلوقتي اكتب الحرف في الخانة، أو اختار من الاختيارات.'),
     // The word stage is where the child types, so the line says so. It waits on
