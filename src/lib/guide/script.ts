@@ -42,7 +42,14 @@ export interface GuideScript {
   lines: Record<string, GuideLine>;
 }
 
-const line = (id: string, text: string): GuideEntry => ({ id, text });
+const line = (id: string, text: string, audio?: string): GuideEntry => ({
+  id,
+  text,
+  // A recorded take lives here once it exists. While the file is missing the
+  // speaker falls through to /api/tts and then to the device voice, so the
+  // preview works before the takes are recorded.
+  audio: audio ?? `/guide/en/letters/${id}.mp3`,
+});
 
 /**
  * English letters lesson, Leo the lion.
