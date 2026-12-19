@@ -13,6 +13,10 @@ export interface LeoMessage {
 interface LeoLionProps {
   mood: LeoMood;
   message: LeoMessage | null;
+  /** Tap the character to hear the current guide line again. */
+  onTap?: () => void;
+  /** Shows the character as speaking while a guide line plays. */
+  speaking?: boolean;
   idleGlowColor?: string;
   mobilePosition?: {
     top?: number;
@@ -24,6 +28,8 @@ interface LeoLionProps {
 export default function LeoLion({
   mood,
   message,
+  onTap,
+  speaking = false,
   idleGlowColor = '#FFB703',
   mobilePosition,
 }: LeoLionProps) {
@@ -233,6 +239,11 @@ export default function LeoLion({
 
           <img
             src="/api/english-adventure/identity-art/leo.webp"
+            onClick={onTap}
+            role={onTap ? 'button' : undefined}
+            tabIndex={onTap ? 0 : undefined}
+            aria-label={onTap ? 'اسمع الشرح تاني' : undefined}
+            onKeyDown={onTap ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(); } } : undefined}
             alt="Leo The Lion"
             style={{
               width: `${lionSize * 1.6}px`,
@@ -249,6 +260,9 @@ export default function LeoLion({
                   ? 'drop-shadow(0 4px 12px rgba(255,107,107,0.5)) saturate(0.6)'
                   : `drop-shadow(0 6px 14px ${idleGlowColor}80)`,
               transition: 'all 0.3s ease',
+              cursor: onTap ? 'pointer' : undefined,
+              outline: speaking ? '2px solid #FFB70366' : undefined,
+              borderRadius: speaking ? '50%' : undefined,
             }}
             draggable={false}
           />
