@@ -1964,7 +1964,11 @@ function EnglishLetterLessonPageInner() {
   const speakStage = useCallback((stageId: string, force = false) => {
     if (!force && explainedRef.current.has(stageId)) return;
     explainedRef.current.add(stageId);
-    const entry = lineFor(englishLettersGuide, stageId, { name: childName, letter: letterData?.letter });
+    const entry = lineFor(englishLettersGuide, stageId, {
+      name: childName,
+      letter: letterData?.letter,
+      first: groupIdx === 0 && letterIdx === 0,
+    });
     if (!entry) return;
     enqueue(async (gen) => {
       const result = await runGuideLine(entry);
@@ -1972,7 +1976,7 @@ function EnglishLetterLessonPageInner() {
       pendingGuideRef.current = result === 'blocked';
       if (result === 'blocked') armUnlock();
     });
-  }, [childName, letterData?.letter, enqueue, runGuideLine, armUnlock]);
+  }, [childName, letterData?.letter, groupIdx, letterIdx, enqueue, runGuideLine, armUnlock]);
 
   const runIntro = useCallback(() => {
     if (introStateRef.current === 'running') return;

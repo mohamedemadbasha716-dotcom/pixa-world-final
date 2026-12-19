@@ -23,7 +23,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, speakChildName, type GuidePlayResult } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, speakChildName, holdGuideForOtherSound, type GuidePlayResult } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -340,7 +340,11 @@ export function getPolygonBounds(poly: Polygon) {
   return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
 }
 
-function speakLetter(letter:string){speakWord(letter);}
+// النطق بيتشغل، وليو بيسكت لحد ما يخلص بدل ما يتكلموا فوق بعض
+function speakOverGuide(say: () => unknown) {
+  void Promise.resolve(say()).then(() => holdGuideForOtherSound());
+}
+function speakLetter(letter:string){speakOverGuide(()=>speakWord(letter));}
 
 // صوت الحرف/الكلمة بتاع المرحلة بيستنى ليو يخلص سطره بدل ما يتكلموا فوق بعض.
 // ولو الصفحة لسه ما اتلمستش، الصوت ده بيتأجل: المتصفح هيمنعه، ومحرك الصوت
@@ -918,7 +922,7 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
 
       if (placedLetters.length + 1 === word.length) {
         setIsComplete(true);
-        speakWord(word);
+        speakOverGuide(()=>speakWord(word));
         const cx = e.clientX;
         const cy = e.clientY;
         setTimeout(() => { onComplete(cx, cy); }, 600);
@@ -946,7 +950,7 @@ function WordBuilderMobile({ letterData, onComplete, onWrong }: {
         <div className="text-center">
           <div className="font-bold text-xs" style={{ color: letterData.color }}>{letterData.wordAr}</div>
         </div>
-        <CircularSoundButton onClick={() => speakWord(word)} color={letterData.color} size={38} />
+        <CircularSoundButton onClick={() => speakOverGuide(()=>speakWord(word))} color={letterData.color} size={38} />
         <div className="flex items-center justify-center gap-1.5 flex-wrap mt-1 min-h-[48px]" dir="ltr">
           {word.split('').map((letter, idx) => {
             const placedItem = placedLetters[idx];
@@ -1109,7 +1113,7 @@ function LetterUsePhase({ letterData, groupLetters, onDone, onLeoReact, onCorrec
     busy.current = true;
     if (sync.active) { const r = await sync.submit('en-alpha:' + letterData.letter + ':use', c.word, undefined, localOk); accepted = !!r?.correct; }
     busy.current = false;
-    if (accepted) { setStatus('correct'); speakWord(letterData.word); playCoinSound(); onLeoReact('happy'); onCorrect(e.clientX, e.clientY); pending.current = setTimeout(onDone, 1100); }
+    if (accepted) { setStatus('correct'); speakOverGuide(()=>speakWord(letterData.word)); playCoinSound(); onLeoReact('happy'); onCorrect(e.clientX, e.clientY); pending.current = setTimeout(onDone, 1100); }
     else { setStatus('wrong'); playBuzzSound(); onLeoReact('sad'); setTimeout(() => setStatus('idle'), 900); }
   };
   return (
@@ -1159,7 +1163,7 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
   const handleCheck = async (e?: React.MouseEvent) => {
     const accepted=sync.active?!!(await sync.submit('en-alpha:'+letterData.letter+':word',compareWords(input, letterData.word)?letterData.word:input.trim(),undefined,compareWords(input, letterData.word)))?.correct:compareWords(input, letterData.word);
     if (accepted) {
-      setStatus('correct'); speakWord(letterData.word); playCoinSound();
+      setStatus('correct'); speakOverGuide(()=>speakWord(letterData.word)); playCoinSound();
       onCombo(); onLeoReact('happy');
       let cx = window.innerWidth / 2, cy = window.innerHeight / 2;
       setConfettiPos({ x: cx, y: cy }); setConfettiTrigger(t => t + 1); onCorrect(cx, cy);
@@ -1195,7 +1199,7 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
                   <div className="font-black text-2xl text-white" style={{ textShadow: `0 0 20px ${letterData.color}aa, 0 2px 6px rgba(0,0,0,0.6)` }}>{letterData.word}</div>
                   <div className="font-bold text-sm mt-0.5" style={{ color: letterData.color }}>{letterData.wordAr}</div>
                 </div>
-                <CircularSoundButton onClick={() => speakWord(letterData.word)} color={letterData.color} size={48} />
+                <CircularSoundButton onClick={() => speakOverGuide(()=>speakWord(letterData.word))} color={letterData.color} size={48} />
               </div>
             </GlassCard>
             <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
@@ -2036,7 +2040,11 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const speakStage = useCallback((stageId: string, force = false) => {
     if (!force && explainedRef.current.has(stageId)) return;
     explainedRef.current.add(stageId);
-    const entry = lineFor(englishLettersGuide, stageId, { name: childName, letter: letterData?.letter });
+    const entry = lineFor(englishLettersGuide, stageId, {
+      name: childName,
+      letter: letterData?.letter,
+      first: groupIdx === 0 && letterIdx === 0,
+    });
     if (!entry) return;
     enqueue(async (gen) => {
       const result = await runGuideLine(entry);
@@ -2044,7 +2052,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       pendingGuideRef.current = result === 'blocked';
       if (result === 'blocked') armUnlock();
     });
-  }, [childName, letterData?.letter, enqueue, runGuideLine, armUnlock]);
+  }, [childName, letterData?.letter, groupIdx, letterIdx, enqueue, runGuideLine, armUnlock]);
 
   const runIntro = useCallback(() => {
     if (introStateRef.current === 'running') return;

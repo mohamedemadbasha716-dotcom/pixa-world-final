@@ -27,6 +27,8 @@ export interface GuideContext {
   name?: string;
   /** The letter this stage is about, for the lines that name it. */
   letter?: string;
+  /** True on the very first letter of the lesson, where the journey is introduced. */
+  first?: boolean;
 }
 
 export type GuideLine = GuideEntry | ((ctx: GuideContext) => GuideEntry);
@@ -65,11 +67,21 @@ export const englishLettersGuide: GuideScript = {
     'intro-a': () => line('intro-a', 'أهلاً بيك يا', '/guide/en/letters/intro_a.mp3'),
     'intro-b': () =>
       line('intro-b', 'أنا ليو، صاحبك في رحلة الإنجليزي. هبدأ معاك من أول حرف، وأقولك كل خطوة تعملها.', '/guide/en/letters/intro_b.mp3'),
-    'learn-letter': ({ letter }) =>
-      line(
-        'learn-letter',
-        `في الدرس ده بنتعلم الحروف، وهنبدأ بأول حرف. شايف الحرف ${letter ?? 'ده'}؟ دوس على السماعة تسمع نطقه.`,
-      ),
+    // The first letter introduces the journey; every letter after it gets the
+    // short line, so a child on B is not told "we'll start with the first
+    // letter" while B is on screen. Each take carries its own caption.
+    'learn-letter': ({ letter, first }) =>
+      first
+        ? line(
+            'learn-letter',
+            `في الدرس ده بنتعلم الحروف، وهنبدأ بأول حرف. شايف الحرف ${letter ?? 'ده'}؟ دوس على السماعة تسمع نطقه.`,
+            '/guide/en/letters/learn-letter.mp3',
+          )
+        : line(
+            'learn-letter-generic',
+            'شايف الحرف ده؟ دوس على السماعة تسمع نطقه.',
+            '/guide/en/letters/learn_letter_generic.mp3',
+          ),
     'learn-letter-next': () =>
       line('learn-letter-next', 'دلوقتي اكتب الحرف في الخانة، أو اختار من الاختيارات.'),
     'learn-word': () => line('learn-word', 'الكلمة دي بتبدأ بالحرف ده. اسمعها وشوف الصورة.'),

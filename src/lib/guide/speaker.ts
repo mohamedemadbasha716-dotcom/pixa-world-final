@@ -219,6 +219,37 @@ export async function speakGuideLine(entry: GuideEntry, voiceLocale: string): Pr
   return device ? 'played' : 'failed';
 }
 
+/**
+ * Let another sound be heard. When the lesson plays the letter or the word
+ * itself, Leo holds his line instead of talking over it, and carries on from
+ * where he stopped as soon as the other sound is done. Nothing is lost and
+ * nothing overlaps.
+ */
+export function holdGuideForOtherSound(maxMs = 12000) {
+  if (typeof window === 'undefined') return;
+  const el = currentAudio;
+  if (!el || el.paused || el.ended) return;
+  const others = () =>
+    Boolean(window.speechSynthesis?.speaking) ||
+    Array.from(document.querySelectorAll('audio')).some((a) => a !== el && !a.paused && !a.ended);
+  if (!others()) return;
+  try {
+    el.pause();
+  } catch {
+    return;
+  }
+  const startedAt = Date.now();
+  const timer = window.setInterval(() => {
+    const stillBusy = others();
+    if (stillBusy && Date.now() - startedAt < maxMs) return;
+    window.clearInterval(timer);
+    if (currentAudio === el && el.paused) {
+      const resumed = el.play();
+      if (resumed && typeof resumed.catch === 'function') resumed.catch(() => {});
+    }
+  }, 200);
+}
+
 /** True while something is speaking, for the bubble's speaking indicator. */
 export function isSpeaking(): boolean {
   if (typeof window === 'undefined') return false;
