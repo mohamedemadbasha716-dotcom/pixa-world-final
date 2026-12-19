@@ -2057,6 +2057,9 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const speakLetterInGuide = useCallback((letter?: string) => {
     if (!letter) return;
     enqueue(async (gen) => {
+      // A page that has not been touched cannot play this; the retry re-enters
+      // the whole stage, so nothing is lost and nothing fires late.
+      if (!isGuideAudioUnlocked()) return;
       await speakWord(letter);
       // the guiding sentence comes after the letter has been heard, not over it
       await waitForOtherSound();
@@ -2068,6 +2071,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const speakWordInGuide = useCallback((word?: string) => {
     if (!word) return;
     enqueue(async (gen) => {
+      if (!isGuideAudioUnlocked()) return;
       await speakWord(word);
       await waitForOtherSound();
       if (gen !== queueGenRef.current) return;
