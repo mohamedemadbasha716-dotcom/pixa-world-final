@@ -2039,6 +2039,8 @@ function EnglishLetterLessonPageInner() {
     const key = `${groupIdx}:${letterIdx}:${phase}`;
     if (stageKeyRef.current === key) return;
     stageKeyRef.current = key;
+    // كل دخول لمرحلة بيتشرح من جديد: ليو ما بيسكتش عند الحرف اللي بعده
+    explainedRef.current.clear();
     const opening = phase === 'learn-letter' && groupIdx === 0 && letterIdx === 0;
     if (opening && introStateRef.current !== 'done') {
       runIntro();

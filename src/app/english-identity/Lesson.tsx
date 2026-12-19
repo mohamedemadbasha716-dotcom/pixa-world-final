@@ -1872,7 +1872,7 @@ export function FitStage({children,scene=false}:{children:React.ReactNode;scene?
 type Phase = 'learn-letter' | 'learn-word' | 'speak-word' | 'use-word' | 'test' | 'group-success' | 'group-fail' | 'all-done';
 
 // المراحل اللي ليو بيشرحها بصوته
-const GUIDE_STAGES: Phase[] = ['learn-letter', 'learn-word', 'speak-word', 'use-word', 'test'];
+const GUIDE_STAGES: Phase[] = ['learn-letter', 'learn-word', 'speak-word', 'use-word', 'test', 'group-success'];
 const practiceStages:Phase[]=['learn-letter','learn-word','speak-word','use-word'];
 function stageRank(g:number,l:number,p:Phase){return ENGLISH_LETTER_GROUPS.slice(0,g).reduce((n,x)=>n+x.letters.length*4+1,0)+(practiceStages.includes(p)?l*4+practiceStages.indexOf(p):ENGLISH_LETTER_GROUPS[g].letters.length*4)}
 function stagePosition(rank:number):{g:number;l:number;p:Phase}{for(let g=0;g<ENGLISH_LETTER_GROUPS.length;g++){const n=ENGLISH_LETTER_GROUPS[g].letters.length;if(rank<=n*4)return {g,l:rank===n*4?n-1:Math.floor(rank/4),p:rank===n*4?'test':practiceStages[rank%4]};rank-=n*4+1}return {g:0,l:0,p:'learn-letter'}}
@@ -2111,6 +2111,8 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     const key = `${groupIdx}:${letterIdx}:${phase}`;
     if (stageKeyRef.current === key) return;
     stageKeyRef.current = key;
+    // كل دخول لمرحلة بيتشرح من جديد: ليو ما بيسكتش عند الحرف اللي بعده
+    explainedRef.current.clear();
     const opening = phase === 'learn-letter' && groupIdx === 0 && letterIdx === 0;
     if (opening && introStateRef.current !== 'done') {
       runIntro();
