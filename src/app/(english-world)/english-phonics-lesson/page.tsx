@@ -2091,7 +2091,7 @@ function EnglishLetterLessonPageInner() {
       style={{ fontFamily: "'Tajawal', sans-serif", height: '100vh', maxHeight: '100vh' }} dir="rtl">
       <ScreenBackground isMobile={isMobile} activeColor={activeColor} phase={phase} />
       
-      <LeoLion mood={leoMood} message={guideText ? { en: guideText, ar: guideText } : leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />
+      <LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />
 
       <FlyingItems items={flyingItems} />
       <TopHUD stats={stats} level={stats.level} currentStep={letterIdx} totalSteps={totalStepsInGroup} onHome={handleHomeClick} isMobile={isMobile} />
