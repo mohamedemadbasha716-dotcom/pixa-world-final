@@ -20,7 +20,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, { type LeoMood, type LeoMessage } from '@/app/components/lesson/LeoLion';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isSpeaking } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -778,10 +778,11 @@ function CircularSoundButton({ onClick, color, size = 48 }: { onClick: () => voi
   );
 }
 
-function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
+function LetterChoiceMobile({ letterData, onCorrect, onWrong, onListen }: {
   letterData: EnglishLetter;
   onCorrect: (clientX: number, clientY: number) => void;
   onWrong: () => void;
+  onListen?: () => void;
 }) {
   const [choices, setChoices] = useState<string[]>([]);
   const [hiddenLetters, setHiddenLetters] = useState<Set<string>>(new Set());
@@ -845,7 +846,7 @@ function LetterChoiceMobile({ letterData, onCorrect, onWrong }: {
               {letterData.letter}
             </span>
           </motion.div>
-          <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={40} />
+          <CircularSoundButton onClick={() => { onListen?.(); speakLetter(letterData.letter); }} color={letterData.color} size={40} />
           <div className="flex items-center gap-1.5">
             <span className="font-black text-white text-xs">لاقي نفس الحرف تحت</span>
             <span className="text-sm">👇</span>
@@ -999,9 +1000,10 @@ function SpeakingPractice({ letterData, isMobile, onSuccess, onSkip }: {
   onSuccess: (clientX: number, clientY: number) => void; onSkip: () => void;
 }) { return <SpeechAttempt target={letterData.word} locale="en-US" onSuccess={()=>onSuccess(window.innerWidth/2,window.innerHeight/2)} onSkip={onSkip}/>; }
 
-function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inputRef }: {
+function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inputRef, onListen }: {
   letterData: EnglishLetter; input: string; status: 'idle' | 'correct' | 'wrong';
   onChange: (v: string) => void; onCheck: (e?: React.MouseEvent) => void; inputRef: InputRefType;
+  onListen?: () => void;
 }) {
   return (
     <div className="flex items-stretch justify-center gap-5 w-full max-w-4xl mx-auto">
@@ -1012,7 +1014,7 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
             <span className="font-black text-sm text-gray-800">اكتب الحرف اللي بتسمعه</span>
           </motion.div>
           <LetterBox letterData={letterData} size={140} />
-          <CircularSoundButton onClick={() => speakLetter(letterData.letter)} color={letterData.color} size={48} />
+          <CircularSoundButton onClick={() => { onListen?.(); speakLetter(letterData.letter); }} color={letterData.color} size={48} />
         </div>
       </GlassCard>
       <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
@@ -1036,9 +1038,10 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
   );
 }
 
-function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, isMobile }: {
+function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, isMobile, onListen }: {
   letterData: EnglishLetter; onDone: () => void; onLeoReact: (mood: LeoMood) => void;
   onCombo: () => void; onCorrect: (clientX: number, clientY: number) => void; isMobile: boolean;
+  onListen?: () => void;
 }) {
   const [input, setInput] = useState('');
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
@@ -1047,8 +1050,21 @@ function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, 
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    const t = setTimeout(() => speakLetter(letterData.letter), 400);
-    return () => clearTimeout(t);
+    // The guide speaks first; the letter's own sound waits for it instead of
+    // cancelling it (both use the device voice).
+    let cancelled = false;
+    let tries = 0;
+    const start = () => {
+      if (cancelled) return;
+      if (isSpeaking() && tries < 40) {
+        tries += 1;
+        setTimeout(start, 250);
+        return;
+      }
+      speakLetter(letterData.letter);
+    };
+    const t = setTimeout(start, 400);
+    return () => { cancelled = true; clearTimeout(t); };
   }, [letterData.letter]);
 
   const handleMobileCorrect = (cx: number, cy: number) => {
@@ -1077,9 +1093,9 @@ function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, 
         initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
         className="w-full animate-fade-in">
         {isMobile ? (
-          <LetterChoiceMobile letterData={letterData} onCorrect={handleMobileCorrect} onWrong={() => onLeoReact('sad')} />
+          <LetterChoiceMobile letterData={letterData} onCorrect={handleMobileCorrect} onWrong={() => onLeoReact('sad')} onListen={onListen} />
         ) : (
-          <LearnLetterDesktop letterData={letterData} input={input} status={status} onChange={setInput} onCheck={handleCheck} inputRef={inputRef} />
+          <LearnLetterDesktop letterData={letterData} input={input} status={status} onChange={setInput} onCheck={handleCheck} inputRef={inputRef} onListen={onListen} />
         )}
       </motion.div>
     </>
@@ -2070,7 +2086,8 @@ function EnglishLetterLessonPageInner() {
             {phase === 'learn-letter' && (
               <LearnLetterPhase key={`ll-${groupIdx}-${letterIdx}`} letterData={letterData}
                 onDone={handleLetterDone} onLeoReact={handleLeoReact} onCombo={handleCombo}
-                onCorrect={handleCorrect} isMobile={isMobile} />
+                onCorrect={handleCorrect} isMobile={isMobile}
+                onListen={() => sayStage('learn-letter-next')} />
             )}
             {phase === 'learn-word' && (
               <LearnWordPhase key={`lw-${groupIdx}-${letterIdx}`} letterData={letterData}
