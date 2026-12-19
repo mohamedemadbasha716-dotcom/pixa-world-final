@@ -1737,7 +1737,7 @@ function LondonMapTest({ groupLetters, onPass, onFail, onLeoReact, onCombo, onCo
   );
 
   const ImageCard = () => (
-    <div ref={containerRef} className="relative overflow-hidden"
+    <div ref={containerRef} data-london-map="1" role="group" aria-label="خريطة لندن: دوّر على الكلمة" className="relative overflow-hidden"
       style={{ cursor: 'pointer', borderRadius: '12px', boxShadow: `0 4px 18px rgba(0,0,0,0.6)`, aspectRatio: `${londonImage.width} / ${londonImage.height}`, maxWidth: '100%', maxHeight: '100%', width: 'auto', height: '100%' }}
       onClick={handleImageClick}>
       <img src={londonImage.src} alt="London Scene" className="block"
