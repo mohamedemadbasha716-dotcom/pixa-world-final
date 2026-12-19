@@ -23,7 +23,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, speakChildName, type GuidePlayResult } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, speakChildName, type GuidePlayResult } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -341,6 +341,29 @@ export function getPolygonBounds(poly: Polygon) {
 }
 
 function speakLetter(letter:string){speakWord(letter);}
+
+// صوت الحرف/الكلمة بتاع المرحلة بيستنى ليو يخلص سطره بدل ما يتكلموا فوق بعض.
+// ولو الصفحة لسه ما اتلمستش، الصوت ده بيتأجل: المتصفح هيمنعه، ومحرك الصوت
+// هيعيد تشغيله بعد كده فوق كلام ليو. الطفل يقدر يدوس السماعة يسمعه في أي وقت.
+function speakAfterGuide(say: () => void, delay = 400) {
+  let cancelled = false;
+  let tries = 0;
+  const start = () => {
+    if (cancelled) return;
+    if (!isGuideAudioUnlocked()) return;
+    if (isSpeaking() && tries < 40) {
+      tries += 1;
+      setTimeout(start, 250);
+      return;
+    }
+    say();
+  };
+  const t = setTimeout(start, delay);
+  return () => {
+    cancelled = true;
+    clearTimeout(t);
+  };
+}
 
 // Components
 // ═══════════════════════════════════════
@@ -1026,10 +1049,7 @@ function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, 
   const [confettiPos, setConfettiPos] = useState({ x: 0, y: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const t = setTimeout(() => speakLetter(letterData.letter), 400);
-    return () => clearTimeout(t);
-  }, [letterData.letter]);
+  useEffect(() => speakAfterGuide(() => speakLetter(letterData.letter)), [letterData.letter]);
 
   const handleMobileCorrect = async (cx: number, cy: number) => {
     playCoinSound();
@@ -1127,10 +1147,7 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
   const [confettiPos, setConfettiPos] = useState({ x: 0, y: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => {
-    const t = setTimeout(() => speakWord(letterData.word), 400);
-    return () => clearTimeout(t);
-  }, [letterData.word]);
+  useEffect(() => speakAfterGuide(() => speakWord(letterData.word)), [letterData.word]);
 
   const handleMobileComplete = async (cx: number, cy: number) => {
     if(sync.active){const r=await sync.submit('en-alpha:'+letterData.letter+':word',letterData.word,undefined,true);if(!r?.correct){onLeoReact('sad');return}}
