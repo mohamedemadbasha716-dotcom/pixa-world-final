@@ -1053,7 +1053,7 @@ function LearnLetterPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, 
   const [confettiPos, setConfettiPos] = useState({ x: 0, y: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => speakAfterGuide(() => speakLetter(letterData.letter)), [letterData.letter]);
+  // The guide plays the letter in order; this stage no longer speaks on its own.
 
   const handleMobileCorrect = async (cx: number, cy: number) => {
     playCoinSound();
@@ -1151,7 +1151,7 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
   const [confettiPos, setConfettiPos] = useState({ x: 0, y: 0 });
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => speakAfterGuide(() => speakWord(letterData.word)), [letterData.word]);
+  // The guide plays the word in order; this stage no longer speaks on its own.
 
   const handleMobileComplete = async (cx: number, cy: number) => {
     if(sync.active){const r=await sync.submit('en-alpha:'+letterData.letter+':word',letterData.word,undefined,true);if(!r?.correct){onLeoReact('sad');return}}
@@ -2064,6 +2064,16 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     });
   }, [enqueue]);
 
+  // ليو بينطق الكلمة نفسها، وبعدها السطر اللي بيقول للطفل يسمعها تاني ويكتبها
+  const speakWordInGuide = useCallback((word?: string) => {
+    if (!word) return;
+    enqueue(async (gen) => {
+      await speakWord(word);
+      await waitForOtherSound();
+      if (gen !== queueGenRef.current) return;
+    });
+  }, [enqueue]);
+
   // دوسة على ليو بتعيد آخر سطر بس، مش بتفتح الشرح
   const repeatGuide = useCallback(() => {
     unlockGuideAudio();
@@ -2078,8 +2088,34 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   retryAfterUnlockRef.current = () => {
     if (!pendingGuideRef.current) return;
     pendingGuideRef.current = false;
-    if (GUIDE_STAGES.includes(phaseRef.current)) speakStage(phaseRef.current, true);
+    cutGuide();
+    enterStage(phaseRef.current);
   };
+
+  // ترتيب المرحلة: الحرف/الكلمة نفسها بتتقال، وبعدها سطر عام واحد بيقول للطفل
+  // يسمعها تاني من السماعة ويعمل إيه. مفيش أي تركيب، فمفيش حاجة تبوظ.
+  const enterStage = useCallback((stage: Phase) => {
+    explainedRef.current.clear();
+    if (stage === 'group-success') {
+      const holdKey = stageKeyRef.current;
+      window.setTimeout(() => { if (stageKeyRef.current === holdKey) speakStage('group-success', true); }, 2600);
+      return;
+    }
+    if (!GUIDE_STAGES.includes(stage)) return;
+    if (stage === 'learn-letter') {
+      if (!(groupIdx === 0 && letterIdx === 0)) speakStage('next-letter', true);
+      speakStage(stage);
+      speakLetterInGuide(letterData?.letter);
+      speakStage('learn-letter-guide');
+      return;
+    }
+    if (stage === 'learn-word') {
+      speakWordInGuide(letterData?.word);
+      speakStage(stage);
+      return;
+    }
+    speakStage(stage);
+  }, [groupIdx, letterIdx, letterData?.letter, letterData?.word, speakStage, speakLetterInGuide, speakWordInGuide]);
 
   // كل مرحلة بتتشرح لوحدها: السطر القديم بيسكت، وسطر المرحلة الجديدة بيبدأ فورًا
   useEffect(() => {
@@ -2092,18 +2128,8 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     // Leo carries straight on from the map: the lesson opens on its own line,
     // with no second greeting and no name.
     cutGuide();
-    if (GUIDE_STAGES.includes(phase)) {
-      // Leo closes the letter he finished and opens the next one before it starts.
-      if (phase === 'learn-letter' && !(groupIdx === 0 && letterIdx === 0)) speakStage('next-letter', true);
-      speakStage(phase);
-      // Then he names the letter himself, then says how to hear it again and
-      // what to do - one generic sentence, the same for every letter.
-      if (phase === 'learn-letter') {
-        speakLetterInGuide(letterData?.letter);
-        speakStage('learn-letter-guide');
-      }
-    }
-  }, [phase, groupIdx, letterIdx, isLoading, speakStage, cutGuide, speakLetterInGuide, letterData?.letter]);
+    enterStage(phase);
+  }, [phase, groupIdx, letterIdx, isLoading, enterStage, cutGuide]);
 
   // الخروج من الدرس بيسكّت ليو: مفيش سطر بيكمّل على الخريطة
   useEffect(() => () => stopGuide(), []);
@@ -2258,7 +2284,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
               <LearnLetterPhase key={`ll-${groupIdx}-${letterIdx}-${epoch}`} letterData={letterData}
                 onDone={guard(handleLetterDone)} onLeoReact={guard(handleLeoReact)} onCombo={guard(()=>{if(currentRank>=furthest)handleCombo()})}
                 onCorrect={guard((x:number,y:number)=>{if(currentRank>=furthest)handleCorrect(x,y)})} isMobile={isMobile}
-                onListen={() => speakStage('learn-letter-next')} />
+                />
             )}
             {phase === 'learn-word' && (
               <LearnWordPhase key={`lw-${groupIdx}-${letterIdx}-${epoch}`} letterData={letterData}

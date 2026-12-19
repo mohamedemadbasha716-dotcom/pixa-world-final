@@ -110,13 +110,13 @@ export const englishLettersGuide: GuideScript = {
     }),
     'learn-letter-next': () =>
       line('learn-letter-next', 'دلوقتي اكتب الحرف في الخانة، أو اختار من الاختيارات.'),
-    // The word stage is where the child types, so the line says so. It waits on
-    // its own take (learn-word-write.mp3); until that exists it uses the older
-    // recorded line rather than the device voice.
+    // The word stage: Leo says the word itself (its own take, from the lesson),
+    // then this one generic sentence - hear it again, then write it. Identical
+    // for every word, so nothing is spliced.
     'learn-word': () => ({
       id: 'learn-word',
-      text: 'دلوقتي دورك تكتب. اكتب الكلمة اللي بتبدأ بالحرف ده في الخانة.',
-      audio: '/guide/en/letters/learn-word-write.mp3',
+      text: 'لو عايز تسمع الكلمة تاني، دوس على السماعة واسمعها تاني. وبعدين اكتب الكلمة.',
+      audio: '/guide/en/letters/learn-word-guide.mp3',
       audioFallback: '/guide/en/letters/learn-word.mp3',
       recordedOnly: true,
     }),
