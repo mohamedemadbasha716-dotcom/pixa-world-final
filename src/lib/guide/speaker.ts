@@ -83,21 +83,34 @@ function speakWithDevice(text: string, locale: string, token: number): Promise<b
   });
 }
 
-async function playUrl(url: string, token: number): Promise<boolean> {
-  if (typeof window === 'undefined') return false;
-  try {
+function playUrl(url: string, token: number): Promise<boolean> {
+  if (typeof window === 'undefined') return Promise.resolve(false);
+  return new Promise((resolve) => {
     const audio = audioUnlocked && sharedAudio ? sharedAudio : new Audio();
     audio.src = url;
     currentAudio = audio;
-    audio.onended = () => {
+    let settled = false;
+    const done = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
       if (currentAudio === audio) currentAudio = null;
+      resolve(ok);
     };
-    if (token !== currentToken) return false;
-    await audio.play();
-    return true;
-  } catch {
-    return false;
-  }
+    audio.onended = () => done(true);
+    audio.onerror = () => done(false);
+    if (token !== currentToken) return done(false);
+    audio.play().then(() => {
+      // A very short clip can end before the promise resolves.
+      if (audio.ended) done(true);
+    }).catch(() => done(false));
+    // Never hang a caller if the element stalls.
+    setTimeout(() => done(!audio.paused), 15000);
+  });
+}
+
+/** Speak the child's name in the device voice, between two recorded halves. */
+export function speakChildName(name: string, locale: string): Promise<boolean> {
+  return speakWithDevice(name, locale, currentToken);
 }
 
 async function speakThroughPipe(text: string, locale: string, token: number): Promise<boolean> {

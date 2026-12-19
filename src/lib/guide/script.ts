@@ -60,13 +60,11 @@ export const englishLettersGuide: GuideScript = {
   character: 'ليو',
   voiceLocale: 'ar-EG',
   lines: {
-    intro: ({ name, letter }) =>
-      line(
-        'intro',
-        name
-          ? `أهلاً يا ${name}! أنا ليو، صاحبك في رحلة الإنجليزي. هبدأ معاك من أول حرف، وأقولك كل خطوة تعملها.`
-          : `أهلاً بيك! أنا ليو، صاحبك في رحلة الإنجليزي. هبدأ معاك من أول حرف، وأقولك كل خطوة تعملها.`,
-      ),
+    // The intro is recorded in two halves so the child's own name can sit between
+    // them: intro_a «أهلاً بيك يا», the name, then intro_b.
+    'intro-a': () => line('intro-a', 'أهلاً بيك يا', '/guide/en/letters/intro_a.mp3'),
+    'intro-b': () =>
+      line('intro-b', 'أنا ليو، صاحبك في رحلة الإنجليزي. هبدأ معاك من أول حرف، وأقولك كل خطوة تعملها.', '/guide/en/letters/intro_b.mp3'),
     'learn-letter': ({ letter }) =>
       line(
         'learn-letter',

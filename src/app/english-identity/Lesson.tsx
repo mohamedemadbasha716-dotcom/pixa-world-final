@@ -23,7 +23,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, speakChildName } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -1919,6 +1919,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const explainedRef = useRef<Set<string>>(new Set());
   const introDoneRef = useRef(false);
   const introPendingRef = useRef<GuideEntry | null>(null);
+  const introSecondRef = useRef<GuideEntry | null>(null);
   const lastGuideRef = useRef<GuideEntry | null>(null);
   const [guideText, setGuideText] = useState<string | null>(null);
   const [guideSpeaking, setGuideSpeaking] = useState(false);
@@ -1984,9 +1985,18 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const handleFirstTap = useCallback(() => {
     unlockGuideAudio();
     const pending = introPendingRef.current;
+    const second = introSecondRef.current;
     if (pending) {
       introPendingRef.current = null;
-      playGuide(pending);
+      introSecondRef.current = null;
+      lastGuideRef.current = pending;
+      setGuideText(`${pending.text}${childName ? ` ${childName}! ` : '! '}${second?.text ?? ''}`.trim());
+      setGuideSpeaking(true);
+      void (async () => {
+        await speakGuideLine(pending, englishLettersGuide.voiceLocale);
+        if (childName) await speakChildName(childName, englishLettersGuide.voiceLocale);
+        if (second) await speakGuideLine(second, englishLettersGuide.voiceLocale);
+      })().finally(() => setGuideSpeaking(false));
     }
   }, [playGuide]);
   handleFirstTapRef.current = handleFirstTap;
@@ -2012,10 +2022,12 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     if (phase !== 'learn-letter' || groupIdx !== 0 || letterIdx !== 0) return;
     introDoneRef.current = true;
     // iOS will not play audio that no tap started: show the line, speak it on the first tap.
-    const intro = lineFor(englishLettersGuide, 'intro', { name: childName, letter: letterData?.letter });
-    lastGuideRef.current = intro;
-    setGuideText(intro?.text ?? null);
-    introPendingRef.current = intro;
+    const introA = lineFor(englishLettersGuide, 'intro-a', { name: childName, letter: letterData?.letter });
+    const introB = lineFor(englishLettersGuide, 'intro-b', { name: childName, letter: letterData?.letter });
+    lastGuideRef.current = introA;
+    setGuideText(`${introA?.text ?? ''}${childName ? ` ${childName}! ` : '! '}${introB?.text ?? ''}`.trim());
+    introPendingRef.current = introA;
+    introSecondRef.current = introB;
   }, [isLoading, phase, groupIdx, letterIdx, childName, letterData?.letter]);
 
   const handleCombo = () => {
