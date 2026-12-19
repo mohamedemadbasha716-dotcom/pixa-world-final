@@ -1827,45 +1827,22 @@ function MobileTestLayout({
   );
 }
 
-function SuccessScreen({ titleAr, letters, count, onNext }: { titleAr: string; letters: string; count: number; onNext: () => void }) {
-  const groupName = (titleAr || '').split(':')[0].trim();
-  // The trophy lands first, then the stars arrive one at a time, then the last
-  // one is the big moment. Leo speaks after all of it.
-  useEffect(() => {
-    playCoinSound();
-    const star1 = setTimeout(() => playCoinSound(), 900);
-    const star2 = setTimeout(() => playCoinSound(), 1400);
-    const last = setTimeout(() => playComboSound(), 1900);
-    return () => { clearTimeout(star1); clearTimeout(star2); clearTimeout(last); };
-  }, []);
+function SuccessScreen({ groupTitle, onNext }: { groupTitle: string; onNext: () => void }) {
   return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex flex-col items-center gap-3 text-center py-4 px-4">
-      <div className="flex items-end justify-center gap-1">
-        <motion.img src="/api/english-adventure/identity-art/leo.webp" alt="ليو"
-          initial={{ opacity: 0, x: 28, y: 10 }} animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ delay: 0.15, type: 'spring', stiffness: 150, damping: 15 }}
-          style={{ width: 94, height: 'auto' }} />
-        <motion.div initial={{ y: -150, opacity: 0, rotate: -12 }} animate={{ y: 0, opacity: 1, rotate: 0 }}
-          transition={{ type: 'spring', stiffness: 200, damping: 12, mass: 1 }}
-          style={{ filter: 'drop-shadow(0 10px 20px rgba(255,196,0,.6))' }}>
-          <Trophy size={94} fill="#FFC93C" color="#B8860B" strokeWidth={1.4} aria-hidden="true" />
-        </motion.div>
-      </div>
+    <motion.div initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }} className="flex flex-col items-center gap-4 text-center py-6 px-4">
+      <div className="text-6xl md:text-7xl flex justify-center"><Trophy size={72} aria-hidden="true"/></div>
       <div>
-        <h2 className="text-xl md:text-3xl font-black text-white mb-1">أنهيت {groupName}!</h2>
-        <p lang="en" dir="ltr" className="font-black text-base md:text-lg text-amber-200 tracking-wider">{letters}</p>
-        <p className="font-bold text-sm md:text-base text-white/85 mt-1">خلصت {count} حروف. مستنيينك في المجموعة الجاية.</p>
+        <h2 className="text-xl md:text-3xl font-black text-white mb-2">أنهيت {groupTitle}!</h2>
+        <p className="font-bold text-sm md:text-base text-[#4CC9F0]">Awesome progress! Let's go next</p>
       </div>
-      <div className="flex gap-3 items-end">
-        {[0, 1, 2].map((i) => (
-          <motion.img key={i} src="/treasuer/star.webp" alt=""
-            initial={{ scale: 0, y: -46, opacity: 0 }} animate={{ scale: 1, y: 0, opacity: 1 }}
-            transition={{ delay: 0.9 + i * 0.5, type: 'spring', stiffness: 190, damping: 11 }}
-            style={{ width: i === 2 ? 54 : 40, height: i === 2 ? 54 : 40, filter: i === 2 ? 'drop-shadow(0 0 20px rgba(255,215,0,.95))' : 'drop-shadow(0 0 12px rgba(255,215,0,.8))' }} />
+      <div className="flex gap-2">
+        {[1, 2, 3].map(s => (
+          <motion.div key={s} initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.3 + s * 0.15, type: 'spring' }}>
+            <img src="/treasuer/star.webp" alt="star" className="w-10 h-10 md:w-12 md:h-12" style={{ filter: 'drop-shadow(0 0 12px rgba(255,215,0,0.8))' }} />
+          </motion.div>
         ))}
       </div>
-      <motion.button initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 2.3 }} onClick={onNext}
-        className="px-6 md:px-8 py-3 md:py-4 rounded-2xl font-black text-base md:text-lg text-white"
+      <motion.button onClick={onNext} className="px-6 md:px-8 py-3 md:py-4 rounded-2xl font-black text-base md:text-lg text-white animate-pulse"
         style={{ background: 'linear-gradient(135deg, #FFB703, #FB8500)', boxShadow: '0 10px 30px rgba(255,183,3,0.4)' }}>
         المجموعة التالية
       </motion.button>
@@ -2113,11 +2090,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     // Leo carries straight on from the map: the lesson opens on its own line,
     // with no second greeting and no name.
     cutGuide();
-    if (phase === 'group-success') {
-      // The screen celebrates first: the trophy lands, then the stars, then Leo.
-      const holdKey = key;
-      window.setTimeout(() => { if (stageKeyRef.current === holdKey) speakStage('group-success', true); }, 2600);
-    } else if (GUIDE_STAGES.includes(phase)) {
+    if (GUIDE_STAGES.includes(phase)) {
       // Leo closes the letter he finished and opens the next one before it starts.
       if (phase === 'learn-letter' && !(groupIdx === 0 && letterIdx === 0)) speakStage('next-letter', true);
       speakStage(phase);
@@ -2266,7 +2239,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
           {guideText}
         </div>
       )}
-<ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{stopPracticeAudio();if(onCharacter)onCharacter();else location.assign('/english-adventure?practice=1&map=1')}}/>{phase!=='group-success'&&<LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />}
+<ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{stopPracticeAudio();if(onCharacter)onCharacter();else location.assign('/english-adventure?practice=1&map=1')}}/><LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />
 
       <FlyingItems items={flyingItems} />
       <TopHUD stats={stats} level={stats.level} currentStep={letterIdx} totalSteps={totalStepsInGroup} onHome={handleHomeClick} isMobile={isMobile} />
@@ -2304,7 +2277,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
                 onLeoReact={guard(handleLeoReact)} onCombo={guard(()=>{if(currentRank>=furthest)handleCombo()})}
                 onCorrect={guard((x:number,y:number)=>{if(currentRank>=furthest)handleCorrect(x,y)})} isMobile={isMobile} />
             )}
-            {phase === 'group-success' && <SuccessScreen key="success" titleAr={group.titleAr} letters={group.letters.map(l=>l.letter).join(' - ')} count={group.letters.length} onNext={handleGroupNext} />}
+            {phase === 'group-success' && <SuccessScreen key="success" groupTitle={group.title} onNext={handleGroupNext} />}
             {phase === 'group-fail' && <FailScreen key="fail" onRetry={handleRetry} />}
                         {phase === 'all-done' && (
               <motion.div key="done" initial={{ opacity: 0, scale: 0.85 }} animate={{ opacity: 1, scale: 1 }}
