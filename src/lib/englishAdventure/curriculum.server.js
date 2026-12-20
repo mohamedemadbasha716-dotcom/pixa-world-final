@@ -22,7 +22,7 @@ listen('f2','brother','brother',['sister','brother','baby']),
 choice('f3','Nora introduces her sister. Complete: This is my ___.','نورا بتعرّف أختها. كمّل كلامها.','sister',['grandfather','father','sister'],{scene:'sister'}),
 order('f4','Introduce the family.','رتّب الجملة. معناها: دي عيلتي.',['family.','is','This','my'],'This is my family.'),
 listen('f5','grandmother','grandmother',['grandfather','grandmother','mother']),
-choice('f6','Omar says: This is my father. Who is he introducing?','عمر قال: This is my father. بيتكلم عن مين؟','الأب',['الأخ','الأب','الجدّة']),
+choice('f6','Omar says: This is my father. Who is he introducing?','عمر قال: This is my father. بيتكلم عن مين؟','father',['brother','father','grandfather']),
 listen('f7','baby','baby',['baby','sister','father']),
 choice('f8','Which word means جدّ?','ساعد نورا تحط بطاقة الجدّ في مكانها.','grandfather',['grandmother','grandfather','brother'])]},
 {id:'colours',name:'حديقة الألوان',en:'Paint the journey',icon:'✿',color:'#bba2f4',x:66,y:25,goal:'تتعرف على ٨ ألوان وتوصف لون شيء.',vocab:[['red · blue','أحمر · أزرق'],['green · yellow','أخضر · أصفر'],['black · white','أسود · أبيض'],['orange · pink','برتقالي · وردي'],['It is blue.','لونه أزرق.']],tasks:[
