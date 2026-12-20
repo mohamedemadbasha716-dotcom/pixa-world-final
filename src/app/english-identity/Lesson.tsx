@@ -2143,11 +2143,12 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   // يسمعها تاني من السماعة ويعمل إيه. مفيش أي تركيب، فمفيش حاجة تبوظ.
   // Leo teaches the letter and its example word before any card asks for it.
   const taughtLettersRef = useRef<Set<string>>(new Set());
-  const speakTeachingTake = useCallback((slug: string) => {
+  const speakTeachingTake = useCallback((slug: string): boolean => {
     const take = teachingTake(slug);
     // Keyed by the stage's take, not by the letter: the letter stage and the word
     // stage share the letter but are two different lines.
-    if (!take || taughtLettersRef.current.has(slug)) return;
+    if (!take) return false;
+    if (taughtLettersRef.current.has(slug)) return true;
     taughtLettersRef.current.add(slug);
     enqueue(async (gen) => {
       // The printed line is the take's own line, from the manifest, so the two cannot drift.
@@ -2158,6 +2159,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       if (gen !== queueGenRef.current) return;
       if (result === 'blocked') unlockGuideAudio();
     });
+    return true;
   }, [enqueue]);
   const enterStage = useCallback((stage: Phase) => {
     explainedRef.current.clear();
@@ -2180,8 +2182,10 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     if (stage === 'learn-word') {
       // The word stage carries the word, its meaning, the speaker and the write
       // field in one line, so the child hears what the word is before writing it.
-      if (letterData?.letter) speakTeachingTake('word-stage:let-' + letterData.letter.toLowerCase());
-      speakStage(stage);
+      // When the word line is there it carries the speaker and the write step, so
+      // no second instruction is added under it.
+      const taught = letterData?.letter ? speakTeachingTake('word-stage:let-' + letterData.letter.toLowerCase()) : false;
+      if (!taught) speakStage(stage);
       return;
     }
     speakStage(stage);
