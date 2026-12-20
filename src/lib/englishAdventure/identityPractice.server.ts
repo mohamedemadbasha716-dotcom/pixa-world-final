@@ -44,7 +44,35 @@ addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent|
 });
 queueMicrotask(()=>overview(${JSON.stringify(lesson)}));
 `;
- return source.replace("$('#settings').onclick",code+"\n$('#settings').onclick");
+ let wired=code;
+ // the picture sits inside the choice card, before the number
+ wired=wired.replace('<button class="answer" data-value="${esc(o)}"><span class="answer-number">','<button class="answer" data-value="${esc(o)}">${wordArt(o)}<span class="answer-number">');
+
+ const artScript=`
+// ── Every choice card carries the picture of the thing it names ──────────────
+// The art is the lessons' own: the body icons the cards already use, the numbers
+// art, and the drawn set for the family, the colours and the greetings, all in
+// the same flat language as the body icons.
+const WORD_ART={
+ head:'/card-image/body/1-kopf.webp',eye:'/card-image/body/2-auge.webp',ear:'/card-image/body/3-ohr.webp',
+ nose:'/card-image/body/4-nase.webp',mouth:'/card-image/body/5-mund.webp',arm:'/card-image/body/9-arm.webp',
+ hand:'/card-image/body/10-hand.webp',leg:'/card-image/body/13-bein.webp',foot:'/card-image/body/15-fuss.webp',
+ mother:'/card-image/words/mother.svg',father:'/card-image/words/father.svg',sister:'/card-image/words/sister.svg',
+ brother:'/card-image/words/brother.svg',grandmother:'/card-image/words/grandmother.svg',grandfather:'/card-image/words/grandfather.svg',
+ baby:'/card-image/words/baby.svg',family:'/card-image/words/family.svg',
+ red:'/card-image/words/red.svg',blue:'/card-image/words/blue.svg',green:'/card-image/words/green.svg',
+ yellow:'/card-image/words/yellow.svg',black:'/card-image/words/black.svg',white:'/card-image/words/white.svg',
+ orange:'/card-image/words/orange.svg',pink:'/card-image/words/pink.svg',
+ hello:'/card-image/words/hello.svg',goodbye:'/card-image/words/goodbye.svg',friend:'/card-image/words/friend.svg',
+ 'hi, nora':'/card-image/words/hi-nora.svg','what is your name':'/card-image/words/what-name.svg',
+ 'my name is nora':'/card-image/words/my-name-nora.svg',
+ one:'/card-image/1.webp',two:'/card-image/2.webp',three:'/card-image/3.webp',four:'/card-image/4.webp',
+ five:'/card-image/5.webp',six:'/card-image/6.webp',seven:'/card-image/7.webp',eight:'/card-image/8.webp',
+ nine:'/card-image/9.webp',ten:'/card-image/10.webp'
+};
+const wordArt=w=>{const k=String(w==null?'':w).toLowerCase().replace(/\s+/g,' ').replace(/[.!?]+$/,'').trim();const p=WORD_ART[k];return p?'<img class="answer-art" src="'+p+'" alt="" loading="lazy">':''};`;
+ wired=wired+'\n'+artScript;
+ return source.replace("$('#settings').onclick",wired+"\n$('#settings').onclick");
 }
 export function identityMemberApp(source:string,lesson:string){
  const code=`
@@ -113,4 +141,9 @@ html,body{min-height:100%;margin:0;background:transparent!important}body{padding
   box-shadow:0 12px 26px rgba(245,166,35,.35)!important;font-weight:900!important;
 }
 .feedback{color:#f4ead6!important}
+/* A choice card is a picture of the thing it names, then the word. */
+.answer{display:flex!important;align-items:center!important;gap:12px!important;padding:10px 14px!important;text-align:right}
+.answer-art{width:52px;height:52px;flex:0 0 auto;border-radius:14px;object-fit:contain;background:rgba(255,255,255,.06)}
+.answer-number{flex:0 0 auto}
+@media(min-width:850px){.answer-art{width:64px;height:64px}}
 @media(max-width:600px){.game-question h1{font-size:20px!important}.game-question{padding:14px!important}.play-area{padding:12px!important}.choice{min-height:48px}.game-world{gap:8px}.vocab-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}`}
