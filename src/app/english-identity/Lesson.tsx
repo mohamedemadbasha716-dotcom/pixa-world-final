@@ -1612,7 +1612,35 @@ function DebugBrushTool({ isMobile }: { isMobile: boolean }) {
   );
 }
 
-function LondonMapTest({ groupLetters, onPass, onFail, onLeoReact, onCombo, onCorrect, isMobile }: any) {
+/**
+ * Leo's line. Most stages keep it floating over the bottom band of the screen,
+ * but the find-the-elements stage is the one where the picture is the thing the
+ * child has to search: a box lying on it hides part of the search area, so that
+ * stage docks the line under the picture instead.
+ */
+function GuideCaption({ text, docked }: { text: string; docked?: boolean }) {
+  const box = (
+    <div dir="rtl" role="status" aria-live="polite" data-guide-caption={docked ? 'below-picture' : 'overlay'} style={{
+      display: 'inline-block', maxWidth: docked ? 520 : 300,
+      background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
+      borderRadius: 14, padding: '7px 12px', color: '#fff', fontSize: 12,
+      fontWeight: 700, lineHeight: 1.6, textAlign: 'center',
+      boxShadow: '0 10px 24px rgba(0,0,0,.45)',
+    }}>
+      {text}
+    </div>
+  );
+  if (docked) {
+    return <div style={{ display: 'flex', justifyContent: 'center', padding: '6px 12px 0', flexShrink: 0 }}>{box}</div>;
+  }
+  return (
+    <div style={{ position: 'fixed', left: 0, right: 0, bottom: 116, zIndex: 60, display: 'flex', justifyContent: 'center', padding: '0 12px', pointerEvents: 'none' }}>
+      {box}
+    </div>
+  );
+}
+
+function LondonMapTest({ groupLetters, onPass, onFail, onLeoReact, onCombo, onCorrect, isMobile, caption }: any) {
   const sync=useStageSync();
   const [currentIdx, setCurrentIdx] = useState(0);
   const [wrong, setWrong] = useState(0);
@@ -1775,11 +1803,15 @@ function LondonMapTest({ groupLetters, onPass, onFail, onLeoReact, onCombo, onCo
           londonImage={londonImage}
           InfoCardMobile={InfoCardMobile}
           ImageCard={ImageCard}
+          caption={caption}
         />
       ) : (
         <div className="flex items-stretch justify-center gap-3 w-full max-w-[1500px] mx-auto px-3" style={{ height: '100%' }}>
           <div className="flex-shrink-0" style={{ width: '270px' }}><InfoCardDesktop /></div>
-          <div className="flex-1 flex items-center justify-center" style={{ minWidth: 0 }}><ImageCard /></div>
+          <div className="flex-1 flex flex-col items-center justify-center" style={{ minWidth: 0, height: '100%' }}>
+            <div className="flex-1 min-h-0 w-full flex items-center justify-center"><ImageCard /></div>
+            {caption && <GuideCaption text={caption} docked />}
+          </div>
         </div>
       )}
     </motion.div>
@@ -1789,11 +1821,13 @@ function LondonMapTest({ groupLetters, onPass, onFail, onLeoReact, onCombo, onCo
 function MobileTestLayout({
   londonImage,
   InfoCardMobile,
-  ImageCard
+  ImageCard,
+  caption
 }: {
   londonImage: LondonMapData;
   InfoCardMobile: React.FC;
   ImageCard: React.FC;
+  caption?: string | null;
 }) {
   const wrapperRef = useRef<HTMLDivElement>(null);
   const [imageWidth, setImageWidth] = useState<number>(0);
@@ -1824,6 +1858,7 @@ function MobileTestLayout({
       <div className="flex-1 min-h-0 w-full flex items-center justify-center">
         <ImageCard />
       </div>
+      {caption && <GuideCaption text={caption} docked />}
     </div>
   );
 }
@@ -2297,18 +2332,8 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       style={{ fontFamily: "'Tajawal', sans-serif", height: '100dvh', maxHeight: '100dvh' }} dir="rtl">
       <div className="fixed top-[58px] md:top-[58px] left-2 z-40 bg-slate-950/85 text-amber-200 rounded-xl px-3 py-1 text-xs">{sync.active?'درس الحروف A–Z':'درس الحروف A–Z'}</div>{hintText&&<button onClick={()=>setHintText('')} className="fixed bottom-28 inset-x-6 z-50 bg-amber-100 text-slate-950 rounded-xl p-4">{hintText} · إغلاق</button>}<nav aria-label="التنقل في المرحلة الحالية" className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex gap-2 items-center justify-center"><button aria-label="المرحلة السابقة" title="المرحلة السابقة" disabled={currentRank===0} onClick={()=>navigateLetter(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">→</button><span className="text-xs bg-slate-950/90 rounded-xl px-2 py-1" dir="ltr">{letterData.letter} · {phase==='learn-letter'?'الحرف':phase==='learn-word'?'الكلمة':phase==='speak-word'?'الكلام':'الاختبار'}</span><button aria-label="المرحلة التالية" title="المرحلة التالية" disabled={currentRank>=furthest} onClick={()=>navigateLetter(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] left-3 right-3 z-40 text-center text-xs text-white bg-slate-950/80 rounded-lg p-1 empty:hidden"></p><ScreenBackground isMobile={isMobile} activeColor={activeColor} phase={phase} />
 
-            {guideText && (
-        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 116, zIndex: 60, display: 'flex', justifyContent: 'center', padding: '0 12px', pointerEvents: 'none' }}>
-          <div dir="rtl" role="status" aria-live="polite" style={{
-            display: 'inline-block', maxWidth: 300,
-            background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
-            borderRadius: 14, padding: '7px 12px', color: '#fff', fontSize: 12,
-            fontWeight: 700, lineHeight: 1.6, textAlign: 'center',
-            boxShadow: '0 10px 24px rgba(0,0,0,.45)',
-          }}>
-            {guideText}
-          </div>
-        </div>
+            {guideText && phase !== 'test' && (
+        <GuideCaption text={guideText} />
       )}
 <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{stopPracticeAudio();if(onCharacter)onCharacter();else location.assign('/english-adventure?practice=1&map=1')}}/><LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />
 
@@ -2344,7 +2369,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
                 onCorrect={guard((x:number,y:number)=>{if(currentRank>=furthest)handleCorrect(x,y)})} />
             )}
             {phase === 'test' && (
-              <LondonMapTest groupLetters={group.letters} onPass={handleTestPass} onFail={handleTestFail}
+              <LondonMapTest groupLetters={group.letters} onPass={handleTestPass} onFail={handleTestFail} caption={guideText}
                 onLeoReact={guard(handleLeoReact)} onCombo={guard(()=>{if(currentRank>=furthest)handleCombo()})}
                 onCorrect={guard((x:number,y:number)=>{if(currentRank>=furthest)handleCorrect(x,y)})} isMobile={isMobile} />
             )}

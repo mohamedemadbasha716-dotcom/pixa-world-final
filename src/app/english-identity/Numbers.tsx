@@ -1306,6 +1306,10 @@ function FinalScreen({ onReturn,remaining }: { onReturn: () => void;remaining:bo
 }
 
 // Applied use: N objects are shown; the learner picks the matching English number name (server-graded, en-number:<n>:use).
+// The objects have to be countable and the same every time: the number's own
+// emoji is a London landmark (clock, bridge, bus), which reads as decoration on a
+// "how many?" question and is not something a six-year-old can count.
+const COUNTING_OBJECT = '🍎';
 function UsePhase({ numData, onDone, onLeoReact, onCorrect }: { numData: EnglishNumberItem; onDone: () => void; onLeoReact: (m: LeoMood) => void; onCorrect: (x: number, y: number) => void }) {
   const sync = useStageSync(); const busy = useRef(false);
   const [status, setStatus] = useState<'idle' | 'correct' | 'wrong'>('idle');
@@ -1325,8 +1329,11 @@ function UsePhase({ numData, onDone, onLeoReact, onCorrect }: { numData: English
   return (
     <section data-number-use="1" dir="rtl" className="mx-auto w-full max-w-[420px] rounded-3xl p-4 text-center" style={{ background: 'rgba(20,15,55,0.82)', border: '2px solid ' + numData.color, backdropFilter: 'blur(24px)' }}>
       <div style={{ display: 'inline-block', padding: '6px 16px', borderRadius: 16, background: 'rgba(255,255,255,.95)', color: '#1f2937', fontWeight: 900, fontSize: 14 }}>كام عدد؟ اختار الاسم الصح</div>
+      {/* الأشياء اللي الطفل بيعدها هي أشياء تتعد فعلًا. إيموجي الرقم في الدرس
+          معلم من معالم لندن (ساعة، كوبري، أتوبيس) ومالوش علاقة بالعد، فما ينفعش
+          يتكرر هنا كأنه هو السؤال. */}
       <div aria-label={'عدد ' + numData.num} role="img" className="flex flex-wrap justify-center gap-1 my-4" style={{ fontSize: numData.num > 6 ? 30 : 38, lineHeight: 1.2 }}>
-        {Array.from({ length: numData.num }, (_, i) => <span key={i} aria-hidden="true">{numData.emoji}</span>)}
+        {Array.from({ length: numData.num }, (_, i) => <span key={i} aria-hidden="true">{COUNTING_OBJECT}</span>)}
       </div>
       <div className="grid gap-2" dir="ltr">
         {choices.map(n => { const it = ENGLISH_NUMBERS.find(x => x.num === n)!; return (
