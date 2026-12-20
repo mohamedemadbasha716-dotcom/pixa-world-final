@@ -21,8 +21,13 @@ speak=function(text,onDone){
  try{window.parent.postMessage({type:'pixa-wants-audio'},location.origin)}catch(err){}
  return true;
 };
-const identityRender=renderTask;
-renderTask=function(){
+// The player re-wraps its own renderTask more than once while it boots, so a
+// single assignment here gets buried and the stage is never announced. This
+// wraps whatever renderTask currently is, marks the wrapper, and re-checks for a
+// few hundred milliseconds until the last wrap is ours.
+const identityAnnounce=function(){};
+let identityRender=renderTask;
+const identityWrap=function(){
  identityHold=true;
  if(identityAttempt!==attempt?.attemptId){identityAttempt=attempt?.attemptId;identityStages.clear();identityFurthest=0;}
  identityFurthest=Math.max(identityFurthest,state.index);
@@ -39,6 +44,14 @@ renderTask=function(){
  const identityWords=[identityTask.answer,...(Array.isArray(identityTask.words)?identityTask.words:[]),identityTask.prompt].filter(x=>typeof x==='string');
  try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:identityTask.type||'',words:identityWords},location.origin)}catch(err){}
 };
+const identityInstall=function(){
+ const current=renderTask;
+ if(current&&current.identityAnnounced)return;
+ const wrapped=function(){current.apply(this,arguments);identityWrap()};
+ wrapped.identityAnnounced=true;
+ renderTask=wrapped;
+};
+identityInstall();setTimeout(identityInstall,0);setTimeout(identityInstall,120);setTimeout(identityInstall,600);
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}
 });
