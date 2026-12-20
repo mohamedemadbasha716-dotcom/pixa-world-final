@@ -28,6 +28,12 @@ renderTask=function(){
  identityFurthest=Math.max(identityFurthest,state.index);
  if(!identityStages.has(state.index))identityStages.set(state.index,{state:structuredClone(state),attempt:structuredClone(attempt),result:structuredClone(serverResult),record:structuredClone(practiceAttempts.get(attempt.attemptId))});
  identityRender();window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:identityFurthest,kind:(state.lesson.tasks[state.index]||{}).type||''},location.origin);
+ // Every stage asks for Leo's line, not only the stages that make their own
+ // sound. The request used to come from inside the player's own speak(), so a
+ // stage with no audio of its own - recording the word, choosing the word - ran
+ // without him. The parent page answers with pixa-audio-go; a stage that never
+ // calls speak simply ignores it.
+ try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:(state.lesson.tasks[state.index]||{}).type||''},location.origin)}catch(err){}
 };
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}

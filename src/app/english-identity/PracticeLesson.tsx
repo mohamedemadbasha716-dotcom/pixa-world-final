@@ -30,6 +30,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  // stage list at index 0 for every word, so gating the opening on index===0
  // made it play again on father, mother and every item after them.
  const openingPlayedRef=useRef(false);
+ const saidStageRef=useRef('');
 
  const runGuideLine=useCallback(async(entry:GuideEntry|null):Promise<GuidePlayResult>=>{
   if(!entry)return 'failed';
@@ -58,6 +59,15 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  // The player is holding its first sound: say what the activity wants, then
  // release it. A stage with no line of its own releases it straight away.
  const sayStage=useCallback((index:number,kind:string)=>{
+  // The player now announces a stage twice - once when it renders it and once
+  // from its own speak() - so the line is said once per stage and the player is
+  // still released to make its own sound.
+  const key=index+':'+kind;
+  if(saidStageRef.current===key){
+   if(pendingGoRef.current){pendingGoRef.current=false;try{frame.current?.contentWindow?.postMessage({type:'pixa-audio-go'},location.origin)}catch{/* frame gone */}}
+   return;
+  }
+  saidStageRef.current=key;
   const opening=!openingPlayedRef.current&&index===0?lineFor(englishPracticeGuide,'open:'+lesson.id,{}):null;
   if(opening)openingPlayedRef.current=true;
   const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
