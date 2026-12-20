@@ -126,6 +126,32 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   return()=>{removeEventListener('resize',resize);removeEventListener('message',receive)};
  },[member,onExit,sayStage,cutGuide,stage.index,stage.kind]);
 
+ // The player's own stage announcement cannot be relied on: it re-wraps its
+ // render function while it boots and the last wrap is not ours. So the page
+ // watches the stage it is actually showing - the task counter and the kind of
+ // play area - and announces from there. Nothing in the player has to cooperate.
+ useEffect(()=>{
+  let last='';
+  const read=()=>{
+   const doc=frame.current?.contentDocument;
+   if(!doc)return;
+   const counter=(doc.querySelector('.task-counter')?.textContent||'').trim();
+   const area=doc.querySelector('.play-area');
+   const kind=(area?.className||'').split(' ').filter(c=>c!=='play-area')[0]||'';
+   const title=(doc.querySelector('.game-question h1')?.textContent||'').trim().slice(0,40);
+   const key=counter+'|'+kind+'|'+title;
+   if(!counter||key===last)return;
+   last=key;
+   const words:string[]=[];
+   doc.querySelectorAll('.answers .answer').forEach(el=>{const t=(el.textContent||'').replace(/^\s*\d+\s*/,'').replace(/→/g,'').trim();if(t)words.push(t)});
+   doc.querySelectorAll('.word-bank .word').forEach(el=>{const t=(el.textContent||'').trim();if(t)words.push(t)});
+   doc.querySelectorAll('.paint-pot b').forEach(el=>{const t=(el.textContent||'').trim();if(t)words.push(t)});
+   const index=Number((counter.split('/')[0]||'1').trim())-1||0;
+   sayStage(index,kind,words);
+  };
+  const timer=window.setInterval(read,600);
+  return()=>window.clearInterval(timer);
+ },[sayStage]);
  useEffect(()=>()=>stopGuide(),[]);
 
  useEffect(()=>{
