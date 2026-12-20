@@ -101,6 +101,16 @@ function trackMedia() {
 // would never be tracked.
 trackMedia();
 
+/**
+ * A sound the guide should wait for: a one-shot take, not the lesson's music.
+ * The music loops for the whole lesson, so counting it as "still playing" made
+ * every wait run to its limit - the child heard the letter, then silence, then
+ * the next sentence.
+ */
+function isOneShotSound(a: HTMLMediaElement): boolean {
+  return !a.paused && !a.ended && !a.loop;
+}
+
 function stopAll() {
   if (typeof window === 'undefined') return;
   if (currentAudio) {
@@ -287,7 +297,7 @@ export function holdGuideForOtherSound(maxMs = 12000) {
     // currentTime is still 0 in the instant after play() resolves, so the test
     // must not depend on it: an element that is playing but not yet advanced
     // would be missed and Leo would talk over it.
-    Array.from(knownMedia).some((a) => a !== el && !a.paused && !a.ended);
+    Array.from(knownMedia).some((a) => a !== el && isOneShotSound(a));
   if (!others()) return;
   try {
     el.pause();
@@ -316,7 +326,7 @@ export function waitForOtherSound(maxMs = 8000): Promise<void> {
     const startedAt = Date.now();
     const busy = () =>
       Boolean(window.speechSynthesis?.speaking) ||
-      Array.from(knownMedia).some((a) => !a.paused && !a.ended);
+      Array.from(knownMedia).some(isOneShotSound);
     const tick = () => {
       if (!busy() || Date.now() - startedAt > maxMs) return resolve();
       setTimeout(tick, 150);
