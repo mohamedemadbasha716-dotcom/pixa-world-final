@@ -14,7 +14,7 @@ import {
 import OptionalSpeech from './OptionalSpeech';
 import {useStageSync,StageSyncProvider} from './stageSync';
 import ReturnMenu from './ReturnMenu';
-import {speakPractice as speakWord,stopPracticeAudio} from './audio';
+import {speakPractice as speakWord,stopPracticeAudio,preloadPracticeAudio} from './audio';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
 const getLessonProgress=async (_id:string):Promise<{stars:number;completed:boolean;current_group?:number;current_letter?:number;current_phase?:string}|null>=>null;
 const saveLessonProgress=async (..._args:unknown[])=>null;
@@ -23,7 +23,7 @@ import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
-import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, holdGuideForOtherSound, waitForOtherSound, type GuidePlayResult } from '@/lib/guide/speaker';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, holdGuideForOtherSound, waitForOtherSound, preloadGuideTakes, type GuidePlayResult } from '@/lib/guide/speaker';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -1995,6 +1995,9 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     setGuideText(entry.text);
     setGuideSpeaking(true);
     const result = await speakGuideLine(entry, englishLettersGuide.voiceLocale);
+    // A take that is missing says nothing: the caption must not sit there
+    // pretending Leo said it.
+    if (result === 'failed') setGuideText(null);
     setGuideSpeaking(false);
     return result;
   }, []);
@@ -2139,6 +2142,22 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
 
   // الخروج من الدرس بيسكّت ليو: مفيش سطر بيكمّل على الخريطة
   useEffect(() => () => stopGuide(), []);
+
+  // السطور المسجّلة بتتجهّز قبل ما المرحلة تفتح، عشان ليو يبدأ فورًا
+  useEffect(() => {
+    preloadGuideTakes([
+      '/guide/en/letters/lesson-open.mp3',
+      '/guide/en/letters/learn-letter-guide.mp3',
+      '/guide/en/letters/learn-word-guide.mp3',
+    ]);
+  }, []);
+
+  // الحرف والكلمة نفسهم بيتجهّزوا من بداية الحرف، عشان مرحلة الكلمة تفتح بصوت
+  // مش بسكوت، والحرف يطلع ورا سطر ليو على طول
+  useEffect(() => {
+    if (!letterData) return;
+    void preloadPracticeAudio([letterData.letter, letterData.word]);
+  }, [letterData]);
 
   // لو الطفل دخل الدرس من غير أي لمسة، أول لمسة في أي مكان بتشغل ليو
   useEffect(() => {

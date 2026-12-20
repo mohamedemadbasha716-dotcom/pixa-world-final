@@ -87,13 +87,17 @@ export const englishLettersGuide: GuideScript = {
         'أهلاً بيك! أنا ليو، هكون صديقك في رحلة تعلم الإنجليزي. ادخل الدرس الأول عشان نبدأ مع بعض.',
         '/guide/en/map_intro.mp3',
       ),
-    'learn-letter': ({ letter, first }) =>
+    // The lesson opens by saying where the child is and what this stage wants
+    // from him, before anything else on the stage speaks. One take for every
+    // lesson entry, so it carries no letter and nothing is spliced.
+    'learn-letter': ({ first }) =>
       first
-        ? line(
-            'learn-letter',
-            `في الدرس ده بنتعلم الحروف، وهنبدأ بأول حرف. شايف الحرف ${letter ?? 'ده'}؟ دوس على السماعة تسمع نطقه.`,
-            '/guide/en/letters/learn-letter.mp3',
-          )
+        ? {
+            id: 'lesson-open',
+            text: 'إحنا في درس الحروف، أول درس معانا. هنبدأ بأول حرف: اسمع الحرف من السماعة، واكتبه في الخانة اللي قدامك.',
+            audio: '/guide/en/letters/lesson-open.mp3',
+            recordedOnly: true,
+          }
         : line(
             'learn-letter-generic',
             'شايف الحرف ده؟ دوس على السماعة تسمع نطقه.',

@@ -198,6 +198,26 @@ function playUrl(url: string, token: number): Promise<GuidePlayResult> {
   });
 }
 
+/**
+ * Warm recorded takes into the browser's cache before the stage that says them
+ * opens. The shared element fetches a new source on every line, so a cold take
+ * is a moment of silence at the start of a stage; this removes it.
+ */
+export function preloadGuideTakes(urls: string[]) {
+  if (typeof window === 'undefined') return;
+  for (const url of urls) {
+    try {
+      const el = new Audio();
+      el.preload = 'auto';
+      el.dataset.pixaGuidePreload = '1';
+      el.src = url;
+      el.load();
+    } catch {
+      /* warming is best effort */
+    }
+  }
+}
+
 /** Speak the child's name in the device voice, between two recorded halves. */
 export function speakChildName(name: string, locale: string): Promise<boolean> {
   return speakWithDevice(name, locale, currentToken);
