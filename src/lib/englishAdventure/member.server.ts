@@ -3,6 +3,7 @@ import {withTeaching} from './teaching.server';
 import {advancedMaps,advancedApp,advancedStyles,illustratedMapStyles} from './advanced.server';
 import {mapOneLessons,mapOneApp,mapOneStyles} from './mapOne.server';
 import {mapTwoApp,mapTwoStyles,mapTwoCurriculum} from './mapTwo.server';
+import {sequenceLessons,marketProfile} from './marketProfile';
 
 /** Saved-progress (member) variant of the English iframe. Same curated apps as the owner preview,
  * without the preview-only no-save rewrites. All grading and progress live in the shared server plan. */
@@ -11,7 +12,10 @@ export type MapId=typeof MAP_IDS[number];
 export function isMapId(value:string):value is MapId{return (MAP_IDS as readonly string[]).includes(value)}
 export function mapLessons(mapId:MapId):any[]{
  const base:any[]=mapId==='1'?mapOneLessons:mapId==='2'?mapTwoCurriculum.lessons:advancedMaps[mapId].lessons;
- return base.map(withTeaching);
+ // The teaching order is the market's, not the file's: one profile per market
+ // names the order, so the same lessons can be sequenced differently without
+ // touching the player.
+ return sequenceLessons(base, marketProfile(process.env.PIXA_MARKET)).map(withTeaching);
 }
 /** The lesson payload a signed-in learner may see: no answers. */
 export function publicLesson<T extends {tasks:any[]}>(lesson:T){return {...lesson,tasks:lesson.tasks.map(({answer,...task}:any)=>task)}}
