@@ -1,0 +1,91 @@
+folder	slug	exact_arabic_line
+letters	let-a	حرف A، والكلمة هي Apple، يعني تفاحة.
+letters	let-b	حرف B، والكلمة هي Ball، يعني كرة.
+letters	let-c	حرف C، والكلمة هي Cat، يعني قطة.
+letters	let-d	حرف D، والكلمة هي Dog، يعني كلب.
+letters	let-e	حرف E، والكلمة هي Egg، يعني بيضة.
+letters	let-f	حرف F، والكلمة هي Fish، يعني سمكة.
+letters	let-g	حرف G، والكلمة هي Goat، يعني ماعز.
+letters	let-h	حرف H، والكلمة هي Hat، يعني قبعة.
+letters	let-i	حرف I، والكلمة هي Iguana، يعني سحلية.
+letters	let-j	حرف J، والكلمة هي Juice، يعني عصير.
+letters	let-k	حرف K، والكلمة هي Kite، يعني طائرة ورقية.
+letters	let-l	حرف L، والكلمة هي Lion، يعني أسد.
+letters	let-m	حرف M، والكلمة هي Monkey، يعني قرد.
+letters	let-n	حرف N، والكلمة هي Nest، يعني عش.
+letters	let-o	حرف O، والكلمة هي Orange، يعني برتقال.
+letters	let-p	حرف P، والكلمة هي Pencil، يعني قلم رصاص.
+letters	let-q	حرف Q، والكلمة هي Queen، يعني ملكة.
+letters	let-r	حرف R، والكلمة هي Rabbit، يعني أرنب.
+letters	let-s	حرف S، والكلمة هي Sun، يعني شمس.
+letters	let-t	حرف T، والكلمة هي Tiger، يعني نمر.
+letters	let-u	حرف U، والكلمة هي Umbrella، يعني مظلة.
+letters	let-v	حرف V، والكلمة هي Violin، يعني كمان.
+letters	let-w	حرف W، والكلمة هي Watch، يعني ساعة يد.
+letters	let-x	حرف X، والكلمة هي Xylophone، يعني إكسيلوفون.
+letters	let-y	حرف Y، والكلمة هي Yo-yo، يعني يويو.
+letters	let-z	حرف Z، والكلمة هي Zebra، يعني حمار وحشي.
+words	gw-hello	Hello، معناها أهلًا.
+words	gw-goodbye	Goodbye، معناها مع السلامة.
+words	gw-friend	friend، معناها صديق.
+words	gw-hi-nora	Hi, Nora، معناها أهلًا يا نورا.
+words	gw-what-name	What is your name، معناها ما اسمك؟
+words	gw-my-name-nora	My name is Nora، معناها اسمي نورا.
+words	num-one	ده رقم one، معناه واحد.
+words	num-two	ده رقم two، معناه اثنان.
+words	num-three	ده رقم three، معناه ثلاثة.
+words	num-four	ده رقم four، معناه أربعة.
+words	num-five	ده رقم five، معناه خمسة.
+words	num-six	ده رقم six، معناه ستة.
+words	num-seven	ده رقم seven، معناه سبعة.
+words	num-eight	ده رقم eight، معناه ثمانية.
+words	num-nine	ده رقم nine، معناه تسعة.
+words	num-ten	ده رقم ten، معناه عشرة.
+words	fam-mother	دي كلمة mother، معناها أم.
+words	fam-father	دي كلمة father، معناها أب.
+words	fam-sister	دي كلمة sister، معناها أخت.
+words	fam-brother	دي كلمة brother، معناها أخ.
+words	fam-grandmother	دي كلمة grandmother، معناها جدّة.
+words	fam-grandfather	دي كلمة grandfather، معناها جدّ.
+words	fam-baby	دي كلمة baby، معناها طفل رضيع.
+words	fam-family	دي كلمة family، معناها أسرة.
+words	col-red	اللون ده red، معناه أحمر.
+words	col-blue	اللون ده blue، معناه أزرق.
+words	col-green	اللون ده green، معناه أخضر.
+words	col-yellow	اللون ده yellow، معناه أصفر.
+words	col-black	اللون ده black، معناه أسود.
+words	col-white	اللون ده white، معناه أبيض.
+words	col-orange	اللون ده orange، معناه برتقالي.
+words	col-pink	اللون ده pink، معناه وردي.
+words	col-sentence	It is blue، معناها لونه أزرق.
+words	bod-head	ده اسمه head، معناه رأس.
+words	bod-hair	ده اسمه hair، معناه شعر.
+words	bod-eye	ده اسمه eye، معناه عين.
+words	bod-ear	ده اسمه ear، معناه أذن.
+words	bod-nose	ده اسمه nose، معناه أنف.
+words	bod-mouth	ده اسمه mouth، معناه فم.
+words	bod-hand	ده اسمه hand، معناه يد.
+words	bod-arm	ده اسمه arm، معناه ذراع.
+words	bod-leg	ده اسمه leg، معناه رجل.
+words	bod-foot	ده اسمه foot، معناه قدم.
+words	bod-sentence	Touch your head، معناها المس رأسك.
+words	fam-sentence	This is my family، معناها هذه أسرتي.
+fw	fw-this	دي كلمة this. معناها: ده أو دي.
+fw	fw-is	دي كلمة is. معناها: يكون.
+fw	fw-my	دي كلمة my. معناها: بتاعي.
+fw	fw-family	دي كلمة family. معناها: عيلة.
+fw	fw-my-name	my name. معناها: اسمي.
+fw	fw-your-name	your name. معناها: اسمك.
+fw	fw-what	دي كلمة what. معناها: إيه.
+fw	fw-i	دي كلمة I. معناها: أنا.
+fw	fw-am	دي كلمة am. معناها: أكون.
+fw	fw-six	ده رقم six. معناه: ستة.
+fw	fw-it	دي كلمة it. معناها: هو أو هي، للحاجة مش للشخص.
+fw	fw-touch	دي كلمة touch. معناها: المس.
+fw	fw-head	دي كلمة head. معناها: الراس.
+fw	fw-greeting	Hello معناها أهلاً. و Hi معناها أهلاً. الاتنين تحية بنسلّم بيها على حد.
+intro	word-intro	الكلمة دي جديدة. بص على معناها، اسمعها من السماعة، وبعدين قولها بصوتك.
+intro	colour-intro	اللون ده جديد. اسمعه من السماعة، وبعدين اختار اللون اللي سمعته.
+intro	body-intro	ده جزء جديد من الجسم. اسمعه من السماعة، وبعدين المسه على الشخصية.
+intro	greeting-intro	دي تحية بنقولها. اسمعها من السماعة، وبعدين قولها بصوتك.
+intro	letters-example	ده مثال بيبدأ بنفس الحرف اللي خدناه. اسمع الكلمة تاني من السماعة، وبعدين اكتبها.
