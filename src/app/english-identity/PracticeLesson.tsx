@@ -111,24 +111,29 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   for(const take of teaching)taughtRef.current.add(take.slug);
   try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({plan:teaching.map(take=>take.slug),words:words.slice(0,3)})}catch{/* trace only */}
   const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
-  enqueue(async(gen)=>{
+  // Said directly, not through the queue: the queue's generation check ran the
+  // stage line against a counter that the player's own stage message kept
+  // bumping, so the line was dropped a moment before it could play.
+  void (async()=>{
    for(const take of teaching){
+    if(announcedRef.current!==key)return;
     const result=await speakGuideLine({id:take.slug,text:take.line,audio:take.audio,recordedOnly:true},englishPracticeGuide.voiceLocale);
-    if(gen!==queueGenRef.current)return;
+    if(announcedRef.current!==key)return;
     if(result==='blocked')unlockGuideAudio();
    }
    for(const entry of [opening,stageLine]){
     if(!entry)continue;
+    if(announcedRef.current!==key)return;
     const result=await runGuideLine(entry);
-    if(gen!==queueGenRef.current)return;
+    if(announcedRef.current!==key)return;
     if(result==='blocked')unlockGuideAudio();
    }
    if(pendingGoRef.current){
     pendingGoRef.current=false;
     try{frame.current?.contentWindow?.postMessage({type:'pixa-audio-go'},location.origin)}catch{/* frame gone */}
    }
-  });
- },[]);
+  })();
+ },[runGuideLine]);
 
  const repeatGuide=useCallback(()=>{
   unlockGuideAudio();
