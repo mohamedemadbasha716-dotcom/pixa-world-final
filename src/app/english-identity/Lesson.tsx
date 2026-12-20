@@ -2159,7 +2159,6 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   }, [enqueue]);
   const enterStage = useCallback((stage: Phase) => {
     explainedRef.current.clear();
-    if (stage === 'learn-letter' && letterData?.letter) speakTeachingTake('let-' + letterData.letter.toLowerCase());
     if (stage === 'group-success') {
       const holdKey = stageKeyRef.current;
       window.setTimeout(() => { if (stageKeyRef.current === holdKey) speakStage('group-success', true); }, 2600);
@@ -2169,6 +2168,9 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     if (stage === 'learn-letter') {
       if (!(groupIdx === 0 && letterIdx === 0)) speakStage('next-letter', true);
       speakStage(stage);
+      // The lesson says where we are, then Leo teaches this letter and its word,
+      // then the letter is heard again and written. Nothing is asked first.
+      if (letterData?.letter) speakTeachingTake('let-' + letterData.letter.toLowerCase());
       speakLetterInGuide(letterData?.letter);
       speakStage('learn-letter-guide');
       return;
