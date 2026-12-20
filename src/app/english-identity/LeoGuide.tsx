@@ -1,5 +1,6 @@
 'use client';
 
+import LeoWave from './LeoWave';
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -228,6 +229,9 @@ export default function LeoLion({
           }}
           className="relative"
         >
+          {/* موجات صوت خارجى من ليو بدل الدايره اللي كانت حواليه */}
+          <LeoWave size={lionSize} active={!!speaking} />
+
           {/* توهج ضوئي خلف الأسد */}
           <motion.div
             className="absolute inset-0 rounded-full"
@@ -271,8 +275,6 @@ export default function LeoLion({
                   : `drop-shadow(0 6px 14px ${idleGlowColor}80)`,
               transition: 'all 0.3s ease',
               cursor: onTap ? 'pointer' : undefined,
-              outline: speaking ? '2px solid #FFB70366' : undefined,
-              borderRadius: speaking ? '50%' : undefined,
             }}
             draggable={false}
           />

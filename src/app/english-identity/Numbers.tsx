@@ -1579,14 +1579,16 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
   return (
     <div className="h-[100dvh] text-white relative overflow-hidden" dir="rtl" data-lesson-stage={phase} style={{ fontFamily: "'Tajawal', sans-serif" }}>
       {guideText && (
-        <div dir="rtl" role="status" aria-live="polite" style={{
-          position: 'fixed', left: 10, right: 10, bottom: 96, zIndex: 60,
-          background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
-          borderRadius: 16, padding: '10px 14px', color: '#fff', fontSize: 13,
-          fontWeight: 700, lineHeight: 1.7, textAlign: 'right',
-          boxShadow: '0 10px 24px rgba(0,0,0,.45)', pointerEvents: 'none',
-        }}>
-          {guideText}
+        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 96, zIndex: 60, display: 'flex', justifyContent: 'center', padding: '0 12px', pointerEvents: 'none' }}>
+          <div dir="rtl" role="status" aria-live="polite" style={{
+            display: 'inline-block', maxWidth: 300,
+            background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
+            borderRadius: 14, padding: '7px 12px', color: '#fff', fontSize: 12,
+            fontWeight: 700, lineHeight: 1.6, textAlign: 'center',
+            boxShadow: '0 10px 24px rgba(0,0,0,.45)',
+          }}>
+            {guideText}
+          </div>
         </div>
       )}
       <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{sync.active?'درس الأرقام':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{currentNum?.en} · {phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav>{phase!=='group-success'&&phase!=='all-done'&&<p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالإنجليزية</p>}<ScreenBackground activeColor={currentNum?.color || '#FFB703'} />

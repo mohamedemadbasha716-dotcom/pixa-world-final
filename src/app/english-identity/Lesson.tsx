@@ -2286,14 +2286,16 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       <div className="fixed top-[58px] md:top-[58px] left-2 z-40 bg-slate-950/85 text-amber-200 rounded-xl px-3 py-1 text-xs">{sync.active?'درس الحروف A–Z':'درس الحروف A–Z'}</div>{hintText&&<button onClick={()=>setHintText('')} className="fixed bottom-28 inset-x-6 z-50 bg-amber-100 text-slate-950 rounded-xl p-4">{hintText} · إغلاق</button>}<nav aria-label="التنقل في المرحلة الحالية" className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex gap-2 items-center justify-center"><button aria-label="المرحلة السابقة" title="المرحلة السابقة" disabled={currentRank===0} onClick={()=>navigateLetter(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">→</button><span className="text-xs bg-slate-950/90 rounded-xl px-2 py-1" dir="ltr">{letterData.letter} · {phase==='learn-letter'?'الحرف':phase==='learn-word'?'الكلمة':phase==='speak-word'?'الكلام':'الاختبار'}</span><button aria-label="المرحلة التالية" title="المرحلة التالية" disabled={currentRank>=furthest} onClick={()=>navigateLetter(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200/50 disabled:opacity-30">←</button></nav><p id="identity-audio-status" role="status" className="fixed bottom-[90px] left-3 right-3 z-40 text-center text-xs text-white bg-slate-950/80 rounded-lg p-1 empty:hidden"></p><ScreenBackground isMobile={isMobile} activeColor={activeColor} phase={phase} />
 
             {guideText && (
-        <div dir="rtl" role="status" aria-live="polite" style={{
-          position: 'fixed', left: 10, right: 10, bottom: 96, zIndex: 60,
-          background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
-          borderRadius: 16, padding: '10px 14px', color: '#fff', fontSize: 13,
-          fontWeight: 700, lineHeight: 1.7, textAlign: 'right',
-          boxShadow: '0 10px 24px rgba(0,0,0,.45)', pointerEvents: 'none',
-        }}>
-          {guideText}
+        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 96, zIndex: 60, display: 'flex', justifyContent: 'center', padding: '0 12px', pointerEvents: 'none' }}>
+          <div dir="rtl" role="status" aria-live="polite" style={{
+            display: 'inline-block', maxWidth: 300,
+            background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
+            borderRadius: 14, padding: '7px 12px', color: '#fff', fontSize: 12,
+            fontWeight: 700, lineHeight: 1.6, textAlign: 'center',
+            boxShadow: '0 10px 24px rgba(0,0,0,.45)',
+          }}>
+            {guideText}
+          </div>
         </div>
       )}
 <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{stopPracticeAudio();if(onCharacter)onCharacter();else location.assign('/english-adventure?practice=1&map=1')}}/><LeoLion mood={leoMood} message={leoMessage} idleGlowColor="#FFB703" onTap={repeatGuide} speaking={guideSpeaking} />
