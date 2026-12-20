@@ -90,6 +90,9 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   // from its own speak() - so the line is said once per stage and the player is
   // still released to make its own sound.
   const key=index+':'+kind;
+  // A short trace so a QA harness can see which line the page decided to say,
+  // and why a stage said nothing.
+  try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({stage:key,again:saidStageRef.current===key})}catch{/* trace only */}
   if(saidStageRef.current===key){
    if(pendingGoRef.current){pendingGoRef.current=false;try{frame.current?.contentWindow?.postMessage({type:'pixa-audio-go'},location.origin)}catch{/* frame gone */}}
    return;
@@ -101,6 +104,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   // said with its meaning, before the card asks for anything.
   const teaching=teachingPlan(kind,words).filter(take=>!taughtRef.current.has(take.slug));
   for(const take of teaching)taughtRef.current.add(take.slug);
+  try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({plan:teaching.map(take=>take.slug),words:words.slice(0,3)})}catch{/* trace only */}
   const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
   enqueue(async(gen)=>{
    for(const take of teaching){
