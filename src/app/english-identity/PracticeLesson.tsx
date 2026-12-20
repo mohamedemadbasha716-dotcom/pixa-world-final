@@ -115,13 +115,21 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   // stage line against a counter that the player's own stage message kept
   // bumping, so the line was dropped a moment before it could play.
   void (async()=>{
+   // The lesson's own opening comes first, once, before any word: it is what
+   // tells the child where they are. Then the words this card uses, then the
+   // line for this kind of card.
+   if(opening){
+    const result=await runGuideLine(opening);
+    if(announcedRef.current!==key)return;
+    if(result==='blocked')unlockGuideAudio();
+   }
    for(const take of teaching){
     if(announcedRef.current!==key)return;
     const result=await speakGuideLine({id:take.slug,text:take.line,audio:take.audio,recordedOnly:true},englishPracticeGuide.voiceLocale);
     if(announcedRef.current!==key)return;
     if(result==='blocked')unlockGuideAudio();
    }
-   for(const entry of [opening,stageLine]){
+   for(const entry of [stageLine]){
     if(!entry)continue;
     if(announcedRef.current!==key)return;
     const result=await runGuideLine(entry);
