@@ -9,6 +9,29 @@ import {teachingPlan, missingTakes} from '@/lib/guide/teaching';
 import {speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, preloadGuideTakes, type GuidePlayResult} from '@/lib/guide/speaker';
 
 /**
+ * The kinds of activity the practice lessons are built from, as the player names
+ * them, and the guide line each one speaks. The player calls the write stage
+ * "word-write", the recording stage "word-speech" and the word choice
+ * "word-use"; the guide has one line per kind of screen, so they meet here.
+ */
+const GUIDE_KIND: Record<string, string> = {
+ 'word-write': 'write',
+ 'word-speech': 'say',
+ 'word-use': 'pick',
+ 'word-order': 'order',
+ order: 'order',
+ paint: 'paint',
+ body: 'body',
+ choice: 'choice',
+ load: 'load',
+};
+
+function guideKind(task: string, prompt: string): string {
+ if (task === 'choice' && /listen/i.test(prompt)) return 'listen';
+ return GUIDE_KIND[task] || task;
+}
+
+/**
  * The practice lessons on the first map run inside the embedded player as a
  * list of activities. Leo sits in this page, not in the player, so his line can
  * be spoken before the activity makes its own sound: the player asks for the
@@ -27,6 +50,8 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  const queueRef=useRef<Promise<void>>(Promise.resolve());
  const stageKeyRef=useRef('');
  const pendingGoRef=useRef(false);
+ // Set the first time the player announces a stage itself.
+ const toldRef=useRef(false);
  // The opening belongs to the lesson, not to the item: the player restarts its
  // stage list at index 0 for every word, so gating the opening on index===0
  // made it play again on father, mother and every item after them.
@@ -111,13 +136,15 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
    if(e.origin!==location.origin||e.source!==frame.current?.contentWindow)return;
    const data=e.data||{};
    if(data.type==='pixa-stage'){
+    toldRef.current=true;
     setStage({index:Number(data.index)||0,total:Number(data.total)||5,furthest:Number(data.furthest)||0,kind:String(data.kind||'')});
     const key=`${data.index}:${data.kind}`;
     if(stageKeyRef.current!==key){stageKeyRef.current=key;cutGuide();setLeoMood('idle')}
    }
    if(data.type==='pixa-wants-audio'){
     pendingGoRef.current=true;
-    sayStage(Number(data.index ?? stage.index ?? 0),String(data.kind ?? stage.kind ?? ''),Array.isArray(data.words)?data.words.map(String):[]);
+    toldRef.current=true;
+    sayStage(Number(data.index ?? stage.index ?? 0),guideKind(String(data.kind ?? ''),String(data.prompt ?? '')),Array.isArray(data.words)?data.words.map(String):[]);
    }
    if(data.type==='pixa-exit'&&member)onExit();
    if(data.type==='pixa-reward'&&data.points===10)setStats(s=>({...s,points:s.points+10,streak:s.streak+1}));
@@ -135,9 +162,12 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   const read=()=>{
    const doc=frame.current?.contentDocument;
    if(!doc)return;
+   // The player announces its own stage now. This stays only for a build that
+   // stops announcing, so it never speaks over a line already being said.
+   if(toldRef.current)return;
    // The practice layout does not use the player's own class names, so the stage
    // is found by its shape: the "n / m" counter, and the English on the card.
-   const counterEl=Array.from(doc.querySelectorAll('div,span,p,output')).find(el=>el.children.length===0&&/^\s*\d+\s*\/\s*\d+\s*$/.test((el.textContent||'').trim()));
+   const counterEl=Array.from(doc.querySelectorAll('div,span,p,output')).find(el=>el.children.length===0&&/^[^\d]{0,12}\d+\s*\/\s*\d+\s*$/.test((el.textContent||'').trim()));
    const counter=(counterEl?.textContent||'').trim();
    const hasPaint=!!doc.querySelector('.paint-pot, .paint-palette');
    const hasBody=!!doc.querySelector('.body-target, .body-game');

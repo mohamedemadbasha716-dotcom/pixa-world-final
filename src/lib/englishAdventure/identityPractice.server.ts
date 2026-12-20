@@ -22,27 +22,35 @@ speak=function(text,onDone){
  return true;
 };
 // The player re-wraps its own renderTask more than once while it boots, so a
-// single assignment here gets buried and the stage is never announced. This
-// wraps whatever renderTask currently is, marks the wrapper, and re-checks for a
-// few hundred milliseconds until the last wrap is ours.
-const identityAnnounce=function(){};
+// single assignment here gets buried and the stage is never announced. Wrapping
+// alone never held: the last wrap the player installs is not ours, and the page
+// stayed silent for the whole lesson. So the stage is read from the player's own
+// state on a short tick instead, which needs no cooperation from its render.
 let identityRender=renderTask;
-const identityWrap=function(){
- identityHold=true;
+let identitySaid='';
+const identityTell=function(){
  if(identityAttempt!==attempt?.attemptId){identityAttempt=attempt?.attemptId;identityStages.clear();identityFurthest=0;}
  identityFurthest=Math.max(identityFurthest,state.index);
  if(!identityStages.has(state.index))identityStages.set(state.index,{state:structuredClone(state),attempt:structuredClone(attempt),result:structuredClone(serverResult),record:structuredClone(practiceAttempts.get(attempt.attemptId))});
- identityRender();window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:identityFurthest,kind:(state.lesson.tasks[state.index]||{}).type||''},location.origin);
  // Every stage asks for Leo's line, not only the stages that make their own
- // sound. The request used to come from inside the player's own speak(), so a
- // stage with no audio of its own - recording the word, choosing the word - ran
- // without him. The parent page answers with pixa-audio-go; a stage that never
- // calls speak simply ignores it.
+ // sound. The parent page answers with pixa-audio-go; a stage that never calls
+ // speak simply ignores it.
  const identityTask=state.lesson.tasks[state.index]||{};
+ const identityKey=state.index+'|'+(identityTask.type||'');
+ if(identityKey===identitySaid)return;
+ identitySaid=identityKey;
+ try{window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:identityFurthest,kind:identityTask.type||''},location.origin)}catch(err){}
  // Leo teaches the words this card uses, so the card is the application of what
- // he just said. The words travel with the announcement.
- const identityWords=[identityTask.answer,...(Array.isArray(identityTask.words)?identityTask.words:[]),identityTask.prompt].filter(x=>typeof x==='string');
- try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:identityTask.type||'',words:identityWords},location.origin)}catch(err){}
+ // he just said. The words and the question travel with the announcement.
+ // The answer is not always a string - a numbers card answers with a digit -
+ // and a dropped answer is a card with nothing taught for it.
+ const identityWords=[identityTask.answer,...(Array.isArray(identityTask.words)?identityTask.words:[]),identityTask.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
+ try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:identityTask.type||'',words:identityWords,prompt:String(identityTask.prompt||'')},location.origin)}catch(err){}
+};
+const identityWrap=function(){
+ identityHold=true;
+ identityRender();
+ try{identityTell()}catch(err){}
 };
 const identityInstall=function(){
  const current=renderTask;
@@ -52,6 +60,7 @@ const identityInstall=function(){
  renderTask=wrapped;
 };
 identityInstall();setTimeout(identityInstall,0);setTimeout(identityInstall,120);setTimeout(identityInstall,600);
+setInterval(()=>{try{identityTell()}catch(err){}},250);
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}
 });
@@ -106,6 +115,19 @@ renderTask=function(){
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(false&&e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);renderTask();heading()}
 });
+// The member build reads the stage the same way: the player's own state, on a
+// tick, because its render function is re-wrapped past any assignment of ours.
+let identitySaid='';
+const identityTell=function(){
+ const task=state.lesson.tasks[state.index]||{};
+ const key=state.index+'|'+(task.type||'');
+ if(key===identitySaid)return;
+ identitySaid=key;
+ try{window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:state.index,kind:task.type||''},location.origin)}catch(err){}
+ const words=[task.answer,...(Array.isArray(task.words)?task.words:[]),task.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
+ try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:task.type||'',words,prompt:String(task.prompt||'')},location.origin)}catch(err){}
+};
+setInterval(()=>{try{identityTell()}catch(err){}},250);
 let identityReady=false;renderMap=function(){if(identityReady)window.parent.postMessage({type:'pixa-exit'},location.origin)};
 setTimeout(()=>{identityReady=true},4000);
 queueMicrotask(()=>overview(${JSON.stringify(lesson)}));

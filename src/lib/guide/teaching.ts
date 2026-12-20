@@ -17,6 +17,11 @@ const KIND_INTRO: Record<string, string> = {
   order: 'word-intro',
   paint: 'colour-intro',
   body: 'body-intro',
+  // The write, say and pick screens are the three steps of one new word, so the
+  // word is introduced once, on the first of them.
+  write: 'word-intro',
+  say: 'word-intro',
+  pick: 'word-intro',
 };
 
 /** A word the lesson teaches, by its English spelling, to its teaching take. */
@@ -33,6 +38,9 @@ const WORD_SLUGS: Record<string, string> = {
   // numbers
   one: 'num-one', two: 'num-two', three: 'num-three', four: 'num-four', five: 'num-five',
   six: 'num-six', seven: 'num-seven', eight: 'num-eight', nine: 'num-nine', ten: 'num-ten',
+  // The cards that ask for a number carry the digit, not the word.
+  '1': 'num-one', '2': 'num-two', '3': 'num-three', '4': 'num-four', '5': 'num-five',
+  '6': 'num-six', '7': 'num-seven', '8': 'num-eight', '9': 'num-nine', '10': 'num-ten',
   // family
   mother: 'fam-mother', father: 'fam-father', sister: 'fam-sister', brother: 'fam-brother',
   grandmother: 'fam-grandmother', grandfather: 'fam-grandfather', baby: 'fam-baby', family: 'fam-family',
@@ -62,32 +70,46 @@ const FUNCTION_SLUGS: Record<string, string> = {
 };
 
 function clean(word: string): string {
-  return word.toLowerCase().replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
+  return String(word ?? '').toLowerCase().replace(/\s+/g, ' ').replace(/[.,!?;:]+$/, '').trim();
+}
+
+/**
+ * The takes are keyed by the folder they live in, so a slug alone finds
+ * nothing. This was the whole teaching pass failing silently: every lookup
+ * missed, every card went unannounced, and nothing said why.
+ */
+function take(slug: string | undefined, folder: 'intro' | 'words' | 'fw'): TeachingTake | null {
+  if (!slug) return null;
+  return teachingTake(folder + ':' + slug);
 }
 
 /** The teaching takes a card needs, in the order he set. */
 export function teachingPlan(kind: string, words: string[]): TeachingTake[] {
   const plan: TeachingTake[] = [];
   const seen = new Set<string>();
-  const push = (slug: string | undefined) => {
+  const push = (slug: string | undefined, folder: 'intro' | 'words' | 'fw' = 'words') => {
     if (!slug || seen.has(slug)) return;
-    const take = teachingTake(slug);
-    if (!take) return;
+    const found = take(slug, folder);
+    if (!found) return;
     seen.add(slug);
-    plan.push(take);
+    plan.push(found);
   };
-  push(KIND_INTRO[kind]);
+  push(KIND_INTRO[kind], 'intro');
   for (const raw of words) {
-    if (!raw) continue;
+    if (raw === null || raw === undefined || raw === '') continue;
     const word = clean(raw);
     const sentence = SENTENCE_SLUGS[word];
     if (sentence) {
       // A sentence is only asked after its small words have each been taught.
-      for (const part of word.split(' ')) push(FUNCTION_SLUGS[part]);
+      for (const part of word.split(' ')) push(FUNCTION_SLUGS[part], 'fw');
       push(sentence);
       continue;
     }
-    push(WORD_SLUGS[word]);
+    // A card's own words include the small ones ("is", "my", "this"), and those
+    // live in their own folder.
+    const named = WORD_SLUGS[word];
+    if (named) push(named);
+    else push(FUNCTION_SLUGS[word], 'fw');
   }
   return plan;
 }
@@ -96,10 +118,11 @@ export function teachingPlan(kind: string, words: string[]): TeachingTake[] {
 export function missingTakes(words: string[]): string[] {
   const missing: string[] = [];
   for (const raw of words) {
-    if (!raw) continue;
+    if (raw === null || raw === undefined || raw === '') continue;
     const word = clean(raw);
     if (SENTENCE_SLUGS[word] || WORD_SLUGS[word] || FUNCTION_SLUGS[word]) continue;
-    if (!missing.includes(raw)) missing.push(raw);
+    const label = String(raw);
+    if (!missing.includes(label)) missing.push(label);
   }
   return missing;
 }
