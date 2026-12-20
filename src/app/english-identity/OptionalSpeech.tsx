@@ -11,7 +11,7 @@ import {speakPractice,stopPracticeAudio} from './audio';
 
 const IDLE:SpeechState={kind:'idle',message:'اضغط على المايك وقول الكلمة.'};
 
-export default function OptionalSpeech({word,onNext,visual,color='#9D4EDD'}:{word:string;onNext:(outcome?:'success'|'skip')=>void;visual?:ReactNode;color?:string}){
+export default function OptionalSpeech({word,onNext,visual,color='#9D4EDD',speak}:{word:string;onNext:(outcome?:'success'|'skip')=>void;visual?:ReactNode;color?:string;speak?:(text:string)=>void}){
  const [state,setState]=useState<SpeechState>(IDLE);
  const skipOnce=useRef(false),generation=useRef(0),advance=useRef<ReturnType<typeof setTimeout>|null>(null);
  const controller=useRef<ReturnType<typeof createSpeechController>|null>(null);
@@ -33,7 +33,7 @@ export default function OptionalSpeech({word,onNext,visual,color='#9D4EDD'}:{wor
   {visual&&<div style={{display:'flex',justifyContent:'center',margin:'10px 0 2px'}}>{visual}</div>}
   <p lang="en-GB" dir="ltr" style={{fontSize:30,fontWeight:900,overflowWrap:'anywhere',margin:'6px 0 8px'}}>{word}</p>
   <div style={{display:'flex',justifyContent:'center',alignItems:'center',gap:14}}>
-   <button type="button" aria-label="اسمع الكلمة" onClick={()=>{controller.current?.cancel();setState(s=>s.kind==='success'?s:{kind:'idle',message:'اسمع الكلمة، وبعدها اضغط على المايك.'});speakPractice(word)}} style={{width:48,height:48,borderRadius:'50%',background:'linear-gradient(135deg,#fbbf24,#f59e0b)',color:'#172554',display:'flex',alignItems:'center',justifyContent:'center',border:'2px solid #fde68a'}}><Volume2 size={22} aria-hidden="true"/></button>
+   <button type="button" aria-label="اسمع الكلمة" onClick={()=>{controller.current?.cancel();setState(s=>s.kind==='success'?s:{kind:'idle',message:'اسمع الكلمة، وبعدها اضغط على المايك.'});(speak??speakPractice)(word)}} style={{width:48,height:48,borderRadius:'50%',background:'linear-gradient(135deg,#fbbf24,#f59e0b)',color:'#172554',display:'flex',alignItems:'center',justifyContent:'center',border:'2px solid #fde68a'}}><Volume2 size={22} aria-hidden="true"/></button>
    <button type="button" aria-label="ابدأ المايك" disabled={listening||state.kind==='success'} onClick={start} style={{width:64,height:64,borderRadius:'50%',background:listening?'#b91c1c':'linear-gradient(135deg,#8b5cf6,#6d28d9)',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',border:'3px solid rgba(255,255,255,.7)',boxShadow:listening?'0 0 0 8px rgba(185,28,28,.35)':'0 8px 24px rgba(109,40,217,.6)'}}><Mic size={28} aria-hidden="true"/></button>
   </div>
   <p role="status" aria-live="polite" data-speech-state={state.kind} style={{fontSize:14,lineHeight:1.7,minHeight:44,margin:'10px 0 4px'}}>{state.message}</p>

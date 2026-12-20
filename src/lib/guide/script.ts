@@ -134,6 +134,66 @@ export const englishLettersGuide: GuideScript = {
   },
 };
 
+/**
+ * English numbers lesson, Leo the lion. Same rules as the letters lesson: the
+ * thing itself (the number) is pronounced by its own take, then one generic
+ * sentence says what the child does with it. Nothing is spliced, and a line
+ * never falls back to the device voice.
+ */
+export const englishNumbersGuide: GuideScript = {
+  language: 'en',
+  character: 'ليو',
+  voiceLocale: 'ar-EG',
+  lines: {
+    // The first entry into the lesson: where the child is and what the stage
+    // wants from him. One take, no number in it.
+    'lesson-open': () => ({
+      id: 'lesson-open',
+      text: 'إحنا في درس الأرقام. هنبدأ بأول رقم: اسمع الرقم من السماعة، واكتبه في الخانة اللي قدامك.',
+      audio: '/guide/en/numbers/numbers-open.mp3',
+      recordedOnly: true,
+    }),
+    // After the number itself is heard on the listening stage.
+    'listen-guide': () => ({
+      id: 'listen-guide',
+      text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الرقم.',
+      audio: '/guide/en/numbers/numbers-listen-guide.mp3',
+      recordedOnly: true,
+    }),
+    // After the number's name is heard on the writing stage.
+    'write-guide': () => ({
+      id: 'write-guide',
+      text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الاسم بالحروف الإنجليزية.',
+      audio: '/guide/en/numbers/numbers-write-guide.mp3',
+      recordedOnly: true,
+    }),
+    speak: () => ({
+      id: 'speak',
+      text: 'دورك انت. قول الرقم بصوتك.',
+      audio: '/guide/en/numbers/numbers-speak.mp3',
+      recordedOnly: true,
+    }),
+    use: () => ({
+      id: 'use',
+      text: 'عدّ الصور اللي على الشاشة، واختار اسم الرقم الصح.',
+      audio: '/guide/en/numbers/numbers-use.mp3',
+      recordedOnly: true,
+    }),
+    test: () => ({
+      id: 'test',
+      text: 'آخر حاجة في المجموعة. دوّر على الرقم الصح في الكروت. أنا معاك.',
+      audio: '/guide/en/numbers/numbers-test.mp3',
+      recordedOnly: true,
+    }),
+    'group-success': () => ({
+      id: 'group-success',
+      text: 'خلصت المجموعة كلها. يلا نكمّل.',
+      audio: '/guide/en/letters/group-success.mp3',
+      recordedOnly: true,
+    }),
+  },
+};
+
 const scripts: Record<string, GuideScript> = {
   en: englishLettersGuide,
 };

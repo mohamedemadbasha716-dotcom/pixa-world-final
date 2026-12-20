@@ -14,7 +14,9 @@ import {TopHUD,BottomHUD,FitStage,GlassCard} from './Lesson';
 import ReturnMenu from './ReturnMenu';
 import OptionalSpeech from './OptionalSpeech';
 import {useStageSync,StageSyncProvider} from './stageSync';
-import {speakPractice as speakEnglishNumber,stopPracticeAudio} from './audio';
+import {playPracticeTake as speakEnglishNumber,stopPracticeAudio,preloadPracticeAudio} from './audio';
+import { englishNumbersGuide, lineFor as guideLineFor, type GuideEntry } from '@/lib/guide/script';
+import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, waitForOtherSound, preloadGuideTakes, type GuidePlayResult } from '@/lib/guide/speaker';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
 
 import LeoLion,{type LeoMood,type LeoMessage} from './LeoGuide';
@@ -920,8 +922,8 @@ function ListenPhase({ numData, allNumbers, groupTitle, onDone, onLeoReact, onCo
 
   useEffect(() => {
     setInput(''); setStatus('idle'); busy.current = false;
-    const t = setTimeout(() => { speakEnglishNumber(numData.en); }, 500);
-    return () => clearTimeout(t);
+    // ليو هو اللي بينطق الرقم بالترتيب، فالمرحلة ما بتنطقش لوحدها
+    return () => {};
   }, [numData.num]);
 
   const handleMobileCorrect = async (cx: number, cy: number) => {
@@ -1043,7 +1045,7 @@ function WritePhase({ numData, groupTitle, onDone, onLeoReact, onCombo, onCorrec
   const inputRef = useRef<HTMLInputElement>(null);
   const sync = useStageSync(); const busy = useRef(false); const [retry, setRetry] = useState(0);
 
-  useEffect(() => { setInput(''); setStatus('idle'); busy.current = false; const t = setTimeout(() => speakEnglishNumber(numData.en), 400); return () => clearTimeout(t); }, [numData.num]);
+  useEffect(() => { setInput(''); setStatus('idle'); busy.current = false; return () => {}; }, [numData.num]);
 
   const handleMobileComplete = async (cx: number, cy: number) => {
     if (sync.active) { const r = await sync.submit('en-number:' + numData.num + ':write', numData.en, undefined, true); if (r && !r.correct) { onLeoReact('sad'); setRetry(k => k + 1); return; } }
@@ -1150,17 +1152,20 @@ function WritePhase({ numData, groupTitle, onDone, onLeoReact, onCombo, onCorrec
 // ═══════════════════════════════════════
 // 🎤 Phase 3: Speaking Practice
 // ═══════════════════════════════════════
-function LondonEyeTest({ groupNumbers, onPass, onLeoReact, onCombo, onCorrect }: {
+function LondonEyeTest({ groupNumbers, onPass, onLeoReact, onCombo, onCorrect, onSayNumber }: {
   groupNumbers: EnglishNumberItem[]; onPass: () => void;
   onLeoReact: (m: LeoMood) => void; onCombo: () => void;
   onCorrect: (x: number, y: number) => void;
+  onSayNumber?: (en: string) => void;
 }) {
   const [targetIdx, setTargetIdx] = useState(0);
   const targetNum = groupNumbers[targetIdx];const solved=useRef(new Set<number>());const sync=useStageSync();const busy=useRef(false);
 
   useEffect(() => {
+    // ليو بيقول الرقم بصوته هو، من التسجيل، بدل جملة إنجليزية بصوت الجهاز
     if (targetNum) {
-      speakEnglishNumber(`Find number ${targetNum.en}`);
+      if (onSayNumber) onSayNumber(targetNum.en);
+      else void speakEnglishNumber(targetNum.en);
     }
   }, [targetIdx, targetNum]);
 
@@ -1355,6 +1360,156 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
 
   const currentGroup = ENGLISH_NUMBER_GROUPS[groupIdx];
   const currentNum = currentGroup?.numbers[numIdx];
+
+  // ─── دليل ليو في درس الأرقام: سطر واحد في المرة، والرقم نفسه بصوته ───
+  const [guideText, setGuideText] = useState<string | null>(null);
+  const [guideSpeaking, setGuideSpeaking] = useState(false);
+  const lastGuideRef = useRef<GuideEntry | null>(null);
+  const explainedRef = useRef(new Set<string>());
+  const pendingGuideRef = useRef(false);
+  const unlockArmedRef = useRef(false);
+  const stageKeyRef = useRef('');
+  const phaseRef = useRef<Phase>(phase);
+  phaseRef.current = phase;
+  const queueGenRef = useRef(0);
+  const queueRef = useRef<Promise<void>>(Promise.resolve());
+
+  const runGuideLine = useCallback(async (entry: GuideEntry | null): Promise<GuidePlayResult> => {
+    if (!entry) return 'failed';
+    lastGuideRef.current = entry;
+    setGuideText(entry.text);
+    setGuideSpeaking(true);
+    const result = await speakGuideLine(entry, englishNumbersGuide.voiceLocale);
+    // سطر مالوش تسجيل ما بيتقالش، فاللافتة ما تفضلش مكتوبة على الفاضي
+    if (result === 'failed') setGuideText(null);
+    setGuideSpeaking(false);
+    return result;
+  }, []);
+
+  const enqueue = useCallback((job: (gen: number) => Promise<void>) => {
+    const gen = queueGenRef.current;
+    queueRef.current = queueRef.current
+      .then(() => (gen === queueGenRef.current && !pendingGuideRef.current ? job(gen) : undefined))
+      .catch(() => {});
+  }, []);
+
+  const cutGuide = useCallback(() => {
+    queueGenRef.current += 1;
+    queueRef.current = Promise.resolve();
+    stopGuide();
+    setGuideSpeaking(false);
+  }, []);
+
+  const retryAfterUnlockRef = useRef<() => void>(() => {});
+  const armUnlock = useCallback(() => {
+    if (unlockArmedRef.current || isGuideAudioUnlocked()) return;
+    unlockArmedRef.current = true;
+    const open = () => {
+      unlockGuideAudio();
+      window.removeEventListener('pointerdown', open, true);
+      window.removeEventListener('touchstart', open, true);
+      window.removeEventListener('keydown', open, true);
+      unlockArmedRef.current = false;
+      retryAfterUnlockRef.current();
+    };
+    window.addEventListener('pointerdown', open, true);
+    window.addEventListener('touchstart', open, true);
+    window.addEventListener('keydown', open, true);
+  }, []);
+
+  const speakStage = useCallback((stageId: string, force = false) => {
+    if (!force && explainedRef.current.has(stageId)) return;
+    explainedRef.current.add(stageId);
+    const entry = guideLineFor(englishNumbersGuide, stageId, {});
+    if (!entry) return;
+    enqueue(async (gen) => {
+      const result = await runGuideLine(entry);
+      if (gen !== queueGenRef.current) return;
+      pendingGuideRef.current = result === 'blocked';
+      if (result === 'blocked') armUnlock();
+    });
+  }, [enqueue, runGuideLine, armUnlock]);
+
+  // الرقم نفسه بيتقال من تسجيله، وبعدين سطر واحد بيقول للطفل يعمل إيه
+  const speakNumberInGuide = useCallback((en?: string) => {
+    if (!en) return;
+    enqueue(async (gen) => {
+      if (!isGuideAudioUnlocked()) return;
+      await speakEnglishNumber(en);
+      await waitForOtherSound();
+      if (gen !== queueGenRef.current) return;
+    });
+  }, [enqueue]);
+
+  const repeatGuide = useCallback(() => {
+    unlockGuideAudio();
+    const entry = lastGuideRef.current;
+    if (!entry) return;
+    cutGuide();
+    enqueue(async () => { await runGuideLine(entry); });
+  }, [cutGuide, enqueue, runGuideLine]);
+
+  retryAfterUnlockRef.current = () => {
+    if (!pendingGuideRef.current) return;
+    pendingGuideRef.current = false;
+    cutGuide();
+    enterStageRef.current(phaseRef.current);
+  };
+
+  const enterStageRef = useRef<(stage: Phase) => void>(() => {});
+  const enterStage = useCallback((stage: Phase) => {
+    explainedRef.current.clear();
+    if (stage === 'group-success' || stage === 'all-done' || stage === 'group-fail') {
+      if (stage === 'group-success') {
+        const holdKey = stageKeyRef.current;
+        window.setTimeout(() => { if (stageKeyRef.current === holdKey) speakStage('group-success', true); }, 2600);
+      }
+      return;
+    }
+    if (stage === 'listen') {
+      if (groupIdx === 0 && numIdx === 0) speakStage('lesson-open');
+      speakNumberInGuide(currentNum?.en);
+      speakStage('listen-guide');
+      return;
+    }
+    if (stage === 'write') {
+      speakNumberInGuide(currentNum?.en);
+      speakStage('write-guide');
+      return;
+    }
+    if (stage === 'speak') { speakStage('speak'); return; }
+    if (stage === 'use') { speakStage('use'); return; }
+    if (stage === 'test') { speakStage('test'); return; }
+  }, [groupIdx, numIdx, currentNum?.en, speakStage, speakNumberInGuide]);
+  enterStageRef.current = enterStage;
+
+  // كل مرحلة بتتشرح لوحدها، وليو بيبدأ فورًا من غير أي وقفة
+  useEffect(() => {
+    const key = `${groupIdx}:${numIdx}:${phase}`;
+    if (stageKeyRef.current === key) return;
+    stageKeyRef.current = key;
+    cutGuide();
+    enterStage(phase);
+  }, [phase, groupIdx, numIdx, enterStage, cutGuide]);
+
+  useEffect(() => () => stopGuide(), []);
+
+  // التسجيلات بتتجهّز قبل ما المرحلة تفتح
+  useEffect(() => {
+    preloadGuideTakes([
+      '/guide/en/numbers/numbers-open.mp3',
+      '/guide/en/numbers/numbers-listen-guide.mp3',
+      '/guide/en/numbers/numbers-write-guide.mp3',
+      '/guide/en/numbers/numbers-speak.mp3',
+      '/guide/en/numbers/numbers-use.mp3',
+      '/guide/en/numbers/numbers-test.mp3',
+    ]);
+  }, []);
+
+  useEffect(() => {
+    if (!currentNum) return;
+    void preloadPracticeAudio([currentNum.en]);
+  }, [currentNum]);
   useEffect(() => {
     if (!sync.active || !sync.ready || resumed.current) return;
     resumed.current = true;
@@ -1422,9 +1577,20 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
  const navigate=(delta:number)=>{const r=Math.max(0,Math.min(furthest,rank+delta)),g=Math.floor(r/21),local=r%21;epoch.current++;setRevision(x=>x+1);stopPracticeAudio();setGroupIdx(g);setNumIdx(Math.min(4,Math.floor(local/4)));setPhase(local===20?'test':(['listen','write','speak','use'] as Phase[])[local%4])};
 
   return (
-    <div className="h-[100dvh] text-white relative overflow-hidden" dir="rtl" style={{ fontFamily: "'Tajawal', sans-serif" }}>
+    <div className="h-[100dvh] text-white relative overflow-hidden" dir="rtl" data-lesson-stage={phase} style={{ fontFamily: "'Tajawal', sans-serif" }}>
+      {guideText && (
+        <div dir="rtl" role="status" aria-live="polite" style={{
+          position: 'fixed', left: 10, right: 10, bottom: 96, zIndex: 60,
+          background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
+          borderRadius: 16, padding: '10px 14px', color: '#fff', fontSize: 13,
+          fontWeight: 700, lineHeight: 1.7, textAlign: 'right',
+          boxShadow: '0 10px 24px rgba(0,0,0,.45)', pointerEvents: 'none',
+        }}>
+          {guideText}
+        </div>
+      )}
       <ReturnMenu inLesson onMap={handleHomeClick} onCharacter={()=>{epoch.current++;onCharacter()}}/><p className="fixed top-[60px] left-2 z-40 text-[10px] bg-slate-950/90 px-3 py-1 rounded-xl text-amber-200">{sync.active?'درس الأرقام':'درس الأرقام · تجربة المالك بلا حفظ أو مكافآت للحساب'}</p><nav className="fixed top-[102px] md:top-[78px] inset-x-3 flex justify-center items-center gap-2 z-40"><button aria-label="المرحلة السابقة" disabled={rank===0} onClick={()=>navigate(-1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">→</button><span className="text-xs rounded-xl bg-slate-950/90 px-3 py-1">{currentNum?.en} · {phase==='listen'?'استماع':phase==='write'?'كتابة':phase==='speak'?'كلام':'تحدي'}</span><button aria-label="المرحلة التالية" disabled={rank>=furthest} onClick={()=>navigate(1)} className="w-8 h-8 rounded-full bg-slate-950/90 border border-amber-200 disabled:opacity-30">←</button></nav>{phase!=='group-success'&&phase!=='all-done'&&<p id="identity-audio-status" role="status" className="fixed bottom-[90px] inset-x-3 z-40 text-xs text-center rounded-lg p-1 bg-slate-950/85">اسمع الرقم بالإنجليزية</p>}<ScreenBackground activeColor={currentNum?.color || '#FFB703'} />
-      <LeoLion mood={leoMood} message={leoMessage} />
+      <LeoLion mood={leoMood} message={leoMessage} onTap={repeatGuide} speaking={guideSpeaking} />
       
       <ConfettiBurst trigger={confettiTrigger} x={confettiPos.x} y={confettiPos.y} colors={currentNum?.gradient || ['#FFF', '#000']} />
       <FlyingItems items={flyingItems} />
@@ -1442,13 +1608,13 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
             <WritePhase key={`write-${numIdx}-${groupIdx}-${revision}`} groupTitle={currentGroup.title} numData={currentNum} onDone={guard(handleNextStep)} onLeoReact={handleLeoReact} onCombo={() => {}} onCorrect={guard(handleCorrect)} isMobile={isMobile} />
           )}
           {phase === 'speak' && (
-            <OptionalSpeech key={`speak-${numIdx}-${groupIdx}-${revision}`} word={currentNum.en} color={currentNum.color} onNext={guard(handleNextStep)} visual={<HeroNumberDisplay numData={currentNum} isMobile />}/>
+            <OptionalSpeech key={`speak-${numIdx}-${groupIdx}-${revision}`} word={currentNum.en} color={currentNum.color} onNext={guard(handleNextStep)} speak={(t) => { void speakEnglishNumber(t); }} visual={<HeroNumberDisplay numData={currentNum} isMobile />}/>
           )}
           {phase === 'use' && (
             <UsePhase key={`use-${numIdx}-${groupIdx}-${revision}`} numData={currentNum} onDone={guard(handleNextStep)} onLeoReact={handleLeoReact} onCorrect={guard(handleCorrect)} />
           )}
           {phase === 'test' && (
-            <LondonEyeTest key={`test-${groupIdx}-${revision}`} groupNumbers={currentGroup.numbers} onPass={guard(handlePassTest)} onLeoReact={handleLeoReact} onCombo={() => {}} onCorrect={guard(handleCorrect)} />
+            <LondonEyeTest key={`test-${groupIdx}-${revision}`} groupNumbers={currentGroup.numbers} onPass={guard(handlePassTest)} onLeoReact={handleLeoReact} onCombo={() => {}} onCorrect={guard(handleCorrect)} onSayNumber={(en) => speakNumberInGuide(en)} />
           )}
           {phase === 'group-success' && (
             <SuccessScreen key="success" groupTitle={currentGroup.titleAr} onNext={handleNextGroup} />
