@@ -305,6 +305,20 @@ export const englishPracticeGuide: GuideScript = {
       audio: '/guide/en/stages/body.mp3',
       recordedOnly: true,
     }),
+    // The two stages that used to run without Leo: recording the word, and
+    // choosing the word that was just heard.
+    say: () => ({
+      id: 'say',
+      text: 'دوس على المايك، وبعدين قول الكلمة اللي سمعتها بصوتك، واستنى لحد ما يرد عليك.',
+      audio: '/guide/en/stages/say.mp3',
+      recordedOnly: true,
+    }),
+    pick: () => ({
+      id: 'pick',
+      text: 'دلوقتي اختار الكلمة اللي لسه سمعتها من الكلمات اللي قدامك.',
+      audio: '/guide/en/stages/pick.mp3',
+      recordedOnly: true,
+    }),
   },
 };
 
