@@ -1471,7 +1471,10 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
     if (!take || taughtNumbersRef.current.has(take.slug)) return;
     taughtNumbersRef.current.add(take.slug);
     enqueue(async (gen) => {
+      setGuideText(take.line);
+      setGuideSpeaking(true);
       const result = await speakGuideLine({ id: take.slug, text: take.line, audio: take.audio, recordedOnly: true }, englishNumbersGuide.voiceLocale);
+      if (gen === queueGenRef.current) setGuideSpeaking(false);
       if (gen !== queueGenRef.current) return;
       if (result === 'blocked') unlockGuideAudio();
     });

@@ -2148,7 +2148,11 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     if (!take || taughtLettersRef.current.has(take.slug)) return;
     taughtLettersRef.current.add(take.slug);
     enqueue(async (gen) => {
+      // The printed line is the take's own line, from the manifest, so the two cannot drift.
+      setGuideText(take.line);
+      setGuideSpeaking(true);
       const result = await speakGuideLine({ id: take.slug, text: take.line, audio: take.audio, recordedOnly: true }, englishLettersGuide.voiceLocale);
+      if (gen === queueGenRef.current) setGuideSpeaking(false);
       if (gen !== queueGenRef.current) return;
       if (result === 'blocked') unlockGuideAudio();
     });
