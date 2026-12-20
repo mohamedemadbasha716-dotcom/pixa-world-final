@@ -5,6 +5,7 @@ import {TopHUD,BottomHUD} from './Lesson';
 import ReturnMenu from './ReturnMenu';
 import LeoGuide, {type LeoMood} from './LeoGuide';
 import {englishPracticeGuide, lineFor, type GuideEntry} from '@/lib/guide/script';
+import {teachingPlan, missingTakes} from '@/lib/guide/teaching';
 import {speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, preloadGuideTakes, type GuidePlayResult} from '@/lib/guide/speaker';
 
 /**
@@ -31,6 +32,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  // made it play again on father, mother and every item after them.
  const openingPlayedRef=useRef(false);
  const saidStageRef=useRef('');
+ const taughtRef=useRef<Set<string>>(new Set());
 
  const runGuideLine=useCallback(async(entry:GuideEntry|null):Promise<GuidePlayResult>=>{
   if(!entry)return 'failed';
@@ -58,7 +60,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
 
  // The player is holding its first sound: say what the activity wants, then
  // release it. A stage with no line of its own releases it straight away.
- const sayStage=useCallback((index:number,kind:string)=>{
+ const sayStage=useCallback((index:number,kind:string,words:string[]=[])=>{
   // The player now announces a stage twice - once when it renders it and once
   // from its own speak() - so the line is said once per stage and the player is
   // still released to make its own sound.
@@ -70,8 +72,17 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   saidStageRef.current=key;
   const opening=!openingPlayedRef.current&&index===0?lineFor(englishPracticeGuide,'open:'+lesson.id,{}):null;
   if(opening)openingPlayedRef.current=true;
+  // Teaching first: the framing line and the words this card uses, each one
+  // said with its meaning, before the card asks for anything.
+  const teaching=teachingPlan(kind,words).filter(take=>!taughtRef.current.has(take.slug));
+  for(const take of teaching)taughtRef.current.add(take.slug);
   const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
   enqueue(async(gen)=>{
+   for(const take of teaching){
+    const result=await speakGuideLine({id:take.slug,text:take.line,audio:take.audio,recordedOnly:true},englishPracticeGuide.voiceLocale);
+    if(gen!==queueGenRef.current)return;
+    if(result==='blocked')unlockGuideAudio();
+   }
    for(const entry of [opening,stageLine]){
     if(!entry)continue;
     const result=await runGuideLine(entry);
@@ -106,7 +117,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
    }
    if(data.type==='pixa-wants-audio'){
     pendingGoRef.current=true;
-    sayStage(Number(data.index ?? stage.index ?? 0),String(data.kind ?? stage.kind ?? ''));
+    sayStage(Number(data.index ?? stage.index ?? 0),String(data.kind ?? stage.kind ?? ''),Array.isArray(data.words)?data.words.map(String):[]);
    }
    if(data.type==='pixa-exit'&&member)onExit();
    if(data.type==='pixa-reward'&&data.points===10)setStats(s=>({...s,points:s.points+10,streak:s.streak+1}));
