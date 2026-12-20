@@ -1,30 +1,4 @@
 folder	slug	exact_arabic_line
-letters	let-a	حرف A، والكلمة هي Apple، يعني تفاحة.
-letters	let-b	حرف B، والكلمة هي Ball، يعني كرة.
-letters	let-c	حرف C، والكلمة هي Cat، يعني قطة.
-letters	let-d	حرف D، والكلمة هي Dog، يعني كلب.
-letters	let-e	حرف E، والكلمة هي Egg، يعني بيضة.
-letters	let-f	حرف F، والكلمة هي Fish، يعني سمكة.
-letters	let-g	حرف G، والكلمة هي Goat، يعني ماعز.
-letters	let-h	حرف H، والكلمة هي Hat، يعني قبعة.
-letters	let-i	حرف I، والكلمة هي Iguana، يعني سحلية.
-letters	let-j	حرف J، والكلمة هي Juice، يعني عصير.
-letters	let-k	حرف K، والكلمة هي Kite، يعني طائرة ورقية.
-letters	let-l	حرف L، والكلمة هي Lion، يعني أسد.
-letters	let-m	حرف M، والكلمة هي Monkey، يعني قرد.
-letters	let-n	حرف N، والكلمة هي Nest، يعني عش.
-letters	let-o	حرف O، والكلمة هي Orange، يعني برتقال.
-letters	let-p	حرف P، والكلمة هي Pencil، يعني قلم رصاص.
-letters	let-q	حرف Q، والكلمة هي Queen، يعني ملكة.
-letters	let-r	حرف R، والكلمة هي Rabbit، يعني أرنب.
-letters	let-s	حرف S، والكلمة هي Sun، يعني شمس.
-letters	let-t	حرف T، والكلمة هي Tiger، يعني نمر.
-letters	let-u	حرف U، والكلمة هي Umbrella، يعني مظلة.
-letters	let-v	حرف V، والكلمة هي Violin، يعني كمان.
-letters	let-w	حرف W، والكلمة هي Watch، يعني ساعة يد.
-letters	let-x	حرف X، والكلمة هي Xylophone، يعني إكسيلوفون.
-letters	let-y	حرف Y، والكلمة هي Yo-yo، يعني يويو.
-letters	let-z	حرف Z، والكلمة هي Zebra، يعني حمار وحشي.
 words	gw-hello	Hello، معناها أهلًا.
 words	gw-goodbye	Goodbye، معناها مع السلامة.
 words	gw-friend	friend، معناها صديق.

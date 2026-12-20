@@ -2168,15 +2168,17 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     if (stage === 'learn-letter') {
       if (!(groupIdx === 0 && letterIdx === 0)) speakStage('next-letter', true);
       speakStage(stage);
-      // The lesson says where we are, then Leo teaches this letter and its word,
-      // then the letter is heard again and written. Nothing is asked first.
-      if (letterData?.letter) speakTeachingTake('let-' + letterData.letter.toLowerCase());
+      // The letter stage names the letter and nothing else: the word belongs to
+      // the stage after it.
+      if (letterData?.letter) speakTeachingTake('letter-stage:let-' + letterData.letter.toLowerCase());
       speakLetterInGuide(letterData?.letter);
       speakStage('learn-letter-guide');
       return;
     }
     if (stage === 'learn-word') {
-      speakWordInGuide(letterData?.word);
+      // The word stage carries the word, its meaning, the speaker and the write
+      // field in one line, so the child hears what the word is before writing it.
+      if (letterData?.letter) speakTeachingTake('word-stage:let-' + letterData.letter.toLowerCase());
       speakStage(stage);
       return;
     }
