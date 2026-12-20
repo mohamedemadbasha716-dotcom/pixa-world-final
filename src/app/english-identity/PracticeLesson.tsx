@@ -26,6 +26,10 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  const queueRef=useRef<Promise<void>>(Promise.resolve());
  const stageKeyRef=useRef('');
  const pendingGoRef=useRef(false);
+ // The opening belongs to the lesson, not to the item: the player restarts its
+ // stage list at index 0 for every word, so gating the opening on index===0
+ // made it play again on father, mother and every item after them.
+ const openingPlayedRef=useRef(false);
 
  const runGuideLine=useCallback(async(entry:GuideEntry|null):Promise<GuidePlayResult>=>{
   if(!entry)return 'failed';
@@ -54,7 +58,8 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  // The player is holding its first sound: say what the activity wants, then
  // release it. A stage with no line of its own releases it straight away.
  const sayStage=useCallback((index:number,kind:string)=>{
-  const opening=index===0?lineFor(englishPracticeGuide,'open:'+lesson.id,{}):null;
+  const opening=!openingPlayedRef.current&&index===0?lineFor(englishPracticeGuide,'open:'+lesson.id,{}):null;
+  if(opening)openingPlayedRef.current=true;
   const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
   enqueue(async(gen)=>{
    for(const entry of [opening,stageLine]){
