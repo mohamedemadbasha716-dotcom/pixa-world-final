@@ -146,7 +146,11 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
    const kind=hasPaint?'paint':hasBody?'body':hasOrder?'order':hasAnswers?'choice':'write';
    const title=(doc.querySelector('h1')?.textContent||'').trim().slice(0,40);
    const key=counter+'|'+kind+'|'+title;
-   if(!counter||key===last)return;
+   if(!counter){
+     try{const w=window as unknown as {__pixaStageWatch?: unknown[]};w.__pixaStageWatch=w.__pixaStageWatch||[];if(w.__pixaStageWatch.length<40)w.__pixaStageWatch.push({counter:null,kind:null,docOk:true})}catch{/* trace only */}
+     return;
+   }
+   if(key===last)return;
    last=key;
    const words:string[]=[];
    doc.querySelectorAll('[lang="en"], .answer, .word, .paint-pot b, .body-target').forEach(el=>{
@@ -154,6 +158,8 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
      if(t&&/^[A-Za-z][A-Za-z ,.!?'-]{1,30}$/.test(t))words.push(t);
    });
    const index=Number((counter.split('/')[0]||'1').trim())-1||0;
+   // A short trace so a QA harness can see exactly what the watcher read.
+   try{const w=window as unknown as {__pixaStageWatch?: unknown[]};w.__pixaStageWatch=w.__pixaStageWatch||[];if(w.__pixaStageWatch.length<40)w.__pixaStageWatch.push({counter,kind,words:words.slice(0,4),title})}catch{/* trace only */}
    sayStage(index,kind,words);
   };
   const timer=window.setInterval(read,600);
