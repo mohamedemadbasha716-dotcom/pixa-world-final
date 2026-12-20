@@ -135,17 +135,24 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   const read=()=>{
    const doc=frame.current?.contentDocument;
    if(!doc)return;
-   const counter=(doc.querySelector('.task-counter')?.textContent||'').trim();
-   const area=doc.querySelector('.play-area');
-   const kind=(area?.className||'').split(' ').filter(c=>c!=='play-area')[0]||'';
-   const title=(doc.querySelector('.game-question h1')?.textContent||'').trim().slice(0,40);
+   // The practice layout does not use the player's own class names, so the stage
+   // is found by its shape: the "n / m" counter, and the English on the card.
+   const counterEl=Array.from(doc.querySelectorAll('div,span,p,output')).find(el=>el.children.length===0&&/^\s*\d+\s*\/\s*\d+\s*$/.test((el.textContent||'').trim()));
+   const counter=(counterEl?.textContent||'').trim();
+   const hasPaint=!!doc.querySelector('.paint-pot, .paint-palette');
+   const hasBody=!!doc.querySelector('.body-target, .body-game');
+   const hasOrder=!!doc.querySelector('.word-bank, .sentence-track');
+   const hasAnswers=!!doc.querySelector('.answers, .answer, .choice');
+   const kind=hasPaint?'paint':hasBody?'body':hasOrder?'order':hasAnswers?'choice':'write';
+   const title=(doc.querySelector('h1')?.textContent||'').trim().slice(0,40);
    const key=counter+'|'+kind+'|'+title;
    if(!counter||key===last)return;
    last=key;
    const words:string[]=[];
-   doc.querySelectorAll('.answers .answer').forEach(el=>{const t=(el.textContent||'').replace(/^\s*\d+\s*/,'').replace(/→/g,'').trim();if(t)words.push(t)});
-   doc.querySelectorAll('.word-bank .word').forEach(el=>{const t=(el.textContent||'').trim();if(t)words.push(t)});
-   doc.querySelectorAll('.paint-pot b').forEach(el=>{const t=(el.textContent||'').trim();if(t)words.push(t)});
+   doc.querySelectorAll('[lang="en"], .answer, .word, .paint-pot b, .body-target').forEach(el=>{
+     const t=(el.textContent||'').replace(/^\s*\d+\s*/,'').replace(/→/g,'').replace(/\s+/g,' ').trim();
+     if(t&&/^[A-Za-z][A-Za-z ,.!?'-]{1,30}$/.test(t))words.push(t);
+   });
    const index=Number((counter.split('/')[0]||'1').trim())-1||0;
    sayStage(index,kind,words);
   };
