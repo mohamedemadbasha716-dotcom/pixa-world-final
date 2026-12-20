@@ -18,6 +18,7 @@ import {playPracticeTake as speakEnglishNumber,stopPracticeAudio,preloadPractice
 import { englishNumbersGuide, lineFor as guideLineFor, type GuideEntry } from '@/lib/guide/script';
 import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, waitForOtherSound, preloadGuideTakes, type GuidePlayResult } from '@/lib/guide/speaker';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
+import { teachingTake } from '@/lib/guide/teachingTakes';
 
 import LeoLion,{type LeoMood,type LeoMessage} from './LeoGuide';
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
@@ -1463,7 +1464,19 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
     enterStageRef.current(phaseRef.current);
   };
 
-  const enterStageRef = useRef<(stage: Phase) => void>(() => {});
+    // Leo teaches the number and its meaning before any card asks for it.
+  const taughtNumbersRef = useRef<Set<string>>(new Set());
+  const speakTeachingTake = useCallback((slug: string) => {
+    const take = teachingTake(slug);
+    if (!take || taughtNumbersRef.current.has(take.slug)) return;
+    taughtNumbersRef.current.add(take.slug);
+    enqueue(async (gen) => {
+      const result = await speakGuideLine({ id: take.slug, text: take.line, audio: take.audio, recordedOnly: true }, englishNumbersGuide.voiceLocale);
+      if (gen !== queueGenRef.current) return;
+      if (result === 'blocked') unlockGuideAudio();
+    });
+  }, [enqueue]);
+const enterStageRef = useRef<(stage: Phase) => void>(() => {});
   const enterStage = useCallback((stage: Phase) => {
     explainedRef.current.clear();
     if (stage === 'group-success' || stage === 'all-done' || stage === 'group-fail') {
@@ -1475,6 +1488,8 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
     }
     if (stage === 'listen') {
       if (groupIdx === 0 && numIdx === 0) speakStage('lesson-open');
+      // Leo teaches the number and its meaning before the card asks for it.
+      speakTeachingTake('num-' + String(currentNum?.en || '').toLowerCase());
       speakNumberInGuide(currentNum?.en);
       speakStage('listen-guide');
       return;

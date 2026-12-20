@@ -25,6 +25,7 @@ import GhostInput from '@/app/components/lesson/GhostInput';
 import LeoLion, {type LeoMood,type LeoMessage} from './LeoGuide';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
 import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, holdGuideForOtherSound, waitForOtherSound, preloadGuideTakes, type GuidePlayResult } from '@/lib/guide/speaker';
+import { teachingTake } from '@/lib/guide/teachingTakes';
 
 // ═══════════════════════════════════════
 // Types & Interfaces
@@ -2140,8 +2141,21 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
 
   // ترتيب المرحلة: الحرف/الكلمة نفسها بتتقال، وبعدها سطر عام واحد بيقول للطفل
   // يسمعها تاني من السماعة ويعمل إيه. مفيش أي تركيب، فمفيش حاجة تبوظ.
+  // Leo teaches the letter and its example word before any card asks for it.
+  const taughtLettersRef = useRef<Set<string>>(new Set());
+  const speakTeachingTake = useCallback((slug: string) => {
+    const take = teachingTake(slug);
+    if (!take || taughtLettersRef.current.has(take.slug)) return;
+    taughtLettersRef.current.add(take.slug);
+    enqueue(async (gen) => {
+      const result = await speakGuideLine({ id: take.slug, text: take.line, audio: take.audio, recordedOnly: true }, englishLettersGuide.voiceLocale);
+      if (gen !== queueGenRef.current) return;
+      if (result === 'blocked') unlockGuideAudio();
+    });
+  }, [enqueue]);
   const enterStage = useCallback((stage: Phase) => {
     explainedRef.current.clear();
+    if (stage === 'learn-letter' && letterData?.letter) speakTeachingTake('let-' + letterData.letter.toLowerCase());
     if (stage === 'group-success') {
       const holdKey = stageKeyRef.current;
       window.setTimeout(() => { if (stageKeyRef.current === holdKey) speakStage('group-success', true); }, 2600);
@@ -2161,7 +2175,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       return;
     }
     speakStage(stage);
-  }, [groupIdx, letterIdx, letterData?.letter, letterData?.word, speakStage, speakLetterInGuide, speakWordInGuide]);
+  }, [groupIdx, letterIdx, letterData?.letter, letterData?.word, speakStage, speakLetterInGuide, speakWordInGuide, speakTeachingTake]);
 
   // كل مرحلة بتتشرح لوحدها: السطر القديم بيسكت، وسطر المرحلة الجديدة بيبدأ فورًا
   useEffect(() => {
