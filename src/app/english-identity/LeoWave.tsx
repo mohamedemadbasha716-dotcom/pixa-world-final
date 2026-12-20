@@ -67,7 +67,7 @@ export default function LeoWave({ size, active }: { size: number; active: boolea
         const rx = (w / 2) * 0.62 * reach;
         const ry = (h / 2) * 0.62 * reach;
         const width = speak ? 1.4 + lag * 3.4 : 1;
-        const opacity = speak ? 0.1 + lag * 0.5 - i * 0.06 : 0.1 - i * 0.015;
+        const opacity = speak ? 0.16 + lag * 0.55 - i * 0.06 : 0.12 - i * 0.018;
         return (
           <ellipse
             key={i}
@@ -79,6 +79,9 @@ export default function LeoWave({ size, active }: { size: number; active: boolea
             stroke="#FFD79A"
             strokeWidth={width}
             opacity={Math.max(0.03, opacity)}
+            strokeDasharray={`${Math.round(46 + i * 8)} ${Math.round(30 + i * 10)}`}
+            strokeDashoffset={i * 14}
+            strokeLinecap="round"
             style={{ transition: 'rx 120ms linear, ry 120ms linear, stroke-width 120ms linear, opacity 120ms linear' }}
           />
         );

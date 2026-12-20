@@ -1579,7 +1579,7 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
   return (
     <div className="h-[100dvh] text-white relative overflow-hidden" dir="rtl" data-lesson-stage={phase} style={{ fontFamily: "'Tajawal', sans-serif" }}>
       {guideText && (
-        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 96, zIndex: 60, display: 'flex', justifyContent: 'center', padding: '0 12px', pointerEvents: 'none' }}>
+        <div style={{ position: 'fixed', left: 0, right: 0, bottom: 116, zIndex: 60, display: 'flex', justifyContent: 'center', padding: '0 12px', pointerEvents: 'none' }}>
           <div dir="rtl" role="status" aria-live="polite" style={{
             display: 'inline-block', maxWidth: 300,
             background: 'rgba(8,20,28,.92)', border: '1px solid rgba(245,166,35,.45)',
