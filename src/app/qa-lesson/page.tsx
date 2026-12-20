@@ -1,4 +1,5 @@
 import {notFound} from 'next/navigation';
+import {cookies} from 'next/headers';
 import PracticeLesson from '../english-identity/PracticeLesson';
 import Numbers from '../english-identity/Numbers';
 import Lesson from '../english-identity/Lesson';
@@ -18,8 +19,13 @@ export default async function QaLessonPage({searchParams}:{searchParams:Promise<
  const params=await searchParams;
  const flag=process.env.PIXA_QA_UNLOCK;
  const secret=process.env.PIXA_QA_UNLOCK_TOKEN;
+ if(flag!=='1'||!secret)notFound();
+ // The unlock route sets this cookie; the query token is accepted too so the
+ // first hop can carry it.
+ const jar=await cookies();
+ const cookieOk=jar.get('pixa-qa')?.value===secret;
  const token=typeof params.token==='string'?params.token:'';
- if(flag!=='1'||!secret||token!==secret)notFound();
+ if(!cookieOk&&token!==secret)notFound();
  const lessonId=typeof params.lesson==='string'?params.lesson:'family';
  const map=Number(typeof params.map==='string'?params.map:'1')||1;
  const name=LESSON_NAMES[lessonId]||lessonId;
