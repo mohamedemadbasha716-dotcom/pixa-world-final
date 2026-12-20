@@ -5,12 +5,29 @@ export function identityPracticeApp(source:string,lesson:string){
  const code=`
 const fitIdentity=()=>{const h=main.offsetHeight;main.style.transform='scale('+Math.min(1,(innerHeight-8)/Math.max(h,1))+')';main.style.transformOrigin='top center';document.body.style.overflow='hidden'};new ResizeObserver(fitIdentity).observe(main);addEventListener('resize',fitIdentity);
 const identityStages=new Map();let identityAttempt=null,identityFurthest=0;
+
+// The activity's own sound waits for Leo's line, so the child hears what to do
+// before the word, not on top of it. If the page does not answer in time the
+// activity plays anyway: a stuck button is worse than a line out of order.
+let identityHold=false,identityTimer=null;
+const identitySpeak=speak;
+speak=function(text,onDone){
+ if(!identityHold)return identitySpeak(text,onDone);
+ identityHold=false;
+ const fire=()=>{if(identityTimer){clearTimeout(identityTimer);identityTimer=null}window.removeEventListener('message',identityGo);identitySpeak(text,onDone)};
+ const identityGo=(e)=>{if(e.origin===location.origin&&e.data&&e.data.type==='pixa-audio-go')fire()};
+ window.addEventListener('message',identityGo);
+ identityTimer=setTimeout(fire,3000);
+ try{window.parent.postMessage({type:'pixa-wants-audio'},location.origin)}catch(err){}
+ return true;
+};
 const identityRender=renderTask;
 renderTask=function(){
+ identityHold=true;
  if(identityAttempt!==attempt?.attemptId){identityAttempt=attempt?.attemptId;identityStages.clear();identityFurthest=0;}
  identityFurthest=Math.max(identityFurthest,state.index);
  if(!identityStages.has(state.index))identityStages.set(state.index,{state:structuredClone(state),attempt:structuredClone(attempt),result:structuredClone(serverResult),record:structuredClone(practiceAttempts.get(attempt.attemptId))});
- identityRender();window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:identityFurthest},location.origin);
+ identityRender();window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:identityFurthest,kind:(state.lesson.tasks[state.index]||{}).type||''},location.origin);
 };
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}
@@ -23,12 +40,17 @@ export function identityMemberApp(source:string,lesson:string){
  const code=`
 const fitIdentity=()=>{const h=main.offsetHeight;main.style.transform='scale('+Math.min(1,(innerHeight-8)/Math.max(h,1))+')';main.style.transformOrigin='top center';document.body.style.overflow='hidden'};new ResizeObserver(fitIdentity).observe(main);addEventListener('resize',fitIdentity);
 const identityStages=new Map();let identityAttempt=null,identityFurthest=0;
+
+// The activity's own sound waits for Leo's line, so the child hears what to do
+// before the word, not on top of it. If the page does not answer in time the
+// activity plays anyway: a stuck button is worse than a line out of order.
 const identityRender=renderTask;
 renderTask=function(){
+ identityHold=true;
  if(identityAttempt!==attempt?.attemptId){identityAttempt=attempt?.attemptId;identityStages.clear();identityFurthest=0;}
  identityFurthest=Math.max(identityFurthest,state.index);
  if(!identityStages.has(state.index))identityStages.set(state.index,{state:structuredClone(state),attempt:structuredClone(attempt),result:structuredClone(serverResult)});
- identityRender();window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:identityFurthest},location.origin);
+ identityRender();window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:identityFurthest,kind:(state.lesson.tasks[state.index]||{}).type||''},location.origin);
 };
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(false&&e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);renderTask();heading()}

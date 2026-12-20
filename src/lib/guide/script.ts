@@ -194,6 +194,67 @@ export const englishNumbersGuide: GuideScript = {
   },
 };
 
+/**
+ * The three practice lessons on the first map - family, colours, body. They run
+ * as a list of eight activities each, of five kinds, so the lines are one
+ * opening per lesson plus one line per kind of activity, shared by all three.
+ */
+export const englishPracticeGuide: GuideScript = {
+  language: 'en',
+  character: 'ليو',
+  voiceLocale: 'ar-EG',
+  lines: {
+    'open:family': () => ({
+      id: 'open:family',
+      text: 'إحنا في بيت الأصدقاء، درس الأسرة. هنسمع كلمات أفراد الأسرة، ونختار الكلمة الصح، ونرتّب جملة.',
+      audio: '/guide/en/family/lesson-open.mp3',
+      recordedOnly: true,
+    }),
+    'open:colours': () => ({
+      id: 'open:colours',
+      text: 'إحنا في حديقة الألوان. هنعرف الألوان، ونلوّن، ونختار اسم اللون الصح.',
+      audio: '/guide/en/colours/lesson-open.mp3',
+      recordedOnly: true,
+    }),
+    'open:body': () => ({
+      id: 'open:body',
+      text: 'إحنا في مرصد الحركة، درس أجزاء الجسم. هنسمع اسم الجزء، ونلمس مكانه، ونختار الكلمة الصح.',
+      audio: '/guide/en/body/lesson-open.mp3',
+      recordedOnly: true,
+    }),
+    choice: () => ({
+      id: 'choice',
+      text: 'اقرأ السؤال، وبعدين اختار الإجابة الصح.',
+      audio: '/guide/en/stages/choice.mp3',
+      recordedOnly: true,
+    }),
+    listen: () => ({
+      id: 'listen',
+      text: 'اسمع الكلمة من السماعة، وبعدين اختار الكلمة اللي سمعتها.',
+      audio: '/guide/en/stages/listen.mp3',
+      recordedOnly: true,
+    }),
+    order: () => ({
+      id: 'order',
+      text: 'رتّب الكلمات عشان تكوّن الجملة الصح.',
+      audio: '/guide/en/stages/order.mp3',
+      recordedOnly: true,
+    }),
+    paint: () => ({
+      id: 'paint',
+      text: 'لوّن الجزء اللي في الرسمة باللون اللي السؤال بيطلبه.',
+      audio: '/guide/en/stages/paint.mp3',
+      recordedOnly: true,
+    }),
+    body: () => ({
+      id: 'body',
+      text: 'المس الجزء اللي الأمر بيقوله على الشخصية.',
+      audio: '/guide/en/stages/body.mp3',
+      recordedOnly: true,
+    }),
+  },
+};
+
 const scripts: Record<string, GuideScript> = {
   en: englishLettersGuide,
 };

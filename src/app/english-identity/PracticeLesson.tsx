@@ -1,7 +1,144 @@
 'use client';
 import {settingUrl} from './settings';
-import {useEffect,useRef,useState} from 'react';
+import {useCallback, useEffect, useRef, useState} from 'react';
 import {TopHUD,BottomHUD} from './Lesson';
 import ReturnMenu from './ReturnMenu';
-import LeoGuide from './LeoGuide';
-export default function PracticeLesson({map,lesson,onExit,onCharacter,member=false}:{member?:boolean;map:number;lesson:{id:string;name:string};onExit:()=>void;onCharacter:()=>void}){const frame=useRef<HTMLIFrameElement>(null);const [stage,setStage]=useState({index:0,total:5,furthest:0}),[mobile,setMobile]=useState(false);const [stats,setStats]=useState({points:0,streak:0,gems:0,level:1,energy:5,hints:3,levelProgress:0});useEffect(()=>{const resize=()=>setMobile(innerWidth<1024);resize();addEventListener('resize',resize);const receive=(e:MessageEvent)=>{if(e.origin===location.origin&&e.source===frame.current?.contentWindow&&e.data?.type==='pixa-stage')setStage(e.data);if(member&&e.origin===location.origin&&e.source===frame.current?.contentWindow&&e.data?.type==='pixa-exit')onExit();if(e.origin===location.origin&&e.source===frame.current?.contentWindow&&e.data?.type==='pixa-reward'&&e.data.points===10)setStats(s=>({...s,points:s.points+10,streak:s.streak+1}))};addEventListener('message',receive);return()=>{removeEventListener('resize',resize);removeEventListener('message',receive)}},[]);const send=(delta:number)=>frame.current?.contentWindow?.postMessage({type:'pixa-stage-go',delta},location.origin);return <main className="h-[100dvh] overflow-hidden text-white bg-slate-950" dir="rtl"><img src={settingUrl(lesson.id)} alt="" className="fixed inset-0 w-full h-full object-cover"/><div className="fixed inset-0 bg-slate-950/35"/><TopHUD stats={stats} level={1} currentStep={Math.min(4,Math.floor(stage.index/stage.total*5))} totalSteps={5} onHome={()=>location.assign('/')} isMobile={mobile}/><ReturnMenu inLesson onMap={onExit} onCharacter={onCharacter}/><p className="fixed top-[60px] left-2 z-40 rounded-xl bg-slate-950/90 text-amber-200 text-[10px] p-1">{lesson.name} · {member?'تقدمك محفوظ على حسابك':'مراجعة المالك بلا حفظ أو مكافآت للحساب'}</p><nav hidden={member} className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex items-center justify-center gap-2"><button aria-label="المرحلة السابقة" disabled={!stage.index} onClick={()=>send(-1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">→</button><span dir="ltr" className="bg-slate-950/95 text-xs rounded-xl p-1">{stage.index+1} / {stage.total}</span><button aria-label="المرحلة التالية" disabled={stage.index>=stage.furthest} onClick={()=>send(1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">←</button></nav><div className="absolute inset-x-0 top-[143px] md:top-[115px] bottom-[92px] md:bottom-[100px] mx-auto max-w-6xl"><iframe ref={frame} title={lesson.name} src={'/api/english-adventure/play?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)} className="w-full h-full border-0 bg-transparent"/></div><BottomHUD savedNote={member} stats={stats} treasureState="closed" onMap={onExit} onHint={()=>alert(member?'تعليمات النشاط والتلميح متاحين داخل الكارت.':'تعليمات النشاط والتلميح متاحين داخل الكارت. هذه مراجعة بلا حفظ.')} isMobile={mobile}/></main>}
+import LeoGuide, {type LeoMood} from './LeoGuide';
+import {englishPracticeGuide, lineFor, type GuideEntry} from '@/lib/guide/script';
+import {speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, preloadGuideTakes, type GuidePlayResult} from '@/lib/guide/speaker';
+
+/**
+ * The practice lessons on the first map run inside the embedded player as a
+ * list of activities. Leo sits in this page, not in the player, so his line can
+ * be spoken before the activity makes its own sound: the player asks for the
+ * word, this page says what to do, then lets the word through.
+ */
+export default function PracticeLesson({map,lesson,onExit,onCharacter,member=false}:{member?:boolean;map:number;lesson:{id:string;name:string};onExit:()=>void;onCharacter:()=>void}){
+ const frame=useRef<HTMLIFrameElement>(null);
+ const [stage,setStage]=useState({index:0,total:5,furthest:0,kind:''});
+ const [mobile,setMobile]=useState(false);
+ const [stats,setStats]=useState({points:0,streak:0,gems:0,level:1,energy:5,hints:3,levelProgress:0});
+ const [guideText,setGuideText]=useState<string|null>(null);
+ const [guideSpeaking,setGuideSpeaking]=useState(false);
+ const [leoMood,setLeoMood]=useState<LeoMood>('idle');
+ const lastGuideRef=useRef<GuideEntry|null>(null);
+ const queueGenRef=useRef(0);
+ const queueRef=useRef<Promise<void>>(Promise.resolve());
+ const stageKeyRef=useRef('');
+ const pendingGoRef=useRef(false);
+
+ const runGuideLine=useCallback(async(entry:GuideEntry|null):Promise<GuidePlayResult>=>{
+  if(!entry)return 'failed';
+  lastGuideRef.current=entry;
+  setGuideText(entry.text);
+  setGuideSpeaking(true);
+  const result=await speakGuideLine(entry,englishPracticeGuide.voiceLocale);
+  // سطر مالوش تسجيل ما بيتقالش، فاللافتة ما تفضلش مكتوبة على الفاضي
+  if(result==='failed')setGuideText(null);
+  setGuideSpeaking(false);
+  return result;
+ },[]);
+
+ const enqueue=useCallback((job:(gen:number)=>Promise<void>)=>{
+  const gen=queueGenRef.current;
+  queueRef.current=queueRef.current.then(()=> (gen===queueGenRef.current?job(gen):undefined)).catch(()=>{});
+ },[]);
+
+ const cutGuide=useCallback(()=>{
+  queueGenRef.current+=1;
+  queueRef.current=Promise.resolve();
+  stopGuide();
+  setGuideSpeaking(false);
+ },[]);
+
+ // The player is holding its first sound: say what the activity wants, then
+ // release it. A stage with no line of its own releases it straight away.
+ const sayStage=useCallback((index:number,kind:string)=>{
+  const opening=index===0?lineFor(englishPracticeGuide,'open:'+lesson.id,{}):null;
+  const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
+  enqueue(async(gen)=>{
+   for(const entry of [opening,stageLine]){
+    if(!entry)continue;
+    const result=await runGuideLine(entry);
+    if(gen!==queueGenRef.current)return;
+    if(result==='blocked')unlockGuideAudio();
+   }
+   if(pendingGoRef.current){
+    pendingGoRef.current=false;
+    try{frame.current?.contentWindow?.postMessage({type:'pixa-audio-go'},location.origin)}catch{/* frame gone */}
+   }
+  });
+ },[]);
+
+ const repeatGuide=useCallback(()=>{
+  unlockGuideAudio();
+  const entry=lastGuideRef.current;
+  if(!entry)return;
+  cutGuide();
+  enqueue(async()=>{await runGuideLine(entry)});
+ },[cutGuide,enqueue,runGuideLine]);
+
+ useEffect(()=>{
+  const resize=()=>setMobile(innerWidth<1024);
+  resize();addEventListener('resize',resize);
+  const receive=(e:MessageEvent)=>{
+   if(e.origin!==location.origin||e.source!==frame.current?.contentWindow)return;
+   const data=e.data||{};
+   if(data.type==='pixa-stage'){
+    setStage({index:Number(data.index)||0,total:Number(data.total)||5,furthest:Number(data.furthest)||0,kind:String(data.kind||'')});
+    const key=`${data.index}:${data.kind}`;
+    if(stageKeyRef.current!==key){stageKeyRef.current=key;cutGuide();setLeoMood('idle')}
+   }
+   if(data.type==='pixa-wants-audio'){
+    pendingGoRef.current=true;
+    sayStage(Number(data.index ?? stage.index ?? 0),String(data.kind ?? stage.kind ?? ''));
+   }
+   if(data.type==='pixa-exit'&&member)onExit();
+   if(data.type==='pixa-reward'&&data.points===10)setStats(s=>({...s,points:s.points+10,streak:s.streak+1}));
+  };
+  addEventListener('message',receive);
+  return()=>{removeEventListener('resize',resize);removeEventListener('message',receive)};
+ },[member,onExit,sayStage,cutGuide,stage.index,stage.kind]);
+
+ useEffect(()=>()=>stopGuide(),[]);
+
+ useEffect(()=>{
+  preloadGuideTakes([
+   '/guide/en/'+lesson.id+'/lesson-open.mp3',
+   '/guide/en/stages/choice.mp3',
+   '/guide/en/stages/listen.mp3',
+   '/guide/en/stages/order.mp3',
+   '/guide/en/stages/paint.mp3',
+   '/guide/en/stages/body.mp3',
+  ]);
+ },[lesson.id]);
+
+ const send=(delta:number)=>frame.current?.contentWindow?.postMessage({type:'pixa-stage-go',delta},location.origin);
+
+ return <main className="h-[100dvh] overflow-hidden text-white bg-slate-950" dir="rtl">
+  <img src={settingUrl(lesson.id)} alt="" className="fixed inset-0 w-full h-full object-cover"/>
+  <div className="fixed inset-0 bg-slate-950/35"/>
+  <TopHUD stats={stats} level={1} currentStep={Math.min(4,Math.floor(stage.index/stage.total*5))} totalSteps={5} onHome={()=>location.assign('/')} isMobile={mobile}/>
+  <ReturnMenu inLesson onMap={onExit} onCharacter={onCharacter}/>
+  <LeoLionSafe mood={leoMood} onTap={repeatGuide} speaking={guideSpeaking}/>
+  {guideText && (
+   <div style={{position:'fixed',left:0,right:0,bottom:116,zIndex:60,display:'flex',justifyContent:'center',padding:'0 12px',pointerEvents:'none'}}>
+    <div dir="rtl" role="status" aria-live="polite" style={{
+     display:'inline-block',maxWidth:300,
+     background:'rgba(8,20,28,.92)',border:'1px solid rgba(245,166,35,.45)',
+     borderRadius:14,padding:'7px 12px',color:'#fff',fontSize:12,
+     fontWeight:700,lineHeight:1.6,textAlign:'center',
+     boxShadow:'0 10px 24px rgba(0,0,0,.45)',
+    }}>{guideText}</div>
+   </div>
+  )}
+  <p className="fixed top-[60px] left-2 z-40 rounded-xl bg-slate-950/90 text-amber-200 text-[10px] p-1">{lesson.name} · {member?'تقدمك محفوظ على حسابك':'مراجعة المالك بلا حفظ أو مكافآت للحساب'}</p>
+  <nav hidden={member} className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex items-center justify-center gap-2"><button aria-label="المرحلة السابقة" disabled={!stage.index} onClick={()=>send(-1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">→</button><span dir="ltr" className="bg-slate-950/95 text-xs rounded-xl p-1">{stage.index+1} / {stage.total}</span><button aria-label="المرحلة التالية" disabled={stage.index>=stage.furthest} onClick={()=>send(1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">←</button></nav>
+  <div className="absolute inset-x-0 top-[143px] md:top-[115px] bottom-[92px] md:bottom-[100px] mx-auto max-w-6xl"><iframe ref={frame} title={lesson.name} src={'/api/english-adventure/play?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)} className="w-full h-full border-0 bg-transparent"/></div>
+  <BottomHUD savedNote={member} stats={stats} treasureState="closed" onMap={onExit} onHint={()=>alert(member?'تعليمات النشاط والتلميح متاحين داخل الكارت.':'تعليمات النشاط والتلميح متاحين داخل الكارت. هذه مراجعة بلا حفظ.')} isMobile={mobile}/>
+ </main>;
+}
+
+function LeoLionSafe({mood,onTap,speaking}:{mood:LeoMood;onTap:()=>void;speaking:boolean}){
+ return <LeoGuide mood={mood} message={null} onTap={onTap} speaking={speaking}/>;
+}
