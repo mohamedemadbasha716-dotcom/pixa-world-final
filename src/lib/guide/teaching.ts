@@ -55,11 +55,14 @@ const WORD_SLUGS: Record<string, string> = {
 /** The three sentences the first map asks a child to arrange. */
 const SENTENCE_SLUGS: Record<string, string> = {
   'this is my family': 'fam-sentence',
-  'this is my family.': 'fam-sentence',
   'it is blue': 'col-sentence',
-  'it is blue.': 'col-sentence',
   'touch your head': 'bod-sentence',
-  'touch your head.': 'bod-sentence',
+  // The four the owner recorded after the audit: the sentences the first map
+  // asks for that had no take of their own.
+  'it is pink': 'col-sentence-pink',
+  'my name is omar': 'gw-my-name-omar',
+  'goodbye, friends': 'gw-goodbye-friends',
+  'i am six': 'num-sentence-six',
 };
 
 /** The small words a sentence is built from. They are taught on their own. */
