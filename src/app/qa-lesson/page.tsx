@@ -1,8 +1,6 @@
 import {notFound} from 'next/navigation';
 import {cookies} from 'next/headers';
-import PracticeLesson from '../english-identity/PracticeLesson';
-import Numbers from '../english-identity/Numbers';
-import Lesson from '../english-identity/Lesson';
+import QaLessonHost from './QaLessonHost';
 
 /**
  * QA only: open a lesson that is locked behind progress, so a change to it can be
@@ -29,10 +27,7 @@ export default async function QaLessonPage({searchParams}:{searchParams:Promise<
  const lessonId=typeof params.lesson==='string'?params.lesson:'family';
  const map=Number(typeof params.map==='string'?params.map:'1')||1;
  const name=LESSON_NAMES[lessonId]||lessonId;
- const noop=async()=>{};
- if(lessonId==='hello')return <Lesson guest onExit={noop} onCharacter={noop}/>;
- if(lessonId==='numbers')return <Numbers onExit={noop} onCharacter={noop}/>;
- return <PracticeLesson map={map} lesson={{id:lessonId,name}} onExit={noop} onCharacter={noop}/>;
+ return <QaLessonHost lessonId={lessonId} map={map} name={name}/>;
 }
 
 const LESSON_NAMES:Record<string,string>={family:'درس الأسرة',colours:'درس الألوان',body:'درس أجزاء الجسم',hello:'درس الحروف',numbers:'درس الأرقام'};
