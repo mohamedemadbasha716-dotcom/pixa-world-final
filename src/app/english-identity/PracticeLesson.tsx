@@ -52,6 +52,9 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  const pendingGoRef=useRef(false);
  // Set the first time the player announces a stage itself.
  const toldRef=useRef(false);
+ // The stage the page has already spoken for. A stage message that arrives after
+ // the page has announced that same stage must not cut the line it just started.
+ const announcedRef=useRef('');
  // The opening belongs to the lesson, not to the item: the player restarts its
  // stage list at index 0 for every word, so gating the opening on index===0
  // made it play again on father, mother and every item after them.
@@ -90,6 +93,8 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   // from its own speak() - so the line is said once per stage and the player is
   // still released to make its own sound.
   const key=index+':'+kind;
+  announcedRef.current=key;
+  stageKeyRef.current=key;
   // A short trace so a QA harness can see which line the page decided to say,
   // and why a stage said nothing.
   try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({stage:key,again:saidStageRef.current===key})}catch{/* trace only */}
@@ -142,8 +147,12 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
    if(data.type==='pixa-stage'){
     toldRef.current=true;
     setStage({index:Number(data.index)||0,total:Number(data.total)||5,furthest:Number(data.furthest)||0,kind:String(data.kind||'')});
-    const key=`${data.index}:${data.kind}`;
-    if(stageKeyRef.current!==key){stageKeyRef.current=key;cutGuide();setLeoMood('idle')}
+    const toldKind=guideKind(String(data.kind||''),String(data.prompt||''));
+    const key=`${Number(data.index)||0}:${toldKind}`;
+    // Only a real move to another stage cuts Leo off. The player's own message
+    // arrives after the page has spoken for that stage, and cutting there threw
+    // away the teaching line a moment after it started.
+    if(stageKeyRef.current!==key){stageKeyRef.current=key;if(announcedRef.current!==key)cutGuide();setLeoMood('idle')}
    }
    if(data.type==='pixa-wants-audio'){
     pendingGoRef.current=true;
@@ -196,7 +205,8 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
    try{const w=window as unknown as {__pixaStageWatch?: unknown[]};w.__pixaStageWatch=w.__pixaStageWatch||[];if(w.__pixaStageWatch.length<40)w.__pixaStageWatch.push({counter,kind,words:words.slice(0,4),title})}catch{/* trace only */}
    sayStage(index,kind,words);
   };
-  const timer=window.setInterval(read,600);
+  const startedAt=Date.now();
+  const timer=window.setInterval(()=>{if(Date.now()-startedAt>3000)read()},600);
   return()=>window.clearInterval(timer);
  },[sayStage]);
  useEffect(()=>()=>stopGuide(),[]);
