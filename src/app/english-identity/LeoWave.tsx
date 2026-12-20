@@ -51,6 +51,8 @@ export default function LeoWave({ size, active }: { size: number; active: boolea
   const cy = h / 2;
   const speak = active || level > 0.02;
   const arcs = [0, 1, 2, 3];
+  // A live profile, so a single frame already shows sound rather than a circle.
+  const bars = [-3, -2, -1, 0, 1, 2, 3];
 
   return (
     <svg
@@ -61,13 +63,12 @@ export default function LeoWave({ size, active }: { size: number; active: boolea
       style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%, -50%)', pointerEvents: 'none', zIndex: 0, overflow: 'visible' }}
     >
       {arcs.map((i) => {
-        // each arc trails the one inside it, so the shape reads as sound moving out
-        const lag = Math.min(1, Math.max(0, level - i * 0.12));
-        const reach = speak ? 1 + lag * 0.5 + i * 0.16 : 1 + i * 0.12;
-        const rx = (w / 2) * 0.62 * reach;
-        const ry = (h / 2) * 0.62 * reach;
-        const width = speak ? 1.4 + lag * 3.4 : 1;
-        const opacity = speak ? 0.16 + lag * 0.55 - i * 0.06 : 0.12 - i * 0.018;
+        const lag = Math.min(1, Math.max(0, level - i * 0.1));
+        const reach = speak ? 1 + lag * 0.42 + i * 0.15 : 1 + i * 0.1;
+        const rx = (w / 2) * 0.6 * reach;
+        const ry = (h / 2) * 0.6 * reach;
+        const width = speak ? 2 + lag * 5 : 1.2;
+        const opacity = speak ? 0.3 + lag * 0.55 - i * 0.07 : 0.14 - i * 0.02;
         return (
           <ellipse
             key={i}
@@ -76,13 +77,42 @@ export default function LeoWave({ size, active }: { size: number; active: boolea
             rx={rx}
             ry={ry}
             fill="none"
-            stroke="#FFD79A"
+            stroke="#FFB703"
             strokeWidth={width}
-            opacity={Math.max(0.03, opacity)}
-            strokeDasharray={`${Math.round(46 + i * 8)} ${Math.round(30 + i * 10)}`}
-            strokeDashoffset={i * 14}
+            opacity={Math.max(0.06, opacity)}
+            strokeDasharray={`${Math.round(54 + i * 10)} ${Math.round(26 + i * 9)}`}
+            strokeDashoffset={i * 18}
             strokeLinecap="round"
-            style={{ transition: 'rx 120ms linear, ry 120ms linear, stroke-width 120ms linear, opacity 120ms linear' }}
+            style={{ transition: 'rx 110ms linear, ry 110ms linear, stroke-width 110ms linear, opacity 110ms linear' }}
+          />
+        );
+      })}
+      {bars.map((k, idx) => {
+        // each bar carries its own slice of the take's loudness, so the row is
+        // uneven at any instant - the shape of a voice, not a pulsing ring
+        const swing = Math.sin((idx + 1) * 1.7) * 0.18;
+        const amp = Math.min(1, Math.max(0, level + swing));
+        const angle = (k / 3.4) * (Math.PI / 2.6);
+        const dir = k < 0 ? -1 : 1;
+        const a = dir * Math.abs(angle) - Math.PI / 2 + (k === 0 ? Math.PI : 0);
+        const r0 = (w / 2) * 0.62;
+        const len = speak ? 8 + amp * 30 : 4;
+        const x1 = cx + Math.cos(a) * r0;
+        const y1 = cy + Math.sin(a) * (h / 2) * 0.62;
+        const x2 = cx + Math.cos(a) * (r0 + len);
+        const y2 = cy + Math.sin(a) * ((h / 2) * 0.62 + len);
+        return (
+          <line
+            key={`b${k}`}
+            x1={x1}
+            y1={y1}
+            x2={x2}
+            y2={y2}
+            stroke="#FFE0A3"
+            strokeWidth={speak ? 3.2 : 1.6}
+            strokeLinecap="round"
+            opacity={speak ? 0.45 + amp * 0.5 : 0.16}
+            style={{ transition: 'all 110ms linear' }}
           />
         );
       })}
