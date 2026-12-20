@@ -108,7 +108,12 @@ trackMedia();
  * the next sentence.
  */
 function isOneShotSound(a: HTMLMediaElement): boolean {
-  return !a.paused && !a.ended && !a.loop;
+  if (a.paused || a.ended || a.loop) return false;
+  // A take that never loaded - a missing file, a dropped request - reports
+  // itself as playing and never ends, so every wait would run to its limit and
+  // the child would hear silence between two lines.
+  if (a.error) return false;
+  return a.readyState > 0;
 }
 
 function stopAll() {
@@ -184,7 +189,15 @@ function playUrl(url: string, token: number): Promise<GuidePlayResult> {
       resolve(result);
     };
     audio.onended = () => done('played');
-    audio.onerror = () => done('failed');
+    audio.onerror = () => {
+      // Leave nothing behind that still looks like it is playing.
+      try {
+        audio.pause();
+      } catch {
+        /* already stopped */
+      }
+      done('failed');
+    };
     if (token !== currentToken) return done('failed');
     let started: Promise<void> | void;
     try {
