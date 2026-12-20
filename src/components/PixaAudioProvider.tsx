@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Info, Volume2, VolumeX } from 'lucide-react';
-import { audioEngine } from '@/lib/audio/engine';
+import { audioEngine, MEASURED_MUSIC } from '@/lib/audio/engine';
 import { trackForRoute, type MusicTrack } from '@/lib/audio/musicMap';
 
 /**
@@ -33,6 +33,12 @@ export default function PixaAudioProvider() {
   useEffect(() => {
     audioEngine.setTrack(track?.src ?? null);
   }, [track?.src]);
+
+  // The English map's bed was measured against Leo's own takes: 20 dB under his
+  // voice, 26 dB under it while a line plays. Other languages keep what they had.
+  useEffect(() => {
+    audioEngine.setMusicProfile(track?.lang === 'en' ? MEASURED_MUSIC : null);
+  }, [track?.lang]);
 
   useEffect(() => {
     if (!unlocked) return;

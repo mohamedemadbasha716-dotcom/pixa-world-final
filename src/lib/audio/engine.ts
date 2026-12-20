@@ -18,6 +18,15 @@
 
 const MUSIC_LEVEL = 0.2;
 const MUSIC_DUCKED = 0.06;
+
+/**
+ * The English map's bed, measured against Leo's own takes rather than guessed.
+ * The recorded stage lines sit at -20.1 dBFS mean and the English loop at
+ * -22.9 dBFS mean, so a bus gain of 0.14 puts the bed 20 dB under the voice, and
+ * 0.07 keeps a faint 26 dB under it while a line plays. Every other language
+ * keeps the older levels until it is measured the same way.
+ */
+export const MEASURED_MUSIC = { level: 0.14, ducked: 0.07 };
 const SFX_LEVEL = 0.85;
 const MUTE_KEY = 'pixa-audio-muted';
 const MUSIC_FADE_MS = 900;
@@ -49,6 +58,12 @@ class PixaAudioEngine {
   private muted = false;
   private unlocked = false;
   private speechHolds = 0;
+  private musicLevel = MUSIC_LEVEL;
+  private musicDucked = MUSIC_DUCKED;
+  // A stage gate: music belongs to a stage that is actually open, so a lesson
+  // can hold the bed until its stage is active and let go at the stage's end.
+  private bedActive = true;
+  private bedTimer: number | null = null;
   private lastSfxAt = 0;
   private sfxPlays = 0;
   private installed = false;
@@ -102,6 +117,9 @@ class PixaAudioEngine {
       track: this.playingTrack,
       sfxPlays: this.sfxPlays,
       speechHolds: this.speechHolds,
+      bed: this.bedActive,
+      level: this.musicLevel,
+      ducked: this.musicDucked,
       ctxState: this.ctx?.state ?? null,
       musicGain: this.musicBus ? Math.round(this.musicBus.gain.value * 1000) / 1000 : null,
       music: el
@@ -187,7 +205,7 @@ class PixaAudioEngine {
       this.unlocked = true;
       this.emit();
     }
-    if (!this.muted && this.wantedTrack) this.startWanted();
+    if (!this.muted && this.wantedTrack && this.bedActive) this.startWanted();
     this.replayBlocked();
   }
 
@@ -228,13 +246,85 @@ class PixaAudioEngine {
       this.stopMusic();
       return;
     }
-    if (!this.unlocked || this.muted) return; // starts on the first tap
+    if (!this.unlocked || this.muted || !this.bedActive) return; // starts on the first tap
+    this.startWanted();
+  }
+
+  /**
+   * Which bed this route plays, and how far under the voice it sits.
+   * Pass null to go back to the shared defaults.
+   */
+  setMusicProfile(profile: { level: number; ducked: number } | null) {
+    const level = profile ? profile.level : MUSIC_LEVEL;
+    const ducked = profile ? profile.ducked : MUSIC_DUCKED;
+    if (level === this.musicLevel && ducked === this.musicDucked) return;
+    this.musicLevel = level;
+    this.musicDucked = ducked;
+    if (this.playingTrack) this.rampMusic(0.3);
+    this.emit();
+  }
+
+  isBedActive(): boolean {
+    return this.bedActive;
+  }
+
+  /**
+   * Open or close the bed for the stage on screen. Closing fades the loop out and
+   * stops it, so a stage that has ended never leaves music running under its
+   * result screen; opening starts the loop from its first bar, so a stage never
+   * begins in the middle of a phrase.
+   */
+  setBedActive(active: boolean) {
+    if (typeof window === 'undefined') return;
+    if (this.bedActive === active) return;
+    this.bedActive = active;
+    if (!active) {
+      this.fadeMusicTo(0.0001, 0.6);
+      if (this.bedTimer !== null) window.clearTimeout(this.bedTimer);
+      this.bedTimer = window.setTimeout(() => {
+        this.bedTimer = null;
+        if (this.bedActive) return; // a stage reopened in the meantime
+        const el = this.music;
+        if (!el) return;
+        el.pause();
+        try {
+          el.currentTime = 0;
+        } catch {
+          /* not seekable yet */
+        }
+        this.emit();
+      }, 640);
+      this.emit();
+      return;
+    }
+    if (this.bedTimer !== null) {
+      window.clearTimeout(this.bedTimer);
+      this.bedTimer = null;
+    }
+    if (this.muted || !this.wantedTrack) {
+      this.emit();
+      return;
+    }
+    const el = this.ensureMusicElement();
+    if (!el) return;
+    if (this.playingTrack === this.wantedTrack) {
+      try {
+        el.currentTime = 0;
+      } catch {
+        /* not seekable yet */
+      }
+      const played = el.play();
+      if (played) played.catch(() => {});
+      this.rampMusic(0.5);
+      this.emit();
+      return;
+    }
     this.startWanted();
   }
 
   private startWanted() {
     const src = this.wantedTrack;
-    if (!src || this.muted) return;
+    if (!src || this.muted || !this.bedActive) return;
     const el = this.ensureMusicElement();
     const ctx = this.ensureCtx();
     if (!el || !ctx || !this.musicBus) return;
@@ -254,7 +344,7 @@ class PixaAudioEngine {
 
     const swap = () => {
       this.switchTimer = null;
-      if (this.wantedTrack !== src || this.muted) return;
+      if (this.wantedTrack !== src || this.muted || !this.bedActive) return;
       el.src = src;
       this.playingTrack = src;
       try {
@@ -300,7 +390,8 @@ class PixaAudioEngine {
   }
 
   private rampMusic(seconds = 0.4) {
-    this.fadeMusicTo(this.speechHolds > 0 ? MUSIC_DUCKED : MUSIC_LEVEL, seconds);
+    if (!this.bedActive) return;
+    this.fadeMusicTo(this.speechHolds > 0 ? this.musicDucked : this.musicLevel, seconds);
   }
 
   // ── ducking (voiceover, prompt audio, pronunciation clips) ───────────────
@@ -343,7 +434,7 @@ class PixaAudioEngine {
       this.unlocked = true;
       const resumed = this.ensureCtx();
       if (resumed && resumed.state === 'suspended') void resumed.resume().catch(() => {});
-      if (this.wantedTrack) this.startWanted();
+      if (this.wantedTrack && this.bedActive) this.startWanted();
     }
     this.emit();
   }

@@ -16,6 +16,7 @@ import {useStageSync,StageSyncProvider} from './stageSync';
 import ReturnMenu from './ReturnMenu';
 import {speakPractice as speakWord,stopPracticeAudio,preloadPracticeAudio} from './audio';
 import { playCoinSound, playBuzzSound, playComboSound } from '@/lib/audio/sounds';
+import { audioEngine } from '@/lib/audio/engine';
 const getLessonProgress=async (_id:string):Promise<{stars:number;completed:boolean;current_group?:number;current_letter?:number;current_phase?:string}|null>=>null;
 const saveLessonProgress=async (..._args:unknown[])=>null;
 
@@ -2131,8 +2132,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   useEffect(() => {
     if (isLoading) return;
     const key = `${groupIdx}:${letterIdx}:${phase}`;
-    if (stageKeyRef.current === key) return;
-    stageKeyRef.current = key;
+    if (stageKeyRef.current === key) return;    stageKeyRef.current = key;
     // كل دخول لمرحلة بيتشرح من جديد: ليو ما بيسكتش عند الحرف اللي بعده
     explainedRef.current.clear();
     // Leo carries straight on from the map: the lesson opens on its own line,
@@ -2140,6 +2140,17 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
     cutGuide();
     enterStage(phase);
   }, [phase, groupIdx, letterIdx, isLoading, enterStage, cutGuide]);
+
+  // الموسيقى: بيد هادي تحت المرحلة اللي مفتوحة بس. شاشة نهاية المرحلة أو نهاية
+  // الدرس بتقفل البيد بدل ما يفضل بيلف تحتها، والمرحلة الجديدة بتفتحه من أولها.
+  const bedOffPhases: Phase[] = ['group-success', 'group-fail', 'all-done'];
+  useEffect(() => {
+    if (isLoading) return;
+    audioEngine.setBedActive(!bedOffPhases.includes(phase));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, isLoading]);
+  // الخروج من الدرس بيرجّع البيد لحاله الافتراضي، عشان بقية الدروس ما تتأثرش.
+  useEffect(() => () => { audioEngine.setBedActive(true); }, []);
 
   // الخروج من الدرس بيسكّت ليو: مفيش سطر بيكمّل على الخريطة
   useEffect(() => () => stopGuide(), []);
