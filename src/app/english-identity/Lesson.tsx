@@ -2145,8 +2145,10 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
   const taughtLettersRef = useRef<Set<string>>(new Set());
   const speakTeachingTake = useCallback((slug: string) => {
     const take = teachingTake(slug);
-    if (!take || taughtLettersRef.current.has(take.slug)) return;
-    taughtLettersRef.current.add(take.slug);
+    // Keyed by the stage's take, not by the letter: the letter stage and the word
+    // stage share the letter but are two different lines.
+    if (!take || taughtLettersRef.current.has(slug)) return;
+    taughtLettersRef.current.add(slug);
     enqueue(async (gen) => {
       // The printed line is the take's own line, from the manifest, so the two cannot drift.
       setGuideText(take.line);

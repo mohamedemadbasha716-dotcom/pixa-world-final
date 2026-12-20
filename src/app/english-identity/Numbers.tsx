@@ -1468,8 +1468,8 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
   const taughtNumbersRef = useRef<Set<string>>(new Set());
   const speakTeachingTake = useCallback((slug: string) => {
     const take = teachingTake(slug);
-    if (!take || taughtNumbersRef.current.has(take.slug)) return;
-    taughtNumbersRef.current.add(take.slug);
+    if (!take || taughtNumbersRef.current.has(slug)) return;
+    taughtNumbersRef.current.add(slug);
     enqueue(async (gen) => {
       setGuideText(take.line);
       setGuideSpeaking(true);
