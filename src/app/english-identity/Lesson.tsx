@@ -1183,7 +1183,33 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
         initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
         className="w-full">
         {isMobile ? (
-          <WordBuilderMobile letterData={letterData} onComplete={handleMobileComplete} onWrong={() => onLeoReact('sad')} />
+          /* The phone gets the same ending as the desktop: hear the word, then
+             write it. The arranging board is gone, because the stage line asks the
+             child to write, and one line has to be true on both screens. */
+          <div className="w-full max-w-sm mx-auto">
+            <GlassCard className="p-4" accentColor={letterData.color} isMobile>
+              <div className="flex flex-col items-center gap-3">
+                <div className="rounded-2xl flex items-center justify-center border-2"
+                  style={{ width: 88, height: 88, background: `linear-gradient(145deg, ${letterData.gradient[0]}44, ${letterData.gradient[1]}33)`, borderColor: `${letterData.color}77` }}>
+                  <EmojiOrIcon word={letterData.word} emoji={letterData.emoji} size={64} color={letterData.color} />
+                </div>
+                <div className="text-center">
+                  <div className="font-black text-2xl text-white" style={{ textShadow: `0 0 20px ${letterData.color}aa, 0 2px 6px rgba(0,0,0,.6)` }}>{letterData.word}</div>
+                  <div className="font-bold text-sm" style={{ color: letterData.color }}>{letterData.wordAr}</div>
+                </div>
+                <CircularSoundButton onClick={() => speakOverGuide(() => speakWord(letterData.word))} color={letterData.color} size={44} />
+                <div className="w-full max-w-[280px]">
+                  <GhostInput ref={inputRef} value={input} onChange={setInput} onEnter={handleCheck}
+                    ghostText={letterData.word} color={letterData.color} status={status} fontSize="1.5rem" />
+                </div>
+                <button onClick={handleCheck} disabled={!input}
+                  className="w-full max-w-[280px] py-3 rounded-2xl font-black text-lg text-white disabled:opacity-30 flex items-center justify-center gap-2"
+                  style={{ background: 'linear-gradient(135deg, #58CC02, #4AA802)', boxShadow: '0 6px 20px rgba(88,204,2,.5)', borderBottom: '4px solid #3A8602' }}>
+                  تحقق <Check size={20} />
+                </button>
+              </div>
+            </GlassCard>
+          </div>
         ) : (
           <div className="flex items-stretch justify-center gap-5 w-full max-w-4xl mx-auto">
             <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
