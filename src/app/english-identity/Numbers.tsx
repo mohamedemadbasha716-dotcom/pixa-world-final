@@ -1420,7 +1420,7 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
   const speakStage = useCallback((stageId: string, force = false) => {
     if (!force && explainedRef.current.has(stageId)) return;
     explainedRef.current.add(stageId);
-    const entry = guideLineFor(englishNumbersGuide, stageId, {});
+    const entry = guideLineFor(englishNumbersGuide, stageId, { mobile: isMobile });
     if (!entry) return;
     enqueue(async (gen) => {
       const result = await runGuideLine(entry);
@@ -1428,7 +1428,7 @@ function NumbersInner({onExit,onCharacter}:{onExit:()=>void;onCharacter:()=>void
       pendingGuideRef.current = result === 'blocked';
       if (result === 'blocked') armUnlock();
     });
-  }, [enqueue, runGuideLine, armUnlock]);
+  }, [enqueue, runGuideLine, armUnlock, isMobile]);
 
   // الرقم نفسه بيتقال من تسجيله، وبعدين سطر واحد بيقول للطفل يعمل إيه
   const speakNumberInGuide = useCallback((en?: string) => {

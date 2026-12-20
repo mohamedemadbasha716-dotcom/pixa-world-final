@@ -37,6 +37,8 @@ export interface GuideContext {
   letter?: string;
   /** True on the very first letter of the lesson, where the journey is introduced. */
   first?: boolean;
+  /** True on a phone, where the stage asks the child to pick a card instead of typing. */
+  mobile?: boolean;
 }
 
 export type GuideLine = GuideEntry | ((ctx: GuideContext) => GuideEntry);
@@ -90,14 +92,23 @@ export const englishLettersGuide: GuideScript = {
     // The lesson opens by saying where the child is and what this stage wants
     // from him, before anything else on the stage speaks. One take for every
     // lesson entry, so it carries no letter and nothing is spliced.
-    'learn-letter': ({ first }) =>
+    'learn-letter': ({ first, mobile }) =>
       first
-        ? {
-            id: 'lesson-open',
-            text: 'إحنا في درس الحروف، أول درس معانا. هنبدأ بأول حرف: اسمع الحرف من السماعة، واكتبه في الخانة اللي قدامك.',
-            audio: '/guide/en/letters/lesson-open.mp3',
-            recordedOnly: true,
-          }
+        ? mobile
+          ? {
+              // On a phone there is no box: the stage shows three cards and the
+              // child taps the same letter. The line says what the screen does.
+              id: 'lesson-open-mobile',
+              text: 'إحنا في درس الحروف، أول درس معانا. هنبدأ بأول حرف: اسمع الحرف من السماعة، وبعدين دوس على نفس الحرف في الكروت.',
+              audio: '/guide/en/letters/lesson-open-mobile.mp3',
+              recordedOnly: true,
+            }
+          : {
+              id: 'lesson-open',
+              text: 'إحنا في درس الحروف، أول درس معانا. هنبدأ بأول حرف: اسمع الحرف من السماعة، واكتبه في الخانة اللي قدامك.',
+              audio: '/guide/en/letters/lesson-open.mp3',
+              recordedOnly: true,
+            }
         : line(
             'learn-letter-generic',
             'شايف الحرف ده؟ دوس على السماعة تسمع نطقه.',
@@ -105,26 +116,47 @@ export const englishLettersGuide: GuideScript = {
           ),
     // After Leo names the letter: how to hear it again, and what to do next.
     // One generic sentence for every letter, so nothing here is spliced.
-    'learn-letter-guide': () => ({
-      id: 'learn-letter-guide',
-      text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الحرف.',
-      audio: '/guide/en/letters/learn-letter-guide.mp3',
-      recordedOnly: true,
-    }),
+    'learn-letter-guide': ({ mobile }) => mobile
+      ? {
+          id: 'learn-letter-guide-mobile',
+          text: 'دوس على السماعة تسمعه تاني. وبعدين دوس على نفس الحرف في الكروت.',
+          audio: '/guide/en/letters/learn-letter-guide-mobile.mp3',
+          recordedOnly: true,
+        }
+      : {
+          id: 'learn-letter-guide',
+          text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الحرف.',
+          audio: '/guide/en/letters/learn-letter-guide.mp3',
+          recordedOnly: true,
+        },
     'learn-letter-next': () =>
       line('learn-letter-next', 'دلوقتي اكتب الحرف في الخانة، أو اختار من الاختيارات.'),
     // The word stage: Leo says the word itself (its own take, from the lesson),
     // then this one generic sentence - hear it again, then write it. Identical
     // for every word, so nothing is spliced.
-    'learn-word': () => ({
-      id: 'learn-word',
-      text: 'دوس على السماعة تسمعها تاني. وبعدين اكتب الكلمة.',
-      audio: '/guide/en/letters/learn-word-guide.mp3',
-      recordedOnly: true,
-    }),
+    'learn-word': ({ mobile }) => mobile
+      ? {
+          // the phone shows a letter-arranging board, not a typing box
+          id: 'build-word-guide',
+          text: 'دوس على السماعة تسمعه تاني. وبعدين رتّب الحروف وكون الكلمة.',
+          audio: '/guide/en/letters/build-word-guide.mp3',
+          recordedOnly: true,
+        }
+      : {
+          id: 'learn-word',
+          text: 'دوس على السماعة تسمعها تاني. وبعدين اكتب الكلمة.',
+          audio: '/guide/en/letters/learn-word-guide.mp3',
+          recordedOnly: true,
+        },
     'speak-word': () => line('speak-word', 'دورك انت. قول الكلمة بصوتك.'),
     'use-word': () => line('use-word', 'دلوقتي اختار الكلمة الصح.', '/guide/en/letters/use-word.mp3'),
-    test: () => line('test', 'آخر حاجة في المجموعة. جاوب لوحدك، وأنا معاك.'),
+    // the map is a search: name what to look for, not just "answer"
+    test: () => ({
+      id: 'learn-letter-test',
+      text: 'آخر حاجة في المجموعة. هقولك كلمة، ودوّر على صورتها في الخريطة، ودوس عليها. أنا معاك.',
+      audio: '/guide/en/letters/learn-letter-test.mp3',
+      recordedOnly: true,
+    }),
     'next-letter': () =>
       line('next-letter', 'خلصنا الحرف ده. يلا بينا للحرف اللي بعده.', '/guide/en/letters/next-letter.mp3'),
     'next-after-letter': () => line('next-after-letter', 'تمام! يلا نشوف كلمة بتبدأ بالحرف ده.'),
@@ -147,26 +179,47 @@ export const englishNumbersGuide: GuideScript = {
   lines: {
     // The first entry into the lesson: where the child is and what the stage
     // wants from him. One take, no number in it.
-    'lesson-open': () => ({
-      id: 'lesson-open',
-      text: 'إحنا في درس الأرقام. هنبدأ بأول رقم: اسمع الرقم من السماعة، واكتبه في الخانة اللي قدامك.',
-      audio: '/guide/en/numbers/numbers-open.mp3',
-      recordedOnly: true,
-    }),
+    'lesson-open': ({ mobile }) => mobile
+      ? {
+          id: 'lesson-open-mobile',
+          text: 'إحنا في درس الأرقام. هنبدأ بأول رقم: اسمع الرقم من السماعة، وبعدين اختار الرقم الصح.',
+          audio: '/guide/en/numbers/numbers-open-mobile.mp3',
+          recordedOnly: true,
+        }
+      : {
+          id: 'lesson-open',
+          text: 'إحنا في درس الأرقام. هنبدأ بأول رقم: اسمع الرقم من السماعة، واكتبه في الخانة اللي قدامك.',
+          audio: '/guide/en/numbers/numbers-open.mp3',
+          recordedOnly: true,
+        },
     // After the number itself is heard on the listening stage.
-    'listen-guide': () => ({
-      id: 'listen-guide',
-      text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الرقم.',
-      audio: '/guide/en/numbers/numbers-listen-guide.mp3',
-      recordedOnly: true,
-    }),
+    'listen-guide': ({ mobile }) => mobile
+      ? {
+          id: 'listen-guide-mobile',
+          text: 'دوس على السماعة تسمعه تاني. وبعدين اختار الرقم الصح.',
+          audio: '/guide/en/numbers/numbers-listen-guide-mobile.mp3',
+          recordedOnly: true,
+        }
+      : {
+          id: 'listen-guide',
+          text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الرقم.',
+          audio: '/guide/en/numbers/numbers-listen-guide.mp3',
+          recordedOnly: true,
+        },
     // After the number's name is heard on the writing stage.
-    'write-guide': () => ({
-      id: 'write-guide',
-      text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الاسم بالحروف الإنجليزية.',
-      audio: '/guide/en/numbers/numbers-write-guide.mp3',
-      recordedOnly: true,
-    }),
+    'write-guide': ({ mobile }) => mobile
+      ? {
+          id: 'build-word-guide',
+          text: 'دوس على السماعة تسمعه تاني. وبعدين رتّب الحروف وكون الكلمة.',
+          audio: '/guide/en/letters/build-word-guide.mp3',
+          recordedOnly: true,
+        }
+      : {
+          id: 'write-guide',
+          text: 'دوس على السماعة تسمعه تاني. وبعدين اكتب الاسم بالحروف الإنجليزية.',
+          audio: '/guide/en/numbers/numbers-write-guide.mp3',
+          recordedOnly: true,
+        },
     speak: () => ({
       id: 'speak',
       text: 'دورك انت. قول الرقم بصوتك.',

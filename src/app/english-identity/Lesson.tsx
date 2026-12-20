@@ -2048,6 +2048,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       name: childName,
       letter: letterData?.letter,
       first: groupIdx === 0 && letterIdx === 0,
+      mobile: isMobile,
     });
     if (!entry) return;
     enqueue(async (gen) => {
@@ -2056,7 +2057,7 @@ function EnglishLetterLessonPageInner({onExit,onCharacter,guest=false}:{onExit?:
       pendingGuideRef.current = result === 'blocked';
       if (result === 'blocked') armUnlock();
     });
-  }, [childName, letterData?.letter, groupIdx, letterIdx, enqueue, runGuideLine, armUnlock]);
+  }, [childName, letterData?.letter, groupIdx, letterIdx, isMobile, enqueue, runGuideLine, armUnlock]);
 
   // ليو بينطق الحرف نفسه بعد سطره، مش بيشاور على السماعة وبس
   const speakLetterInGuide = useCallback((letter?: string) => {
