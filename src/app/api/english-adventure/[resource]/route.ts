@@ -44,6 +44,8 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  const identityMode=new URL(request.url).searchParams.get('identity')==='1';const identityLesson=new URL(request.url).searchParams.get('lesson')||'';
  if(identityMode&&!selectedLessons.some(l=>l.id===identityLesson))throw Error('unknown_lesson');
  if(identityMode&&resource==='app')text=practice?identityPracticeApp(text,identityLesson):identityMemberApp(text,identityLesson);
+ /* QA harness only (flag + exact cookie): answer the player's save call locally so a locked lesson can be looked at without a real account. Nothing is written, nothing leaves the page. Absent the flag this branch cannot run. */
+ if(qaOk&&practice&&identityMode&&resource==='app')text="(()=>{const f=window.fetch.bind(window);window.fetch=(u,o)=>{const s=String(u&&u.url?u.url:u);if(s.includes('/api/english-adventure/'))return Promise.resolve(new Response(JSON.stringify({ok:true,complete:false,finished:false,stage:null,attemptId:'qa-harness',revision:0,allowed:[],completed:[]}),{status:200,headers:{'Content-Type':'application/json'}}));return f(u,o)}})();\n"+text;
  if(identityMode&&resource==='style')text+=identityPracticeStyles(mapId,identityLesson);
  if(resource==='style')text=text.replace(/(?<![\w\/.-])assets\//g,'/api/english-adventure/assets/');
  if(member&&resource==='style')text+=memberStyles(mapId);
