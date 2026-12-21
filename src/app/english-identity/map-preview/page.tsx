@@ -64,6 +64,11 @@ export default async function MapPreview({searchParams}: {searchParams: Promise<
       `}</style>
       <img src="/api/english-adventure/identity-art/map.webp" alt="" className="absolute inset-0 h-full w-full object-cover"/>
       <div className="absolute inset-0 bg-slate-950/30"/>
+      {/* One stage, one geometry: the road is drawn in a box with a fixed shape,
+          centred on the screen and scaled to fit, so a phone and a laptop walk
+          the same road in the same order with the same gaps. */}
+      <div className="absolute inset-0 grid place-items-center">
+      <div className="relative" style={{width: 'min(100vw, calc(100dvh * 0.75))', aspectRatio: '0.75'}}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
         <polyline points={road} fill="none" stroke="rgba(245,158,11,.95)" strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2.4 1.6" vectorEffect="non-scaling-stroke"/>
       </svg>
@@ -82,6 +87,8 @@ export default async function MapPreview({searchParams}: {searchParams: Promise<
           </span>
         </div>
       ))}
+      </div>
+      </div>
       <img src="/api/english-adventure/identity-art/leo.webp" alt="" className="absolute left-[50%] bottom-0 h-[9%] md:h-[15%] object-contain pointer-events-none"/>
     </main>
   );
