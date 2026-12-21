@@ -14,6 +14,11 @@ export async function GET(request: Request, ctx: {params: Promise<{resource: str
   if (process.env.VERCEL_ENV !== 'preview') return new Response('Not found', {status: 404});
   const url = new URL(request.url);
   const {resource: name} = await ctx.params;
+  if (name === 'unlock') {
+    // Sets the cookie for this browser only, so the lesson's own calls work.
+    const secretValue = process.env.PIXA_QA_UNLOCK === '1' ? process.env.PIXA_QA_UNLOCK_TOKEN || '' : '';
+    return new Response(null, {status: 204, headers: {'Set-Cookie': 'pixa-qa=' + secretValue + '; Path=/; SameSite=Lax', 'Cache-Control': 'no-store'}});
+  }
   if (name === 'play') {
     url.searchParams.set('practice', '1');
     url.searchParams.set('map', '1');
