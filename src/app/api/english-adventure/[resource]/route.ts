@@ -11,6 +11,7 @@ import {identity,database,privateHeaders,errorStatus} from '@/lib/englishAdventu
 import {lessonAccess} from '@/lib/englishAdventure/access';
 import {allLessons,palette} from '@/lib/englishAdventure/curriculum.server';
 import {memberApp,memberStyles,mapLessons,publicLesson,isMapId} from '@/lib/englishAdventure/member.server';
+import {unitMapApp,unitMapStyles} from '@/lib/englishAdventure/unitMap.server';
 import {enabled,bootstrapFor,statusFor} from '@/lib/adventure/server';
 export const runtime='nodejs';
 export async function GET(request:Request,{params}:{params:Promise<{resource:string}>}){
@@ -44,6 +45,8 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  const identityMode=new URL(request.url).searchParams.get('identity')==='1';const identityLesson=new URL(request.url).searchParams.get('lesson')||'';
  if(identityMode&&!selectedLessons.some(l=>l.id===identityLesson))throw Error('unknown_lesson');
  if(identityMode&&resource==='app')text=practice?identityPracticeApp(text,identityLesson):identityMemberApp(text,identityLesson);
+ /* Map 1 opens on the unit map: the illustrated world, one point per landmark, unit 1 open. */
+ if(mapId==='1'&&resource==='app'&&!identityMode)text=unitMapApp(text);
  /* QA harness only (flag + exact cookie): answer the player's save call locally so a locked lesson can be looked at without a real account. Nothing is written, nothing leaves the page. Absent the flag this branch cannot run. */
  if(qaOk&&practice&&identityMode&&resource==='app')text=text.replace("if(!initial.admin&&allLessons.slice(0,ix).some(l=>!saved.done.includes(l.id))){notice('المحطة مقفولة','كمّل المحطات اللي قبلها بالترتيب.');return}","/* QA harness: no station lock */");
  /* QA harness only (flag + exact cookie): a recogniser that answers with the card's own word, so the recording card can run its whole flow - mic, record, recognise, grade - in a browser that has no speech service. Never in production: this branch cannot run without the flag and the exact cookie. */
@@ -54,6 +57,7 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(identityMode&&resource==='style')text+=identityPracticeStyles(mapId,identityLesson);
  if(resource==='style')text=text.replace(/(?<![\w\/.-])assets\//g,'/api/english-adventure/assets/');
  if(member&&resource==='style')text+=memberStyles(mapId);
+ if(mapId==='1'&&resource==='style'&&!identityMode)text+=unitMapStyles;
  if(resource==='play')text=text.replace('href="styles.css"','href="style"').replace('src="app.js"','src="app"').replace('لا تحتاج إلى حساب أو تسجيل صوت.','الدخول بحسابك مطلوب. مفيش تسجيل صوت.');
  if(member&&resource==='play'){const extra=identityMode?'&identity=1&lesson='+encodeURIComponent(identityLesson):'';text=text.replace('href="style"','href="style?map='+mapId+extra+'"').replace('src="app"','src="app?map='+mapId+extra+'"');}
  if(practice&&resource==='play')text=text.replace('href="style"','href="style?practice=1&map='+mapId+'"');
