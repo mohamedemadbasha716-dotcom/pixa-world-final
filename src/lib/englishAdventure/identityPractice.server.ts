@@ -81,7 +81,9 @@ queueMicrotask(()=>overview(${JSON.stringify(lesson)}));
 `;
  let wired=code;
  // the picture sits inside the choice card, before the number
- wired=wired.replace('<button class="answer" data-value="${esc(o)}"><span class="answer-number">','<button class="answer" data-value="${esc(o)}">${wordArt(o)}<span class="answer-number">');
+ // The choosing card he approved carries the picture above the question and plain
+ // word buttons under it: no picture inside a button, no number, no arrow.
+ wired=wired.replace('<button class="answer" data-value="${esc(o)}"><span class="answer-number">','<button class="answer" data-value="${esc(o)}"><span class="answer-word">');
 
  const artScript=`
 // ── Every choice card carries the picture of the thing it names ──────────────

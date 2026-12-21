@@ -37,8 +37,8 @@ const UNITS: {name: string; phonics?: string; gloss: string}[] = [
  * drawing scales, the road does not move.
  */
 const PINS: [number, number][] = [
-  [30, 92], [70, 85.4], [30, 78.9], [70, 72.4], [30, 65.8], [70, 59.3],
-  [30, 52.7], [70, 46.2], [30, 39.6], [70, 33.1], [30, 26.5], [70, 20],
+  [14, 86], [33, 74], [52, 82], [70, 66], [84, 52], [66, 44],
+  [46, 50], [27, 42], [16, 30], [34, 24], [55, 30], [76, 22],
 ];
 
 export default async function MapPreview({searchParams}: {searchParams: Promise<{token?: string}>}) {
@@ -50,7 +50,7 @@ export default async function MapPreview({searchParams}: {searchParams: Promise<
     <main dir="rtl" className="relative h-[100dvh] w-full overflow-hidden bg-slate-950 text-white">
       <style>{`
         .unit-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:10}
-        .unit-plate{background:rgba(2,6,23,.92);border:1px solid rgba(253,230,138,.5);border-radius:12px;padding:2px 6px;font-weight:800;font-size:10px;line-height:1.25;text-align:center;max-width:108px}
+        .unit-plate{background:rgba(2,6,23,.97);border:1px solid rgba(253,230,138,.5);border-radius:12px;padding:2px 6px;font-weight:800;font-size:10px;line-height:1.25;text-align:center;max-width:108px}
         .unit-num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#020617;background:linear-gradient(#fef3c7,#f59e0b);border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
         .unit-sub{display:none}
         @media(min-width:1024px){
