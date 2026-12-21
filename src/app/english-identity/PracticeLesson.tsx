@@ -107,7 +107,11 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   if(opening)openingPlayedRef.current=true;
   // Teaching first: the framing line and the words this card uses, each one
   // said with its meaning, before the card asks for anything.
-  const teaching=teachingPlan(kind,words).filter(take=>!taughtRef.current.has(take.slug));
+  // A word card teaches the word it is about, not the distractors around it: the
+  // options on a pick card are other items, and teaching them here would put a
+  // word in the child's hands before its own block ever reaches it.
+  const teachingWords=kind==='write'||kind==='say'||kind==='pick'?words.slice(0,1):words;
+  const teaching=teachingPlan(kind,teachingWords).filter(take=>!taughtRef.current.has(take.slug));
   for(const take of teaching)taughtRef.current.add(take.slug);
   try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({plan:teaching.map(take=>take.slug),words:words.slice(0,3)})}catch{/* trace only */}
   const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
