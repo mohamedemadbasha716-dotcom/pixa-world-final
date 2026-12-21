@@ -178,7 +178,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
     // Only a real move to another stage cuts Leo off. The player's own message
     // arrives after the page has spoken for that stage, and cutting there threw
     // away the teaching line a moment after it started.
-    if(stageKeyRef.current!==key){stageKeyRef.current=key;if(announcedRef.current!==key)cutGuide();setLeoMood('idle')}
+    if(stageKeyRef.current!==key){stageKeyRef.current=key;if(announcedRef.current!==key)cutGuide();setGuideText(null);setLeoMood('idle')}
    }
    if(data.type==='pixa-wants-audio'){
     pendingGoRef.current=true;
