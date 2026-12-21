@@ -72,8 +72,15 @@ const identityDress=function(){
  }
  const card=document.querySelector('.game-question');
  if(card){const st=card.style;st.setProperty('background','rgba(24,20,58,.86)','important');st.setProperty('border','1px solid rgba(255,255,255,.14)','important');st.setProperty('border-radius','28px','important');st.setProperty('box-shadow','0 18px 50px rgba(0,0,0,.45)','important');st.setProperty('backdrop-filter','blur(6px)','important');st.setProperty('-webkit-backdrop-filter','blur(6px)','important')}
- document.querySelectorAll('.answers .answer').forEach(a=>{const st=a.style;st.setProperty('background','#fff','important');st.setProperty('color','#1e1b4b','important');st.setProperty('border','0','important');st.setProperty('border-radius','18px','important');st.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.25)','important');st.setProperty('justify-content','center','important');st.setProperty('font-weight','900','important');
+ // The arrows and the band are the player's own decoration; the approved card has
+ // neither, so they are taken out of the tree rather than hidden.
+ document.querySelectorAll('.answers .answer').forEach(a=>{
+  [...a.querySelectorAll('*')].forEach(n=>{const t=(n.textContent||'').trim();if(t==='→'||t==='←'||t==='›'||t==='»')n.remove()});
+  const st=a.style;st.setProperty('background','#fff','important');st.setProperty('color','#1e1b4b','important');st.setProperty('border','0','important');st.setProperty('border-radius','18px','important');st.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.25)','important');st.setProperty('justify-content','center','important');st.setProperty('font-weight','900','important');
   a.querySelectorAll('.answer-arrow,.arrow,svg').forEach(n=>n.style.setProperty('display','none','important'))});
+ document.querySelectorAll('.game-question > div, .game-question > span').forEach(n=>{const t=(n.textContent||'').trim();if(t==='جرب واكتشف'||t==='اسمع واختار')n.remove()});
+ const band=document.querySelector('.answers');
+ if(band){band.style.setProperty('border','0','important');band.style.setProperty('background','transparent','important')}
  const badge=document.querySelector('.tw-badge');
  if(badge){const st=badge.style;st.setProperty('background','rgba(255,255,255,.95)','important');st.setProperty('color','#1f2937','important');st.setProperty('border','0','important');st.setProperty('border-radius','9999px','important')}
 };
