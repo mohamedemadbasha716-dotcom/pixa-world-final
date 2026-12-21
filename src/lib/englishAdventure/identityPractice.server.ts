@@ -63,6 +63,13 @@ const identityAnswer=function(){
 // to the elements directly, with important, because the player's own theme uses
 // rules that win over a stylesheet no matter how late it is added.
 const identityDress=function(){
+ // The player injects its own theme into the head at run time, so the last word
+ // has to be a style element added after it, not a stylesheet from the server.
+ if(!document.getElementById('identityDress')){
+  const st=document.createElement('style');st.id='identityDress';
+  st.textContent='.game-world{background:transparent!important;border:0!important;box-shadow:none!important;backdrop-filter:none!important}.answers .answer::after,.answers .answer::before{content:none!important;display:none!important}.answers .answer{justify-content:center!important}.game-question>.tw-badge,.game-question>.badge{display:none!important}';
+  document.head.append(st);
+ }
  const card=document.querySelector('.game-question');
  if(card){const st=card.style;st.setProperty('background','rgba(24,20,58,.86)','important');st.setProperty('border','1px solid rgba(255,255,255,.14)','important');st.setProperty('border-radius','28px','important');st.setProperty('box-shadow','0 18px 50px rgba(0,0,0,.45)','important');st.setProperty('backdrop-filter','blur(6px)','important');st.setProperty('-webkit-backdrop-filter','blur(6px)','important')}
  document.querySelectorAll('.answers .answer').forEach(a=>{const st=a.style;st.setProperty('background','#fff','important');st.setProperty('color','#1e1b4b','important');st.setProperty('border','0','important');st.setProperty('border-radius','18px','important');st.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.25)','important');st.setProperty('justify-content','center','important');st.setProperty('font-weight','900','important');
