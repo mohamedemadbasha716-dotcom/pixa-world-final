@@ -292,7 +292,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
     </button>
    </div>
   )}
-  <div className="absolute inset-x-0 top-[143px] md:top-[115px] bottom-[92px] md:bottom-[100px] mx-auto max-w-6xl">{started && <iframe ref={frame} title={lesson.name} src={frameBase+'?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)} className="w-full h-full border-0 bg-transparent"/>}</div>
+  <div className="absolute inset-0">{started && <iframe ref={frame} title={lesson.name} src={frameBase+'?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)} className="w-full h-full border-0 bg-transparent"/>}</div>
   <BottomHUD savedNote={member} stats={stats} treasureState="closed" onMap={onExit} onHint={()=>alert(member?'تعليمات النشاط والتلميح متاحين داخل الكارت.':'تعليمات النشاط والتلميح متاحين داخل الكارت. هذه مراجعة بلا حفظ.')} isMobile={mobile}/>
  </main>;
 }
