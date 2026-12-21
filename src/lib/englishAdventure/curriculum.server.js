@@ -70,9 +70,9 @@ export const demoLessons=[{
   // A word-choice card, so it is drawn by the same card as the rest of the unit
   // rather than by the player's own game screen.
   {...choice('u1g1','Nora says hello. What do you say?','نورا بتسلّم عليك. تقول إيه؟','Hello!',['Goodbye!','Hello!','Thank you!']),type:'word-use',teach:true,opener:true,kind:'word',text:'Hello!',ar:'أهلًا',i:0,n:1},
-  {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.'},
-  choice('u1g2','Where is the book?','فين الكتاب؟','book',['pen','book','bag']),
-  {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.'}
+  {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.',teach:true,kind:'sentence',text:'I am Omar.',i:0,n:1},
+  {...choice('u1g2','Where is the book?','فين الكتاب؟','book',['pen','book','bag']),type:'word-use',teach:true,kind:'word',text:'book',ar:'كتاب',i:0,n:1},
+  {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.',teach:true,kind:'sentence',text:'Open your book, please.',i:0,n:1}
  ]}];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
