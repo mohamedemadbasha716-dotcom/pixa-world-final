@@ -124,7 +124,10 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   if(!opening&&teaching.length===0)setGuideText(null);
   for(const take of teaching)taughtRef.current.add(take.slug);
   try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({plan:teaching.map(take=>take.slug),words:words.slice(0,3)})}catch{/* trace only */}
-  const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
+  // A pick card asks for the word that matches the picture. Leo's pick line asks a
+  // different question - which word was just heard - and the card plays nothing, so
+  // the caption contradicted the card and could not be answered from the screen.
+  const stageLine=kind&&kind!=='pick'?lineFor(englishPracticeGuide,kind,{}):null;
   // Said directly, not through the queue: the queue's generation check ran the
   // stage line against a counter that the player's own stage message kept
   // bumping, so the line was dropped a moment before it could play.
