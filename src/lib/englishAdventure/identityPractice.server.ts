@@ -119,6 +119,7 @@ const identityInstall=function(){
 identityInstall();setTimeout(identityInstall,0);setTimeout(identityInstall,120);setTimeout(identityInstall,600);
 setInterval(()=>{try{identityTell();identityAnswer();identityDress()}catch(err){}},250);
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
+ if(e.data?.type==='pixa-say-go'){const f=window.__pixaSayGo;if(typeof f==='function'){window.__pixaSayGo=null;try{f()}catch(err){}}}
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}
 });
 queueMicrotask(()=>overview(${JSON.stringify(lesson)}));

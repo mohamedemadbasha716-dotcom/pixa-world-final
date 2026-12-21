@@ -5,7 +5,7 @@ import {TopHUD,BottomHUD} from './Lesson';
 import ReturnMenu from './ReturnMenu';
 import LeoGuide, {type LeoMood} from './LeoGuide';
 import {englishPracticeGuide, lineFor, type GuideEntry} from '@/lib/guide/script';
-import {teachingPlan, missingTakes, gameLine} from '@/lib/guide/teaching';
+import {teachingPlan, missingTakes, gameLine, sayLine} from '@/lib/guide/teaching';
 import {speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, preloadGuideTakes, type GuidePlayResult} from '@/lib/guide/speaker';
 
 /**
@@ -181,6 +181,24 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
     // away the teaching line a moment after it started.
     if(stageKeyRef.current!==key){stageKeyRef.current=key;if(announcedRef.current!==key)cutGuide();setGuideText(null);setLeoMood('idle')}
    }
+   // The child has spoken: Leo answers him out loud, one line only. Praise and
+   // correction never play together, and after praise he moves him on.
+   if(data.type==='pixa-say'){
+    const right=String(data.result)==='right';
+    const toEntry=(t:ReturnType<typeof sayLine>)=>t?{id:t.slug,text:t.line,audio:t.audio,recordedOnly:true}:null;
+    const first=toEntry(sayLine(right?'right':'wrong'));
+    const next=right?toEntry(sayLine('next')):null;
+    if(first){
+     void (async()=>{
+      const result=await runGuideLine(first);
+      if(result==='blocked')unlockGuideAudio();
+      if(next){await runGuideLine(next)}
+      try{frame.current?.contentWindow?.postMessage({type:'pixa-say-go'},location.origin)}catch{/* frame gone */}
+     })();
+    }else{
+     try{frame.current?.contentWindow?.postMessage({type:'pixa-say-go'},location.origin)}catch{/* frame gone */}
+    }
+   }
    if(data.type==='pixa-wants-audio'){
     pendingGoRef.current=true;
     toldRef.current=true;
@@ -293,7 +311,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
     </button>
    </div>
   )}
-  <div className="absolute inset-0">{started && <iframe ref={frame} title={lesson.name} src={frameBase+'?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)} className="w-full h-full border-0 bg-transparent"/>}</div>
+  <div className="absolute inset-0">{started && <iframe ref={frame} title={lesson.name} src={frameBase+'?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)+(()=>{try{const q=new URLSearchParams(location.search).get('qaSay');return q?'&qaSay='+encodeURIComponent(q):''}catch{return ''}})()} className="w-full h-full border-0 bg-transparent"/>}</div>
   <BottomHUD savedNote={member} stats={stats} treasureState="closed" onMap={onExit} onHint={()=>alert(member?'تعليمات النشاط والتلميح متاحين داخل الكارت.':'تعليمات النشاط والتلميح متاحين داخل الكارت. هذه مراجعة بلا حفظ.')} isMobile={mobile}/>
  </main>;
 }

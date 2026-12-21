@@ -184,6 +184,10 @@ export function sceneLine(moment: 'arrive' | 'classroom' | 'over'): TeachingTake
   return teachingTake('scene:scene-' + moment);
 }
 
+export function sayLine(moment: 'right' | 'wrong' | 'next'): TeachingTake | null {
+  return teachingTake('say:say-' + moment);
+}
+
 export function gameLine(kind: string, moment: 'right' | 'wrong' | 'next'): TeachingTake | null {
   // The two games that are not one of the six card kinds: the letter game and
   // the unit's closing game, each with its own voice.
