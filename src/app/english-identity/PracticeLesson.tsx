@@ -37,7 +37,7 @@ function guideKind(task: string, prompt: string): string {
  * be spoken before the activity makes its own sound: the player asks for the
  * word, this page says what to do, then lets the word through.
  */
-export default function PracticeLesson({map,lesson,onExit,onCharacter,member=false}:{member?:boolean;map:number;lesson:{id:string;name:string};onExit:()=>void;onCharacter:()=>void}){
+export default function PracticeLesson({map,lesson,onExit,onCharacter,member=false,frameBase='/api/english-adventure/play'}:{member?:boolean;map:number;lesson:{id:string;name:string};onExit:()=>void;onCharacter:()=>void;frameBase?:string}){
  const frame=useRef<HTMLIFrameElement>(null);
  const [stage,setStage]=useState({index:0,total:5,furthest:0,kind:''});
  const [mobile,setMobile]=useState(false);
@@ -271,7 +271,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   )}
   <p className="fixed top-[60px] left-2 z-40 rounded-xl bg-slate-950/90 text-amber-200 text-[10px] p-1">{lesson.name} · {member?'تقدمك محفوظ على حسابك':'مراجعة المالك بلا حفظ أو مكافآت للحساب'}</p>
   <nav hidden={member} className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex items-center justify-center gap-2"><button aria-label="المرحلة السابقة" disabled={!stage.index} onClick={()=>send(-1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">→</button><span dir="ltr" className="bg-slate-950/95 text-xs rounded-xl p-1">{stage.index+1} / {stage.total}</span><button aria-label="المرحلة التالية" disabled={stage.index>=stage.furthest} onClick={()=>send(1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">←</button></nav>
-  <div className="absolute inset-x-0 top-[143px] md:top-[115px] bottom-[92px] md:bottom-[100px] mx-auto max-w-6xl"><iframe ref={frame} title={lesson.name} src={'/api/english-adventure/play?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)} className="w-full h-full border-0 bg-transparent"/></div>
+  <div className="absolute inset-x-0 top-[143px] md:top-[115px] bottom-[92px] md:bottom-[100px] mx-auto max-w-6xl"><iframe ref={frame} title={lesson.name} src={frameBase+'?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)} className="w-full h-full border-0 bg-transparent"/></div>
   <BottomHUD savedNote={member} stats={stats} treasureState="closed" onMap={onExit} onHint={()=>alert(member?'تعليمات النشاط والتلميح متاحين داخل الكارت.':'تعليمات النشاط والتلميح متاحين داخل الكارت. هذه مراجعة بلا حفظ.')} isMobile={mobile}/>
  </main>;
 }

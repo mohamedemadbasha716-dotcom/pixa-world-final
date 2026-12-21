@@ -257,6 +257,20 @@ export const englishPracticeGuide: GuideScript = {
   character: 'ليو',
   voiceLocale: 'ar-EG',
   lines: {
+    // Unit 1's lesson opens and closes on the situation, not on a lesson intro:
+    // the child arrives at school and leaves it at the end.
+    'open:u1l1': () => ({
+      id: 'scene-arrive',
+      text: 'إحنا وصلنا المدرسة. يلا ندخل ونسلّم على صاحبنا.',
+      audio: '/guide/en/teaching/scene/scene-arrive.wav',
+      recordedOnly: true,
+    }),
+    'close:u1l1': () => ({
+      id: 'scene-over',
+      text: 'خلصنا المدرسة النهاردة. عملت حاجة حلوة.',
+      audio: '/guide/en/teaching/scene/scene-over.wav',
+      recordedOnly: true,
+    }),
     'open:family': () => ({
       id: 'open:family',
       text: 'إحنا في بيت الأصدقاء، درس الأسرة. هنسمع كلمات أفراد الأسرة، ونختار الكلمة الصح، ونرتّب جملة.',
