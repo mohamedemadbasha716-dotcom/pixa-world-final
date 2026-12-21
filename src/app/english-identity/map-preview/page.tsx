@@ -37,8 +37,8 @@ const UNITS: {name: string; phonics?: string; gloss: string}[] = [
  * drawing scales, the road does not move.
  */
 const PINS: [number, number][] = [
-  [26, 88], [74, 81], [26, 74], [74, 67], [26, 60], [74, 53],
-  [26, 46], [74, 39], [26, 32], [74, 25], [26, 18], [74, 11],
+  [32, 84], [70, 78], [32, 72], [70, 66], [32, 60], [70, 54],
+  [32, 48], [70, 42], [32, 36], [70, 30], [32, 24], [70, 18],
 ];
 
 export default async function MapPreview({searchParams}: {searchParams: Promise<{token?: string}>}) {
@@ -82,7 +82,7 @@ export default async function MapPreview({searchParams}: {searchParams: Promise<
           </span>
         </div>
       ))}
-      <img src="/api/english-adventure/identity-art/leo.webp" alt="" className="absolute left-[47%] bottom-[2%] h-[10%] md:h-[18%] object-contain pointer-events-none"/>
+      <img src="/api/english-adventure/identity-art/leo.webp" alt="" className="absolute left-[50%] bottom-0 h-[9%] md:h-[15%] object-contain pointer-events-none"/>
     </main>
   );
 }
