@@ -18,6 +18,7 @@ import { getLessonProgress as getLessonProgressUnscoped, saveLessonProgress as s
 
 import ConfettiBurst from '@/app/components/lesson/ConfettiBurst';
 import GhostInput from '@/app/components/lesson/GhostInput';
+import {WritePair, WRITE_CARD_CSS} from '@/app/components/lesson/writeCard';
 import LeoLion, { type LeoMood, type LeoMessage } from '@/app/components/lesson/LeoLion';
 import { englishLettersGuide, lineFor, type GuideEntry } from '@/lib/guide/script';
 import { speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, isSpeaking, type GuidePlayResult } from '@/lib/guide/speaker';
@@ -1145,42 +1146,20 @@ function LearnWordPhase({ letterData, onDone, onLeoReact, onCombo, onCorrect, is
         {isMobile ? (
           <WordBuilderMobile letterData={letterData} onComplete={handleMobileComplete} onWrong={() => onLeoReact('sad')} />
         ) : (
-          <div className="flex items-stretch justify-center gap-5 w-full max-w-4xl mx-auto">
-            <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
-              <div className="flex flex-col items-center gap-3 h-full justify-center">
-                <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="px-5 py-2 rounded-2xl"
-                  style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,255,0.9))', border: `2px solid ${letterData.color}66`, boxShadow: `0 4px 15px ${letterData.color}44` }}>
-                  <span className="font-black text-sm text-gray-800">اسمع الكلمة واكتبها</span>
-                </motion.div>
-                <motion.div animate={{ y: [0, -4, 0] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                  className="rounded-2xl flex items-center justify-center border-2 flex-shrink-0"
-                  style={{ width: 110, height: 110, background: `linear-gradient(145deg, ${letterData.gradient[0]}44, ${letterData.gradient[1]}33)`, borderColor: `${letterData.color}77`, boxShadow: `0 8px 20px ${letterData.color}66` }}>
-                  <EmojiOrIcon word={letterData.word} emoji={letterData.emoji} size={85} color={letterData.color} />
-                </motion.div>
-                <div className="text-center">
-                  <div className="font-black text-2xl text-white" style={{ textShadow: `0 0 20px ${letterData.color}aa, 0 2px 6px rgba(0,0,0,0.6)` }}>{letterData.word}</div>
-                  <div className="font-bold text-sm mt-0.5" style={{ color: letterData.color }}>{letterData.wordAr}</div>
-                </div>
-                <CircularSoundButton onClick={() => speakWord(letterData.word)} color={letterData.color} size={48} />
-              </div>
-            </GlassCard>
-            <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
-              <div className="flex flex-col items-center gap-3 h-full justify-center">
-                <div className="flex items-center gap-2">
-                  <span className="font-black text-white text-lg">Type the Word</span>
-                  <span className="text-xl">✏️</span>
-                </div>
-                <div className="w-full max-w-[280px] space-y-2">
-                  <GhostInput ref={inputRef} value={input} onChange={setInput} onEnter={handleCheck}
-                    ghostText={letterData.word} color={letterData.color} status={status} fontSize="1.3rem" />
-                </div>
-                <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} onClick={handleCheck} disabled={!input}
-                  className="w-full max-w-[280px] py-3 rounded-2xl font-black text-lg text-white disabled:opacity-30 transition-all flex items-center justify-center gap-2"
-                  style={{ background: 'linear-gradient(135deg, #FFB703, #FB8500)', borderBottom: '4px solid #FB8500' }}>
-                  تحقق <Check size={20} />
-                </motion.button>
-              </div>
-            </GlassCard>
+          <div className="w-full">
+            <style>{WRITE_CARD_CSS}</style>
+            <WritePair
+              word={letterData.word}
+              gloss={letterData.wordAr}
+              art={<EmojiOrIcon word={letterData.word} emoji={letterData.emoji} size={85} color={letterData.color} />}
+              value={input}
+              onChange={setInput}
+              onCheck={handleCheck}
+              status={status}
+              inputRef={inputRef}
+              onSpeak={() => speakWord(letterData.word)}
+              autoFocus
+            />
           </div>
         )}
       </motion.div>

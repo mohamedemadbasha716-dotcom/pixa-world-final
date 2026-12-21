@@ -50,10 +50,11 @@ export const WRITE_CARD_CSS = `
 .wc-word{font-size:${WRITE_CARD.word}px;font-weight:900;color:#fff;line-height:1.1;text-shadow:0 0 20px ${WRITE_CARD.accent}aa,0 2px 6px rgba(0,0,0,.6)}
 .wc-gloss{font-size:${WRITE_CARD.gloss}px;font-weight:800;color:${WRITE_CARD.glossColor};margin-top:-4px}
 .wc-snd{width:${WRITE_CARD.snd}px;height:${WRITE_CARD.snd}px;border-radius:50%;border:2px solid #ffd9a0;background:radial-gradient(circle at 35% 30%,#ffc247,#f59e0b 60%,#b45309);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(245,158,11,.45);color:#3b2f00;padding:0}
-.wc-snd svg{width:22px;height:22px}
+.wc-snd svg{width:24px;height:24px}
 .wc-status{min-height:0;margin:0;font-size:13px;line-height:1.7;color:#e6edf8;text-align:center}
 @media(max-width:759px){
  .wc-row{flex-direction:column;gap:12px;max-width:none}
+ .wc-write{order:2}.wc-wordcard{order:1}
  .wc-card{flex:0 0 auto;max-width:none;width:100%;border-radius:${WRITE_CARD.radiusMobile}px;gap:10px;padding:16px}
  .wc-art{width:92px;height:92px}
  .wc-word{font-size:22px}
@@ -64,7 +65,7 @@ export const WRITE_CARD_CSS = `
 
 export const PEN_SVG = `<svg class="wc-pen" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20.5l1.3-4.3L16.5 5a2.1 2.1 0 0 1 3 3L8.3 19.2 4 20.5z"/><path d="M14.9 6.6l3 3"/></svg>`;
 export const CHECK_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg>`;
-export const SPEAKER_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 9h3l4-3v12l-4-3H4z"/><path d="M15 8a5 5 0 0 1 0 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+export const SPEAKER_SVG = `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
 
 export type WritePairText = {
   word: string;
