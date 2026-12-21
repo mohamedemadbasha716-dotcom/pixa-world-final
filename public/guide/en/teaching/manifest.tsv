@@ -85,3 +85,38 @@ game	game-body-next	يلا للّي بعده.
 game	game-numbers-right	عدّيتهم صح. العدد ده هو اللي قلناه.
 game	game-numbers-wrong	عدّهم واحد واحد بصوتك، وبعدين اختار.
 game	game-numbers-next	كمّل.
+u1	u1-hi	Hi، معناها أهلًا.
+u1	u1-this-is-my-friend	This is my friend، معناها ده صاحبي.
+u1	u1-book	دي كلمة book، معناها كتاب.
+u1	u1-pen	دي كلمة pen، معناها قلم.
+u1	u1-bag	دي كلمة bag، معناها شنطة.
+u1	u1-desk	دي كلمة desk، معناها مكتب.
+u1	u1-chair	دي كلمة chair، معناها كرسي.
+u1	u1-this-is-my-book	This is my book، معناها ده كتابي.
+u1	u1-stand-up	Stand up، معناها قف.
+u1	u1-sit-down	Sit down، معناها اقعد.
+u1	u1-open-your-book	Open your book، معناها افتح كتابك.
+u1	u1-close-your-book	Close your book، معناها اقفل كتابك.
+u1	u1-listen	Listen، معناها اسمع.
+u1	u1-look	Look، معناها بص.
+u1	word-t-tomato	دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: tomato، يعني طماطم. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.
+u1	word-t-table	دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: table، يعني ترابيزة. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.
+u1	word-t-tree	دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: tree، يعني شجرة. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.
+u1	word-i-ink	دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: ink، يعني حبر. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.
+u1	word-i-insect	دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: insect، يعني حشرة. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.
+u1	word-i-ill	دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: ill، يعني تعبان. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.
+u1	u1-how-old	How old are you، معناها عندك كام سنة؟
+u1	u1s-hello-omar	Hello, I am Omar. معناها: أهلًا، أنا عمر.
+u1	u1s-this-is-my-friend	This is my friend. معناها: ده صاحبي.
+u1	u1s-open-book-please	Open your book, please. معناها: افتح كتابك لو سمحت.
+u1	u1s-sit-down-please	Sit down, please. معناها: اقعد لو سمحت.
+u1	u1s-i-have-a-pen	I have a pen. معناها: عندي قلم.
+u1	u1s-it-is-a-tree	It is a tree. معناها: دي شجرة.
+u1	u1s-it-is-an-insect	It is an insect. معناها: دي حشرة.
+u1	u1s-i-can-see-books	I can see three books. معناها: شايف تلات كتب.
+u1	lg-right	برافو! دي الكلمة اللي بتبدأ بالحرف اللي خدناه.
+u1	lg-wrong	بص على أول حرف في الكلمة، وشوف بيبدأ بإيه.
+u1	lg-next	يلا للّي بعده.
+u1	uf-right	خلصت الوحدة! عرفت الكلمات والحروف.
+u1	uf-wrong	لسه فاضل شوية. اسمع الكلمة تاني وجرّب.
+u1	uf-next	يلا نكمّل.

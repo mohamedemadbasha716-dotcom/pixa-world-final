@@ -47,6 +47,18 @@ const WORD_SLUGS: Record<string, string> = {
   // colours
   red: 'col-red', blue: 'col-blue', green: 'col-green', yellow: 'col-yellow',
   black: 'col-black', white: 'col-white', orange: 'col-orange', pink: 'col-pink',
+  // unit 1, Welcome to My School
+  hi: 'u1-hi',
+  'this is my friend': 'u1-this-is-my-friend',
+  book: 'u1-book', pen: 'u1-pen', bag: 'u1-bag', desk: 'u1-desk', chair: 'u1-chair',
+  'this is my book': 'u1-this-is-my-book',
+  'stand up': 'u1-stand-up', 'sit down': 'u1-sit-down',
+  'open your book': 'u1-open-your-book', 'close your book': 'u1-close-your-book',
+  listen: 'u1-listen', look: 'u1-look',
+  'how old are you': 'u1-how-old',
+  // unit 1 letters: the book's own three words each
+  tomato: 'word-t-tomato', table: 'word-t-table', tree: 'word-t-tree',
+  ink: 'word-i-ink', insect: 'word-i-insect', ill: 'word-i-ill',
   // body
   head: 'bod-head', hair: 'bod-hair', eye: 'bod-eye', ear: 'bod-ear', nose: 'bod-nose',
   mouth: 'bod-mouth', hand: 'bod-hand', arm: 'bod-arm', leg: 'bod-leg', foot: 'bod-foot',
@@ -63,6 +75,15 @@ const SENTENCE_SLUGS: Record<string, string> = {
   'my name is omar': 'gw-my-name-omar',
   'goodbye, friends': 'gw-goodbye-friends',
   'i am six': 'num-sentence-six',
+  // unit 1 sentences
+  'hello, i am omar': 'u1s-hello-omar',
+  'this is my friend': 'u1s-this-is-my-friend',
+  'open your book, please': 'u1s-open-book-please',
+  'sit down, please': 'u1s-sit-down-please',
+  'i have a pen': 'u1s-i-have-a-pen',
+  'it is a tree': 'u1s-it-is-a-tree',
+  'it is an insect': 'u1s-it-is-an-insect',
+  'i can see three books': 'u1s-i-can-see-books',
 };
 
 /** The small words a sentence is built from. They are taught on their own. */
@@ -83,7 +104,16 @@ function clean(word: string): string {
  */
 function take(slug: string | undefined, folder: 'intro' | 'words' | 'fw'): TeachingTake | null {
   if (!slug) return null;
-  return teachingTake(folder + ':' + slug);
+  // A slug is filed under the folder it was recorded in, and the same slug list
+  // now spans several folders (the unit takes live under u1). Try the folder the
+  // caller expects first, then the others, so a take is found wherever it sits
+  // rather than going silent because its folder moved.
+  const folders: string[] = [folder, 'words', 'u1', 'fw', 'intro', 'game'];
+  for (const name of folders) {
+    const found = teachingTake(name + ':' + slug);
+    if (found) return found;
+  }
+  return null;
 }
 
 /** The teaching takes a card needs, in the order he set. */
@@ -147,6 +177,10 @@ const GAME_KIND: Record<string, string> = {
  * another kind's voice.
  */
 export function gameLine(kind: string, moment: 'right' | 'wrong' | 'next'): TeachingTake | null {
+  // The two games that are not one of the six card kinds: the letter game and
+  // the unit's closing game, each with its own voice.
+  if (kind === 'letter-game') return teachingTake('u1:lg-' + moment);
+  if (kind === 'unit-final') return teachingTake('u1:uf-' + moment);
   const game = GAME_KIND[kind];
   if (!game) return null;
   return teachingTake('game:game-' + game + '-' + moment);
