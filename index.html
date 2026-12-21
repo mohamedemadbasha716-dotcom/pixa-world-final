@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixa World | الخريطة 1</title>
+<style>
+  :root{--ink:#020617;--gold:#f59e0b;--gold-soft:#fef3c7}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--ink);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+  .wrap{position:fixed;inset:0;display:grid;place-items:center;background:#162f49;overflow:hidden}
+  .scroll{position:relative;width:100%;aspect-ratio:1344/756;max-height:100%;overflow:hidden}
+  .track{position:absolute;inset:0}
+  .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+  .num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:var(--ink);background:linear-gradient(var(--gold-soft),var(--gold));border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+  .plate{background:#0b1220;border:1px solid rgba(253,230,138,.55);border-radius:12px;padding:3px 8px;font-size:10px;font-weight:800;max-width:112px;text-align:center;color:#f8fafc;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+  .locked{opacity:.55;cursor:default}
+  .locked .num{background:linear-gradient(#475569,#1e293b);color:#e2e8f0;border-color:#94a3b8}
+  .title{position:absolute;top:10px;right:10px;left:10px;z-index:20;border-radius:12px;background:rgba(2,6,23,.85);border:1px solid rgba(253,230,138,.5);padding:6px 10px;text-align:center;font-size:12px;font-weight:900;color:#fde68a}
+  .hint{display:none}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:#0b1220;border:1px solid rgba(253,230,138,.6);color:#fde68a;padding:12px 18px;border-radius:14px;font-weight:800;font-size:14px;opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;z-index:30}
+  .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media(max-width:700px){
+    .scroll{position:absolute;inset:0;width:auto;aspect-ratio:auto;height:100%;max-height:none;overflow-x:auto;overflow-y:hidden;direction:ltr;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .scroll::-webkit-scrollbar{display:none}
+    .track{position:relative;inset:auto;height:100%;width:max-content}
+    .art{position:relative;inset:auto;width:auto;height:100%;max-width:none;object-fit:fill}
+    .num{width:44px;height:44px;font-size:19px}
+    .plate{font-size:12px;max-width:130px}
+    .hint{display:grid;place-items:center;position:absolute;top:0;bottom:0;right:0;width:54px;background:linear-gradient(90deg,#02061700,#020617e0);color:#fde68a;pointer-events:none;animation:hint 1.9s ease-in-out infinite}
+  }
+  @keyframes hint{0%,100%{opacity:.45;transform:translateX(4px)}50%{opacity:1;transform:translateX(-4px)}}
+  @media(prefers-reduced-motion:reduce){.hint{animation:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="scroll" id="scroll">
+    <div class="track">
+      <img class="art" src="unit-map.webp" alt="خريطة الوحدات: مدرسة وجنينة وبيت العيلة وملعب الحواس ومزرعة ومرعى وسبع دكاكين وهضبة بأربع وجوه وبيت الطفل وغابة الفصول وشارع دكاكين ومكتبة">
+      <button class="pin" style="--x:9.2%;--y:70%" data-unit="1" aria-label="الوحدة 1، مفتوحة"><span class="num">1</span><span class="plate" lang="en" dir="ltr">Welcome to My School</span></button>
+      <button class="pin locked" style="--x:33%;--y:66%" aria-disabled="true" aria-label="الوحدة 2، مقفولة"><span class="num">2</span><span class="plate" lang="en" dir="ltr">The Garden of Colors and Shapes</span></button>
+      <button class="pin locked" style="--x:58%;--y:72%" aria-disabled="true" aria-label="الوحدة 3، مقفولة"><span class="num">3</span><span class="plate" lang="en" dir="ltr">I Love My Family</span></button>
+      <button class="pin locked" style="--x:74%;--y:75%" aria-disabled="true" aria-label="الوحدة 4، مقفولة"><span class="num">4</span><span class="plate" lang="en" dir="ltr">My Body and My Senses</span></button>
+      <button class="pin locked" style="--x:81%;--y:24%" aria-disabled="true" aria-label="الوحدة 5، مقفولة"><span class="num">5</span><span class="plate" lang="en" dir="ltr">On the Farm</span></button>
+      <button class="pin locked" style="--x:88%;--y:55%" aria-disabled="true" aria-label="الوحدة 6، مقفولة"><span class="num">6</span><span class="plate" lang="en" dir="ltr">Animals Around Me</span></button>
+      <button class="pin locked" style="--x:59%;--y:37%" aria-disabled="true" aria-label="الوحدة 7، مقفولة"><span class="num">7</span><span class="plate" lang="en" dir="ltr">My Week</span></button>
+      <button class="pin locked" style="--x:54%;--y:19%" aria-disabled="true" aria-label="الوحدة 8، مقفولة"><span class="num">8</span><span class="plate" lang="en" dir="ltr">Feelings</span></button>
+      <button class="pin locked" style="--x:38%;--y:28%" aria-disabled="true" aria-label="الوحدة 9، مقفولة"><span class="num">9</span><span class="plate" lang="en" dir="ltr">My House</span></button>
+      <button class="pin locked" style="--x:9.2%;--y:28%" aria-disabled="true" aria-label="الوحدة 10، مقفولة"><span class="num">10</span><span class="plate" lang="en" dir="ltr">Seasons</span></button>
+      <button class="pin locked" style="--x:26%;--y:43%" aria-disabled="true" aria-label="الوحدة 11، مقفولة"><span class="num">11</span><span class="plate" lang="en" dir="ltr">Neighborhood</span></button>
+      <button class="pin locked" style="--x:10.4%;--y:44%" aria-disabled="true" aria-label="الوحدة 12، مقفولة"><span class="num">12</span><span class="plate" lang="en" dir="ltr">Story</span></button>
+    </div>
+  </div>
+  <div class="hint" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</main>
+<div class="title">الخريطة 1 · الصف الأول · 12 وحدة</div>
+<div class="toast" id="toast">الدرس بيفتح جوه التطبيق</div>
+<script>
+  var scroller = document.getElementById('scroll');
+  var hint = document.querySelector('.hint');
+  function start(){
+    if(!scroller.scrollWidth || scroller.scrollWidth - scroller.clientWidth < 40){ if(hint) hint.remove(); return; }
+    scroller.scrollLeft = 0;
+    var seen = false;
+    try { seen = localStorage.getItem('pixa-unit-pan') === '1'; } catch(e){}
+    var done = function(){ if(hint) hint.remove(); try{ localStorage.setItem('pixa-unit-pan','1'); }catch(e){} scroller.removeEventListener('scroll', done); };
+    scroller.addEventListener('scroll', done, {passive:true});
+    if(seen && hint) hint.remove();
+  }
+  var img = document.querySelector('.art');
+  if(img && !img.complete){ img.addEventListener('load', start, {once:true}); } else { start(); }
+  var toast = document.getElementById('toast'), timer = null;
+  document.querySelector('[data-unit="1"]').addEventListener('click', function(){
+    toast.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(function(){ toast.classList.remove('on'); }, 2600);
+  });
+</script>
+</body>
+</html>
