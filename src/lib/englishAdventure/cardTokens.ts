@@ -69,7 +69,7 @@ export const CARD_CSS = `
 .tw-input::placeholder{color:#c9a7f0!important;opacity:.85}
 .tw-go{background:${CARD.checkBg}!important;color:#fff!important;border:0!important;border-radius:${CARD.inputRadius}px!important}
 .tw-row.two{display:grid;gap:${CARD.gap}px;grid-template-columns:1fr}
-@media(min-width:760px){.tw-row.two{grid-template-columns:1fr 1fr;align-items:stretch}}
+@media(min-width:760px){.tw-row.two{grid-template-columns:1fr 1fr;align-items:stretch;max-width:700px;margin:0 auto}}
 .tw-card .tw-label{font-weight:900;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;justify-content:center}
 @media(max-width:600px){.tw-card{border-radius:${CARD.radiusMobile}px!important}.tw-row.two{gap:12px}}
 .tw-hud-mid{background:transparent!important;border:0!important;box-shadow:none!important}
