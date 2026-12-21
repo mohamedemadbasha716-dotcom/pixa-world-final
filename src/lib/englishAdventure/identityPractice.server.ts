@@ -59,9 +59,21 @@ const identityAnswer=function(){
  const task=state.lesson.tasks[state.index]||{};
  try{window.parent.postMessage({type:'pixa-feedback',index:state.index,kind:task.type||'',result:fb.correct?'right':'wrong'},location.origin)}catch(err){}
 };
+// The card the owner approved is the letters lesson's card. Its look is applied
+// to the elements directly, with important, because the player's own theme uses
+// rules that win over a stylesheet no matter how late it is added.
+const identityDress=function(){
+ const card=document.querySelector('.game-question');
+ if(card){const st=card.style;st.setProperty('background','rgba(24,20,58,.86)','important');st.setProperty('border','1px solid rgba(255,255,255,.14)','important');st.setProperty('border-radius','28px','important');st.setProperty('box-shadow','0 18px 50px rgba(0,0,0,.45)','important');st.setProperty('backdrop-filter','blur(6px)','important');st.setProperty('-webkit-backdrop-filter','blur(6px)','important')}
+ document.querySelectorAll('.answers .answer').forEach(a=>{const st=a.style;st.setProperty('background','#fff','important');st.setProperty('color','#1e1b4b','important');st.setProperty('border','0','important');st.setProperty('border-radius','18px','important');st.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.25)','important');st.setProperty('justify-content','center','important');st.setProperty('font-weight','900','important');
+  a.querySelectorAll('.answer-arrow,.arrow,svg').forEach(n=>n.style.setProperty('display','none','important'))});
+ const badge=document.querySelector('.tw-badge');
+ if(badge){const st=badge.style;st.setProperty('background','rgba(255,255,255,.95)','important');st.setProperty('color','#1f2937','important');st.setProperty('border','0','important');st.setProperty('border-radius','9999px','important')}
+};
 const identityWrap=function(){
  identityHold=true;
  identityRender();
+ try{identityDress()}catch(err){}
  try{identityTell()}catch(err){}
  try{identityAnswer()}catch(err){}
 };
@@ -73,7 +85,7 @@ const identityInstall=function(){
  renderTask=wrapped;
 };
 identityInstall();setTimeout(identityInstall,0);setTimeout(identityInstall,120);setTimeout(identityInstall,600);
-setInterval(()=>{try{identityTell();identityAnswer()}catch(err){}},250);
+setInterval(()=>{try{identityTell();identityAnswer();identityDress()}catch(err){}},250);
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}
 });
