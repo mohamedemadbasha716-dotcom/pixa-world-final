@@ -5,6 +5,12 @@ export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;l
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
 export const teachingLessonIds=["family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "u1l1": [
+  {"text": "book", "ar": "كتاب", "kind": "word", "art": {"img": "illustrated/book.webp"}},
+  {"text": "pen", "ar": "قلم", "kind": "word", "art": {"img": "illustrated/pen.webp"}},
+  {"text": "bag", "ar": "شنطة", "kind": "word", "art": {"img": "illustrated/bag.webp"}},
+  {"text": "desk", "ar": "مكتب", "kind": "word", "art": {"img": "illustrated/desk.webp"}}
+ ],
  "family": [
   {
    "text": "mother",

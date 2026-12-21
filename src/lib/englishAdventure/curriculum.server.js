@@ -57,6 +57,22 @@ order('r10','Say goodbye to your friends.','رتّب كلمة الوداع.',['f
 ]};
 export const reviewTasks=finale.tasks;
 lessons[4].tasks=[...lessons[4].tasks,...reviewTasks.map(t=>({...t,review:true}))];
+/**
+ * The demo lesson for unit 1's first lesson, served only through the preview
+ * demo door. It is hidden from the map on purpose: it exists so the owner can
+ * walk four items on his phone, not as a station.
+ */
+export const demoLessons=[{
+ id:'u1l1',hidden:true,name:'درس ١: المدرسة',en:'Welcome to My School',icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:'يسلّم على صاحبه، ويتعلم كتاب، قلم، شنطة، مكتب.',
+ vocab:[['book','كتاب'],['pen','قلم'],['bag','شنطة'],['desk','مكتب']],
+ tasks:[
+  choice('u1g1','Nora says hello. What do you say?','نورا بتسلّم عليك. تقول إيه؟','Hello!',['Goodbye!','Hello!','Thank you!']),
+  {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.'},
+  choice('u1g2','Where is the book?','فين الكتاب؟','book',['pen','book','bag']),
+  {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.'}
+ ]}];
+lessons.push(...demoLessons);
 export const allLessons=lessons;
 export const palette={red:'#e74f58',blue:'#3887dc',green:'#35945d',yellow:'#f4ca47',white:'#f7f6ed',black:'#242f45',orange:'#ee913d',pink:'#ed98b7'};
 export function isCorrect(task,value){return String(value).trim()===String(task.answer).trim()}
