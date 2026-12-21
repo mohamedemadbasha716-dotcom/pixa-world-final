@@ -45,7 +45,9 @@ export default function AddToHomeScreen() {
   // Not over the pages that sell either: a parent deciding whether to pay should see the
   // offer, not an install prompt. The home page keeps its own "ثبّت التطبيق" button.
   const sellingPage = ['/', '/plans', '/pricing', '/checkout', '/books', '/coming-soon'].includes(pathname);
-  const noPopup = formPage || lessonFlow || sellingPage;
+  // The unit 1 demo door is a lesson, not a page: nothing may cover it.
+  const demoDoor = pathname.startsWith('/u1demo-');
+  const noPopup = formPage || lessonFlow || sellingPage || demoDoor;
   const noPopupRef = useRef(noPopup);
   noPopupRef.current = noPopup;
   const [show, setShow] = useState(false);
