@@ -3,6 +3,7 @@ import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {Mic,Volume2} from 'lucide-react';
 import {createSpeechController,SpeechState} from '@/lib/speechPractice';
 import {stopSpeaking} from '@/lib/audio/speech';
+import {CARD} from '@/lib/englishAdventure/cardTokens';
 import {stopPracticeAudio as stopEnglish} from '@/app/english-identity/audio';
 import {stopPracticeAudio as stopFrench} from '@/app/language-adventure/frenchAudio';
 import {stopPracticeAudio as stopItalian} from '@/app/language-adventure/italian/italianAudio';
@@ -33,8 +34,8 @@ export default function SpeechAttempt({target,locale,onSuccess,onSkip,onReady,on
  const listen=()=>{controller.current?.cancel();setState(s=>s.kind==='success'?s:{kind:'idle',message:'اسمع الكلمة، وبعدها اضغط على المايك.'});onListen?.();};
  const skip=()=>{if(skipOnce.current||state.kind==='success')return;skipOnce.current=true;setState({kind:'success',message:'تم تخطّي تدريب الكلام من غير نقاط.'});controller.current?.cancel();callbacks.current.onReady?.(true);callbacks.current.onSkip?.();if(!callbacks.current.onSkip)setState({kind:'success',message:'تم تخطّي تدريب الكلام من غير نقاط.'});};
  const listening=state.kind==='listening';
- return <section data-speech-flow="two-attempt" dir="rtl" className="speech-practice" style={{width:'100%',maxWidth:380,margin:'8px auto',padding:'14px 16px',borderRadius:'1.5rem',background:'rgba(20,15,55,0.82)',backdropFilter:'blur(24px) saturate(160%)',WebkitBackdropFilter:'blur(24px) saturate(160%)',border:'2px solid rgba(255,255,255,0.22)',boxShadow:`0 20px 60px rgba(0,0,0,.5), 0 0 40px ${micColor}33`,color:'#fff',textAlign:'center',boxSizing:'border-box'}}>
-  <div style={{display:'inline-block',padding:'6px 16px',borderRadius:16,background:'linear-gradient(135deg, rgba(255,255,255,.95), rgba(245,245,255,.9))',color:'#1f2937',fontWeight:900,fontSize:14}}>{pillLabel}</div>
+ return <section data-speech-flow="two-attempt" dir="rtl" className="speech-practice" style={{width:'100%',maxWidth:380,margin:'8px auto',padding:'14px 16px',borderRadius:CARD.radius,background:CARD.surface,backdropFilter:CARD.blur,WebkitBackdropFilter:CARD.blur,border:`${CARD.borderWidth}px solid ${CARD.borderColor}`,boxShadow:`${CARD.shadow}, 0 0 40px ${micColor}33`,color:'#fff',textAlign:'center',boxSizing:'border-box'}}>
+  <div style={{display:'inline-block',padding:CARD.pillPadding,borderRadius:CARD.pillRadius,background:CARD.pillBg,color:CARD.pillColor,fontWeight:900,fontSize:CARD.pillFont}}>{pillLabel}</div>
   {visual&&<div style={{display:'flex',justifyContent:'center',margin:'10px 0 2px'}}>
    <div aria-hidden="true" data-speech-visual style={{width:96,height:96,borderRadius:20,display:'flex',alignItems:'center',justifyContent:'center',fontSize:58,background:'rgba(255,255,255,.1)',border:`2px solid ${micColor}88`}}>{visual}</div>
   </div>}

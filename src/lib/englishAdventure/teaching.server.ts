@@ -1,6 +1,7 @@
 import 'server-only';
 import {teachingItemsFor,type TeachingItem} from './teaching-data';
 import {marketProfile} from './marketProfile';
+import {CARD_STYLE_SCRIPT} from './cardTokens';
 /** English per-word teaching: stage tasks learn:<i>:write|speech|use per item, prepended to the lesson's cumulative tasks.
  * Item data comes from teaching-data.ts, shared with the shared plan. Presentation only; grading stays server-side. */
 export function teachingTasks(lessonId:string):any[]{
@@ -96,7 +97,7 @@ export function teachingApp(app:string):string{
  must('function renderTask(){','function renderTask(){if(teachRender(state.lesson,state.lesson?.tasks?.[state.index]))return;');
  must('readingAlternative:state.assisted}','readingAlternative:state.assisted,outcome:state.teachOutcome||undefined}');
  must('state.feedback={correct:serverResult.correct};','state.feedback=teachFeedbackOf(serverResult);');
- must("$('#settings').onclick",CLIENT+"\n"+GAME+"\n$('#settings').onclick");
+ must("$('#settings').onclick",CLIENT+CARD_STYLE_SCRIPT+"\n"+GAME+"\n$('#settings').onclick");
  // Failed or incomplete station: do not claim the station is complete/saved; keep the legacy wording only for a verified pass.
  {const old='<p class="quiet">تقدّمك محفوظ على حسابك بعد اكتمال المحطة.</p>';if(app.includes(old))app=app.replace(old,()=>'<p class="quiet">${passed?\'تقدّمك محفوظ على حسابك بعد اكتمال المحطة.\':\'المحطة لسه ما اكتملتش، فمفيش محطة جديدة اتفتحت. العب المحطة تاني لما تحب.\'}</p>')}
  {const e="${isFinal?'رحلة التاج':'محطة مكتملة'}";if(app.includes(e))app=app.replace(e,()=>"${isFinal?'رحلة التاج':passed?'محطة مكتملة':'محاولة غير مكتملة'}")}

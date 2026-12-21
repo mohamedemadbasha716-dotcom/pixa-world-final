@@ -1,4 +1,5 @@
 import 'server-only';
+import {CARD_CSS} from './cardTokens';
 import {settingUrl} from '@/app/english-identity/settings';
 /** Presentation-only adapter for private owner review. Curriculum and grading stay unchanged. */
 export function identityPracticeApp(source:string,lesson:string){
@@ -195,7 +196,7 @@ queueMicrotask(()=>overview(${JSON.stringify(lesson)}));
 `;
  return source.replace("$('#settings').onclick",code+"\n$('#settings').onclick");
 }
-export function identityPracticeStyles(map:string,lesson:string){const bg=settingUrl(lesson);return `
+export function identityPracticeStyles(map:string,lesson:string){const bg=settingUrl(lesson);return CARD_CSS+`
 /* The card the owner approved is the letters lesson's card: a dark translucent
    panel on the live scene, a white pill, a framed picture, and plain white word
    buttons with nothing else in them. These rules sit last so they win. */
