@@ -73,7 +73,7 @@ export const CARD_CSS = `
 .tw-card .tw-label{font-weight:900;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;justify-content:center}
 @media(max-width:600px){.tw-card{border-radius:${CARD.radiusMobile}px!important}.tw-row.two{gap:12px}}
 .tw-hud-mid{background:transparent!important;border:0!important;box-shadow:none!important}
-.tw-lesson{flex:0 0 auto!important;max-width:none!important;background:rgba(11,18,32,.92)!important;border:1px solid rgba(253,230,138,.4)!important;border-radius:999px!important;padding:5px 12px!important;font-size:13px!important}
+.tw-lesson{flex:0 0 auto!important;max-width:max-content!important;width:auto!important;display:inline-block!important;background:rgba(11,18,32,.92)!important;border:1px solid rgba(253,230,138,.4)!important;border-radius:999px!important;padding:5px 12px!important;font-size:13px!important}
 .tw-hud .tw-logo{width:34px!important;height:34px!important}
 
 `;
