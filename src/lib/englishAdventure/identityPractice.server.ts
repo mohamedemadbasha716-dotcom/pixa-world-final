@@ -79,13 +79,20 @@ const identityDress=function(){
   const st=a.style;st.setProperty('background','#fff','important');st.setProperty('color','#1e1b4b','important');st.setProperty('border','0','important');st.setProperty('border-radius','18px','important');st.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.25)','important');st.setProperty('justify-content','center','important');st.setProperty('font-weight','900','important');
   a.querySelectorAll('.answer-arrow,.arrow,svg').forEach(n=>n.style.setProperty('display','none','important'))});
  // The band and the footer are decoration the approved card does not have.
- document.querySelectorAll('.game-question *').forEach(n=>{const t=(n.textContent||'').trim();
+ document.querySelectorAll('.game-world *').forEach(n=>{const t=(n.textContent||'').trim();
   if((t==='جرب واكتشف'||t==='اسمع واختار'||t.startsWith('خذ وقتك'))&&!n.querySelector('button,input')){
    const block=n.closest('div,p,h1,h2,h3,span')||n;block.style.setProperty('display','none','important')}});
  // One surface, not two: the answers sit straight on the dark panel.
+ // One surface, not two: everything between the card and the buttons loses its
+ // own frame, however deep the player has nested them.
  const firstAnswer=document.querySelector('.answers .answer');
- if(firstAnswer&&firstAnswer.parentElement){const box=firstAnswer.parentElement;const st=box.style;
-  st.setProperty('background','transparent','important');st.setProperty('border','0','important');st.setProperty('box-shadow','none','important');st.setProperty('padding','0','important')}
+ let box=firstAnswer&&firstAnswer.parentElement;
+ for(let up=0;box&&up<4;up++,box=box.parentElement){
+  if(box.classList&&box.classList.contains('game-world'))break;
+  const st=box.style;
+  st.setProperty('background','transparent','important');st.setProperty('border','0','important');
+  st.setProperty('box-shadow','none','important');st.setProperty('padding','0','important');
+ }
  const band=document.querySelector('.answers');
  if(band){band.style.setProperty('border','0','important');band.style.setProperty('background','transparent','important')}
  const badge=document.querySelector('.tw-badge');
