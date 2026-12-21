@@ -176,6 +176,15 @@ const GAME_KIND: Record<string, string> = {
  * A game kind with no take returns null and says nothing rather than borrowing
  * another kind's voice.
  */
+/**
+ * The three moments of a situational game: arriving in the place, being inside
+ * it, and leaving it at the end. A unit's game is a situation, not a quiz in a
+ * frame, and these are the lines that carry the place.
+ */
+export function sceneLine(moment: 'arrive' | 'classroom' | 'over'): TeachingTake | null {
+  return teachingTake('scene:scene-' + moment);
+}
+
 export function gameLine(kind: string, moment: 'right' | 'wrong' | 'next'): TeachingTake | null {
   // The two games that are not one of the six card kinds: the letter game and
   // the unit's closing game, each with its own voice.

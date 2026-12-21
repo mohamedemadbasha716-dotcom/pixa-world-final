@@ -1,7 +1,7 @@
 // Generated from public/guide/en/teaching/manifest.tsv and letters-manifest.tsv - do not hand-edit.
 // The recorded take and the printed line are one record, so they cannot drift.
 
-export type TeachingTake = { folder: 'words' | 'fw' | 'intro' | 'game' | 'u1' | 'letter-stage' | 'word-stage'; slug: string; line: string; audio: string };
+export type TeachingTake = { folder: 'words' | 'fw' | 'intro' | 'game' | 'u1' | 'scene' | 'letter-stage' | 'word-stage'; slug: string; line: string; audio: string };
 
 export const TEACHING_TAKES: Record<string, TeachingTake> = {
   "words:gw-hello": { folder: "words", slug: "gw-hello", line: "Hello، معناها أهلًا.", audio: "/guide/en/teaching/words/gw-hello.wav" },
@@ -93,6 +93,9 @@ export const TEACHING_TAKES: Record<string, TeachingTake> = {
   "u1:uf-right": { folder: "u1", slug: "uf-right", line: "خلصت الوحدة! عرفت الكلمات والحروف.", audio: "/guide/en/teaching/u1/uf-right.wav" },
   "u1:uf-wrong": { folder: "u1", slug: "uf-wrong", line: "لسه فاضل شوية. اسمع الكلمة تاني وجرّب.", audio: "/guide/en/teaching/u1/uf-wrong.wav" },
   "u1:uf-next": { folder: "u1", slug: "uf-next", line: "يلا نكمّل.", audio: "/guide/en/teaching/u1/uf-next.wav" },
+  "scene:scene-arrive": { folder: "scene", slug: "scene-arrive", line: "إحنا وصلنا المدرسة. يلا ندخل ونسلّم على صاحبنا.", audio: "/guide/en/teaching/scene/scene-arrive.wav" },
+  "scene:scene-classroom": { folder: "scene", slug: "scene-classroom", line: "إحنا في الفصل دلوقتي. بص حواليك.", audio: "/guide/en/teaching/scene/scene-classroom.wav" },
+  "scene:scene-over": { folder: "scene", slug: "scene-over", line: "خلصنا المدرسة النهاردة. عملت حاجة حلوة.", audio: "/guide/en/teaching/scene/scene-over.wav" },
   "words:col-sentence": { folder: "words", slug: "col-sentence", line: "It is blue، معناها لونه أزرق.", audio: "/guide/en/teaching/words/col-sentence.wav" },
   "words:bod-head": { folder: "words", slug: "bod-head", line: "ده اسمه head، معناه رأس.", audio: "/guide/en/teaching/words/bod-head.wav" },
   "words:bod-hair": { folder: "words", slug: "bod-hair", line: "ده اسمه hair، معناه شعر.", audio: "/guide/en/teaching/words/bod-hair.wav" },
