@@ -1,8 +1,8 @@
 'use client';
 import React from 'react';
-import {WRITE_CARD_CSS, writePairHtml} from './writeCardKit';
+import {WRITE_CARD_CSS} from './writeCardKit';
 import type {WritePairText} from './writeCardKit';
-export {WRITE_CARD_CSS, writePairHtml};
+export {WRITE_CARD_CSS};
 
 /** The same card as React, for the letters lesson. */
 export function WritePair({word, gloss, art, pill, label, value, onChange, onCheck, status = 'idle', inputRef, onSpeak, locked = false, autoFocus = false}: WritePairText & {

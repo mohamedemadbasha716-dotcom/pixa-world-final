@@ -73,24 +73,30 @@ export type WritePairText = {
   label?: string;
 };
 
-/** Markup for the player, which draws its screens as HTML strings. */
-export function writePairHtml(o: WritePairText & {art: string; locked?: boolean; feedback?: string}) {
-  const pill = o.pill || 'اسمع الكلمة واكتبها';
-  const label = o.label || 'Type the Word';
+/**
+ * The same markup as browser JS, for the player: its screens are built inside
+ * the iframe from a string, so the builder travels as source rather than as an
+ * import. It is the only copy of the markup - the React component below renders
+ * the same classes and is styled by the same WRITE_CARD_CSS.
+ */
+export const WRITE_PAIR_JS = `
+var WC_PEN='${PEN_SVG}',WC_CHECK='${CHECK_SVG}',WC_SPK='${SPEAKER_SVG}';
+function writePairHtml(o){
+  var pill=o.pill||'اسمع الكلمة واكتبها';
+  var label=o.label||'Type the Word';
   return '<div class="wc-row">'
-    + '<section class="wc-card wc-write">'
-    + '<div class="wc-label">' + PEN_SVG + '<span>' + label + '</span></div>'
-    + '<input id="tw-in" class="wc-input' + (o.locked ? ' ok' : '') + '" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" placeholder="' + o.word + '"' + (o.locked ? ' disabled' : '') + '>'
-    + '<button class="wc-go" id="tw-check" disabled>تحقق ' + CHECK_SVG + '</button>'
-    + (o.feedback || '')
-    + '</section>'
-    + '<section class="wc-card wc-wordcard">'
-    + '<div class="wc-pill">' + pill + '</div>'
-    + '<div class="wc-art">' + o.art + '</div>'
-    + '<div class="wc-word" lang="en" dir="ltr">' + o.word + '</div>'
-    + '<div class="wc-gloss">' + o.gloss + '</div>'
-    + '<button class="wc-snd" id="tw-snd" aria-label="اسمع">' + SPEAKER_SVG + '</button>'
-    + '</section>'
-    + '</div>';
+   +'<section class="wc-card wc-write">'
+   +'<div class="wc-label">'+WC_PEN+'<span>'+label+'</span></div>'
+   +'<input id="tw-in" class="wc-input'+(o.locked?' ok':'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" placeholder="'+o.word+'"'+(o.locked?' disabled':'')+'>'
+   +'<button class="wc-go" id="tw-check" disabled>تحقق '+WC_CHECK+'</button>'
+   +(o.feedback||'')
+   +'</section>'
+   +'<section class="wc-card wc-wordcard">'
+   +'<div class="wc-pill">'+pill+'</div>'
+   +'<div class="wc-art">'+o.art+'</div>'
+   +'<div class="wc-word" lang="en" dir="ltr">'+o.word+'</div>'
+   +'<div class="wc-gloss">'+o.gloss+'</div>'
+   +'<button class="wc-snd" id="tw-snd" aria-label="اسمع">'+WC_SPK+'</button>'
+   +'</section></div>';
 }
-
+`;
