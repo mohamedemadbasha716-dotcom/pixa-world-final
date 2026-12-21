@@ -101,3 +101,8 @@ in a local dev server, unless the line says otherwise.
    choose card over the block's items at the end of every block of five, and the
    lesson's ordering card moved to the end as the scored close. Revisit if the
    curriculum wants real games written per lesson.
+4. **A child must not need the service key.** Writing a practice attempt currently
+   needs the service-role key, which means row-level security is not doing the job
+   it exists to do, and the app cannot be run or tested anywhere the key does not
+   live. A signed-in child must be able to write their own attempt with the public
+   key, and no child action may require the service key.
