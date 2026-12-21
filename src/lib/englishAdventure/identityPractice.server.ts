@@ -75,10 +75,10 @@ const identityDress=function(){
  // The arrows and the band are the player's own decoration; the approved card has
  // neither, so they are taken out of the tree rather than hidden.
  document.querySelectorAll('.answers .answer').forEach(a=>{
-  [...a.querySelectorAll('*')].forEach(n=>{const t=(n.textContent||'').trim();if(t==='→'||t==='←'||t==='›'||t==='»')n.remove()});
+  [...a.querySelectorAll('*')].forEach(n=>{const t=(n.textContent||'').trim();if(t==='→'||t==='←'||t==='›'||t==='»')n.style.setProperty('display','none','important')});
   const st=a.style;st.setProperty('background','#fff','important');st.setProperty('color','#1e1b4b','important');st.setProperty('border','0','important');st.setProperty('border-radius','18px','important');st.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.25)','important');st.setProperty('justify-content','center','important');st.setProperty('font-weight','900','important');
   a.querySelectorAll('.answer-arrow,.arrow,svg').forEach(n=>n.style.setProperty('display','none','important'))});
- document.querySelectorAll('.game-question > div, .game-question > span').forEach(n=>{const t=(n.textContent||'').trim();if(t==='جرب واكتشف'||t==='اسمع واختار')n.remove()});
+ document.querySelectorAll('.game-question > div, .game-question > span').forEach(n=>{const t=(n.textContent||'').trim();if(t==='جرب واكتشف'||t==='اسمع واختار')n.style.setProperty('display','none','important')});
  const band=document.querySelector('.answers');
  if(band){band.style.setProperty('border','0','important');band.style.setProperty('background','transparent','important')}
  const badge=document.querySelector('.tw-badge');
