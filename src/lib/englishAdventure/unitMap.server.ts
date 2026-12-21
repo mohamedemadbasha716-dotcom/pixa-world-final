@@ -37,11 +37,9 @@ export const unitMapStyles=`
  .unit-map-track{position:relative;inset:auto;height:auto;width:100%;max-height:100%}
  .unit-map-art--wide{display:none}
  .unit-map-art--tall{display:block;position:relative;inset:auto;width:100%;height:auto;max-height:100%;object-fit:contain}
- .unit-point{left:var(--mx);top:var(--my);width:40px;height:40px}
- .unit-dot{font-size:15px}
- .unit-dot svg{width:18px;height:18px}
- .unit-point{width:66px;height:66px}
- .unit-dot{font-size:24px}
+ .unit-point{left:var(--mx);top:var(--my);width:44px;height:44px}
+ .unit-dot{font-size:16px}
+ .unit-dot svg{width:20px;height:20px}
  .unit-pan-hint{display:grid;place-items:center;position:absolute;top:0;bottom:0;right:0;width:54px;background:linear-gradient(90deg,#10182f00,#10182fe0);color:#ffe4a9;pointer-events:none;animation:unitHint 1.9s ease-in-out infinite}
  .units-back{margin:0 20px 10px}
 }
