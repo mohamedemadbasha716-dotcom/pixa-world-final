@@ -11,7 +11,7 @@ renderTask=function(){
  originalTaskRender();
  const bar=document.createElement('nav');bar.className='stage-navigation';bar.setAttribute('aria-label','التنقل بين مراحل الدرس');
  bar.innerHTML='<button id="stage-words" class="secondary">→ كلمات الدرس</button><button id="stage-previous" class="secondary" '+(state.index===0?'disabled':'')+'>→ النشاط السابق</button><label>مراحل الدرس <select id="stage-select"><option value="words">الكلمات والتدريب</option><option value="game" selected>اللعبة · النشاط '+(state.index+1)+'</option></select></label><span>التالي بيتفتح بعد الإجابة، من زر كمّل ←</span>';
- main.querySelector('.game-toolbar').after(bar);
+ {const toolbar=main.querySelector('.game-toolbar');if(toolbar)toolbar.after(bar);}
  const words=()=>overview(state.lesson.id);
  bar.querySelector('#stage-words').onclick=words;bar.querySelector('select').onchange=e=>{if(e.target.value==='words')words()};
  bar.querySelector('#stage-previous').onclick=()=>{if(state.pending||state.index===0)return;stopAudio();const ix=state.index-1,snapshot=stageSnapshots.get(ix);if(!snapshot)return;state=structuredClone(snapshot.state);attempt=structuredClone(snapshot.attempt);serverResult=structuredClone(snapshot.serverResult);practiceAttempts.set(attempt.attemptId,structuredClone(snapshot.record));for(const key of stageSnapshots.keys())if(key>=ix)stageSnapshots.delete(key);renderTask();heading();};
