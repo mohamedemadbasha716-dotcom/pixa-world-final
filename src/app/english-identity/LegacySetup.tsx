@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {ArrowLeft,Sparkles} from 'lucide-react';
+import {ArrowLeft} from 'lucide-react';
 /*
   The English gate renders on the same stage as the other languages: one full
   viewport, the gate picture fixed behind it, the name field around the middle
@@ -49,7 +49,7 @@ return (
             />
           </div>
 
-          <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+160px)] md:px-6">
+          <div className="px-4 pb-[calc(env(safe-area-inset-bottom)+182px)] md:px-6">
             <div className="mx-auto flex w-full max-w-[30rem] items-end justify-center gap-3 md:max-w-xl md:gap-8">
               {heroes.map(hero => (
                 <button key={hero.id} type="button" aria-pressed={selectedHero === hero.id} onClick={() => setSelectedHero(hero.id)}
@@ -62,9 +62,8 @@ return (
               ))}
             </div>
             <button onClick={handleStartJourney} disabled={!heroName.trim() || !selectedHero || isSaving}
-              className="group mx-auto mt-2.5 flex w-full max-w-[22rem] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4CC9F0] to-[#7209B7] px-6 py-3 text-base font-black transition-all disabled:cursor-not-allowed disabled:opacity-30 md:mt-4 md:max-w-sm md:py-4 md:text-xl">
+              className="mx-auto mt-3 flex w-full max-w-[22rem] items-center justify-center rounded-full border-2 border-[#ffe4ac] bg-[#f3c77f] px-6 py-3 text-base font-black text-[#16373c] transition-colors hover:bg-[#ffe1a8] disabled:cursor-not-allowed disabled:opacity-60 md:mt-4 md:max-w-sm md:py-4 md:text-xl">
               ابدأ رحلتك مع ليو
-              {!isSaving && <Sparkles className="text-white transition-transform group-hover:rotate-12" size={18}/>}
             </button>
           </div>
         </div>
