@@ -37,8 +37,8 @@ const UNITS: {name: string; phonics?: string; gloss: string}[] = [
  * drawing scales, the road does not move.
  */
 const PINS: [number, number][] = [
-  [30, 92], [70, 84.4], [30, 76.8], [70, 69.2], [30, 61.6], [70, 54],
-  [30, 46.4], [70, 38.8], [30, 31.2], [70, 23.6], [30, 16], [70, 8.4],
+  [30, 92], [70, 85.4], [30, 78.9], [70, 72.4], [30, 65.8], [70, 59.3],
+  [30, 52.7], [70, 46.2], [30, 39.6], [70, 33.1], [30, 26.5], [70, 20],
 ];
 
 export default async function MapPreview({searchParams}: {searchParams: Promise<{token?: string}>}) {
