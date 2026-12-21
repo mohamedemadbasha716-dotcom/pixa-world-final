@@ -32,7 +32,7 @@ export const WRITE_CARD = {
 /** The one stylesheet both callers read. */
 export const WRITE_CARD_CSS = `
 .wc-row{display:flex;gap:${WRITE_CARD.gap}px;justify-content:center;align-items:stretch;direction:ltr;max-width:${WRITE_CARD.width * 2 + WRITE_CARD.gap}px;margin:0 auto;width:100%;box-sizing:border-box}
-.wc-card{position:relative;flex:1 1 0;min-width:0;max-width:${WRITE_CARD.width}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:${WRITE_CARD.pad}px;box-sizing:border-box;overflow:hidden;border-radius:${WRITE_CARD.radius}px;background:${WRITE_CARD.surface};border:${WRITE_CARD.border};box-shadow:${WRITE_CARD.shadow}}
+.wc-card{position:relative;flex:1 1 0;min-width:0;max-width:${WRITE_CARD.width}px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;box-sizing:border-box;overflow:hidden;border-radius:${WRITE_CARD.radius}px;background:${WRITE_CARD.surface};border:${WRITE_CARD.border};box-shadow:${WRITE_CARD.shadow}}
 .wc-card:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%, ${WRITE_CARD.accent}33, transparent 60%);pointer-events:none}
 .wc-card>*{position:relative;z-index:1}
 .wc-label{display:flex;align-items:center;gap:8px;font-weight:900;font-size:${WRITE_CARD.label}px;color:#fff;line-height:1.2}
@@ -54,7 +54,7 @@ export const WRITE_CARD_CSS = `
 .wc-status{min-height:0;margin:0;font-size:13px;line-height:1.7;color:#e6edf8;text-align:center}
 @media(max-width:759px){
  .wc-row{flex-direction:column;gap:12px;max-width:none}
- .wc-card{max-width:none;width:100%;border-radius:${WRITE_CARD.radiusMobile}px;gap:10px;padding:16px}
+ .wc-card{flex:0 0 auto;max-width:none;width:100%;border-radius:${WRITE_CARD.radiusMobile}px;gap:10px;padding:16px}
  .wc-art{width:92px;height:92px}
  .wc-word{font-size:22px}
  .wc-snd{width:44px;height:44px}
