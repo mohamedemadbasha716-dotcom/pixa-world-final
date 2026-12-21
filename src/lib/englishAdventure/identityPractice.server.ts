@@ -82,7 +82,7 @@ const identityDress=function(){
   const st=a.style;st.setProperty('background','#fff','important');st.setProperty('color','#1e1b4b','important');st.setProperty('border','0','important');st.setProperty('border-radius','18px','important');st.setProperty('box-shadow','0 6px 16px rgba(0,0,0,.25)','important');st.setProperty('justify-content','center','important');st.setProperty('font-weight','900','important');
   a.querySelectorAll('.answer-arrow,.arrow,svg').forEach(n=>n.style.setProperty('display','none','important'))});
  // The band and the footer are decoration the approved card does not have.
- document.querySelectorAll('main *').forEach(n=>{const t=(n.textContent||'').trim();
+ document.querySelectorAll('body *').forEach(n=>{const t=(n.textContent||'').trim();
   if((t==='جرب واكتشف'||t==='اسمع واختار'||t.startsWith('خذ وقتك'))&&!n.querySelector('button,input')){
    const block=n.closest('div,p,h1,h2,h3,span')||n;block.style.setProperty('display','none','important')}});
  // One surface, not two: the answers sit straight on the dark panel.
