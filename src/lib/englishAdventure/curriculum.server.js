@@ -69,7 +69,7 @@ export const demoLessons=[{
  tasks:[
   // A word-choice card, so it is drawn by the same card as the rest of the unit
   // rather than by the player's own game screen.
-  {...choice('u1g1','Nora says hello. What do you say?','نورا بتسلّم عليك. تقول إيه؟','Hello!',['Goodbye!','Hello!','Thank you!']),type:'word-use',teach:true,opener:true,kind:'word',text:'Hello!',ar:'أهلًا'},
+  {...choice('u1g1','Nora says hello. What do you say?','نورا بتسلّم عليك. تقول إيه؟','Hello!',['Goodbye!','Hello!','Thank you!']),type:'word-use',teach:true,opener:true,kind:'word',text:'Hello!',ar:'أهلًا',i:0,n:1,art:{svg:"<rect x=\"6\" y=\"6\" width=\"308\" height=\"328\" rx=\"34\" fill=\"#f7efe0\"/><path d=\"M120 250q-14 -70 4 -96q10 -12 18 0l6 40l4 -78q2 -14 14 -14t14 14l2 76l8 -58q3 -13 15 -11t11 16l-6 70l10 -34q4 -12 15 -8t9 16l-12 62q-10 46 -56 46h-20q-30 0 -36 -41z\" fill=\"#f3bd90\" stroke=\"#dda578\" stroke-width=\"4\"/><path d=\"M236 120q22 14 22 44\" stroke=\"#d7ac65\" stroke-width=\"8\" fill=\"none\" stroke-linecap=\"round\"/><path d=\"M252 104q30 20 30 62\" stroke=\"#d7ac65\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\" opacity=\".6\"/>"}},
   {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.'},
   choice('u1g2','Where is the book?','فين الكتاب؟','book',['pen','book','bag']),
   {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.'}
