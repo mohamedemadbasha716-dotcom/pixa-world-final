@@ -106,6 +106,10 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  });
  for(const game of unplaceable)tasks.push(game);
  if(finale.length){for(const game of finale)tasks.push(game)}
+ // The lesson ends on something the child does, not on another card to read: an
+ // ordering game built from words he already has, scored like the rest.
+ const orderIdx=tasks.map((t:any)=>t.type).lastIndexOf('word-order');
+ if(orderIdx>=0){const [closing]=tasks.splice(orderIdx,1);tasks.push({...closing,review:true})}
  else{tasks.push(gameOver('close:game',items,items.length-1,true))}
  return {...lesson,tasks};
 }
