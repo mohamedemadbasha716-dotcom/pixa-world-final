@@ -16,6 +16,7 @@ import {speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, prelo
  */
 const GUIDE_KIND: Record<string, string> = {
  'word-write': 'write',
+  'word-teach': 'listen',
  'word-speech': 'say',
  'word-use': 'pick',
  'word-order': 'order',

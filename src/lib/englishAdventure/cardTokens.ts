@@ -70,6 +70,7 @@ export const CARD_CSS = `
 .tw-input{border:${CARD.inputBorder}!important;border-radius:${CARD.inputRadius}px!important;min-height:${CARD.inputHeight}px!important;background:rgba(255,255,255,.06)!important;color:#f3e8ff!important}
 .tw-input::placeholder{color:#c9a7f0!important;opacity:.85}
 .tw-go{background:${CARD.checkBg}!important;color:#fff!important;border:0!important;border-radius:${CARD.inputRadius}px!important}
+.tw-row.one{display:flex;justify-content:center}
 .tw-row.two{display:grid;gap:${CARD.gap}px;grid-template-columns:1fr}
 @media(min-width:760px){.tw-row.two{grid-template-columns:1fr 1fr;align-items:stretch;max-width:700px;margin:0 auto}}
 .tw-card .tw-label{font-weight:900;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;justify-content:center}
