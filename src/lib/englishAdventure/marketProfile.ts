@@ -21,6 +21,12 @@ export type MarketProfile = {
   letterTrack: LetterTrack;
   /** The stations of the first map, in the order this market teaches them. */
   lessonOrder: string[];
+  /**
+   * How many new items a child takes before he applies them in a game. Every
+   * block ends with a game, so this number is part of the curriculum, not a
+   * layout choice.
+   */
+  blockSize: number;
 };
 
 export const MARKETS: Record<string, MarketProfile> = {
@@ -30,6 +36,7 @@ export const MARKETS: Record<string, MarketProfile> = {
     name: 'مصر',
     letterTrack: 'alphabet',
     lessonOrder: ['hello', 'numbers', 'family', 'colours', 'body'],
+    blockSize: 5,
   },
   // A second profile, kept identical for now. It exists so the mechanism is
   // real: change this list and the map is taught in that order, with no other
@@ -39,6 +46,7 @@ export const MARKETS: Record<string, MarketProfile> = {
     name: 'International',
     letterTrack: 'alphabet',
     lessonOrder: ['hello', 'numbers', 'family', 'colours', 'body'],
+    blockSize: 5,
   },
 };
 
