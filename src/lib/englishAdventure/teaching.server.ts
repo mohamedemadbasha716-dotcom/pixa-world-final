@@ -84,7 +84,7 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  // An opener is a test, so it is taught first: Leo shows the greeting and says it,
  // then the child is asked to choose it. The ask never comes first.
  for(const card of openers){
-  tasks.push({teach:true,id:'open:teach',type:'word-teach',kind:'word',text:String(card.text||card.answer||''),ar:String(card.ar||''),gloss:String(card.ar||''),art:{glyph:'👋'},prompt:'Listen to the greeting.'});
+  tasks.push({teach:true,id:'open:teach',type:'word-teach',kind:'word',text:String(card.text||card.answer||''),ar:String(card.ar||''),gloss:String(card.ar||''),art:{svg:'<g transform=\"rotate(-10 160 180)\"><rect x=\"118\" y=\"126\" width=\"84\" height=\"112\" rx=\"28\" fill=\"#f6c98a\" stroke=\"rgba(0,0,0,.16)\" stroke-width=\"3\"/><rect x=\"116\" y=\"92\" width=\"19\" height=\"62\" rx=\"9\" fill=\"#f6c98a\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"2\"/><rect x=\"139\" y=\"78\" width=\"19\" height=\"74\" rx=\"9\" fill=\"#f6c98a\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"2\"/><rect x=\"162\" y=\"82\" width=\"19\" height=\"70\" rx=\"9\" fill=\"#f6c98a\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"2\"/><rect x=\"185\" y=\"96\" width=\"19\" height=\"58\" rx=\"9\" fill=\"#f6c98a\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"2\"/><path d=\"M118 186 q-30 8 -26 38 q3 24 28 22\" fill=\"#f6c98a\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"2\"/></g><g fill=\"none\" stroke=\"rgba(255,255,255,.55)\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M226 96 q18 20 18 44\"/><path d=\"M250 78 q28 28 28 62\"/></g>'},prompt:'Listen to the greeting.'});
   tasks.push(card);
  }
  /** A game over a set of taught items: the child picks the word, Leo answers him. */
