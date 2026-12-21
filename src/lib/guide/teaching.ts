@@ -14,7 +14,6 @@ import {teachingTake, type TeachingTake} from './teachingTakes';
 const KIND_INTRO: Record<string, string> = {
   choice: 'word-intro',
   listen: 'word-intro',
-  order: 'word-intro',
   paint: 'colour-intro',
   body: 'body-intro',
   // The write, say and pick screens are the three steps of one new word, so the
