@@ -101,6 +101,9 @@ const WORD_ART={
  hello:'/card-image/words/hello.svg',goodbye:'/card-image/words/goodbye.svg',friend:'/card-image/words/friend.svg',
  'hi, nora':'/card-image/words/hi-nora.svg','what is your name':'/card-image/words/what-name.svg',
  'my name is nora':'/card-image/words/my-name-nora.svg',
+ // unit 1's classroom words, drawn in the same flat language as the rest
+ book:'/card-image/words/book.svg',pen:'/card-image/words/pen.svg',
+ bag:'/card-image/words/bag.svg',desk:'/card-image/words/desk.svg',
  one:'/card-image/1.webp',two:'/card-image/2.webp',three:'/card-image/3.webp',four:'/card-image/4.webp',
  five:'/card-image/5.webp',six:'/card-image/6.webp',seven:'/card-image/7.webp',eight:'/card-image/8.webp',
  nine:'/card-image/9.webp',ten:'/card-image/10.webp'

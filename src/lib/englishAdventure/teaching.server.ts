@@ -64,9 +64,15 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  const unplaceable:any[]=[];
  for(const game of games){
   const words=gameWords(game);
-  if(words.some((w:string)=>!allTaught.has(w))){unplaceable.push(game);continue}
+  // A word this lesson never teaches at all is not a word from the next block: it
+  // is a greeting or a function word from elsewhere. It does not push the game to
+  // a later block, but it is not silently ignored either - such a card is listed
+  // so the unit can be checked for words used before they are taught anywhere.
+  const fromLaterBlocks=words.filter((w:string)=>!allTaught.has(w)&&taughtAfter.some((set)=>set.has(w)));
+  if(fromLaterBlocks.length){unplaceable.push(game);continue}
   let block=blocks.length-1;
-  for(let b=0;b<blocks.length;b++){if(words.every((w:string)=>taughtAfter[b].has(w))){block=b;break}}
+  const itemWordsOnly=words.filter((w:string)=>allTaught.has(w));
+  for(let b=0;b<blocks.length;b++){if(itemWordsOnly.every((w:string)=>taughtAfter[b].has(w))){block=b;break}}
   placed[block].push(game);
  }
  const tasks:any[]=[];
