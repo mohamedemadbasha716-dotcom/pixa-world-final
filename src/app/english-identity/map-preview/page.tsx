@@ -50,7 +50,7 @@ export default async function MapPreview({searchParams}: {searchParams: Promise<
     <main dir="rtl" className="relative h-[100dvh] w-full overflow-hidden bg-slate-950 text-white">
       <style>{`
         .unit-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:10}
-        .unit-plate{background:rgba(2,6,23,.97);border:1px solid rgba(253,230,138,.5);border-radius:12px;padding:2px 6px;font-weight:800;font-size:10px;line-height:1.25;text-align:center;max-width:108px}
+        .unit-plate{background:#0b1220;border:1px solid rgba(253,230,138,.55);border-radius:12px;padding:3px 8px;font-weight:800;font-size:10px;line-height:1.25;text-align:center;max-width:108px;color:#f8fafc;box-shadow:0 6px 16px rgba(0,0,0,.55)}
         .unit-num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#020617;background:linear-gradient(#fef3c7,#f59e0b);border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
         .unit-sub{display:none}
         @media(min-width:1024px){
@@ -68,7 +68,7 @@ export default async function MapPreview({searchParams}: {searchParams: Promise<
           centred on the screen and scaled to fit, so a phone and a laptop walk
           the same road in the same order with the same gaps. */}
       <div className="absolute inset-0 grid place-items-center">
-      <div className="relative" style={{width: 'min(100vw, calc(100dvh * 0.75))', aspectRatio: '0.75'}}>
+      <div className="relative" style={{width: 'min(calc(100vw - 28px), calc(100dvh * 0.75))', aspectRatio: '0.75'}}>
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 h-full w-full" aria-hidden>
         <polyline points={road} fill="none" stroke="rgba(245,158,11,.95)" strokeWidth="0.9" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="2.4 1.6" vectorEffect="non-scaling-stroke"/>
       </svg>

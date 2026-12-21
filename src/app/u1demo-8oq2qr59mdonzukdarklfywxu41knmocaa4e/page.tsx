@@ -45,7 +45,7 @@ export default function Unit1Demo() {
       <style>{`
         .u-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit}
         .u-num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#020617;background:linear-gradient(#fef3c7,#f59e0b);border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
-        .u-plate{background:rgba(2,6,23,.97);border:1px solid rgba(253,230,138,.45);border-radius:12px;padding:2px 7px;font-size:10px;font-weight:800;max-width:112px;text-align:center}
+        .u-plate{background:#0b1220;border:1px solid rgba(253,230,138,.55);border-radius:12px;padding:3px 8px;font-size:10px;font-weight:800;max-width:112px;text-align:center;color:#f8fafc;box-shadow:0 6px 16px rgba(0,0,0,.55)}
         .u-lock{opacity:.55}
       `}</style>
       <img src="/api/english-adventure/identity-art/map.webp" alt="" style={{position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover'}}/>
@@ -54,7 +54,7 @@ export default function Unit1Demo() {
         الخريطة 1 · الصف الأول · 12 وحدة
       </div>
       <div style={{position: 'absolute', inset: 0, display: 'grid', placeItems: 'center'}}>
-        <div style={{position: 'relative', width: 'min(100vw, calc(100dvh * 0.75))', aspectRatio: '0.75'}}>
+        <div style={{position: 'relative', width: 'min(calc(100vw - 28px), calc(100dvh * 0.75))', aspectRatio: '0.75'}}>
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" style={{position: 'absolute', inset: 0, width: '100%', height: '100%'}} aria-hidden>
             <polyline points={PINS.map(([x, y]) => `${x},${y}`).join(' ')} fill="none" stroke="rgba(245,158,11,.95)" strokeWidth="0.9" strokeDasharray="2.4 1.6" vectorEffect="non-scaling-stroke"/>
           </svg>
