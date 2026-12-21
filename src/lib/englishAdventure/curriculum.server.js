@@ -1,6 +1,21 @@
 import 'server-only';
 // Original Pixa activities. Topic coverage informed by Cambridge Pre-A1 wordlists.
 // No Cambridge illustrations, exam questions or source prose are reproduced.
+// The meaning line every sentence card carries, in the owner's own words.
+const SENTENCE_AR={
+ 'I am Omar.':'أنا عمر.',
+ 'Hello, I am Omar.':'أهلًا، أنا عمر.',
+ 'Open your book, please.':'افتح كتابك لو سمحت.',
+ 'Close your book, please.':'اقفل كتابك لو سمحت.',
+ 'Sit down, please.':'اقعد لو سمحت.',
+ 'Stand up, please.':'قف لو سمحت.',
+ 'This is my friend.':'ده صاحبي.',
+ 'This is my book.':'ده كتابي.',
+ 'I have a pen.':'عندي قلم.',
+ 'It is a tree.':'دي شجرة.',
+ 'It is an insect.':'دي حشرة.',
+ 'I can see three books.':'شايف تلات كتب.'
+};
 const choice=(id,prompt,ar,answer,options,extra={})=>({id,type:'choice',prompt,ar,answer,options,...extra});
 const listen=(id,spoken,answer,options)=>choice(id,'Listen and choose.','اسمع، ثم اختار الإجابة.',answer,options,{spoken,listening:true});
 const order=(id,prompt,ar,words,answer)=>({id,type:'order',prompt,ar,words,answer});
@@ -70,9 +85,9 @@ export const demoLessons=[{
   // A word-choice card, so it is drawn by the same card as the rest of the unit
   // rather than by the player's own game screen.
   {...choice('u1g1','Nora says hello. What do you say?','نورا بتسلّم عليك. تقول إيه؟','Hello!',['Goodbye!','Hello!','Thank you!']),type:'word-use',teach:true,opener:true,kind:'word',text:'Hello!',ar:'أهلًا',i:0,n:1},
-  {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.',gloss:'أنا عمر.',teach:true,kind:'sentence',text:'I am Omar.',i:0,n:1},
+  {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.',gloss:SENTENCE_AR['I am Omar.'],teach:true,kind:'sentence',text:'I am Omar.',i:0,n:1},
   {...choice('u1g2','Where is the book?','فين الكتاب؟','book',['pen','book','bag']),type:'word-use',teach:true,kind:'word',text:'book',ar:'كتاب',i:0,n:1},
-  {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.',teach:true,kind:'sentence',text:'Open your book, please.',i:0,n:1}
+  {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.',gloss:SENTENCE_AR['Open your book, please.'],teach:true,kind:'sentence',text:'Open your book, please.',i:0,n:1}
  ]}];
 lessons.push(...demoLessons);
 export const allLessons=lessons;

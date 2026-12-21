@@ -114,8 +114,13 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   // A word card teaches the word it is about, not the distractors around it: the
   // options on a pick card are other items, and teaching them here would put a
   // word in the child's hands before its own block ever reaches it.
+  // A sentence card is taught by its own meaning line, not word by word: the
+  // words of a sentence are not new vocabulary and saying them alone teaches
+  // nothing. It also must not keep the previous card's caption on screen while
+  // it waits, so the caption is cleared the moment the stage changes.
   const teachingWords=kind==='write'||kind==='say'||kind==='pick'?words.slice(0,1):words;
-  const teaching=teachingPlan(kind,teachingWords).filter(take=>!taughtRef.current.has(take.slug));
+  const teaching=kind==='order'?[]:teachingPlan(kind,teachingWords).filter(take=>!taughtRef.current.has(take.slug));
+  if(!opening&&teaching.length===0)setGuideText(null);
   for(const take of teaching)taughtRef.current.add(take.slug);
   try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({plan:teaching.map(take=>take.slug),words:words.slice(0,3)})}catch{/* trace only */}
   const stageLine=kind?lineFor(englishPracticeGuide,kind,{}):null;
