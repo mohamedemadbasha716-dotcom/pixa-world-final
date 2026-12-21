@@ -5,7 +5,7 @@ import {TopHUD,BottomHUD} from './Lesson';
 import ReturnMenu from './ReturnMenu';
 import LeoGuide, {type LeoMood} from './LeoGuide';
 import {englishPracticeGuide, lineFor, type GuideEntry} from '@/lib/guide/script';
-import {teachingPlan, missingTakes} from '@/lib/guide/teaching';
+import {teachingPlan, missingTakes, gameLine} from '@/lib/guide/teaching';
 import {speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, preloadGuideTakes, type GuidePlayResult} from '@/lib/guide/speaker';
 
 /**
@@ -171,6 +171,21 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
     pendingGoRef.current=true;
     toldRef.current=true;
     sayStage(Number(data.index ?? stage.index ?? 0),guideKind(String(data.kind ?? ''),String(data.prompt ?? '')),Array.isArray(data.words)?data.words.map(String):[]);
+   }
+   // Inside a game Leo is the teacher, not a voice before the card: he says the
+   // answer was right, or corrects it kindly, and the player's own feedback line
+   // is released after him rather than talking over him.
+   if(data.type==='pixa-feedback'){
+    const line=gameLine(guideKind(String(data.kind||''),''),String(data.result)==='right'?'right':'wrong');
+    if(line){
+     void (async()=>{
+      const result=await runGuideLine({id:line.slug,text:line.line,audio:line.audio,recordedOnly:true});
+      if(result==='blocked')unlockGuideAudio();
+      try{frame.current?.contentWindow?.postMessage({type:'pixa-audio-go'},location.origin)}catch{/* frame gone */}
+     })();
+    }else{
+     try{frame.current?.contentWindow?.postMessage({type:'pixa-audio-go'},location.origin)}catch{/* frame gone */}
+    }
    }
    if(data.type==='pixa-exit'&&member)onExit();
    if(data.type==='pixa-reward'&&data.points===10)setStats(s=>({...s,points:s.points+10,streak:s.streak+1}));

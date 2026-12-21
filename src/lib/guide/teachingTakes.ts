@@ -1,7 +1,7 @@
 // Generated from public/guide/en/teaching/manifest.tsv and letters-manifest.tsv - do not hand-edit.
 // The recorded take and the printed line are one record, so they cannot drift.
 
-export type TeachingTake = { folder: 'words' | 'fw' | 'intro' | 'letter-stage' | 'word-stage'; slug: string; line: string; audio: string };
+export type TeachingTake = { folder: 'words' | 'fw' | 'intro' | 'game' | 'letter-stage' | 'word-stage'; slug: string; line: string; audio: string };
 
 export const TEACHING_TAKES: Record<string, TeachingTake> = {
   "words:gw-hello": { folder: "words", slug: "gw-hello", line: "Hello، معناها أهلًا.", audio: "/guide/en/teaching/words/gw-hello.wav" },
@@ -40,6 +40,24 @@ export const TEACHING_TAKES: Record<string, TeachingTake> = {
   "words:gw-my-name-omar": { folder: "words", slug: "gw-my-name-omar", line: "My name is Omar، معناها اسمي عمر.", audio: "/guide/en/teaching/words/gw-my-name-omar.wav" },
   "words:gw-goodbye-friends": { folder: "words", slug: "gw-goodbye-friends", line: "Goodbye, friends، معناها مع السلامة يا أصحاب.", audio: "/guide/en/teaching/words/gw-goodbye-friends.wav" },
   "words:num-sentence-six": { folder: "words", slug: "num-sentence-six", line: "I am six، معناها عمري ست سنين.", audio: "/guide/en/teaching/words/num-sentence-six.wav" },
+  "game:game-choice-right": { folder: "game", slug: "game-choice-right", line: "إجابة صح. عيني عليك، كده بالظبط.", audio: "/guide/en/teaching/game/game-choice-right.wav" },
+  "game:game-choice-wrong": { folder: "game", slug: "game-choice-wrong", line: "قربت. بص على الكلمة اللي سمعتها في الأول، وجرّب تاني.", audio: "/guide/en/teaching/game/game-choice-wrong.wav" },
+  "game:game-choice-next": { folder: "game", slug: "game-choice-next", line: "يلا نكمّل اللي بعده.", audio: "/guide/en/teaching/game/game-choice-next.wav" },
+  "game:game-listen-right": { folder: "game", slug: "game-listen-right", line: "سمعتها صح. ده اللي بنقوله.", audio: "/guide/en/teaching/game/game-listen-right.wav" },
+  "game:game-listen-wrong": { folder: "game", slug: "game-listen-wrong", line: "مش مشكلة. دوس على السماعة واسمعها تاني، وبعدين جاوب.", audio: "/guide/en/teaching/game/game-listen-wrong.wav" },
+  "game:game-listen-next": { folder: "game", slug: "game-listen-next", line: "تمام، اللي بعده.", audio: "/guide/en/teaching/game/game-listen-next.wav" },
+  "game:game-order-right": { folder: "game", slug: "game-order-right", line: "رتّبتها صح. الجملة بقت كاملة.", audio: "/guide/en/teaching/game/game-order-right.wav" },
+  "game:game-order-wrong": { folder: "game", slug: "game-order-wrong", line: "شوف أول كلمة، هي اللي بتبدأ بيها. جرّب ترتّب تاني.", audio: "/guide/en/teaching/game/game-order-wrong.wav" },
+  "game:game-order-next": { folder: "game", slug: "game-order-next", line: "يلا نروح للي بعده.", audio: "/guide/en/teaching/game/game-order-next.wav" },
+  "game:game-paint-right": { folder: "game", slug: "game-paint-right", line: "لوّنتها صح. اللون ده هو اللي اسمه كده.", audio: "/guide/en/teaching/game/game-paint-right.wav" },
+  "game:game-paint-wrong": { folder: "game", slug: "game-paint-wrong", line: "بص على اللون تاني. اسمعه من السماعة، وبعدين اختار.", audio: "/guide/en/teaching/game/game-paint-wrong.wav" },
+  "game:game-paint-next": { folder: "game", slug: "game-paint-next", line: "كمّل.", audio: "/guide/en/teaching/game/game-paint-next.wav" },
+  "game:game-body-right": { folder: "game", slug: "game-body-right", line: "صح، ده مكانه بالظبط.", audio: "/guide/en/teaching/game/game-body-right.wav" },
+  "game:game-body-wrong": { folder: "game", slug: "game-body-wrong", line: "قربت. فكّر في الكلمة اللي سمعتها، وحدّدها تاني.", audio: "/guide/en/teaching/game/game-body-wrong.wav" },
+  "game:game-body-next": { folder: "game", slug: "game-body-next", line: "يلا للّي بعده.", audio: "/guide/en/teaching/game/game-body-next.wav" },
+  "game:game-numbers-right": { folder: "game", slug: "game-numbers-right", line: "عدّيتهم صح. العدد ده هو اللي قلناه.", audio: "/guide/en/teaching/game/game-numbers-right.wav" },
+  "game:game-numbers-wrong": { folder: "game", slug: "game-numbers-wrong", line: "عدّهم واحد واحد بصوتك، وبعدين اختار.", audio: "/guide/en/teaching/game/game-numbers-wrong.wav" },
+  "game:game-numbers-next": { folder: "game", slug: "game-numbers-next", line: "كمّل.", audio: "/guide/en/teaching/game/game-numbers-next.wav" },
   "words:col-sentence": { folder: "words", slug: "col-sentence", line: "It is blue، معناها لونه أزرق.", audio: "/guide/en/teaching/words/col-sentence.wav" },
   "words:bod-head": { folder: "words", slug: "bod-head", line: "ده اسمه head، معناه رأس.", audio: "/guide/en/teaching/words/bod-head.wav" },
   "words:bod-hair": { folder: "words", slug: "bod-hair", line: "ده اسمه hair، معناه شعر.", audio: "/guide/en/teaching/words/bod-hair.wav" },

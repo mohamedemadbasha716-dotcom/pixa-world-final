@@ -47,10 +47,23 @@ const identityTell=function(){
  const identityWords=[identityTask.answer,...(Array.isArray(identityTask.words)?identityTask.words:[]),identityTask.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
  try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:identityTask.type||'',words:identityWords,prompt:String(identityTask.prompt||'')},location.origin)}catch(err){}
 };
+// A card answers: the page needs to know so Leo can praise or correct it before
+// the player says anything of its own.
+let identityFeedback='';
+const identityAnswer=function(){
+ const fb=state.feedback||null;
+ const key=fb?state.index+'|'+(fb.correct?'right':'wrong'):'';
+ if(key===identityFeedback)return;
+ if(!key){identityFeedback='';return}
+ identityFeedback=key;
+ const task=state.lesson.tasks[state.index]||{};
+ try{window.parent.postMessage({type:'pixa-feedback',index:state.index,kind:task.type||'',result:fb.correct?'right':'wrong'},location.origin)}catch(err){}
+};
 const identityWrap=function(){
  identityHold=true;
  identityRender();
  try{identityTell()}catch(err){}
+ try{identityAnswer()}catch(err){}
 };
 const identityInstall=function(){
  const current=renderTask;
@@ -60,7 +73,7 @@ const identityInstall=function(){
  renderTask=wrapped;
 };
 identityInstall();setTimeout(identityInstall,0);setTimeout(identityInstall,120);setTimeout(identityInstall,600);
-setInterval(()=>{try{identityTell()}catch(err){}},250);
+setInterval(()=>{try{identityTell();identityAnswer()}catch(err){}},250);
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||state.pending)return;
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}
 });

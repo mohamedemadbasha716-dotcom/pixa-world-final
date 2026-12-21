@@ -129,3 +129,25 @@ export function missingTakes(words: string[]): string[] {
   }
   return missing;
 }
+
+/** The kind of game a card is, as the game takes are named. */
+const GAME_KIND: Record<string, string> = {
+  choice: 'choice',
+  listen: 'listen',
+  order: 'order',
+  paint: 'paint',
+  body: 'body',
+  load: 'numbers',
+};
+
+/**
+ * Leo inside a game, the way a teacher carries a child through it: he says the
+ * answer was right, he corrects it kindly when it is not, and he moves him on.
+ * A game kind with no take returns null and says nothing rather than borrowing
+ * another kind's voice.
+ */
+export function gameLine(kind: string, moment: 'right' | 'wrong' | 'next'): TeachingTake | null {
+  const game = GAME_KIND[kind];
+  if (!game) return null;
+  return teachingTake('game:game-' + game + '-' + moment);
+}

@@ -67,3 +67,21 @@ words	col-sentence-pink	It is pink، معناها لونه وردي.
 words	gw-my-name-omar	My name is Omar، معناها اسمي عمر.
 words	gw-goodbye-friends	Goodbye, friends، معناها مع السلامة يا أصحاب.
 words	num-sentence-six	I am six، معناها عمري ست سنين.
+game	game-choice-right	إجابة صح. عيني عليك، كده بالظبط.
+game	game-choice-wrong	قربت. بص على الكلمة اللي سمعتها في الأول، وجرّب تاني.
+game	game-choice-next	يلا نكمّل اللي بعده.
+game	game-listen-right	سمعتها صح. ده اللي بنقوله.
+game	game-listen-wrong	مش مشكلة. دوس على السماعة واسمعها تاني، وبعدين جاوب.
+game	game-listen-next	تمام، اللي بعده.
+game	game-order-right	رتّبتها صح. الجملة بقت كاملة.
+game	game-order-wrong	شوف أول كلمة، هي اللي بتبدأ بيها. جرّب ترتّب تاني.
+game	game-order-next	يلا نروح للي بعده.
+game	game-paint-right	لوّنتها صح. اللون ده هو اللي اسمه كده.
+game	game-paint-wrong	بص على اللون تاني. اسمعه من السماعة، وبعدين اختار.
+game	game-paint-next	كمّل.
+game	game-body-right	صح، ده مكانه بالظبط.
+game	game-body-wrong	قربت. فكّر في الكلمة اللي سمعتها، وحدّدها تاني.
+game	game-body-next	يلا للّي بعده.
+game	game-numbers-right	عدّيتهم صح. العدد ده هو اللي قلناه.
+game	game-numbers-wrong	عدّهم واحد واحد بصوتك، وبعدين اختار.
+game	game-numbers-next	كمّل.
