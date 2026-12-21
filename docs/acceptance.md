@@ -85,3 +85,19 @@ in a local dev server, unless the line says otherwise.
 - Its surface's criteria still hold, checked on production after the deploy.
 - Any criterion it makes untrue is updated in this file in the same change, not
   afterwards.
+
+## Parked after the reorder (not in this batch)
+
+1. **An answer must not wait on the network.** Today a scored card submits to the
+   server and advances only when the server answers. On a dropped request the
+   child presses the right answer and nothing happens. The card should register
+   the answer locally, advance at once, and sync the attempt afterwards.
+2. **More than one game shape.** The player scores four shapes - choose, write,
+   say, order - and Leo has recorded feedback for choice, listen, order, paint,
+   body and numbers, but there is no listen or paint card in this player. A game
+   that is always "choose from a list" will not feel like play. Build the listen
+   and paint cards as their own pass.
+3. **The block and closing games are built by a rule**, not written by hand: a
+   choose card over the block's items at the end of every block of five, and the
+   lesson's ordering card moved to the end as the scored close. Revisit if the
+   curriculum wants real games written per lesson.
