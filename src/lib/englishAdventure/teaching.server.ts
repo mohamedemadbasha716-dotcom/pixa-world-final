@@ -94,7 +94,9 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
   const answer=cleanWord(pick.text);
   const options=[...new Set([answer,...words.filter(w=>w!==answer)])].slice(0,3);
   const it=pick;
-  return {teach:true,id,type:'word-use',kind:'word',text:answer,ar:it.ar,gloss:it.ar,art:it.art,options,prompt:'Choose the word.',i:last,n:items.length,review};
+  // The card submits the option's word, so the game needs its answer key like
+  // every other card; without it no option could ever be accepted.
+  return {teach:true,id,type:'word-use',kind:'word',text:answer,answer,ar:it.ar,gloss:it.ar,art:it.art,options,prompt:'Choose the word.',i:last,n:items.length,review};
  };
  const PER=4;
  blocks.forEach((block,b)=>{
