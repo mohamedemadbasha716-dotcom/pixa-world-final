@@ -58,7 +58,10 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  let running=new Set<string>();
  for(const block of blocks){for(const i of block){for(const w of itemWords(items[i]))running.add(w)}taughtAfter.push(new Set(running))}
  const allTaught=taughtAfter[taughtAfter.length-1]??new Set<string>();
- const games=lesson.tasks.filter((t:any)=>!t.review);
+ // A situation opens before the teaching: the child arrives and greets, and only
+ // then does the unit start handing him words.
+ const openers=lesson.tasks.filter((t:any)=>t.opener&&!t.review);
+ const games=lesson.tasks.filter((t:any)=>!t.review&&!t.opener);
  const finale=lesson.tasks.filter((t:any)=>t.review);
  const placed:any[][]=blocks.map(()=>[]);
  const unplaceable:any[]=[];
@@ -76,6 +79,7 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
   placed[block].push(game);
  }
  const tasks:any[]=[];
+ for(const card of openers)tasks.push(card);
  blocks.forEach((block,b)=>{
   for(const i of block)tasks.push(triples[i*3],triples[i*3+1],triples[i*3+2]);
   for(const game of placed[b])tasks.push(game);

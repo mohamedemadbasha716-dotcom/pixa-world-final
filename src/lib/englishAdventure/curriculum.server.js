@@ -67,7 +67,7 @@ export const demoLessons=[{
  goal:'يسلّم على صاحبه، ويتعلم كتاب، قلم، شنطة، مكتب.',
  vocab:[['book','كتاب'],['pen','قلم'],['bag','شنطة'],['desk','مكتب']],
  tasks:[
-  choice('u1g1','Nora says hello. What do you say?','نورا بتسلّم عليك. تقول إيه؟','Hello!',['Goodbye!','Hello!','Thank you!']),
+  {...choice('u1g1','Nora says hello. What do you say?','نورا بتسلّم عليك. تقول إيه؟','Hello!',['Goodbye!','Hello!','Thank you!']),opener:true},
   {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.'},
   choice('u1g2','Where is the book?','فين الكتاب؟','book',['pen','book','bag']),
   {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.'}
