@@ -1137,6 +1137,52 @@ export const demoLessons=[{
   order("g5u4b12","Put the words in order.","في مخزن حصاد في آخر الطريق.",["at", "the", "end", "of", "the", "path", "There", "is", "a", "barn"],"There is a barn at the end of the path."),
   order("g5u4b13","Put the words in order.","حيّنا أهدى من الميدان الرئيسي.",["the", "main", "square", "Our", "neighbourhood", "is", "quieter", "than"],"Our neighbourhood is quieter than the main square."),
   order("g5u4b14","Put the words in order.","في مركز شباب في بلدك؟",["your", "town", "Is", "there", "a", "community", "center", "in"],"Is there a community center in your town?")
+ ]},
+{
+ id:"g5u5l1",hidden:true,name:"الوحدة ٥: عالمنا وموارده",en:"Our World, Our Resources",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن الموارد اللي بنستخدمها، ويقارن بين حاجتين.",
+ vocab:[["cotton, electricity, fertile", "قطن, كهربا, خصيب"], ["cargo, digger, give up", "حمولة, حفار, يستسلم"], ["cheerfully, path, thick", "بمرح, طريق ترابي, سميك"], ["load", "يحمّل"]],
+ tasks:[
+  {...choice("g5u5o1","We use it to light our homes and to run machines. What is it?","بنستخدمه عشان نوّري بيوتنا ونشغّل الماكينات. إيه هو؟","Electricity.",["Electricity.", "Cotton.", "A path."]),type:'word-use',opener:true},
+  {...choice("g5u5b1","Which word means قطن؟","اختار كلمة قطن.","cotton",["cotton", "electricity", "fertile"]),type:'word-use'},
+  listen("g5u5b2","electricity","electricity",["cotton", "electricity", "fertile"]),
+  {...choice("g5u5b3","Which one is the fertile?","اختار خصيب.","fertile",["fertile", "cotton", "electricity"]),type:'word-use'},
+  {...choice("g5u5b4","Which word means حمولة؟","اختار كلمة حمولة.","cargo",["cargo", "cotton", "electricity"]),type:'word-use'},
+  listen("g5u5b5","digger","digger",["cotton", "digger", "electricity"]),
+  {...choice("g5u5b6","Which word means يستسلم؟","اختار كلمة يستسلم.","give up",["give up", "cotton", "electricity"]),type:'word-use'},
+  listen("g5u5b7","cheerfully","cheerfully",["cotton", "cheerfully", "electricity"]),
+  {...choice("g5u5b8","Which one is the path?","اختار طريق ترابي.","path",["path", "cotton", "electricity"]),type:'word-use'},
+  {...choice("g5u5b9","Which word means سميك؟","اختار كلمة سميك.","thick",["thick", "cotton", "electricity"]),type:'word-use'},
+  listen("g5u5b10","load","load",["cotton", "load", "electricity"]),
+  order("g5u5b11","Put the words in order.","الأرض الخصبة أحسن من الأرض الناشفة.",["fertile", "land", "is", "better", "than", "the", "dry", "field", "The"],"The fertile land is better than the dry field."),
+  order("g5u5b12","Put the words in order.","الحفار أتقل من التراكتر.",["is", "heavier", "than", "the", "tractor", "The", "digger"],"The digger is heavier than the tractor."),
+  order("g5u5b13","Put the words in order.","هما بيحمّلوا الحمولة بمرح.",["cargo", "cheerfully", "They", "load", "the"],"They load the cargo cheerfully."),
+  order("g5u5b14","Put the words in order.","متستسلمش لما الطريق يبقى مليان طين.",["when", "the", "path", "is", "thick", "with", "mud", "Do", "not", "give", "up"],"Do not give up when the path is thick with mud."),
+  order("g5u5b15","Put the words in order.","القطن أخف من حمولة.",["load", "of", "cargo", "Cotton", "is", "lighter", "than", "a"],"Cotton is lighter than a load of cargo."),
+  order("g5u5b16","Put the words in order.","الكهربا أرخص من المية هنا؟",["electricity", "cheaper", "than", "water", "here", "Is"],"Is electricity cheaper than water here?")
+ ]},
+{
+ id:"g5u6l1",hidden:true,name:"الوحدة ٦: الأرض اللي بتتكلم",en:"The Talking Earth",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمع حكاية عن الطبيعة ويحكيها تاني بكلماته، ويوصف الأرض والهوا.",
+ vocab:[["hill, valley, stream", "تل, وادي, جدول مية"], ["breeze, whisper, stone", "نسيم, يهمس, حجر"], ["root, quietly, answer back", "جذر, بهدوء, يرد"], ["listen", "يسمع"]],
+ tasks:[
+  {...choice("g5u6o1","It is high ground, and people climb it to see far away. What is it?","أرض عالية، والناس بتطلعها عشان تشوف بعيد. إيه هي؟","A hill.",["A hill.", "A stream.", "A stone."]),type:'word-use',opener:true},
+  {...choice("g5u6b1","Which word means تل؟","اختار كلمة تل.","hill",["hill", "valley", "stream"]),type:'word-use'},
+  listen("g5u6b2","valley","valley",["hill", "valley", "stream"]),
+  {...choice("g5u6b3","Which one is the stream?","اختار جدول مية.","stream",["stream", "hill", "valley"]),type:'word-use'},
+  {...choice("g5u6b4","Which word means نسيم؟","اختار كلمة نسيم.","breeze",["breeze", "hill", "valley"]),type:'word-use'},
+  listen("g5u6b5","whisper","whisper",["hill", "whisper", "valley"]),
+  {...choice("g5u6b6","Which word means حجر؟","اختار كلمة حجر.","stone",["stone", "hill", "valley"]),type:'word-use'},
+  listen("g5u6b7","root","root",["hill", "root", "valley"]),
+  {...choice("g5u6b8","Which one is the quietly?","اختار بهدوء.","quietly",["quietly", "hill", "valley"]),type:'word-use'},
+  {...choice("g5u6b9","Which word means يرد؟","اختار كلمة يرد.","answer back",["answer back", "hill", "valley"]),type:'word-use'},
+  listen("g5u6b10","listen","listen",["hill", "listen", "valley"]),
+  order("g5u6b11","Put the words in order.","التل بيهمس للوادي.",["hill", "whispers", "to", "the", "valley", "The"],"The hill whispers to the valley."),
+  order("g5u6b12","Put the words in order.","نسيم بارد جه من الجدول.",["breeze", "came", "from", "the", "stream", "A", "cool"],"A cool breeze came from the stream."),
+  order("g5u6b13","Put the words in order.","الجذور بتمسك الحجارة بهدوء.",["the", "stones", "quietly", "The", "roots", "hold"],"The roots hold the stones quietly."),
+  order("g5u6b14","Put the words in order.","الأرض ردّت؟",["back", "Did", "the", "earth", "answer"],"Did the earth answer back?"),
+  order("g5u6b15","Put the words in order.","أنا بسمع النسيم كل صباح.",["every", "morning", "I", "listen", "to", "the", "breeze"],"I listen to the breeze every morning."),
+  order("g5u6b16","Put the words in order.","ليه الجدول بيجري بهدوء؟",["does", "the", "stream", "run", "quietly", "Why"],"Why does the stream run quietly?")
  ]}
 ];
 lessons.push(...demoLessons);

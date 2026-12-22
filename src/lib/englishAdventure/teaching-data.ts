@@ -3,8 +3,204 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u6l1": [
+ {
+  "text": "hill",
+  "ar": "تل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "valley",
+  "ar": "وادي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "stream",
+  "ar": "جدول مية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "breeze",
+  "ar": "نسيم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "whisper",
+  "ar": "يهمس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "stone",
+  "ar": "حجر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "root",
+  "ar": "جذر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "quietly",
+  "ar": "بهدوء",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "answer back",
+  "ar": "يرد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "listen",
+  "ar": "يسمع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The hill whispers to the valley.",
+  "ar": "التل بيهمس للوادي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "A cool breeze came from the stream.",
+  "ar": "نسيم بارد جه من الجدول.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The roots hold the stones quietly.",
+  "ar": "الجذور بتمسك الحجارة بهدوء.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Did the earth answer back?",
+  "ar": "الأرض ردّت؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I listen to the breeze every morning.",
+  "ar": "أنا بسمع النسيم كل صباح.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Why does the stream run quietly?",
+  "ar": "ليه الجدول بيجري بهدوء؟",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g5u5l1": [
+ {
+  "text": "cotton",
+  "ar": "قطن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "electricity",
+  "ar": "كهربا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fertile",
+  "ar": "خصيب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cargo",
+  "ar": "حمولة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "digger",
+  "ar": "حفار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "give up",
+  "ar": "يستسلم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cheerfully",
+  "ar": "بمرح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "path",
+  "ar": "طريق ترابي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "thick",
+  "ar": "سميك",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "load",
+  "ar": "يحمّل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The fertile land is better than the dry field.",
+  "ar": "الأرض الخصبة أحسن من الأرض الناشفة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The digger is heavier than the tractor.",
+  "ar": "الحفار أتقل من التراكتر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They load the cargo cheerfully.",
+  "ar": "هما بيحمّلوا الحمولة بمرح.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Do not give up when the path is thick with mud.",
+  "ar": "متستسلمش لما الطريق يبقى مليان طين.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Cotton is lighter than a load of cargo.",
+  "ar": "القطن أخف من حمولة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Is electricity cheaper than water here?",
+  "ar": "الكهربا أرخص من المية هنا؟",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u4l1": [
  {
   "text": "club",
