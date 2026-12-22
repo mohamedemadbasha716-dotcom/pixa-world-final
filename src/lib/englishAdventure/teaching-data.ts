@@ -3,8 +3,165 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u2l1": [
+ {
+  "text": "collect",
+  "ar": "يجمع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "plant",
+  "ar": "يزرع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "clean",
+  "ar": "ينضّف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "help",
+  "ar": "يساعد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/help.webp"
+  }
+ },
+ {
+  "text": "feed",
+  "ar": "يطعّم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "volunteer",
+  "ar": "يتطوّع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "community",
+  "ar": "مجتمع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "neighbor",
+  "ar": "جار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "neighborhood",
+  "ar": "حيّ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "solution",
+  "ar": "حل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "trash bin",
+  "ar": "سلة قمامة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "traffic",
+  "ar": "مرور",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "culture",
+  "ar": "ثقافة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "festival",
+  "ar": "مهرجان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "harvest",
+  "ar": "حصاد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "turban",
+  "ar": "عمامة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sugarcane",
+  "ar": "قصب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Nubia",
+  "ar": "النوبة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "train station",
+  "ar": "محطة قطار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "history",
+  "ar": "تاريخ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I clean trash from the streets.",
+  "ar": "أنا بنضّف الزبالة من الشوارع.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "Do you plant trees?",
+  "ar": "إنت بتزرع شجر؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "I feed the dogs and cats.",
+  "ar": "أنا بطعّم الكلاب والقطط.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "When we all help, we make our community great.",
+  "ar": "لما كلنا نساعد، بنخلّي مجتمعنا أحسن.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/help.webp"
+  }
+ }
+ ],
+
  "g4u1l1": [
  {
   "text": "taste",

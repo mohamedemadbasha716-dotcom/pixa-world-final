@@ -771,7 +771,38 @@ export const demoLessons=[{
   order("g4u1b14","Put the words in order.","أنا بشوف بعيني.",["see", "with", "my", "eyes", "I"],"I see with my eyes."),
   order("g4u1b15","Put the words in order.","أنا بسمع بوداني.",["with", "my", "ears", "I", "hear"],"I hear with my ears."),
   order("g4u1b16","Put the words in order.","أنا بتذوّق بلساني.",["my", "tongue", "I", "taste", "with"],"I taste with my tongue.")
- ]}
+ ]},
+{
+ id:"g4u2l1",hidden:true,name:"الوحدة ٢: مجتمعي",en:"My Community",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يقول إيه اللي بيعمله عشان يساعد مجتمعه، ويسأل غيره بيعمل إيه.",
+ vocab:[["collect, plant, clean", "يجمع, يزرع, ينضّف"], ["help, feed, volunteer", "يساعد, يطعّم, يتطوّع"], ["community, neighbor, neighborhood", "مجتمع, جار, حيّ"], ["solution, trash bin, traffic", "حل, سلة قمامة, مرور"], ["culture, festival, harvest", "ثقافة, مهرجان, حصاد"], ["turban, sugarcane, Nubia", "عمامة, قصب, النوبة"], ["train station, history", "محطة قطار, تاريخ"]],
+ tasks:[
+  {...choice("g4u2o1","Your street is dirty and your neighbors need help. What can you do?","شارعكم مليان زبالة وجيرانك محتاجين مساعدة. تعمل إيه؟","Collect the trash.",["Collect the trash.", "Watch TV all day.", "Go to sleep."]),type:'word-use',opener:true},
+  {...choice("g4u2b1","Which word means يجمع؟","اختار كلمة يجمع.","collect",["collect", "plant", "clean"]),type:'word-use'},
+  listen("g4u2b2","plant","plant",["collect", "plant", "clean"]),
+  {...choice("g4u2b3","Which one is clean?","اختار ينضّف.","clean",["clean", "collect", "plant"]),type:'word-use'},
+  {...choice("g4u2b4","Which word means يساعد؟","اختار كلمة يساعد.","help",["help", "collect", "plant"]),type:'word-use'},
+  listen("g4u2b5","feed","feed",["collect", "feed", "plant"]),
+  {...choice("g4u2b6","Which word means يتطوّع؟","اختار كلمة يتطوّع.","volunteer",["volunteer", "collect", "plant"]),type:'word-use'},
+  listen("g4u2b7","community","community",["collect", "community", "plant"]),
+  {...choice("g4u2b8","Which one is the neighbor?","اختار جار.","neighbor",["neighbor", "collect", "plant"]),type:'word-use'},
+  {...choice("g4u2b9","Which word means حيّ؟","اختار كلمة حيّ.","neighborhood",["neighborhood", "collect", "plant"]),type:'word-use'},
+  listen("g4u2b10","solution","solution",["collect", "solution", "plant"]),
+  {...choice("g4u2b11","Which word means سلة قمامة؟","اختار كلمة سلة قمامة.","trash bin",["trash bin", "collect", "plant"]),type:'word-use'},
+  listen("g4u2b12","traffic","traffic",["collect", "traffic", "plant"]),
+  {...choice("g4u2b13","Which one is the culture?","اختار ثقافة.","culture",["culture", "collect", "plant"]),type:'word-use'},
+  {...choice("g4u2b14","Which word means مهرجان؟","اختار كلمة مهرجان.","festival",["festival", "collect", "plant"]),type:'word-use'},
+  listen("g4u2b15","harvest","harvest",["collect", "harvest", "plant"]),
+  {...choice("g4u2b16","Which word means عمامة؟","اختار كلمة عمامة.","turban",["turban", "collect", "plant"]),type:'word-use'},
+  listen("g4u2b17","sugarcane","sugarcane",["collect", "sugarcane", "plant"]),
+  {...choice("g4u2b18","Which one is the Nubia?","اختار النوبة.","Nubia",["Nubia", "collect", "plant"]),type:'word-use'},
+  {...choice("g4u2b19","Which word means محطة قطار؟","اختار كلمة محطة قطار.","train station",["train station", "collect", "plant"]),type:'word-use'},
+  listen("g4u2b20","history","history",["collect", "history", "plant"]),
+  order("g4u2b21","Put the words in order.","أنا بنضّف الزبالة من الشوارع.",["clean", "trash", "from", "the", "streets", "I"],"I clean trash from the streets."),
+  order("g4u2b22","Put the words in order.","إنت بتزرع شجر؟",["plant", "trees", "Do", "you"],"Do you plant trees?"),
+  order("g4u2b23","Put the words in order.","أنا بطعّم الكلاب والقطط.",["dogs", "and", "cats", "I", "feed", "the"],"I feed the dogs and cats."),
+  order("g4u2b24","Put the words in order.","لما كلنا نساعد، بنخلّي مجتمعنا أحسن.",["we", "make", "our", "community", "great", "When", "we", "all", "help,"],"When we all help, we make our community great.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
