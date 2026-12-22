@@ -9,12 +9,20 @@ import Link from 'next/link';
 import {supabase} from '@/lib/supabase';
 import {greetOnMap} from '@/lib/guide/mapGreeting';
 import {unlockGuideAudio} from '@/lib/guide/speaker';
+/**
+ * The five-station curriculum that used to live on this route is retired: its
+ * lessons are not the ministry's books. Until the book's six maps have their own
+ * entry, this route lands on the book's Grade 1 map rather than on a world with
+ * no stations.
+ */
+const GRADE_ONE_MAP = '/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e';
 export default function EnglishAdventurePage(){
  const [hero,setHero]=useState<'boy'|'girl'|null>(null),[heroName,setHeroName]=useState(''),[started,setStarted]=useState(false);
  const [practice,setPractice]=useState(false),[mapId,setMapId]=useState('1'),[flow,setFlow]=useState<''|'letters'|'numbers'>('');
  const identity=useRef<string|null>(null),lastToken=useRef(''),opened=useRef(false);
  const [guest,setGuest]=useState(false),[authRequired,setAuthRequired]=useState(false),[warning,setWarning]=useState(''),[authRetry,setAuthRetry]=useState(0);
  const [ready,setReady]=useState(false),[message,setMessage]=useState('بنفتح رحلتك المرتبطة بحسابك...');
+ useEffect(()=>{try{const q=new URLSearchParams(location.search);if(!q.get('map')&&!q.get('flow')&&!q.get('practice'))location.replace(GRADE_ONE_MAP)}catch{/* no location, no redirect */}},[]);
  useEffect(()=>{let active=true;let version=0,controller:AbortController|null=null;const preview=new URLSearchParams(window.location.search).get('practice')==='1';setPractice(preview);const chosenMap=new URLSearchParams(window.location.search).get('map')||'1';setMapId('1') /* retired maps 2-5: the app shows the ministry-matched map only */;{const f=new URLSearchParams(window.location.search).get('flow');setFlow(!preview&&(f==='letters'||f==='numbers')?f:'')}
  const refresh=async(session?:any)=>{const current=++version;controller?.abort();controller=new AbortController();try{const {data,error}=session?{data:{session},error:null}:await supabase.auth.getSession();if(!active||current!==version)return;if(!data?.session||data.session.user?.is_anonymous){/* no account, or an anonymous device session: the guest map, which writes nothing */setGuest(true);setPractice(true);setAuthRequired(false);setWarning('');setReady(true);return}if(error)throw Error('تعذّر تحديث الاتصال بحسابك. جرّب تاني.');/* A visitor with no account walks the same English map as a guest: station 1 only, nothing saved, and a sign-up line on top. */
  if(!data.session){setGuest(true);setPractice(true);setAuthRequired(false);setWarning('');setReady(true);return}setAuthRequired(false);const userId=data.session.user?.id;if(!userId)throw Error('تعذّر التحقق من هوية الحساب.');if(identity.current&&identity.current!==userId){opened.current=false;setReady(false);setStarted(false);setHeroName('');setHero(null)}identity.current=userId;
