@@ -3,8 +3,94 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u4l1": [
+ {
+  "text": "club",
+  "ar": "نادي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "theme park",
+  "ar": "مدينة ملاهي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "field",
+  "ar": "ملعب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cottage",
+  "ar": "بيت ريفي صغير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "community center",
+  "ar": "مركز شباب الحي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "barn",
+  "ar": "مخزن الحصاد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "main square",
+  "ar": "الميدان الرئيسي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "neighbourhood",
+  "ar": "الحي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The club opens at six o'clock.",
+  "ar": "النادي بيفتح الساعة ستة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We visit the theme park in July.",
+  "ar": "إحنا بنزور مدينة الملاهي في يوليو.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The boys play on the field on Friday.",
+  "ar": "الولاد بيلعبوا في الملعب يوم الجمعة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "There is a barn at the end of the path.",
+  "ar": "في مخزن حصاد في آخر الطريق.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Our neighbourhood is quieter than the main square.",
+  "ar": "حيّنا أهدى من الميدان الرئيسي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Is there a community center in your town?",
+  "ar": "في مركز شباب في بلدك؟",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u3l1": [
  {
   "text": "storm",

@@ -1116,6 +1116,27 @@ export const demoLessons=[{
   order("g5u3b15","Put the words in order.","إحنا مخرجناش في موجة الحر.",["out", "in", "the", "heatwave", "We", "did", "not", "go"],"We did not go out in the heatwave."),
   order("g5u3b16","Put the words in order.","الضفدع نط في البركة وإحنا اتفرجنا بأمان.",["pond", "and", "we", "watched", "safely", "The", "frog", "leaped", "into", "the"],"The frog leaped into the pond and we watched safely."),
   order("g5u3b17","Put the words in order.","ليه الغابة كانت هادية بعد المطر؟",["the", "rain", "Why", "was", "the", "forest", "peaceful", "after"],"Why was the forest peaceful after the rain?")
+ ]},
+{
+ id:"g5u4l1",hidden:true,name:"الوحدة ٤: مجتمعي",en:"My Community",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يوصف الأماكن اللي في مجتمعه، ويقول إيه اللي بيحصل فيها في الشهر والسنة والساعة.",
+ vocab:[["club, theme park, field", "نادي, مدينة ملاهي, ملعب"], ["cottage, community center, barn", "بيت ريفي صغير, مركز شباب الحي, مخزن الحصاد"], ["main square, neighbourhood", "الميدان الرئيسي, الحي"]],
+ tasks:[
+  {...choice("g5u4o1","People meet here to play sports and read books together. Where is it?","الناس بتتقابل هنا عشان تلعب رياضة وتقرا كتب مع بعض. فين؟","A community center.",["A community center.", "A barn.", "A cottage."]),type:'word-use',opener:true},
+  {...choice("g5u4b1","Which word means نادي؟","اختار كلمة نادي.","club",["club", "theme park", "field"]),type:'word-use'},
+  listen("g5u4b2","theme park","theme park",["club", "theme park", "field"]),
+  {...choice("g5u4b3","Which one is the field?","اختار ملعب.","field",["field", "club", "theme park"]),type:'word-use'},
+  {...choice("g5u4b4","Which word means بيت ريفي صغير؟","اختار كلمة بيت ريفي صغير.","cottage",["cottage", "club", "theme park"]),type:'word-use'},
+  listen("g5u4b5","community center","community center",["club", "community center", "theme park"]),
+  {...choice("g5u4b6","Which word means مخزن الحصاد؟","اختار كلمة مخزن الحصاد.","barn",["barn", "club", "theme park"]),type:'word-use'},
+  listen("g5u4b7","main square","main square",["club", "main square", "theme park"]),
+  {...choice("g5u4b8","Which one is the neighbourhood?","اختار الحي.","neighbourhood",["neighbourhood", "club", "theme park"]),type:'word-use'},
+  order("g5u4b9","Put the words in order.","النادي بيفتح الساعة ستة.",["club", "opens", "at", "six", "o'clock", "The"],"The club opens at six o'clock."),
+  order("g5u4b10","Put the words in order.","إحنا بنزور مدينة الملاهي في يوليو.",["the", "theme", "park", "in", "July", "We", "visit"],"We visit the theme park in July."),
+  order("g5u4b11","Put the words in order.","الولاد بيلعبوا في الملعب يوم الجمعة.",["on", "the", "field", "on", "Friday", "The", "boys", "play"],"The boys play on the field on Friday."),
+  order("g5u4b12","Put the words in order.","في مخزن حصاد في آخر الطريق.",["at", "the", "end", "of", "the", "path", "There", "is", "a", "barn"],"There is a barn at the end of the path."),
+  order("g5u4b13","Put the words in order.","حيّنا أهدى من الميدان الرئيسي.",["the", "main", "square", "Our", "neighbourhood", "is", "quieter", "than"],"Our neighbourhood is quieter than the main square."),
+  order("g5u4b14","Put the words in order.","في مركز شباب في بلدك؟",["your", "town", "Is", "there", "a", "community", "center", "in"],"Is there a community center in your town?")
  ]}
 ];
 lessons.push(...demoLessons);
