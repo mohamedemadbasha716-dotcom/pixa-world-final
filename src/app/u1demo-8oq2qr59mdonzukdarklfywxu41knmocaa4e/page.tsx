@@ -65,9 +65,10 @@ export default function Unit1Demo() {
         .u-lock{opacity:.55;cursor:default}
         .u-lock .u-num{background:linear-gradient(#475569,#1e293b);color:#e2e8f0;border-color:#94a3b8}
         .u-hint{display:none}
-        /* A pin at the very left of the picture carries its plate to the right of
-           the number, so a long unit name is not cut off by the screen edge. */
-        .u-pin--edge{flex-direction:row;align-items:center;transform:translate(0,-50%)}
+        /* The number always sits on its landmark. On a phone the plate of a pin
+           near an edge is nudged inwards, so a long unit name is not cut off. */
+        .u-pin--edge .u-plate{transform:translateX(48px)}
+        .u-pin--edge-r .u-plate{transform:translateX(-14px)}
         @media(max-width:700px){
           .um-scroll{position:absolute;inset:0;width:auto;aspect-ratio:auto;height:100%;max-height:none;overflow:hidden;display:flex;justify-content:center;direction:ltr}
           .um-track{position:relative;inset:auto;height:100%;width:max-content}
@@ -87,7 +88,7 @@ export default function Unit1Demo() {
             <img className="um-art um-art--wide" src="/api/english-adventure/assets/unit-map.webp" alt="خريطة الوحدات: مدرسة وجنينة وبيت العيلة وملعب الحواس ومزرعة ومرعى وسبع دكاكين وهضبة بأربع وجوه وبيت الطفل وغابة الفصول وشارع دكاكين ومكتبة"/>
             <img className="um-art um-art--tall" src="/api/english-adventure/assets/unit-map-portrait.webp" alt="خريطة الوحدات على الموبايل: نفس الاثناشر محطة"/>
             {UNITS.map((name, i) => (
-              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 17 ? ' u-pin--edge' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%'} as React.CSSProperties} onClick={() => { if (i === 0 && ready) setOpen(true); }} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
+              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 18 ? ' u-pin--edge' : PINS_TALL[i][0] >= 80 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%'} as React.CSSProperties} onClick={() => { if (i === 0 && ready) setOpen(true); }} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
                 <span className="u-num">{i + 1}</span>
                 <span className="u-plate" lang="en" dir="ltr">{name}</span>
               </button>
