@@ -189,7 +189,7 @@ export default function Grade4Demo() {
         </div>
       </div>
       <div style={{position: 'absolute', top: 10, right: 10, left: 10, zIndex: 20, borderRadius: 12, background: 'rgba(2,6,23,.85)', border: '1px solid rgba(253,230,138,.5)', padding: '6px 10px', textAlign: 'center', fontSize: 12, fontWeight: 900, color: '#fde68a'}}>
-        الخريطة ٣ · الصف الثالث · ١٢ وحدة
+        الخريطة ٤ · الصف الرابع · ١٢ وحدة
       </div>
     </main>
   );

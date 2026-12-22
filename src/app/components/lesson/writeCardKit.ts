@@ -84,18 +84,21 @@ export const WRITE_PAIR_JS = `
 var WC_PEN='${PEN_SVG}',WC_CHECK='${CHECK_SVG}',WC_SPK='${SPEAKER_SVG}';
 function writePairHtml(o){
   var pill=o.pill||'اسمع الكلمة واكتبها';
-  var label=o.label||'Type the Word';
+  var label=o.label||(/\s/.test(String(o.word))?'Type the sentence':'Type the Word');
+  // A shape hint, never the word itself: first letter, then one dot per remaining
+  // letter, so the child has to know the word rather than copy it out of the box.
+  var hint=(function(w){var t=String(w||'');var first=t.replace(/[^A-Za-z]/g,'').charAt(0)||'';var rest=t.replace(/\s/g,'').length-1;return first+(rest>0?new Array(rest+1).join('·'):'')})(o.word);
   return '<div class="wc-row">'
    +'<section class="wc-card wc-write">'
    +'<div class="wc-label">'+WC_PEN+'<span>'+label+'</span></div>'
-   +'<input id="tw-in" class="wc-input'+(o.locked?' ok':'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" placeholder="'+o.word+'"'+(o.locked?' disabled':'')+'>'
+   +'<input id="tw-in" class="wc-input'+(o.locked?' ok':'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" placeholder="'+hint+'"'+(o.locked?' disabled':'')+'>'
    +'<button class="wc-go" id="tw-check" disabled>تحقق '+WC_CHECK+'</button>'
    +(o.feedback||'')
    +'</section>'
    +'<section class="wc-card wc-wordcard">'
    +'<div class="wc-pill">'+pill+'</div>'
    +'<div class="wc-art">'+o.art+'</div>'
-   +'<div class="wc-word" lang="en" dir="ltr">'+o.word+'</div>'
+   +'<div class="wc-word" lang="en" dir="ltr">'+(o.locked?o.word:'')+'</div>'
    +'<div class="wc-gloss">'+o.gloss+'</div>'
    +'<button class="wc-snd" id="tw-snd" aria-label="اسمع">'+WC_SPK+'</button>'
    +'</section></div>';

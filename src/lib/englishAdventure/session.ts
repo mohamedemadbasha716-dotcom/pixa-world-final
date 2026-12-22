@@ -11,7 +11,14 @@ export function acceptAnswer(actor:VerifiedActor,attempt:Attempt,tasks:ReadonlyA
   if(attempt.complete)throw new Error('attempt_complete');
   const task=tasks[attempt.index];
   if(!task||task.id!==taskId)throw new Error('out_of_sequence');
-  const correct=String(answer).trim()===String(task.answer).trim();
+  // Compare what the child actually built with what the card says is right. Tiles drop
+  // trailing punctuation when they are drawn, so a strict string compare rejected the
+  // child's own correct sentence ("The elephant has a long trunk" vs "... trunk.") and
+  // left an order card with no way past. Words, order, case and punctuation normalise.
+  const skeleton=(x:string|number)=>String(x).normalize('NFC').replace(/[\u2019\u2018]/g,"'")
+    .toLocaleLowerCase('en').replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ')
+    .replace(/\s+/g,' ').trim();
+  const correct=skeleton(answer)===skeleton(task.answer);
   if(!task.review&&!correct)return {...attempt};
   const index=attempt.index+1;
   const reviewScore=attempt.reviewScore+(task.review&&correct&&!(task.listening&&readingAlternative)?1:0);
