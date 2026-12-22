@@ -3,8 +3,138 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u1l1": [
+ {
+  "text": "taste",
+  "ar": "يتذوّق",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/taste.webp"
+  }
+ },
+ {
+  "text": "smell",
+  "ar": "يشمّ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/nose.webp"
+  }
+ },
+ {
+  "text": "see",
+  "ar": "يشوف",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/eyes.webp"
+  }
+ },
+ {
+  "text": "hear",
+  "ar": "يسمع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/ears.webp"
+  }
+ },
+ {
+  "text": "touch",
+  "ar": "يلمس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hand.webp"
+  }
+ },
+ {
+  "text": "senses",
+  "ar": "حواس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/senses.webp"
+  }
+ },
+ {
+  "text": "energy",
+  "ar": "طاقة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/energy.webp"
+  }
+ },
+ {
+  "text": "habits",
+  "ar": "عادات",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/habits.webp"
+  }
+ },
+ {
+  "text": "share",
+  "ar": "يشارك",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/share.webp"
+  }
+ },
+ {
+  "text": "owner",
+  "ar": "صاحب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/owner.webp"
+  }
+ },
+ {
+  "text": "greedy",
+  "ar": "طمّاع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/greedy.webp"
+  }
+ },
+ {
+  "text": "coin",
+  "ar": "عملة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/coin.webp"
+  }
+ },
+ {
+  "text": "jingling",
+  "ar": "رنّة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/jingling.webp"
+  }
+ },
+ {
+  "text": "I see with my eyes.",
+  "ar": "أنا بشوف بعيني.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/eyes.webp"
+  }
+ },
+ {
+  "text": "I hear with my ears.",
+  "ar": "أنا بسمع بوداني.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/ears.webp"
+  }
+ },
+ {
+  "text": "I taste with my tongue.",
+  "ar": "أنا بتذوّق بلساني.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/taste.webp"
+  }
+ }
+],
  "g3u7l1": [
  {
   "text": "safety",

@@ -748,6 +748,29 @@ export const demoLessons=[{
   {...choice("g3u12b6","Which word means شنطة؟","اختار كلمة شنطة.","backpack",["backpack", "honest", "truth"]),type:'word-use'},
   order("g3u12b7","Put the words in order.","بقول الحقيقة.",["tell", "the", "truth", "I"],"I tell the truth."),
   order("g3u12b8","Put the words in order.","ده الاختيار الأمين.",["the", "honest", "choice", "That", "is"],"That is the honest choice.")
+ ]},
+{
+ id:"g4u1l1",hidden:true,name:"الوحدة ١: الحواس الخمس",en:"The Five Senses",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمّي الحواس الخمس ويقول بيعمل إيه بكل حاسة.",
+ vocab:[["taste, smell, see", "يتذوّق, يشمّ, يشوف"], ["hear, touch, senses", "يسمع, يلمس, حواس"], ["energy, habits, share", "طاقة, عادات, يشارك"], ["owner, greedy, coin", "صاحب, طمّاع, عملة"], ["jingling", "رنّة"]],
+ tasks:[
+  {...choice("g4u1o1","You smell something sweet from the kitchen. Which sense tells you that?","شمّيت ريحة حلوة من المطبخ. أنهي حاسة عرّفتك؟","Smell.",["Touch.", "Smell.", "Hear."]),type:'word-use',opener:true},
+  {...choice("g4u1b1","Which word means يتذوّق؟","اختار كلمة يتذوّق.","taste",["taste", "smell", "see"]),type:'word-use'},
+  listen("g4u1b2","smell","smell",["taste", "smell", "see"]),
+  {...choice("g4u1b3","Which one is the see?","اختار يشوف.","see",["see", "taste", "smell"]),type:'word-use'},
+  {...choice("g4u1b4","Which word means يسمع؟","اختار كلمة يسمع.","hear",["hear", "taste", "smell"]),type:'word-use'},
+  listen("g4u1b5","touch","touch",["taste", "touch", "smell"]),
+  {...choice("g4u1b6","Which word means حواس؟","اختار كلمة حواس.","senses",["senses", "taste", "smell"]),type:'word-use'},
+  listen("g4u1b7","energy","energy",["taste", "energy", "smell"]),
+  {...choice("g4u1b8","Which one is the habits?","اختار عادات.","habits",["habits", "taste", "smell"]),type:'word-use'},
+  {...choice("g4u1b9","Which word means يشارك؟","اختار كلمة يشارك.","share",["share", "taste", "smell"]),type:'word-use'},
+  listen("g4u1b10","owner","owner",["taste", "owner", "smell"]),
+  {...choice("g4u1b11","Which word means طمّاع؟","اختار كلمة طمّاع.","greedy",["greedy", "taste", "smell"]),type:'word-use'},
+  listen("g4u1b12","coin","coin",["taste", "coin", "smell"]),
+  {...choice("g4u1b13","Which one is the jingling?","اختار رنّة.","jingling",["jingling", "taste", "smell"]),type:'word-use'},
+  order("g4u1b14","Put the words in order.","أنا بشوف بعيني.",["see", "with", "my", "eyes", "I"],"I see with my eyes."),
+  order("g4u1b15","Put the words in order.","أنا بسمع بوداني.",["with", "my", "ears", "I", "hear"],"I hear with my ears."),
+  order("g4u1b16","Put the words in order.","أنا بتذوّق بلساني.",["my", "tongue", "I", "taste", "with"],"I taste with my tongue.")
  ]}
 ];
 lessons.push(...demoLessons);
