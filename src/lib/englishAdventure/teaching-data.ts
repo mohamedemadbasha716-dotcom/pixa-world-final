@@ -31,7 +31,7 @@ const data:Record<string,TeachingItem[]>={
   "art": {}
  },
  {
-  "text": "muscels",
+  "text": "muscles",
   "ar": "العضلات",
   "kind": "word",
   "art": {}

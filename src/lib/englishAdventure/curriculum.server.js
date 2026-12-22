@@ -1072,14 +1072,14 @@ export const demoLessons=[{
 {
  id:"g5u2l1",hidden:true,name:"الوحدة ٢: جسمي الصحي",en:"My Healthy Body",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن أجهزة جسمه وعن عادات صحية، ويستخدم a و an و some و any.",
- vocab:[["fit, mental health, stressed", "لائق, الصحة النفسية, متوتر"], ["lungs, muscels, organ", "الرئتين, العضلات, عضو"], ["blood vessels, fist, oxygen", "الأوعية الدموية, قبضة اليد, أكسجين"], ["nutrients, a healthy habit, rest", "عناصر غذائية, عادة صحية, يرتاح"]],
+ vocab:[["fit, mental health, stressed", "لائق, الصحة النفسية, متوتر"], ["lungs, muscles, organ", "الرئتين, العضلات, عضو"], ["blood vessels, fist, oxygen", "الأوعية الدموية, قبضة اليد, أكسجين"], ["nutrients, a healthy habit, rest", "عناصر غذائية, عادة صحية, يرتاح"]],
  tasks:[
   {...choice("g5u2o1","It is in your chest. It pumps blood all around your body. What is it?","موجود في صدرك، وبيدفع الدم لكل جسمك. إيه هو؟","The heart.",["The heart.", "The lungs.", "A fist."]),type:'word-use',opener:true},
   {...choice("g5u2b1","Which word means لائق؟","اختار كلمة لائق.","fit",["fit", "mental health", "stressed"]),type:'word-use'},
   listen("g5u2b2","mental health","mental health",["fit", "mental health", "stressed"]),
   {...choice("g5u2b3","Which one is the stressed?","اختار متوتر.","stressed",["stressed", "fit", "mental health"]),type:'word-use'},
   {...choice("g5u2b4","Which word means الرئتين؟","اختار كلمة الرئتين.","lungs",["lungs", "fit", "mental health"]),type:'word-use'},
-  listen("g5u2b5","muscels","muscels",["fit", "muscels", "mental health"]),
+  listen("g5u2b5","muscles","muscles",["fit", "muscles", "mental health"]),
   {...choice("g5u2b6","Which word means عضو؟","اختار كلمة عضو.","organ",["organ", "fit", "mental health"]),type:'word-use'},
   listen("g5u2b7","blood vessels","blood vessels",["fit", "blood vessels", "mental health"]),
   {...choice("g5u2b8","Which one is the fist?","اختار قبضة اليد.","fist",["fist", "fit", "mental health"]),type:'word-use'},
