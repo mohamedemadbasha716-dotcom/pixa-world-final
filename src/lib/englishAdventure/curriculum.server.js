@@ -120,7 +120,96 @@ export const demoLessons=[{
   order('g2b13','Say that this is a chair.','قول إن ده كرسي. رتّب الكلام.',['a','This','chair.','is'],'This is a chair.'),
   {...choice('g2b14','Ali wants to know your name. What does he ask?','علي عايز يعرف اسمك. بيسأل إيه؟',"What's your name?",["What's your name?",'This is a chair.',"Hello, I'm Ali."]),type:'word-use'},
   order('g2b15','Say that that is a desk.','قول إن ده مكتب. رتّب الكلام.',['is','That','desk.','a'],'That is a desk.')
- ]}];
+ ]},
+
+{
+ id:"g2u2l1",hidden:true,name:"الوحدة ٢: ألوان وأشكال وأرقام",en:"Colors, Shapes, and Numbers",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف الألوان والأشكال، ويسأل عن اللون.",
+ vocab:[["red, blue, green", "أحمر, أزرق, أخضر"], ["yellow, circle, square", "أصفر, دايرة, مربع"], ["triangle", "مثلث"]],
+ tasks:[
+  {...choice("g2u2o1","A new box of pencils arrives. What do you say?","علبة ألوان جديدة وصلت. تقول إيه؟","Thank you!",["Goodbye!", "Thank you!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g2u2b1","Which word means أحمر؟","اختار كلمة أحمر.","red",["red", "blue", "green"]),type:'word-use'},
+  listen("g2u2b2","blue","blue",["red", "blue", "green"]),
+  {...choice("g2u2b3","Which one is the green?","اختار أخضر.","green",["green", "red", "blue"]),type:'word-use'},
+  {...choice("g2u2b4","Which word means أصفر؟","اختار كلمة أصفر.","yellow",["yellow", "red", "blue"]),type:'word-use'},
+  listen("g2u2b5","circle","circle",["red", "circle", "blue"]),
+  {...choice("g2u2b6","Which word means مربع؟","اختار كلمة مربع.","square",["square", "red", "blue"]),type:'word-use'},
+  listen("g2u2b7","triangle","triangle",["red", "triangle", "blue"]),
+  order("g2u2b8","Put the words in order.","دي دايرة حمرا.",["is", "a", "red", "circle", "This"],"This is a red circle."),
+  order("g2u2b9","Put the words in order.","ده لونه إيه؟",["is", "this", "What", "color"],"What color is this?"),
+  order("g2u2b10","Put the words in order.","عندك كام قلم؟",["do", "you", "have", "How", "many", "pencils"],"How many pencils do you have?")
+ ]},
+
+{
+ id:"g2u3l1",hidden:true,name:"الوحدة ٣: أوامر الفصل والروتين",en:"Classroom Actions & Routines",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يفهم أوامر الفصل ويقول هو بيعمل إيه.",
+ vocab:[["read, draw, sing", "يقرأ, يرسم, يغنّي"], ["play, run, jump", "يلعب, يجري, ينطّ"], ["walk, wash", "يمشي, يغسل"]],
+ tasks:[
+  {...choice("g2u3o1","The teacher says: stand up, please. What do you do?","المعلّم قال: قف لو سمحت. تعمل إيه؟","Stand up.",["Sit down.", "Stand up.", "Open your book."]),type:'word-use',opener:true},
+  {...choice("g2u3b1","Which word means يقرأ؟","اختار كلمة يقرأ.","read",["read", "draw", "sing"]),type:'word-use'},
+  listen("g2u3b2","draw","draw",["read", "draw", "sing"]),
+  {...choice("g2u3b3","Which one is the sing?","اختار يغنّي.","sing",["sing", "read", "draw"]),type:'word-use'},
+  {...choice("g2u3b4","Which word means يلعب؟","اختار كلمة يلعب.","play",["play", "read", "draw"]),type:'word-use'},
+  listen("g2u3b5","run","run",["read", "run", "draw"]),
+  {...choice("g2u3b6","Which word means ينطّ؟","اختار كلمة ينطّ.","jump",["jump", "read", "draw"]),type:'word-use'},
+  listen("g2u3b7","walk","walk",["read", "walk", "draw"]),
+  {...choice("g2u3b8","Which one is the wash?","اختار يغسل.","wash",["wash", "read", "draw"]),type:'word-use'},
+  order("g2u3b9","Put the words in order.","أنا بقرأ كتاب.",["read", "a", "book", "I"],"I read a book."),
+  order("g2u3b10","Put the words in order.","بتعمل إيه؟",["you", "do", "What", "do"],"What do you do?"),
+  order("g2u3b11","Put the words in order.","افتح كتابك.",["your", "book", "Open"],"Open your book.")
+ ]},
+
+{
+ id:"g2u4l1",hidden:true,name:"الوحدة ٤: حياتنا اليومية",en:"Everyday Life",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرّف أفراد أسرته ويسأل عنهم.",
+ vocab:[["mother, father, sister", "أم, أب, أخت"], ["brother, grandmother, grandfather", "أخ, جدّة, جدّ"], ["family, baby", "أسرة, طفل رضيع"]],
+ tasks:[
+  {...choice("g2u4o1","Someone knocks. You open the door and see your family. What do you say?","حد خبط. فتحت الباب ولقيت أسرتك. تقول إيه؟","Hello!",["Goodbye!", "Hello!", "Thank you!"]),type:'word-use',opener:true},
+  {...choice("g2u4b1","Which word means أم؟","اختار كلمة أم.","mother",["mother", "father", "sister"]),type:'word-use'},
+  listen("g2u4b2","father","father",["mother", "father", "sister"]),
+  {...choice("g2u4b3","Which one is the sister?","اختار أخت.","sister",["sister", "mother", "father"]),type:'word-use'},
+  {...choice("g2u4b4","Which word means أخ؟","اختار كلمة أخ.","brother",["brother", "mother", "father"]),type:'word-use'},
+  listen("g2u4b5","grandmother","grandmother",["mother", "grandmother", "father"]),
+  {...choice("g2u4b6","Which word means جدّ؟","اختار كلمة جدّ.","grandfather",["grandfather", "mother", "father"]),type:'word-use'},
+  listen("g2u4b7","family","family",["mother", "family", "father"]),
+  {...choice("g2u4b8","Which one is the baby?","اختار طفل رضيع.","baby",["baby", "mother", "father"]),type:'word-use'},
+  order("g2u4b9","Put the words in order.","ده مين؟",["this", "Who's"],"Who's this?"),
+  order("g2u4b10","Put the words in order.","دي أختي.",["my", "sister", "This", "is"],"This is my sister."),
+  order("g2u4b11","Put the words in order.","ده أخوك.",["brother", "This", "is", "your"],"This is your brother.")
+ ]},
+
+{
+ id:"g2u5l1",hidden:true,name:"الوحدة ٥: بيتي",en:"My Home",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف حاجات البيت ويقول فين الحاجة.",
+ vocab:[["table, chair, bed", "ترابيزة, كرسي, سرير"], ["door, window, lamp", "باب, شباك, أباجورة"]],
+ tasks:[
+  {...choice("g2u5o1","You arrive home after school. What do you say?","وصلت البيت بعد المدرسة. تقول إيه؟","Hello!",["Goodbye!", "Hello!", "Stand up."]),type:'word-use',opener:true},
+  {...choice("g2u5b1","Which word means ترابيزة؟","اختار كلمة ترابيزة.","table",["table", "chair", "bed"]),type:'word-use'},
+  listen("g2u5b2","chair","chair",["table", "chair", "bed"]),
+  {...choice("g2u5b3","Which one is the bed?","اختار سرير.","bed",["bed", "table", "chair"]),type:'word-use'},
+  {...choice("g2u5b4","Which word means باب؟","اختار كلمة باب.","door",["door", "table", "chair"]),type:'word-use'},
+  listen("g2u5b5","window","window",["table", "window", "chair"]),
+  {...choice("g2u5b6","Which word means أباجورة؟","اختار كلمة أباجورة.","lamp",["lamp", "table", "chair"]),type:'word-use'},
+  order("g2u5b7","Put the words in order.","الأباجورة على الترابيزة.",["lamp", "is", "on", "the", "table", "The"],"The lamp is on the table."),
+  order("g2u5b8","Put the words in order.","أنا بساعد ماما تنضّف.",["my", "mother", "clean", "I", "help"],"I help my mother clean.")
+ ]},
+
+{
+ id:"g2u6l1",hidden:true,name:"الوحدة ٦: أوض البيت",en:"Rooms at Home",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمّي أوض البيت ويقول إيه اللي جواها.",
+ vocab:[["kitchen, living room, bedroom", "مطبخ, أوضة القعدة, أوضة النوم"], ["bathroom, sofa, house", "حمّام, كنبة, بيت"]],
+ tasks:[
+  {...choice("g2u6o1","A friend visits your home. What do you say?","صاحبك زار بيتك. تقول إيه؟","Welcome!",["Goodbye!", "Welcome!", "Thank you!"]),type:'word-use',opener:true},
+  {...choice("g2u6b1","Which word means مطبخ؟","اختار كلمة مطبخ.","kitchen",["kitchen", "living room", "bedroom"]),type:'word-use'},
+  listen("g2u6b2","living room","living room",["kitchen", "living room", "bedroom"]),
+  {...choice("g2u6b3","Which one is the bedroom?","اختار أوضة النوم.","bedroom",["bedroom", "kitchen", "living room"]),type:'word-use'},
+  {...choice("g2u6b4","Which word means حمّام؟","اختار كلمة حمّام.","bathroom",["bathroom", "kitchen", "living room"]),type:'word-use'},
+  listen("g2u6b5","sofa","sofa",["kitchen", "sofa", "living room"]),
+  {...choice("g2u6b6","Which word means بيت؟","اختار كلمة بيت.","house",["house", "kitchen", "living room"]),type:'word-use'},
+  order("g2u6b7","Put the words in order.","في مطبخ في بيتي.",["is", "a", "kitchen", "in", "my", "house", "There"],"There is a kitchen in my house."),
+  order("g2u6b8","Put the words in order.","في سرير في أوضتي.",["a", "bed", "in", "my", "room", "There", "is"],"There is a bed in my room.")
+ ]}
+];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
 export const palette={red:'#e74f58',blue:'#3887dc',green:'#35945d',yellow:'#f4ca47',white:'#f7f6ed',black:'#242f45',orange:'#ee913d',pink:'#ed98b7'};

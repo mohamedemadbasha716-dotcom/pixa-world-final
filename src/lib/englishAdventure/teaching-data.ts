@@ -3,8 +3,402 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g2u2l1": [
+ {
+  "text": "red",
+  "ar": "أحمر",
+  "kind": "word",
+  "art": {
+   "swatch": "#e74f58"
+  }
+ },
+ {
+  "text": "blue",
+  "ar": "أزرق",
+  "kind": "word",
+  "art": {
+   "swatch": "#3887dc"
+  }
+ },
+ {
+  "text": "green",
+  "ar": "أخضر",
+  "kind": "word",
+  "art": {
+   "swatch": "#35945d"
+  }
+ },
+ {
+  "text": "yellow",
+  "ar": "أصفر",
+  "kind": "word",
+  "art": {
+   "swatch": "#f4ca47"
+  }
+ },
+ {
+  "text": "circle",
+  "ar": "دايرة",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><circle cx='160' cy='170' r='96' fill='#e74f58'/>"
+  }
+ },
+ {
+  "text": "square",
+  "ar": "مربع",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><rect x='66' y='76' width='188' height='188' rx='12' fill='#3887dc'/>"
+  }
+ },
+ {
+  "text": "triangle",
+  "ar": "مثلث",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><path d='M160 64 276 268H44z' fill='#35945d'/>"
+  }
+ },
+ {
+  "text": "This is a red circle.",
+  "ar": "دي دايرة حمرا.",
+  "kind": "sentence",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><circle cx='160' cy='170' r='96' fill='#e74f58'/>"
+  }
+ },
+ {
+  "text": "What color is this?",
+  "ar": "ده لونه إيه؟",
+  "kind": "sentence",
+  "art": {
+   "swatch": "#3887dc"
+  }
+ },
+ {
+  "text": "How many pencils do you have?",
+  "ar": "عندك كام قلم؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/pencil.webp"
+  }
+ }
+],
+ "g2u3l1": [
+ {
+  "text": "read",
+  "ar": "يقرأ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/read.webp"
+  }
+ },
+ {
+  "text": "draw",
+  "ar": "يرسم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/draw.webp"
+  }
+ },
+ {
+  "text": "sing",
+  "ar": "يغنّي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sing.webp"
+  }
+ },
+ {
+  "text": "play",
+  "ar": "يلعب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/play.webp"
+  }
+ },
+ {
+  "text": "run",
+  "ar": "يجري",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/run.webp"
+  }
+ },
+ {
+  "text": "jump",
+  "ar": "ينطّ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/jump.webp"
+  }
+ },
+ {
+  "text": "walk",
+  "ar": "يمشي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/walk.webp"
+  }
+ },
+ {
+  "text": "wash",
+  "ar": "يغسل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/wash.webp"
+  }
+ },
+ {
+  "text": "I read a book.",
+  "ar": "أنا بقرأ كتاب.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/read.webp"
+  }
+ },
+ {
+  "text": "What do you do?",
+  "ar": "بتعمل إيه؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/draw.webp"
+  }
+ },
+ {
+  "text": "Open your book.",
+  "ar": "افتح كتابك.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/book.webp"
+  }
+ }
+],
+ "g2u4l1": [
+ {
+  "text": "mother",
+  "ar": "أم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mother.webp"
+  }
+ },
+ {
+  "text": "father",
+  "ar": "أب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/father.webp"
+  }
+ },
+ {
+  "text": "sister",
+  "ar": "أخت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sister.webp"
+  }
+ },
+ {
+  "text": "brother",
+  "ar": "أخ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/brother.webp"
+  }
+ },
+ {
+  "text": "grandmother",
+  "ar": "جدّة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandmother.webp"
+  }
+ },
+ {
+  "text": "grandfather",
+  "ar": "جدّ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandfather.webp"
+  }
+ },
+ {
+  "text": "family",
+  "ar": "أسرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "baby",
+  "ar": "طفل رضيع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/baby.webp"
+  }
+ },
+ {
+  "text": "Who's this?",
+  "ar": "ده مين؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "This is my sister.",
+  "ar": "دي أختي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/sister.webp"
+  }
+ },
+ {
+  "text": "This is your brother.",
+  "ar": "ده أخوك.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/brother.webp"
+  }
+ }
+],
+ "g2u5l1": [
+ {
+  "text": "table",
+  "ar": "ترابيزة",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><rect x='56' y='120' width='208' height='22' rx='8' fill='#b5793f'/><rect x='76' y='142' width='16' height='92' rx='6' fill='#8a5a2b'/><rect x='228' y='142' width='16' height='92' rx='6' fill='#8a5a2b'/>"
+  }
+ },
+ {
+  "text": "chair",
+  "ar": "كرسي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/chair.webp"
+  }
+ },
+ {
+  "text": "bed",
+  "ar": "سرير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bed.webp"
+  }
+ },
+ {
+  "text": "door",
+  "ar": "باب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/door.webp"
+  }
+ },
+ {
+  "text": "window",
+  "ar": "شباك",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/window.webp"
+  }
+ },
+ {
+  "text": "lamp",
+  "ar": "أباجورة",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><path d='M160 60v56' stroke='#8a5a2b' stroke-width='10'/><path d='M112 116h96l30 74H82z' fill='#f4ca47'/><ellipse cx='160' cy='200' rx='92' ry='12' fill='#ffe9a8'/><rect x='128' y='240' width='64' height='18' rx='9' fill='#8a5a2b'/><rect x='150' y='196' width='20' height='52' fill='#8a5a2b'/>"
+  }
+ },
+ {
+  "text": "The lamp is on the table.",
+  "ar": "الأباجورة على الترابيزة.",
+  "kind": "sentence",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><path d='M160 60v56' stroke='#8a5a2b' stroke-width='10'/><path d='M112 116h96l30 74H82z' fill='#f4ca47'/><ellipse cx='160' cy='200' rx='92' ry='12' fill='#ffe9a8'/><rect x='128' y='240' width='64' height='18' rx='9' fill='#8a5a2b'/><rect x='150' y='196' width='20' height='52' fill='#8a5a2b'/>"
+  }
+ },
+ {
+  "text": "I help my mother clean.",
+  "ar": "أنا بساعد ماما تنضّف.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/mother.webp"
+  }
+ }
+],
+ "g2u6l1": [
+ {
+  "text": "kitchen",
+  "ar": "مطبخ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/kitchen.webp"
+  }
+ },
+ {
+  "text": "living room",
+  "ar": "أوضة القعدة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/living-room.webp"
+  }
+ },
+ {
+  "text": "bedroom",
+  "ar": "أوضة النوم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bedroom.webp"
+  }
+ },
+ {
+  "text": "bathroom",
+  "ar": "حمّام",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bathroom.webp"
+  }
+ },
+ {
+  "text": "sofa",
+  "ar": "كنبة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sofa.webp"
+  }
+ },
+ {
+  "text": "house",
+  "ar": "بيت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/house.webp"
+  }
+ },
+ {
+  "text": "There is a kitchen in my house.",
+  "ar": "في مطبخ في بيتي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/kitchen.webp"
+  }
+ },
+ {
+  "text": "There is a bed in my room.",
+  "ar": "في سرير في أوضتي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/bed.webp"
+  }
+ }
+],
  "g2u1l1": [
  {
   "text": "teacher",
