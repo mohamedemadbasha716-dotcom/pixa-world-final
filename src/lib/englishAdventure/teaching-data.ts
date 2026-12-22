@@ -3,8 +3,125 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u10l1": [
+ {
+  "text": "exchange gifts",
+  "ar": "يتبادلوا هدايا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "perform music",
+  "ar": "يعزفوا موسيقى",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "play a game",
+  "ar": "يلعبوا لعبة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "eat special food",
+  "ar": "ياكلوا أكل مميز",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "socialize with friends",
+  "ar": "يتجمعوا مع أصحابهم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "wear special clothes",
+  "ar": "يلبسوا هدوم مميزة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "clap",
+  "ar": "يسقّف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "take photos",
+  "ar": "ياخدوا صور",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fireworks",
+  "ar": "ألعاب نارية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "decorated",
+  "ar": "متزيّن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "hung shiny ribbons",
+  "ar": "علّقوا شرايط لامعة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cheerful",
+  "ar": "مبسوط",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "candies",
+  "ar": "حلويات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "wrapped the giveaways",
+  "ar": "غلّفوا الهدايا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "guests",
+  "ar": "ضيوف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "We exchange gifts with our friends.",
+  "ar": "إحنا بنتبادل هدايا مع أصحابنا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The house is decorated.",
+  "ar": "البيت متزيّن.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The guests are cheerful.",
+  "ar": "الضيوف مبسوطين.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We take photos and watch the fireworks.",
+  "ar": "إحنا بناخد صور وبنشوف الألعاب النارية.",
+  "kind": "sentence",
+  "art": {}
+ }
+ ],
+
  "g4u9l1": [
  {
   "text": "a carton of",

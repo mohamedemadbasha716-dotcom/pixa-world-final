@@ -987,6 +987,32 @@ export const demoLessons=[{
   order("g4u9b22","Put the words in order.","إحنا عملنا فسحة في الحديقة.",["picnic", "in", "the", "park", "We", "had", "a"],"We had a picnic in the park."),
   order("g4u9b23","Put the words in order.","مترميش بواقي الأكل.",["waste", "the", "leftovers", "Don't"],"Don't waste the leftovers.")
  ]},
+{
+ id:"g4u10l1",hidden:true,name:"الوحدة ١٠: خلّينا نحتفل",en:"Let's Celebrate",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي عن الاحتفال ويوصف الناس والأشياء.",
+ vocab:[["exchange gifts, perform music, play a game", "يتبادلوا هدايا, يعزفوا موسيقى, يلعبوا لعبة"], ["eat special food, socialize with friends, wear special clothes", "ياكلوا أكل مميز, يتجمعوا مع أصحابهم, يلبسوا هدوم مميزة"], ["clap, take photos, fireworks", "يسقّف, ياخدوا صور, ألعاب نارية"], ["decorated, hung shiny ribbons, cheerful", "متزيّن, علّقوا شرايط لامعة, مبسوط"], ["candies, wrapped the giveaways, guests", "حلويات, غلّفوا الهدايا, ضيوف"]],
+ tasks:[
+  {...choice("g4u10o1","It is a special night and the sky is full of bright colours. What are they?","الليلة مميزة والسماء مليانة ألوان لامعة. إيه دي؟","Fireworks.",["Fireworks.", "Guests.", "Candies."]),type:'word-use',opener:true},
+  {...choice("g4u10b1","Which word means يتبادلوا هدايا؟","اختار كلمة يتبادلوا هدايا.","exchange gifts",["exchange gifts", "perform music", "play a game"]),type:'word-use'},
+  listen("g4u10b2","perform music","perform music",["exchange gifts", "perform music", "play a game"]),
+  {...choice("g4u10b3","Which one is the play a game?","اختار يلعبوا لعبة.","play a game",["play a game", "exchange gifts", "perform music"]),type:'word-use'},
+  {...choice("g4u10b4","Which word means ياكلوا أكل مميز؟","اختار كلمة ياكلوا أكل مميز.","eat special food",["eat special food", "exchange gifts", "perform music"]),type:'word-use'},
+  listen("g4u10b5","socialize with friends","socialize with friends",["exchange gifts", "socialize with friends", "perform music"]),
+  {...choice("g4u10b6","Which word means يلبسوا هدوم مميزة؟","اختار كلمة يلبسوا هدوم مميزة.","wear special clothes",["wear special clothes", "exchange gifts", "perform music"]),type:'word-use'},
+  listen("g4u10b7","clap","clap",["exchange gifts", "clap", "perform music"]),
+  {...choice("g4u10b8","Which one is the take photos?","اختار ياخدوا صور.","take photos",["take photos", "exchange gifts", "perform music"]),type:'word-use'},
+  {...choice("g4u10b9","Which word means ألعاب نارية؟","اختار كلمة ألعاب نارية.","fireworks",["fireworks", "exchange gifts", "perform music"]),type:'word-use'},
+  listen("g4u10b10","decorated","decorated",["exchange gifts", "decorated", "perform music"]),
+  {...choice("g4u10b11","Which word means علّقوا شرايط لامعة؟","اختار كلمة علّقوا شرايط لامعة.","hung shiny ribbons",["hung shiny ribbons", "exchange gifts", "perform music"]),type:'word-use'},
+  listen("g4u10b12","cheerful","cheerful",["exchange gifts", "cheerful", "perform music"]),
+  {...choice("g4u10b13","Which one is the candies?","اختار حلويات.","candies",["candies", "exchange gifts", "perform music"]),type:'word-use'},
+  {...choice("g4u10b14","Which word means غلّفوا الهدايا؟","اختار كلمة غلّفوا الهدايا.","wrapped the giveaways",["wrapped the giveaways", "exchange gifts", "perform music"]),type:'word-use'},
+  listen("g4u10b15","guests","guests",["exchange gifts", "guests", "perform music"]),
+  order("g4u10b16","Put the words in order.","إحنا بنتبادل هدايا مع أصحابنا.",["exchange", "gifts", "with", "our", "friends", "We"],"We exchange gifts with our friends."),
+  order("g4u10b17","Put the words in order.","البيت متزيّن.",["is", "decorated", "The", "house"],"The house is decorated."),
+  order("g4u10b18","Put the words in order.","الضيوف مبسوطين.",["cheerful", "The", "guests", "are"],"The guests are cheerful."),
+  order("g4u10b19","Put the words in order.","إحنا بناخد صور وبنشوف الألعاب النارية.",["watch", "the", "fireworks", "We", "take", "photos", "and"],"We take photos and watch the fireworks.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
