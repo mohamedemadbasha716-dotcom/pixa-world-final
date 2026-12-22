@@ -3,8 +3,386 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g1u2l1": [
+ {
+  "text": "red",
+  "ar": "أحمر",
+  "kind": "word",
+  "art": {
+   "swatch": "#e74f58"
+  }
+ },
+ {
+  "text": "blue",
+  "ar": "أزرق",
+  "kind": "word",
+  "art": {
+   "swatch": "#3887dc"
+  }
+ },
+ {
+  "text": "green",
+  "ar": "أخضر",
+  "kind": "word",
+  "art": {
+   "swatch": "#35945d"
+  }
+ },
+ {
+  "text": "yellow",
+  "ar": "أصفر",
+  "kind": "word",
+  "art": {
+   "swatch": "#f4ca47"
+  }
+ },
+ {
+  "text": "circle",
+  "ar": "دايرة",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><circle cx='160' cy='170' r='96' fill='#e74f58'/>"
+  }
+ },
+ {
+  "text": "square",
+  "ar": "مربع",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><rect x='66' y='76' width='188' height='188' rx='12' fill='#3887dc'/>"
+  }
+ },
+ {
+  "text": "triangle",
+  "ar": "مثلث",
+  "kind": "word",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><path d='M160 64 276 268H44z' fill='#35945d'/>"
+  }
+ },
+ {
+  "text": "bird",
+  "ar": "طير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bird.webp"
+  }
+ },
+ {
+  "text": "The grass is green.",
+  "ar": "النجيلة خضرا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The sky is blue.",
+  "ar": "السماء زرقا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "This is a circle.",
+  "ar": "دي دايرة.",
+  "kind": "sentence",
+  "art": {
+   "svg": "<rect x='6' y='6' width='308' height='328' rx='34' fill='#f7efe0'/><circle cx='160' cy='170' r='96' fill='#e74f58'/>"
+  }
+ }
+],
+ "g1u3l1": [
+ {
+  "text": "mother",
+  "ar": "أم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mother.webp"
+  }
+ },
+ {
+  "text": "father",
+  "ar": "أب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/father.webp"
+  }
+ },
+ {
+  "text": "sister",
+  "ar": "أخت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sister.webp"
+  }
+ },
+ {
+  "text": "brother",
+  "ar": "أخ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/brother.webp"
+  }
+ },
+ {
+  "text": "grandmother",
+  "ar": "جدّة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandmother.webp"
+  }
+ },
+ {
+  "text": "grandfather",
+  "ar": "جدّ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandfather.webp"
+  }
+ },
+ {
+  "text": "family",
+  "ar": "أسرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "Who's this?",
+  "ar": "ده مين؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "This is my father.",
+  "ar": "ده بابا.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/father.webp"
+  }
+ },
+ {
+  "text": "I have 1 brother.",
+  "ar": "عندي أخ واحد.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/brother.webp"
+  }
+ }
+],
+ "g1u4l1": [
+ {
+  "text": "head",
+  "ar": "راس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/head.webp"
+  }
+ },
+ {
+  "text": "eyes",
+  "ar": "عيون",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/eyes.webp"
+  }
+ },
+ {
+  "text": "ears",
+  "ar": "ودان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/ears.webp"
+  }
+ },
+ {
+  "text": "nose",
+  "ar": "مناخير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/nose.webp"
+  }
+ },
+ {
+  "text": "mouth",
+  "ar": "بقّ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mouth.webp"
+  }
+ },
+ {
+  "text": "hand",
+  "ar": "إيد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hand.webp"
+  }
+ },
+ {
+  "text": "leg",
+  "ar": "رجل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/leg.webp"
+  }
+ },
+ {
+  "text": "foot",
+  "ar": "قدم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/foot.webp"
+  }
+ },
+ {
+  "text": "I have 2 eyes.",
+  "ar": "عندي عينين.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/eyes.webp"
+  }
+ },
+ {
+  "text": "I can see with my eyes.",
+  "ar": "أنا بشوف بعيني.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/eyes.webp"
+  }
+ },
+ {
+  "text": "I can hear with my ears.",
+  "ar": "أنا بسمع بوداني.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/ears.webp"
+  }
+ }
+],
+ "g1u5l1": [
+ {
+  "text": "farm",
+  "ar": "مزرعة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cow",
+  "ar": "بقرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "duck",
+  "ar": "بطة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "chicken",
+  "ar": "فرخة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "milk",
+  "ar": "لبن",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/milk.webp"
+  }
+ },
+ {
+  "text": "cheese",
+  "ar": "جبنة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cheese.webp"
+  }
+ },
+ {
+  "text": "The cow gives us milk.",
+  "ar": "البقرة بتدينا لبن.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/milk.webp"
+  }
+ },
+ {
+  "text": "The cow is big.",
+  "ar": "البقرة كبيرة.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g1u6l1": [
+ {
+  "text": "bird",
+  "ar": "طير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bird.webp"
+  }
+ },
+ {
+  "text": "lion",
+  "ar": "أسد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/lion.webp"
+  }
+ },
+ {
+  "text": "elephant",
+  "ar": "فيل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/elephant.webp"
+  }
+ },
+ {
+  "text": "monkey",
+  "ar": "قرد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/monkey.webp"
+  }
+ },
+ {
+  "text": "giraffe",
+  "ar": "زرافة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/giraffe.webp"
+  }
+ },
+ {
+  "text": "snake",
+  "ar": "تعبان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The lion has 4 legs.",
+  "ar": "الأسد عنده أربع رجلين.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/lion.webp"
+  }
+ },
+ {
+  "text": "The bird is in the cage.",
+  "ar": "الطير في القفص.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/bird.webp"
+  }
+ }
+],
  "g2u7l1": [
  {
   "text": "park",

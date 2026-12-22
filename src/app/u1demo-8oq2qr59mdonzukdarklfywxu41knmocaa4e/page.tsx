@@ -9,7 +9,12 @@ import PracticeLesson from '@/app/english-identity/PracticeLesson';
  * child sees the year laid out, opens unit 1, and the lesson is taught there.
  * No account, no token, no link back into the app.
  */
-const DEMO_LESSON = {id: 'u1l1', name: 'الوحدة ١: أهلًا بمدرستي'};
+const LESSON_IDS = [
+  'u1l1', 'g1u2l1', 'g1u3l1', 'g1u4l1', 'g1u5l1', 'g1u6l1',
+  'g1u7l1', 'g1u8l1', 'g1u9l1', 'g1u10l1', 'g1u11l1', 'g1u12l1',
+];
+// Units that already have a lesson page. A pin whose unit is not built stays locked.
+const BUILT = new Set(['u1l1', 'g1u2l1', 'g1u3l1', 'g1u4l1', 'g1u5l1', 'g1u6l1']);
 const FRAME = '/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play';
 
 const UNITS = [
@@ -33,7 +38,7 @@ const PINS_TALL: [number, number][] = [
 
 export default function Unit1Demo() {
   const [ready, setReady] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
   useEffect(() => {
     fetch(FRAME.replace('/play', '/unlock'), {cache: 'no-store'}).finally(() => setReady(true));
   }, []);
@@ -43,10 +48,10 @@ export default function Unit1Demo() {
     return (
       <PracticeLesson
         map={1}
-        lesson={DEMO_LESSON}
+        lesson={{id: open, name: UNITS[LESSON_IDS.indexOf(open)] ?? ''}}
         member={false}
         frameBase={FRAME}
-        onExit={() => setOpen(false)}
+        onExit={() => setOpen(null)}
         onCharacter={() => {}}
       />
     );
@@ -88,7 +93,7 @@ export default function Unit1Demo() {
             <img className="um-art um-art--wide" src="/api/english-adventure/assets/unit-map.webp" alt="خريطة الوحدات: مدرسة وجنينة وبيت العيلة وملعب الحواس ومزرعة ومرعى وسبع دكاكين وهضبة بأربع وجوه وبيت الطفل وغابة الفصول وشارع دكاكين ومكتبة"/>
             <img className="um-art um-art--tall" src="/api/english-adventure/assets/unit-map-portrait.webp" alt="خريطة الوحدات على الموبايل: نفس الاثناشر محطة"/>
             {UNITS.map((name, i) => (
-              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 18 ? ' u-pin--edge' : PINS_TALL[i][0] >= 80 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%'} as React.CSSProperties} onClick={() => { if (i === 0 && ready) setOpen(true); }} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
+              <button key={i} className={'u-pin' + (BUILT.has(LESSON_IDS[i]) ? '' : ' u-lock') + (PINS_TALL[i][0] <= 18 ? ' u-pin--edge' : PINS_TALL[i][0] >= 80 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%'} as React.CSSProperties} onClick={() => { if (ready && BUILT.has(LESSON_IDS[i])) setOpen(LESSON_IDS[i]); }} aria-disabled={!BUILT.has(LESSON_IDS[i])} aria-label={'الوحدة ' + (i + 1) + (BUILT.has(LESSON_IDS[i]) ? '، مفتوحة' : '، مقفولة')}>
                 <span className="u-num">{i + 1}</span>
                 <span className="u-plate" lang="en" dir="ltr">{name}</span>
               </button>

@@ -312,6 +312,94 @@ export const demoLessons=[{
   {...choice("g2u12b6","Which word means حكاية؟","اختار كلمة حكاية.","story",["story", "family", "park"]),type:'word-use'},
   order("g2u12b7","Put the words in order.","إحنا بنروح الجنينة.",["go", "to", "the", "park", "We"],"We go to the park."),
   order("g2u12b8","Put the words in order.","بلعب كورة مع بابا.",["football", "with", "my", "father", "I", "play"],"I play football with my father.")
+ ]},
+
+{
+ id:"g1u2l1",hidden:true,name:"الوحدة ٢: جنينة الألوان والأشكال",en:"The Garden of Colors and Shapes",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف الألوان والأشكال اللي في الجنينة.",
+ vocab:[["red, blue, green", "أحمر, أزرق, أخضر"], ["yellow, circle, square", "أصفر, دايرة, مربع"], ["triangle, bird", "مثلث, طير"]],
+ tasks:[
+  {...choice("g1u2o1","You are in the garden. A bird flies past. What do you say?","إنت في الجنينة. طير عدّى. تقول إيه؟","Hello, bird!",["Goodbye, bird!", "Hello, bird!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g1u2b1","Which word means أحمر؟","اختار كلمة أحمر.","red",["red", "blue", "green"]),type:'word-use'},
+  listen("g1u2b2","blue","blue",["red", "blue", "green"]),
+  {...choice("g1u2b3","Which one is the green?","اختار أخضر.","green",["green", "red", "blue"]),type:'word-use'},
+  {...choice("g1u2b4","Which word means أصفر؟","اختار كلمة أصفر.","yellow",["yellow", "red", "blue"]),type:'word-use'},
+  listen("g1u2b5","circle","circle",["red", "circle", "blue"]),
+  {...choice("g1u2b6","Which word means مربع؟","اختار كلمة مربع.","square",["square", "red", "blue"]),type:'word-use'},
+  listen("g1u2b7","triangle","triangle",["red", "triangle", "blue"]),
+  {...choice("g1u2b8","Which one is the bird?","اختار طير.","bird",["bird", "red", "blue"]),type:'word-use'},
+  order("g1u2b9","Put the words in order.","النجيلة خضرا.",["grass", "is", "green", "The"],"The grass is green."),
+  order("g1u2b10","Put the words in order.","السماء زرقا.",["is", "blue", "The", "sky"],"The sky is blue."),
+  order("g1u2b11","Put the words in order.","دي دايرة.",["circle", "This", "is", "a"],"This is a circle.")
+ ]},
+
+{
+ id:"g1u3l1",hidden:true,name:"الوحدة ٣: بحب أسرتي",en:"I Love My Family",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرّف أفراد أسرته.",
+ vocab:[["mother, father, sister", "أم, أب, أخت"], ["brother, grandmother, grandfather", "أخ, جدّة, جدّ"], ["family", "أسرة"]],
+ tasks:[
+  {...choice("g1u3o1","You show a photo of your family. What do you say?","بتوري صورة أسرتك. تقول إيه؟","This is my family.",["This is my family.", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g1u3b1","Which word means أم؟","اختار كلمة أم.","mother",["mother", "father", "sister"]),type:'word-use'},
+  listen("g1u3b2","father","father",["mother", "father", "sister"]),
+  {...choice("g1u3b3","Which one is the sister?","اختار أخت.","sister",["sister", "mother", "father"]),type:'word-use'},
+  {...choice("g1u3b4","Which word means أخ؟","اختار كلمة أخ.","brother",["brother", "mother", "father"]),type:'word-use'},
+  listen("g1u3b5","grandmother","grandmother",["mother", "grandmother", "father"]),
+  {...choice("g1u3b6","Which word means جدّ؟","اختار كلمة جدّ.","grandfather",["grandfather", "mother", "father"]),type:'word-use'},
+  listen("g1u3b7","family","family",["mother", "family", "father"]),
+  order("g1u3b8","Put the words in order.","ده مين؟",["this", "Who's"],"Who's this?"),
+  order("g1u3b9","Put the words in order.","ده بابا.",["my", "father", "This", "is"],"This is my father."),
+  order("g1u3b10","Put the words in order.","عندي أخ واحد.",["brother", "I", "have", "1"],"I have 1 brother.")
+ ]},
+
+{
+ id:"g1u4l1",hidden:true,name:"الوحدة ٤: جسمي وحواسّي",en:"My Body and My Senses",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمّي أجزاء جسمه ويقول بيشوف ويسمع بإيه.",
+ vocab:[["head, eyes, ears", "راس, عيون, ودان"], ["nose, mouth, hand", "مناخير, بقّ, إيد"], ["leg, foot", "رجل, قدم"]],
+ tasks:[
+  {...choice("g1u4o1","You wake up in the morning. What do you say?","صحيت الصبح. تقول إيه؟","Good morning!",["Good night!", "Good morning!", "Goodbye!"]),type:'word-use',opener:true},
+  {...choice("g1u4b1","Which word means راس؟","اختار كلمة راس.","head",["head", "eyes", "ears"]),type:'word-use'},
+  listen("g1u4b2","eyes","eyes",["head", "eyes", "ears"]),
+  {...choice("g1u4b3","Which one is the ears?","اختار ودان.","ears",["ears", "head", "eyes"]),type:'word-use'},
+  {...choice("g1u4b4","Which word means مناخير؟","اختار كلمة مناخير.","nose",["nose", "head", "eyes"]),type:'word-use'},
+  listen("g1u4b5","mouth","mouth",["head", "mouth", "eyes"]),
+  {...choice("g1u4b6","Which word means إيد؟","اختار كلمة إيد.","hand",["hand", "head", "eyes"]),type:'word-use'},
+  listen("g1u4b7","leg","leg",["head", "leg", "eyes"]),
+  {...choice("g1u4b8","Which one is the foot?","اختار قدم.","foot",["foot", "head", "eyes"]),type:'word-use'},
+  order("g1u4b9","Put the words in order.","عندي عينين.",["have", "2", "eyes", "I"],"I have 2 eyes."),
+  order("g1u4b10","Put the words in order.","أنا بشوف بعيني.",["see", "with", "my", "eyes", "I", "can"],"I can see with my eyes."),
+  order("g1u4b11","Put the words in order.","أنا بسمع بوداني.",["with", "my", "ears", "I", "can", "hear"],"I can hear with my ears.")
+ ]},
+
+{
+ id:"g1u5l1",hidden:true,name:"الوحدة ٥: في المزرعة",en:"On the Farm",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف حيوانات المزرعة وإيه اللي بتديه.",
+ vocab:[["farm, cow, duck", "مزرعة, بقرة, بطة"], ["chicken, milk, cheese", "فرخة, لبن, جبنة"]],
+ tasks:[
+  {...choice("g1u5o1","You visit the farm. What do you say to the farmer?","زرت المزرعة. تقول للفلاح إيه؟","Hello!",["Goodbye!", "Hello!", "Thank you!"]),type:'word-use',opener:true},
+  {...choice("g1u5b1","Which word means مزرعة؟","اختار كلمة مزرعة.","farm",["farm", "cow", "duck"]),type:'word-use'},
+  listen("g1u5b2","cow","cow",["farm", "cow", "duck"]),
+  {...choice("g1u5b3","Which one is the duck?","اختار بطة.","duck",["duck", "farm", "cow"]),type:'word-use'},
+  {...choice("g1u5b4","Which word means فرخة؟","اختار كلمة فرخة.","chicken",["chicken", "farm", "cow"]),type:'word-use'},
+  listen("g1u5b5","milk","milk",["farm", "milk", "cow"]),
+  {...choice("g1u5b6","Which word means جبنة؟","اختار كلمة جبنة.","cheese",["cheese", "farm", "cow"]),type:'word-use'},
+  order("g1u5b7","Put the words in order.","البقرة بتدينا لبن.",["cow", "gives", "us", "milk", "The"],"The cow gives us milk."),
+  order("g1u5b8","Put the words in order.","البقرة كبيرة.",["is", "big", "The", "cow"],"The cow is big.")
+ ]},
+
+{
+ id:"g1u6l1",hidden:true,name:"الوحدة ٦: حيوانات حواليا",en:"Animals Around Me",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف حيوانات الغابة ويقول عندها كام رجل.",
+ vocab:[["bird, lion, elephant", "طير, أسد, فيل"], ["monkey, giraffe, snake", "قرد, زرافة, تعبان"]],
+ tasks:[
+  {...choice("g1u6o1","You go to the zoo. What do you say?","رحت الجنينة المفتوحة. تقول إيه؟","Wow!",["Wow!", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g1u6b1","Which word means طير؟","اختار كلمة طير.","bird",["bird", "lion", "elephant"]),type:'word-use'},
+  listen("g1u6b2","lion","lion",["bird", "lion", "elephant"]),
+  {...choice("g1u6b3","Which one is the elephant?","اختار فيل.","elephant",["elephant", "bird", "lion"]),type:'word-use'},
+  {...choice("g1u6b4","Which word means قرد؟","اختار كلمة قرد.","monkey",["monkey", "bird", "lion"]),type:'word-use'},
+  listen("g1u6b5","giraffe","giraffe",["bird", "giraffe", "lion"]),
+  {...choice("g1u6b6","Which word means تعبان؟","اختار كلمة تعبان.","snake",["snake", "bird", "lion"]),type:'word-use'},
+  order("g1u6b7","Put the words in order.","الأسد عنده أربع رجلين.",["lion", "has", "4", "legs", "The"],"The lion has 4 legs."),
+  order("g1u6b8","Put the words in order.","الطير في القفص.",["is", "in", "the", "cage", "The", "bird"],"The bird is in the cage.")
  ]}
 ];
 lessons.push(...demoLessons);

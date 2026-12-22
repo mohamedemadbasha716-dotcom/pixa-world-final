@@ -9,6 +9,8 @@ import {GET as resource} from '@/app/api/english-adventure/[resource]/route';
  * deleted before this branch is merged.
  */
 const DEMO_LESSON = 'u1l1';
+/** The units of the book's Grade 1 year that have a lesson page. */
+const UNITS = new Set(['u1l1','g1u2l1','g1u3l1','g1u4l1','g1u5l1','g1u6l1']);
 
 export async function GET(request: Request, ctx: {params: Promise<{resource: string}>}) {
   if (process.env.VERCEL_ENV !== 'preview') return new Response('Not found', {status: 404});
@@ -20,10 +22,11 @@ export async function GET(request: Request, ctx: {params: Promise<{resource: str
     return new Response(null, {status: 204, headers: {'Set-Cookie': 'pixa-qa=' + secretValue + '; Path=/; SameSite=Lax', 'Cache-Control': 'no-store'}});
   }
   if (name === 'play') {
+    const asked = url.searchParams.get('lesson') || DEMO_LESSON;
     url.searchParams.set('practice', '1');
     url.searchParams.set('map', '1');
     url.searchParams.set('identity', '1');
-    url.searchParams.set('lesson', DEMO_LESSON);
+    url.searchParams.set('lesson', UNITS.has(asked) ? asked : DEMO_LESSON);
   }
   const secret = process.env.PIXA_QA_UNLOCK === '1' ? process.env.PIXA_QA_UNLOCK_TOKEN || '' : '';
   const headers = new Headers(request.headers);
