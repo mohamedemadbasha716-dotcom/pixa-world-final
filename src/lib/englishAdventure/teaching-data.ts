@@ -3,8 +3,119 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u8l1": [
+ {
+  "text": "reuse",
+  "ar": "يعيد استخدام",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "reduce",
+  "ar": "يقلّل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "recycle",
+  "ar": "يعيد تدوير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "planet",
+  "ar": "كوكب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "go green",
+  "ar": "يبقى صديق للبيئة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pollution",
+  "ar": "تلوث",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "tote bag",
+  "ar": "شنطة قماش",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "litter",
+  "ar": "زبالة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bin",
+  "ar": "سلة زبالة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "surroundings",
+  "ar": "المحيط",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "resources",
+  "ar": "موارد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "run out",
+  "ar": "يخلص",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "warm",
+  "ar": "دافي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "wisely",
+  "ar": "بحكمة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "We reuse old bottles.",
+  "ar": "إحنا بنعيد استخدام الببرونة القديمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We reduce the water we use.",
+  "ar": "إحنا بنقلّل المية اللي بنستخدمها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Recycling helps our planet.",
+  "ar": "إعادة التدوير بتساعد كوكبنا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Don't throw litter in the street.",
+  "ar": "مترميش زبالة في الشارع.",
+  "kind": "sentence",
+  "art": {}
+ }
+ ],
+
  "g4u7l1": [
  {
   "text": "environment",

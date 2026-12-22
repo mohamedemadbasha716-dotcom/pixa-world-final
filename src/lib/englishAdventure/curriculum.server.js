@@ -932,6 +932,31 @@ export const demoLessons=[{
   order("g4u7b24","Put the words in order.","الناس اتأقلموا مع الصحرا.",["the", "desert", "People", "adapted", "to"],"People adapted to the desert."),
   order("g4u7b25","Put the words in order.","الصياد بيبحر بمركبه في النهر.",["boat", "on", "the", "river", "The", "fisherman", "sails", "his"],"The fisherman sails his boat on the river.")
  ]},
+{
+ id:"g4u8l1",hidden:true,name:"الوحدة ٨: عالمنا ومسؤوليتنا",en:"Our World, Our Responsibility",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن حماية الكوكب ويقول يعمل إيه عشان يحافظ عليه.",
+ vocab:[["reuse, reduce, recycle", "يعيد استخدام, يقلّل, يعيد تدوير"], ["planet, go green, pollution", "كوكب, يبقى صديق للبيئة, تلوث"], ["tote bag, litter, bin", "شنطة قماش, زبالة, سلة زبالة"], ["surroundings, resources, run out", "المحيط, موارد, يخلص"], ["warm, wisely", "دافي, بحكمة"]],
+ tasks:[
+  {...choice("g4u8o1","You have old bottles, paper and cans at home. What is the best thing to do with them?","عندك ببرونة وقزاز وعلب قديمة في البيت. أحسن حاجة تعملها بيهم إيه؟","Recycle them.",["Recycle them.", "Throw them in the street.", "Leave them on the table."]),type:'word-use',opener:true},
+  {...choice("g4u8b1","Which word means يعيد استخدام؟","اختار كلمة يعيد استخدام.","reuse",["reuse", "reduce", "recycle"]),type:'word-use'},
+  listen("g4u8b2","reduce","reduce",["reuse", "reduce", "recycle"]),
+  {...choice("g4u8b3","Which one is the recycle?","اختار يعيد تدوير.","recycle",["recycle", "reuse", "reduce"]),type:'word-use'},
+  {...choice("g4u8b4","Which word means كوكب؟","اختار كلمة كوكب.","planet",["planet", "reuse", "reduce"]),type:'word-use'},
+  listen("g4u8b5","go green","go green",["reuse", "go green", "reduce"]),
+  {...choice("g4u8b6","Which word means تلوث؟","اختار كلمة تلوث.","pollution",["pollution", "reuse", "reduce"]),type:'word-use'},
+  listen("g4u8b7","tote bag","tote bag",["reuse", "tote bag", "reduce"]),
+  {...choice("g4u8b8","Which one is the litter?","اختار زبالة.","litter",["litter", "reuse", "reduce"]),type:'word-use'},
+  {...choice("g4u8b9","Which word means سلة زبالة؟","اختار كلمة سلة زبالة.","bin",["bin", "reuse", "reduce"]),type:'word-use'},
+  listen("g4u8b10","surroundings","surroundings",["reuse", "surroundings", "reduce"]),
+  {...choice("g4u8b11","Which word means موارد؟","اختار كلمة موارد.","resources",["resources", "reuse", "reduce"]),type:'word-use'},
+  listen("g4u8b12","run out","run out",["reuse", "run out", "reduce"]),
+  {...choice("g4u8b13","Which one is the warm?","اختار دافي.","warm",["warm", "reuse", "reduce"]),type:'word-use'},
+  {...choice("g4u8b14","Which word means بحكمة؟","اختار كلمة بحكمة.","wisely",["wisely", "reuse", "reduce"]),type:'word-use'},
+  order("g4u8b15","Put the words in order.","إحنا بنعيد استخدام الببرونة القديمة.",["reuse", "old", "bottles", "We"],"We reuse old bottles."),
+  order("g4u8b16","Put the words in order.","إحنا بنقلّل المية اللي بنستخدمها.",["the", "water", "we", "use", "We", "reduce"],"We reduce the water we use."),
+  order("g4u8b17","Put the words in order.","إعادة التدوير بتساعد كوكبنا.",["planet", "Recycling", "helps", "our"],"Recycling helps our planet."),
+  order("g4u8b18","Put the words in order.","مترميش زبالة في الشارع.",["the", "street", "Don't", "throw", "litter", "in"],"Don't throw litter in the street.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
