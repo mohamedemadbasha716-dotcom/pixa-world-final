@@ -17,7 +17,7 @@ const GRADES = [
   {n: 2, ar: 'الصف التاني', map: '/g2demo-sy80ssgc2unou3uguk312mwwf20tfbvxm6'},
   {n: 3, ar: 'الصف التالت', map: '/g3demo-k7m4rq2xw9vtsh5dn8cb3jlpy6eauf1'},
   {n: 4, ar: 'الصف الرابع', map: '/g4demo-rpe915vtm0az9h0h73sfm0p4ra1mvxos'},
-  {n: 5, ar: 'الصف الخامس', map: ''},
+  {n: 5, ar: 'الصف الخامس', map: '/g5demo-p9x2wq7rt4ns6hv1dk8cm3jbae5yfgzu'},
   {n: 6, ar: 'الصف السادس', map: ''},
 ];
 
