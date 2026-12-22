@@ -26,7 +26,7 @@ const FRAME = '/api/g2demo-sy80ssgc2unou3uguk312mwwf20tfbvxm6/play';
 
 // The ministry's Grade 2 English student book, term 1 then term 2, in its order.
 const UNITS = [
-  "Let's Get Started!", 'Colors and Shapes', 'Classroom Actions & Routines',
+  "Let's Get Started!", 'Colors, Shapes, and Numbers', 'Classroom Actions & Routines',
   'Everyday Life', 'My Home', 'Rooms at Home',
   'Our Environment', 'At the Store', 'Sports',
   'Transportation', 'The Pyramids', 'A Day with My Family',

@@ -123,7 +123,7 @@ export const demoLessons=[{
  ]},
 
 {
- id:"g2u2l1",hidden:true,name:"الوحدة ٢: ألوان وأشكال",en:"Colors and Shapes",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g2u2l1",hidden:true,name:"الوحدة ٢: ألوان وأشكال وأرقام",en:"Colors, Shapes, and Numbers",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرف الألوان والأشكال، ويسأل عن اللون.",
  vocab:[["red, blue, green", "أحمر, أزرق, أخضر"], ["yellow, circle, square", "أصفر, دايرة, مربع"], ["triangle", "مثلث"]],
  tasks:[
