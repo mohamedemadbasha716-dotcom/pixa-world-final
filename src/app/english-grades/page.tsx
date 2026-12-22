@@ -28,12 +28,30 @@ function unitIds(n: number): string[] {
   return Array.from({length: 12}, (_, i) => (n === 1 && i === 0 ? 'u1l1' : `g${n}u${i + 1}l1`));
 }
 
+/**
+ * A preview build opens a grade as soon as its map exists and it has at least one
+ * unit, so the owner can walk what is finished. A production build still refuses
+ * unless all twelve are there - that rule is enforced at build time below.
+ */
+function gradeIsOpen(n: number): boolean {
+  const map = GRADES.find((g) => g.n === n)?.map;
+  if (!map) return false;
+  if (process.env.VERCEL_ENV === 'production') return gradeIsBuilt(n);
+  return unitIds(n).some((id) => lessonIds.has(id) && (itemIds.has(id) || id === 'u1l1'));
+}
+
 function gradeIsBuilt(n: number): boolean {
   const ids = unitIds(n);
   const map = GRADES.find((g) => g.n === n)?.map;
   // Grade 1's first unit is the older lesson, which carries its words in its own data
   // rather than in the teaching-data map, so it is checked against the registry only.
   return !!map && ids.every((id) => lessonIds.has(id) && (itemIds.has(id) || id === 'u1l1'));
+}
+
+function openCount(n: number): string {
+  const ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+  const n2 = unitIds(n).filter((id) => lessonIds.has(id) && (itemIds.has(id) || id === 'u1l1')).length;
+  return String(n2).split('').map((d) => ar[Number(d)] ?? d).join('');
 }
 
 // A production build must never ship a card for a grade whose twelve units are not
@@ -54,7 +72,7 @@ export default function EnglishGrades() {
       </header>
       <ul className="mx-auto mt-6 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-3">
         {GRADES.map((g) => {
-          const open = gradeIsBuilt(g.n);
+          const open = gradeIsOpen(g.n);
           return (
             <li key={g.n}>
               {open ? (
@@ -64,7 +82,7 @@ export default function EnglishGrades() {
                 >
                   <span className="text-4xl font-bold text-[#edc27a]">{g.n}</span>
                   <span className="mt-6 block font-bold">{g.ar}</span>
-                  <span className="mt-1 block text-xs text-[#fff0ce]/60">١٢ وحدة · افتح الخريطة</span>
+                  <span className="mt-1 block text-xs text-[#fff0ce]/60">{openCount(g.n)} وحدة · افتح الخريطة</span>
                 </Link>
               ) : (
                 <div aria-disabled="true" className="flex h-full flex-col justify-between rounded-2xl border border-[#fff0ce]/15 bg-[#0b232a]/50 p-4 text-[#fff0ce]/45">

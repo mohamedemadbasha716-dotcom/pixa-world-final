@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome',args:['--autoplay-policy=no-user-gesture-required','--mute-audio']});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:1});
+const p=await c.newPage();
+await p.goto(process.argv[2],{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(6000);
+const f=p.frames()[1]||p.mainFrame();
+await f.locator('button:has-text("يلا نبدأ")').first().click({force:true}).catch(()=>{});
+await p.waitForTimeout(4000);
+console.log(JSON.stringify(await f.evaluate(()=>[...document.querySelectorAll('button')].map(e=>[e.className.slice(0,26), (e.dataset.opt||e.dataset.value||e.innerText||'').slice(0,20), e.disabled?'dis':'en'])),null,0).slice(0,900));
+await b.close();
