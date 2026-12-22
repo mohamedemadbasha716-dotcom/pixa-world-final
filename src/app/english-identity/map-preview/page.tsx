@@ -27,7 +27,7 @@ const UNITS: {name: string; phonics?: string; gloss: string}[] = [
   {name: 'Seasons', gloss: 'الشهور والمواسم والطقس'},
   {name: 'My House', gloss: 'غرف البيت وأفعالها'},
   {name: 'Neighborhood', gloss: 'الحي والأماكن والأفعال'},
-  {name: 'Story', gloss: 'قصة تفاحة وصديقين'},
+  {name: 'Story: Two Friends and One Apple', gloss: 'قصة تفاحة وصديقين'},
 ];
 
 /**
