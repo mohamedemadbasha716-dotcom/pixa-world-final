@@ -301,7 +301,7 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
     }}>{guideText}</div>
    </div>
   )}
-  <p className="fixed top-[60px] left-2 z-40 rounded-xl bg-slate-950/90 text-amber-200 text-[10px] p-1">{lesson.name}</p>
+  <p dir="ltr" lang="en" style={{unicodeBidi: 'isolate', textAlign: 'left', top: 'max(78px, calc(env(safe-area-inset-top) + 56px))', maxWidth: 'calc(100vw - 16px)', whiteSpace: 'normal'}} className="fixed left-2 z-40 rounded-xl bg-slate-950/90 text-amber-200 text-[10px] p-1">{lesson.name}</p>
   <nav hidden={member} className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex items-center justify-center gap-2"><button aria-label="المرحلة السابقة" disabled={!stage.index} onClick={()=>send(-1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">→</button><span dir="ltr" className="bg-slate-950/95 text-xs rounded-xl p-1">{Math.min(stage.index+1,stage.total)} / {stage.total}</span><button aria-label="المرحلة التالية" disabled={stage.index>=stage.furthest} onClick={()=>send(1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">←</button></nav>
   {!started && (
    <div style={{position:'fixed',inset:0,zIndex:70,display:'grid',placeItems:'center',background:'rgba(2,6,23,.55)'}}>

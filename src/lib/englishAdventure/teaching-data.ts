@@ -1528,7 +1528,7 @@ const data:Record<string,TeachingItem[]>={
  },
  {
   "text": "snake",
-  "ar": "تعبان",
+  "ar": "حية",
   "kind": "word",
   "art": {}
  },

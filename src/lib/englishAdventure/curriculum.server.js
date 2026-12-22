@@ -123,7 +123,7 @@ export const demoLessons=[{
  ]},
 
 {
- id:"g2u2l1",hidden:true,name:"الوحدة ٢: ألوان وأشكال وأرقام",en:"Colors, Shapes, and Numbers",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g2u2l1",hidden:true,name:"الوحدة ٢: ألوان وأشكال",en:"Colors and Shapes",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرف الألوان والأشكال، ويسأل عن اللون.",
  vocab:[["red, blue, green", "أحمر, أزرق, أخضر"], ["yellow, circle, square", "أصفر, دايرة, مربع"], ["triangle", "مثلث"]],
  tasks:[
@@ -389,7 +389,7 @@ export const demoLessons=[{
 {
  id:"g1u6l1",hidden:true,name:"الوحدة ٦: حيوانات حواليا",en:"Animals Around Me",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرف حيوانات الغابة ويقول عندها كام رجل.",
- vocab:[["bird, lion, elephant", "طير, أسد, فيل"], ["monkey, giraffe, snake", "قرد, زرافة, تعبان"]],
+ vocab:[["bird, lion, elephant", "طير, أسد, فيل"], ["monkey, giraffe, snake", "قرد, زرافة, حية"]],
  tasks:[
   {...choice("g1u6o1","You go to the zoo. What do you say?","رحت الجنينة المفتوحة. تقول إيه؟","Wow!",["Wow!", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
   {...choice("g1u6b1","Which word means طير؟","اختار كلمة طير.","bird",["bird", "lion", "elephant"]),type:'word-use'},
@@ -397,7 +397,7 @@ export const demoLessons=[{
   {...choice("g1u6b3","Which one is the elephant?","اختار فيل.","elephant",["elephant", "bird", "lion"]),type:'word-use'},
   {...choice("g1u6b4","Which word means قرد؟","اختار كلمة قرد.","monkey",["monkey", "bird", "lion"]),type:'word-use'},
   listen("g1u6b5","giraffe","giraffe",["bird", "giraffe", "lion"]),
-  {...choice("g1u6b6","Which word means تعبان؟","اختار كلمة تعبان.","snake",["snake", "bird", "lion"]),type:'word-use'},
+  {...choice("g1u6b6","Which word means حية؟","اختار كلمة حية.","snake",["snake", "bird", "lion"]),type:'word-use'},
   order("g1u6b7","Put the words in order.","الأسد عنده أربع رجلين.",["lion", "has", "4", "legs", "The"],"The lion has 4 legs."),
   order("g1u6b8","Put the words in order.","الطير في القفص.",["is", "in", "the", "cage", "The", "bird"],"The bird is in the cage.")
  ]},
