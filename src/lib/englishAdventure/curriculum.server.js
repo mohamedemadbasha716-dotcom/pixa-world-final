@@ -22,7 +22,7 @@ const listen=(id,spoken,answer,options)=>choice(id,'Listen and choose.','اسم�
 // tiles have to be the same string. The sentence keeps its full stop, the tiles cannot, and
 // an exact compare then failed a child who had the sentence right. Both sides drop their
 // punctuation here, so every order card in every grade compares on words alone.
-const bare=s=>String(s).replace(/[.,!?;:\u060C\u061B\u061F"'\u2018\u2019\u201C\u201D]+$/g,'').trim();
+const bare=s=>String(s).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026\u2018\u2019\u201C\u201D-]/g,' ').replace(/\s+/g,' ').trim();
 const order=(id,prompt,ar,words,answer)=>({id,type:'order',prompt,ar,words:(words||[]).map(bare),answer:bare(answer)});
 const count=(id,n)=>({id,type:'load',prompt:`Load ${['zero','one','two','three','four','five','six','seven','eight','nine','ten'][n]} stars.`,ar:'حمّل العدد المطلوب من النجوم، ثم أرسل القطار.',answer:n});
 export const lessons=[

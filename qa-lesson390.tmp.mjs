@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome',args:['--autoplay-policy=no-user-gesture-required','--mute-audio']});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
+const p=await c.newPage();
+await p.goto('https://pixa-world-ezmzfu04k-mo10.vercel.app/api/g4demo-rpe915vtm0az9h0h73sfm0p4ra1mvxos/play?practice=1&map=1&identity=1&lesson=g4u3l1',{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(6000);
+const f=p.frames()[1]||p.mainFrame();
+await f.locator('button:has-text("يلا نبدأ")').first().click({force:true}).catch(()=>{});
+await p.waitForTimeout(4000);
+await p.screenshot({path:'/downloads/lesson390.png'});
+await b.close();

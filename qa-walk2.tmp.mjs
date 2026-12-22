@@ -26,6 +26,7 @@ const card=async()=>f.evaluate(()=>{
 });
 let steps=0, stuck=0, last='';
 for(;steps<600;steps++){
+  if(steps%10===0) console.log('step',steps);
   const s=await card();
   if(s.done){ console.log('COMPLETE after',steps,'steps'); break; }
   const key=JSON.stringify([s.write,s.mic,s.opts.length,s.tiles.length,s.word,s.gloss]);

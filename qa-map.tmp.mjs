@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome'});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
+const p=await c.newPage();
+await p.goto('https://pixa-world-ezmzfu04k-mo10.vercel.app/g4demo-rpe915vtm0az9h0h73sfm0p4ra1mvxos',{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(5000);
+const boxes=await p.evaluate(()=>[...document.querySelectorAll('.u-pin')].map((e,i)=>{const n=e.querySelector('.u-num').getBoundingClientRect();const pl=e.querySelector('.u-plate').getBoundingClientRect();return {i:i+1,num:[Math.round(n.x),Math.round(n.y)],plate:[Math.round(pl.x),Math.round(pl.y),Math.round(pl.width),Math.round(pl.height)]}}));
+console.log(JSON.stringify(boxes));
+await p.screenshot({path:'/downloads/g4map390.png'});
+await b.close();
