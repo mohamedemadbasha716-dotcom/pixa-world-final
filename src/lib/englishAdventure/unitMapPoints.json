@@ -1,0 +1,213 @@
+{
+ "_note": "Station fractions for maps 2-5, as x,y percentages of the picture. Map 1 lives in unitMap.server.ts (UNIT_POINTS / UNIT_POINTS_TALL). Portrait and landscape are separate compositions and were placed independently; do not derive one from the other. Verified by rendering numbered points on each picture.",
+ "maps": {
+  "2": {
+   "portrait": {
+    "image": "pixa-map2-portrait-a4520980.png",
+    "points": [
+     [
+      21,
+      77
+     ],
+     [
+      33,
+      53
+     ],
+     [
+      41,
+      38
+     ],
+     [
+      74,
+      46
+     ],
+     [
+      72,
+      34
+     ]
+    ]
+   },
+   "landscape": {
+    "image": "pixa-map2-landscape-f4ec2492.png",
+    "points": [
+     [
+      14,
+      76
+     ],
+     [
+      44,
+      67
+     ],
+     [
+      55,
+      44
+     ],
+     [
+      75,
+      56
+     ],
+     [
+      84,
+      36
+     ]
+    ]
+   }
+  },
+  "3": {
+   "portrait": {
+    "image": "pixa-map3-v2-410da2c5.png",
+    "points": [
+     [
+      31,
+      84
+     ],
+     [
+      61,
+      75
+     ],
+     [
+      42,
+      62
+     ],
+     [
+      37,
+      37
+     ],
+     [
+      72,
+      24
+     ]
+    ]
+   },
+   "landscape": {
+    "image": "pixa-map3-landscape-v2-b9620440.png",
+    "points": [
+     [
+      11,
+      58
+     ],
+     [
+      33,
+      61
+     ],
+     [
+      49,
+      59
+     ],
+     [
+      68,
+      60
+     ],
+     [
+      87,
+      43
+     ]
+    ]
+   }
+  },
+  "4": {
+   "portrait": {
+    "image": "pixa-map4-v3-fa572562.png",
+    "points": [
+     [
+      26,
+      78
+     ],
+     [
+      63,
+      73
+     ],
+     [
+      22,
+      40
+     ],
+     [
+      55,
+      32
+     ],
+     [
+      77,
+      21
+     ]
+    ]
+   },
+   "landscape": {
+    "image": "pixa-map4-landscape-v2-358e4066.png",
+    "points": [
+     [
+      13,
+      62
+     ],
+     [
+      29,
+      58
+     ],
+     [
+      47,
+      38
+     ],
+     [
+      67,
+      44
+     ],
+     [
+      84,
+      40
+     ]
+    ]
+   }
+  },
+  "5": {
+   "portrait": {
+    "image": "pixa-map5-portrait-9d852145.png",
+    "points": [
+     [
+      22,
+      68
+     ],
+     [
+      60,
+      77
+     ],
+     [
+      60,
+      53
+     ],
+     [
+      57,
+      40
+     ],
+     [
+      81,
+      26
+     ]
+    ]
+   },
+   "landscape": {
+    "image": "pixa-map5-landscape-v2-67b7aefe.png",
+    "points": [
+     [
+      14,
+      57
+     ],
+     [
+      34,
+      76
+     ],
+     [
+      51,
+      51
+     ],
+     [
+      67,
+      57
+     ],
+     [
+      89,
+      36
+     ]
+    ]
+   }
+  }
+ }
+}
