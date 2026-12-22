@@ -3,8 +3,165 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u7l1": [
+ {
+  "text": "environment",
+  "ar": "بيئة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "buildings",
+  "ar": "مباني",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "city",
+  "ar": "مدينة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "desert",
+  "ar": "صحراء",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "forest",
+  "ar": "غابة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "oasis",
+  "ar": "واحة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "river",
+  "ar": "نهر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "village",
+  "ar": "قرية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "wells",
+  "ar": "آبار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "farmed",
+  "ar": "زرعوا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "raised",
+  "ar": "ربّوا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "realized",
+  "ar": "أدركوا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "advantages",
+  "ar": "مزايا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "challenges",
+  "ar": "تحديات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "adapted",
+  "ar": "اتأقلموا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "simply",
+  "ar": "ببساطة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fisherman",
+  "ar": "صياد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sail",
+  "ar": "يبحر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "boat",
+  "ar": "مركب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/boat.webp"
+  }
+ },
+ {
+  "text": "riverbank",
+  "ar": "ضفة النهر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "palm trees",
+  "ar": "نخل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "My village is next to the river.",
+  "ar": "قريتي جنب النهر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We farmed the land and raised animals.",
+  "ar": "إحنا زرعنا الأرض وربّينا حيوانات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "People adapted to the desert.",
+  "ar": "الناس اتأقلموا مع الصحرا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The fisherman sails his boat on the river.",
+  "ar": "الصياد بيبحر بمركبه في النهر.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/boat.webp"
+  }
+ }
+ ],
+
  "g4u6l1": [
  {
   "text": "nail",

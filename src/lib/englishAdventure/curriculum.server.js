@@ -900,6 +900,38 @@ export const demoLessons=[{
   order("g4u6b15","Put the words in order.","هو كسب ميدالية في المسابقة.",["medal", "in", "the", "competition", "He", "won", "a"],"He won a medal in the competition."),
   order("g4u6b16","Put the words in order.","النجار بيستخدم شاكوش ومسامير.",["hammer", "and", "nails", "The", "carpenter", "uses", "a"],"The carpenter uses a hammer and nails.")
  ]},
+{
+ id:"g4u7l1",hidden:true,name:"الوحدة ٧: هنا اللي أنا عايش فيه",en:"This Is Where I Live",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يوصف المكان اللي عايش فيه ويحكي عن الماضي.",
+ vocab:[["environment, buildings, city", "بيئة, مباني, مدينة"], ["desert, forest, oasis", "صحراء, غابة, واحة"], ["river, village, wells", "نهر, قرية, آبار"], ["farmed, raised, realized", "زرعوا, ربّوا, أدركوا"], ["advantages, challenges, adapted", "مزايا, تحديات, اتأقلموا"], ["simply, fisherman, sail", "ببساطة, صياد, يبحر"], ["boat, riverbank, palm trees", "مركب, ضفة النهر, نخل"]],
+ tasks:[
+  {...choice("g4u7o1","Your village is next to the river and the men catch fish for a living. What are they?","قريتك جنب النهر والرجالة بيصطادوا سمك عشان يعيشوا. هما مين؟","Fishermen.",["Fishermen.", "Builders.", "Teachers."]),type:'word-use',opener:true},
+  {...choice("g4u7b1","Which word means بيئة؟","اختار كلمة بيئة.","environment",["environment", "buildings", "city"]),type:'word-use'},
+  listen("g4u7b2","buildings","buildings",["environment", "buildings", "city"]),
+  {...choice("g4u7b3","Which one is the city?","اختار مدينة.","city",["city", "environment", "buildings"]),type:'word-use'},
+  {...choice("g4u7b4","Which word means صحراء؟","اختار كلمة صحراء.","desert",["desert", "environment", "buildings"]),type:'word-use'},
+  listen("g4u7b5","forest","forest",["environment", "forest", "buildings"]),
+  {...choice("g4u7b6","Which word means واحة؟","اختار كلمة واحة.","oasis",["oasis", "environment", "buildings"]),type:'word-use'},
+  listen("g4u7b7","river","river",["environment", "river", "buildings"]),
+  {...choice("g4u7b8","Which one is the village?","اختار قرية.","village",["village", "environment", "buildings"]),type:'word-use'},
+  {...choice("g4u7b9","Which word means آبار؟","اختار كلمة آبار.","wells",["wells", "environment", "buildings"]),type:'word-use'},
+  listen("g4u7b10","farmed","farmed",["environment", "farmed", "buildings"]),
+  {...choice("g4u7b11","Which word means ربّوا؟","اختار كلمة ربّوا.","raised",["raised", "environment", "buildings"]),type:'word-use'},
+  listen("g4u7b12","realized","realized",["environment", "realized", "buildings"]),
+  {...choice("g4u7b13","Which one is the advantages?","اختار مزايا.","advantages",["advantages", "environment", "buildings"]),type:'word-use'},
+  {...choice("g4u7b14","Which word means تحديات؟","اختار كلمة تحديات.","challenges",["challenges", "environment", "buildings"]),type:'word-use'},
+  listen("g4u7b15","adapted","adapted",["environment", "adapted", "buildings"]),
+  {...choice("g4u7b16","Which word means ببساطة؟","اختار كلمة ببساطة.","simply",["simply", "environment", "buildings"]),type:'word-use'},
+  listen("g4u7b17","fisherman","fisherman",["environment", "fisherman", "buildings"]),
+  {...choice("g4u7b18","Which one is the sail?","اختار يبحر.","sail",["sail", "environment", "buildings"]),type:'word-use'},
+  {...choice("g4u7b19","Which word means مركب؟","اختار كلمة مركب.","boat",["boat", "environment", "buildings"]),type:'word-use'},
+  listen("g4u7b20","riverbank","riverbank",["environment", "riverbank", "buildings"]),
+  {...choice("g4u7b21","Which word means نخل؟","اختار كلمة نخل.","palm trees",["palm trees", "environment", "buildings"]),type:'word-use'},
+  order("g4u7b22","Put the words in order.","قريتي جنب النهر.",["village", "is", "next", "to", "the", "river", "My"],"My village is next to the river."),
+  order("g4u7b23","Put the words in order.","إحنا زرعنا الأرض وربّينا حيوانات.",["the", "land", "and", "raised", "animals", "We", "farmed"],"We farmed the land and raised animals."),
+  order("g4u7b24","Put the words in order.","الناس اتأقلموا مع الصحرا.",["the", "desert", "People", "adapted", "to"],"People adapted to the desert."),
+  order("g4u7b25","Put the words in order.","الصياد بيبحر بمركبه في النهر.",["boat", "on", "the", "river", "The", "fisherman", "sails", "his"],"The fisherman sails his boat on the river.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
