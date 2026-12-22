@@ -39,58 +39,62 @@ const UNITS = [
   'Our Solar System',
   'Offline but Happy',
 ];
-// Where each unit sits on the illustrated map, as fractions of the picture:
-// the tall tree, the school with the bell, the weather hill with the wind vane,
-// the town square with its fountain, the observatory dome, the market stall,
-// the clinic with the green door, the water wheel and the bins, the workshop,
-// the cave mouth, the jetty with the suitcases, the animal pen and the bench.
+// Where each unit sits on the illustrated map, as fractions of the picture. Each pin
+// stands on the place that unit is about, in the book's order: the market stall for
+// food, nature and culture; the bench and the paper kite for a healthy body; the hill
+// with the wind vane for when nature changes; the town square for the community; the
+// water wheel and the bins for the world's resources; the cave mouth for the talking
+// earth; the workshop with the guitar for hobbies; the clinic with the green door for
+// the doctor; the jetty and the suitcases for travelling; the animal pen for jobs in
+// the animal kingdom; the observatory dome for the solar system; the tall tree for
+// being offline and happy.
 const PINS: [number, number][] = [
-  [8, 14],
-  [30, 13],
+  [11, 50],
+  [93, 82],
   [52, 11],
   [70, 20],
-  [90, 15],
-  [11, 50],
-  [41, 53],
   [65, 53],
-  [88, 56],
   [14, 80],
+  [88, 56],
+  [41, 53],
   [43, 85],
-  [80, 86],
+  [75, 86],
+  [90, 15],
+  [8, 14],
 ];
 // The portrait picture is a different composition, so the phone carries its own
 // fractions for the same twelve units.
 const PINS_TALL: [number, number][] = [
-  [19, 5],
-  [46, 17],
-  [82, 15],
-  [25, 33],
-  [81, 32],
-  [25, 48],
-  [74, 50],
-  [23, 64],
-  [77, 63],
-  [17, 80],
-  [50, 83],
-  [75, 90],
+  [25, 9],
+  [80, 10],
+  [25, 19],
+  [71, 23],
+  [20, 38],
+  [74, 38],
+  [22, 54],
+  [74, 54],
+  [71, 67],
+  [19, 85],
+  [21, 66],
+  [74, 85],
 ];
 // Where each plate sits relative to its number on the phone, in px. A plate that is
 // merely centred on its own number lands on a neighbour's plate in the crowded
 // rows; each pair here pulls a plate clear of the one beside it and lifts a few
 // above their number, so every landmark stays visible under its own plate.
 const PLATE_SHIFT: [number, number][] = [
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
-  [0, 0],
+  [0, -20],
+  [0, 2],
+  [0, 14],
+  [0, 15],
+  [0, 10],
+  [0, 10],
+  [0, 5],
+  [0, 8],
+  [0, 20],
+  [0, 11],
+  [0, 18],
+  [0, 23],
 ];
 
 export default function Grade5Demo() {
@@ -161,6 +165,11 @@ export default function Grade5Demo() {
         .u-pin--edge .u-plate{transform:translate(48px,var(--py,0px))}
         .u-pin--edge-r .u-plate{transform:translate(-14px,var(--py,0px))}
         @media(max-width:700px){.u-plate{transform:translate(var(--px,0px),var(--py,0px))}}
+        /* On a phone the number sits on its landmark and the plate is placed on open
+           ground or sky beside it. --px is a delta from the pin's own edge rule, so a
+           plate near an edge can be pulled further in than the edge rule alone. */
+        @media(max-width:700px){.u-pin--edge .u-plate{transform:translate(calc(48px + var(--px,0px)),var(--py,0px))}}
+        @media(max-width:700px){.u-pin--edge-r .u-plate{transform:translate(calc(-14px + var(--px,0px)),var(--py,0px))}}
         @media(max-width:700px){
           .um-scroll{position:absolute;inset:0;width:auto;aspect-ratio:auto;height:100%;max-height:none;overflow:hidden;display:flex;justify-content:center;direction:ltr}
           .um-track{position:relative;inset:auto;height:calc(100% - 50px);margin-top:50px;width:max-content}

@@ -80,9 +80,9 @@ const PINS_TALL: [number, number][] = [
 // its own plate.
 const PLATE_SHIFT: [number, number][] = [
   [0, 0],
+  [-60, 0],
   [0, 0],
-  [0, 0],
-  [0, 0],
+  [-36, 0],
   [0, 0],
   [0, 0],
   [0, 0],
@@ -161,6 +161,10 @@ export default function Grade4Demo() {
         .u-pin--edge .u-plate{transform:translate(48px,var(--py,0px))}
         .u-pin--edge-r .u-plate{transform:translate(-14px,var(--py,0px))}
         @media(max-width:700px){.u-plate{transform:translate(var(--px,0px),var(--py,0px))}}
+        /* --px is a delta from the pin's own edge rule, so a plate near an edge can be
+           pulled further in than the edge rule alone. */
+        @media(max-width:700px){.u-pin--edge .u-plate{transform:translate(calc(48px + var(--px,0px)),var(--py,0px))}}
+        @media(max-width:700px){.u-pin--edge-r .u-plate{transform:translate(calc(-14px + var(--px,0px)),var(--py,0px))}}
         @media(max-width:700px){
           .um-scroll{position:absolute;inset:0;width:auto;aspect-ratio:auto;height:100%;max-height:none;overflow:hidden;display:flex;justify-content:center;direction:ltr}
           .um-track{position:relative;inset:auto;height:calc(100% - 50px);margin-top:50px;width:max-content}

@@ -48,6 +48,14 @@ function gradeIsBuilt(n: number): boolean {
   return !!map && ids.every((id) => lessonIds.has(id) && (itemIds.has(id) || id === 'u1l1'));
 }
 
+// What the card says has to match the map behind it: the book has twelve units, and a
+// grade whose twelfth is still being built says so instead of claiming twelve.
+function countLine(n: number): string {
+  const ready = unitIds(n).filter((id) => lessonIds.has(id) && (itemIds.has(id) || id === 'u1l1')).length;
+  if (ready >= 12) return openCount(n) + ' وحدة · افتح الخريطة';
+  return openCount(n) + ' من ١٢ وحدة جاهزة · افتح الخريطة';
+}
+
 function openCount(n: number): string {
   const ar = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
   const n2 = unitIds(n).filter((id) => lessonIds.has(id) && (itemIds.has(id) || id === 'u1l1')).length;
@@ -82,7 +90,7 @@ export default function EnglishGrades() {
                 >
                   <span className="text-4xl font-bold text-[#edc27a]">{g.n}</span>
                   <span className="mt-6 block font-bold">{g.ar}</span>
-                  <span className="mt-1 block text-xs text-[#fff0ce]/60">{openCount(g.n)} وحدة · افتح الخريطة</span>
+                  <span className="mt-1 block text-xs text-[#fff0ce]/60">{countLine(g.n)}</span>
                 </Link>
               ) : (
                 <div aria-disabled="true" className="flex h-full flex-col justify-between rounded-2xl border border-[#fff0ce]/15 bg-[#0b232a]/50 p-4 text-[#fff0ce]/45">
