@@ -3,8 +3,396 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g3u7l1": [
+ {
+  "text": "safety",
+  "ar": "أمان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "dangerous",
+  "ar": "خطير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "safe",
+  "ar": "آمن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "careful",
+  "ar": "خد بالك",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "helmet",
+  "ar": "خوذة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "street",
+  "ar": "شارع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "signs",
+  "ar": "علامات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "rules",
+  "ar": "قواعد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Stop! Don't touch.",
+  "ar": "قف! متلمسش.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Wear your helmet.",
+  "ar": "لبس الخوذة.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g3u8l1": [
+ {
+  "text": "healthy",
+  "ar": "صحي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "unhealthy",
+  "ar": "غير صحي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "vegetables",
+  "ar": "خضار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fruit",
+  "ar": "فاكهة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/apple.webp"
+  }
+ },
+ {
+  "text": "bread",
+  "ar": "عيش",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bread.webp"
+  }
+ },
+ {
+  "text": "milk",
+  "ar": "لبن",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/milk.webp"
+  }
+ },
+ {
+  "text": "water",
+  "ar": "مياه",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/water.webp"
+  }
+ },
+ {
+  "text": "exercise",
+  "ar": "رياضة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Vegetables are healthy.",
+  "ar": "الخضار صحي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I drink water every day.",
+  "ar": "بشرب مياه كل يوم.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/water.webp"
+  }
+ }
+],
+ "g3u9l1": [
+ {
+  "text": "hero",
+  "ar": "بطل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "brave",
+  "ar": "شجاع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "kind",
+  "ar": "طيب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "strong",
+  "ar": "قوي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "helpful",
+  "ar": "بيساعد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/giving-hands.webp"
+  }
+ },
+ {
+  "text": "policeman",
+  "ar": "شرطي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "doctor",
+  "ar": "دكتور",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "teacher",
+  "ar": "معلّم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/teacher.webp"
+  }
+ },
+ {
+  "text": "The doctor helps people.",
+  "ar": "الدكتور بيساعد الناس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "My teacher is kind.",
+  "ar": "معلّمي طيب.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/teacher.webp"
+  }
+ }
+],
+ "g3u10l1": [
+ {
+  "text": "computer",
+  "ar": "كمبيوتر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "tablet",
+  "ar": "تابلت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "phone",
+  "ar": "تليفون",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "robot",
+  "ar": "روبوت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "screen",
+  "ar": "شاشة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "keyboard",
+  "ar": "كيبورد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "password",
+  "ar": "باسورد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "camera",
+  "ar": "كاميرا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I use the computer at school.",
+  "ar": "بستخدم الكمبيوتر في المدرسة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Keep your password safe.",
+  "ar": "خلي الباسورد بتاعك آمن.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g3u11l1": [
+ {
+  "text": "habitat",
+  "ar": "بيت الحيوان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "forest",
+  "ar": "غابة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "ocean",
+  "ar": "محيط",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "desert",
+  "ar": "صحرا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "lion",
+  "ar": "أسد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/lion.webp"
+  }
+ },
+ {
+  "text": "elephant",
+  "ar": "فيل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/elephant.webp"
+  }
+ },
+ {
+  "text": "monkey",
+  "ar": "قرد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/monkey.webp"
+  }
+ },
+ {
+  "text": "bird",
+  "ar": "طير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bird.webp"
+  }
+ },
+ {
+  "text": "The lion lives in the forest.",
+  "ar": "الأسد بيعيش في الغابة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/lion.webp"
+  }
+ },
+ {
+  "text": "We protect nature.",
+  "ar": "إحنا بنحمي الطبيعة.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g3u12l1": [
+ {
+  "text": "honest",
+  "ar": "أمين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "truth",
+  "ar": "الحقيقة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cheating",
+  "ar": "غش",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "choice",
+  "ar": "اختيار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "nervous",
+  "ar": "متوتر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "backpack",
+  "ar": "شنطة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/schoolbag.webp"
+  }
+ },
+ {
+  "text": "I tell the truth.",
+  "ar": "بقول الحقيقة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "That is the honest choice.",
+  "ar": "ده الاختيار الأمين.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g3u1l1": [
  {
   "text": "hello",

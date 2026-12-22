@@ -601,6 +601,112 @@ export const demoLessons=[{
   {...choice("g3u6b6","Which word means يحتفل؟","اختار كلمة يحتفل.","celebrate",["celebrate", "goal", "try"]),type:'word-use'},
   order("g3u6b7","Put the words in order.","بحاول تاني.",["try", "again", "I"],"I try again."),
   order("g3u6b8","Put the words in order.","إحنا بنحتفل بالنجاح.",["success", "We", "celebrate"],"We celebrate success.")
+ ]},
+
+{
+ id:"g3u7l1",hidden:true,name:"الوحدة ٧: الأمان",en:"Safety",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف قواعد الأمان في الشارع والبيت.",
+ vocab:[["safety, dangerous, safe", "أمان, خطير, آمن"], ["careful, helmet, street", "خد بالك, خوذة, شارع"], ["signs, rules", "علامات, قواعد"]],
+ tasks:[
+  {...choice("g3u7o1","You are about to cross the street. What do you do?","هتعدّي الشارع. تعمل إيه؟","Look both ways.",["Run fast.", "Look both ways.", "Close your eyes."]),type:'word-use',opener:true},
+  {...choice("g3u7b1","Which word means أمان؟","اختار كلمة أمان.","safety",["safety", "dangerous", "safe"]),type:'word-use'},
+  listen("g3u7b2","dangerous","dangerous",["safety", "dangerous", "safe"]),
+  {...choice("g3u7b3","Which one is the safe?","اختار آمن.","safe",["safe", "safety", "dangerous"]),type:'word-use'},
+  {...choice("g3u7b4","Which word means خد بالك؟","اختار كلمة خد بالك.","careful",["careful", "safety", "dangerous"]),type:'word-use'},
+  listen("g3u7b5","helmet","helmet",["safety", "helmet", "dangerous"]),
+  {...choice("g3u7b6","Which word means شارع؟","اختار كلمة شارع.","street",["street", "safety", "dangerous"]),type:'word-use'},
+  listen("g3u7b7","signs","signs",["safety", "signs", "dangerous"]),
+  {...choice("g3u7b8","Which one is the rules?","اختار قواعد.","rules",["rules", "safety", "dangerous"]),type:'word-use'},
+  order("g3u7b9","Put the words in order.","قف! متلمسش.",["Don't", "touch", "Stop"],"Stop! Don't touch."),
+  order("g3u7b10","Put the words in order.","لبس الخوذة.",["helmet", "Wear", "your"],"Wear your helmet.")
+ ]},
+
+{
+ id:"g3u8l1",hidden:true,name:"الوحدة ٨: الأكل والصحة",en:"Food and Health",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يفرّق بين الأكل الصحي وغير الصحي.",
+ vocab:[["healthy, unhealthy, vegetables", "صحي, غير صحي, خضار"], ["fruit, bread, milk", "فاكهة, عيش, لبن"], ["water, exercise", "مياه, رياضة"]],
+ tasks:[
+  {...choice("g3u8o1","You want a snack. What is a healthy choice?","عايز سناك. إيه الاختيار الصحي؟","An apple.",["Sweets.", "An apple.", "Soda."]),type:'word-use',opener:true},
+  {...choice("g3u8b1","Which word means صحي؟","اختار كلمة صحي.","healthy",["healthy", "unhealthy", "vegetables"]),type:'word-use'},
+  listen("g3u8b2","unhealthy","unhealthy",["healthy", "unhealthy", "vegetables"]),
+  {...choice("g3u8b3","Which one is the vegetables?","اختار خضار.","vegetables",["vegetables", "healthy", "unhealthy"]),type:'word-use'},
+  {...choice("g3u8b4","Which word means فاكهة؟","اختار كلمة فاكهة.","fruit",["fruit", "healthy", "unhealthy"]),type:'word-use'},
+  listen("g3u8b5","bread","bread",["healthy", "bread", "unhealthy"]),
+  {...choice("g3u8b6","Which word means لبن؟","اختار كلمة لبن.","milk",["milk", "healthy", "unhealthy"]),type:'word-use'},
+  listen("g3u8b7","water","water",["healthy", "water", "unhealthy"]),
+  {...choice("g3u8b8","Which one is the exercise?","اختار رياضة.","exercise",["exercise", "healthy", "unhealthy"]),type:'word-use'},
+  order("g3u8b9","Put the words in order.","الخضار صحي.",["are", "healthy", "Vegetables"],"Vegetables are healthy."),
+  order("g3u8b10","Put the words in order.","بشرب مياه كل يوم.",["water", "every", "day", "I", "drink"],"I drink water every day.")
+ ]},
+
+{
+ id:"g3u9l1",hidden:true,name:"الوحدة ٩: أبطال حوالينا",en:"Heroes Around Us",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن الأبطال اللي بيساعدوا الناس.",
+ vocab:[["hero, brave, kind", "بطل, شجاع, طيب"], ["strong, helpful, policeman", "قوي, بيساعد, شرطي"], ["doctor, teacher", "دكتور, معلّم"]],
+ tasks:[
+  {...choice("g3u9o1","A fire engine passes with its alarm on. What do you say?","عربية مطافي عدّت بالإنذار. تقول إيه؟","They help people.",["They help people.", "Goodbye.", "I'm bored."]),type:'word-use',opener:true},
+  {...choice("g3u9b1","Which word means بطل؟","اختار كلمة بطل.","hero",["hero", "brave", "kind"]),type:'word-use'},
+  listen("g3u9b2","brave","brave",["hero", "brave", "kind"]),
+  {...choice("g3u9b3","Which one is the kind?","اختار طيب.","kind",["kind", "hero", "brave"]),type:'word-use'},
+  {...choice("g3u9b4","Which word means قوي؟","اختار كلمة قوي.","strong",["strong", "hero", "brave"]),type:'word-use'},
+  listen("g3u9b5","helpful","helpful",["hero", "helpful", "brave"]),
+  {...choice("g3u9b6","Which word means شرطي؟","اختار كلمة شرطي.","policeman",["policeman", "hero", "brave"]),type:'word-use'},
+  listen("g3u9b7","doctor","doctor",["hero", "doctor", "brave"]),
+  {...choice("g3u9b8","Which one is the teacher?","اختار معلّم.","teacher",["teacher", "hero", "brave"]),type:'word-use'},
+  order("g3u9b9","Put the words in order.","الدكتور بيساعد الناس.",["doctor", "helps", "people", "The"],"The doctor helps people."),
+  order("g3u9b10","Put the words in order.","معلّمي طيب.",["is", "kind", "My", "teacher"],"My teacher is kind.")
+ ]},
+
+{
+ id:"g3u10l1",hidden:true,name:"الوحدة ١٠: بنعيش مع التكنولوجيا",en:"Living with Technology",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف الأجهزة ويستخدمها بأمان.",
+ vocab:[["computer, tablet, phone", "كمبيوتر, تابلت, تليفون"], ["robot, screen, keyboard", "روبوت, شاشة, كيبورد"], ["password, camera", "باسورد, كاميرا"]],
+ tasks:[
+  {...choice("g3u10o1","A stranger asks for your password. What do you say?","حد غريب بيطلب الباسورد بتاعك. تقول إيه؟","No, I can't share it.",["Here it is.", "No, I can't share it.", "I'm fine."]),type:'word-use',opener:true},
+  {...choice("g3u10b1","Which word means كمبيوتر؟","اختار كلمة كمبيوتر.","computer",["computer", "tablet", "phone"]),type:'word-use'},
+  listen("g3u10b2","tablet","tablet",["computer", "tablet", "phone"]),
+  {...choice("g3u10b3","Which one is the phone?","اختار تليفون.","phone",["phone", "computer", "tablet"]),type:'word-use'},
+  {...choice("g3u10b4","Which word means روبوت؟","اختار كلمة روبوت.","robot",["robot", "computer", "tablet"]),type:'word-use'},
+  listen("g3u10b5","screen","screen",["computer", "screen", "tablet"]),
+  {...choice("g3u10b6","Which word means كيبورد؟","اختار كلمة كيبورد.","keyboard",["keyboard", "computer", "tablet"]),type:'word-use'},
+  listen("g3u10b7","password","password",["computer", "password", "tablet"]),
+  {...choice("g3u10b8","Which one is the camera?","اختار كاميرا.","camera",["camera", "computer", "tablet"]),type:'word-use'},
+  order("g3u10b9","Put the words in order.","بستخدم الكمبيوتر في المدرسة.",["use", "the", "computer", "at", "school", "I"],"I use the computer at school."),
+  order("g3u10b10","Put the words in order.","خلي الباسورد بتاعك آمن.",["password", "safe", "Keep", "your"],"Keep your password safe.")
+ ]},
+
+{
+ id:"g3u11l1",hidden:true,name:"الوحدة ١١: الحيوانات وبيوتها",en:"Animals & Habitats",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف بيوت الحيوانات وإيه اللي بيحميها.",
+ vocab:[["habitat, forest, ocean", "بيت الحيوان, غابة, محيط"], ["desert, lion, elephant", "صحرا, أسد, فيل"], ["monkey, bird", "قرد, طير"]],
+ tasks:[
+  {...choice("g3u11o1","You see a wild animal in the forest. What do you do?","شفت حيوان بري في الغابة. تعمل إيه؟","Stay away and watch.",["Run to it.", "Stay away and watch.", "Touch it."]),type:'word-use',opener:true},
+  {...choice("g3u11b1","Which word means بيت الحيوان؟","اختار كلمة بيت الحيوان.","habitat",["habitat", "forest", "ocean"]),type:'word-use'},
+  listen("g3u11b2","forest","forest",["habitat", "forest", "ocean"]),
+  {...choice("g3u11b3","Which one is the ocean?","اختار محيط.","ocean",["ocean", "habitat", "forest"]),type:'word-use'},
+  {...choice("g3u11b4","Which word means صحرا؟","اختار كلمة صحرا.","desert",["desert", "habitat", "forest"]),type:'word-use'},
+  listen("g3u11b5","lion","lion",["habitat", "lion", "forest"]),
+  {...choice("g3u11b6","Which word means فيل؟","اختار كلمة فيل.","elephant",["elephant", "habitat", "forest"]),type:'word-use'},
+  listen("g3u11b7","monkey","monkey",["habitat", "monkey", "forest"]),
+  {...choice("g3u11b8","Which one is the bird?","اختار طير.","bird",["bird", "habitat", "forest"]),type:'word-use'},
+  order("g3u11b9","Put the words in order.","الأسد بيعيش في الغابة.",["lion", "lives", "in", "the", "forest", "The"],"The lion lives in the forest."),
+  order("g3u11b10","Put the words in order.","إحنا بنحمي الطبيعة.",["nature", "We", "protect"],"We protect nature.")
+ ]},
+
+{
+ id:"g3u12l1",hidden:true,name:"الوحدة ١٢: حكاية الاختيار الأمين",en:"Story: The Honest Choice",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي عن الصدق والاختيار الصح.",
+ vocab:[["honest, truth, cheating", "أمين, الحقيقة, غش"], ["choice, nervous, backpack", "اختيار, متوتر, شنطة"]],
+ tasks:[
+  {...choice("g3u12o1","A friend asks to copy your answers. What do you say?","صاحبك بيقولك انقل إجاباتك. تقول إيه؟","No, that is cheating.",["Take them.", "No, that is cheating.", "I'm fine."]),type:'word-use',opener:true},
+  {...choice("g3u12b1","Which word means أمين؟","اختار كلمة أمين.","honest",["honest", "truth", "cheating"]),type:'word-use'},
+  listen("g3u12b2","truth","truth",["honest", "truth", "cheating"]),
+  {...choice("g3u12b3","Which one is the cheating?","اختار غش.","cheating",["cheating", "honest", "truth"]),type:'word-use'},
+  {...choice("g3u12b4","Which word means اختيار؟","اختار كلمة اختيار.","choice",["choice", "honest", "truth"]),type:'word-use'},
+  listen("g3u12b5","nervous","nervous",["honest", "nervous", "truth"]),
+  {...choice("g3u12b6","Which word means شنطة؟","اختار كلمة شنطة.","backpack",["backpack", "honest", "truth"]),type:'word-use'},
+  order("g3u12b7","Put the words in order.","بقول الحقيقة.",["tell", "the", "truth", "I"],"I tell the truth."),
+  order("g3u12b8","Put the words in order.","ده الاختيار الأمين.",["the", "honest", "choice", "That", "is"],"That is the honest choice.")
  ]}
 ];
 lessons.push(...demoLessons);
