@@ -10,7 +10,7 @@ import {GET as resource} from '@/app/api/english-adventure/[resource]/route';
  */
 const DEMO_LESSON = 'g5u1l1';
 /** The units of the book's Grade 5 year that are built that have a lesson page. */
-const UNITS = new Set(['g5u1l1','g5u2l1','g5u3l1','g5u4l1','g5u5l1','g5u6l1','g5u7l1','g5u8l1','g5u9l1']);
+const UNITS = new Set(['g5u1l1','g5u2l1','g5u3l1','g5u4l1','g5u5l1','g5u6l1','g5u7l1','g5u8l1','g5u9l1','g5u10l1']);
 
 export async function GET(request: Request, ctx: {params: Promise<{resource: string}>}) {
   if (process.env.VERCEL_ENV !== 'preview') return new Response('Not found', {status: 404});

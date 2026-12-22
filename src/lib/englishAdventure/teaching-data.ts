@@ -3,8 +3,232 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u10l1","g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u10l1": [
+ {
+  "text": "police dog",
+  "ar": "كلب شرطة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "guide dog",
+  "ar": "كلب بيقود المكفوفين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "criminals",
+  "ar": "مجرمين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "water buffalo",
+  "ar": "جاموسة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pigeon",
+  "ar": "حمامة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "falcon",
+  "ar": "صقر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "gecko",
+  "ar": "برص",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "scarab beetle",
+  "ar": "خنفساء الجعران",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "ploughs",
+  "ar": "يحرث",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "crops",
+  "ar": "محاصيل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "giants",
+  "ar": "عمالقة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "loads",
+  "ar": "أحمال",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "containers",
+  "ar": "حاويات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "ripe",
+  "ar": "ناضج",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "routes",
+  "ar": "مسارات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "milking",
+  "ar": "يحلب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sweeter",
+  "ar": "أحلى",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "grain",
+  "ar": "حبوب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "watching over",
+  "ar": "بيراقب ويحرس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "barn",
+  "ar": "حظيرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "carts",
+  "ar": "عربات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "narrator",
+  "ar": "راوي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "egrets",
+  "ar": "أبو قردان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "raids",
+  "ar": "هجمات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "beak",
+  "ar": "منقار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "hoppers",
+  "ar": "حشرات نطاطة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bother",
+  "ar": "يزعج",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "common sight",
+  "ar": "منظر مألوف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pest",
+  "ar": "حشرة ضارة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "elegant",
+  "ar": "أنيق",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The police dog is helping the officer today.",
+  "ar": "كلب الشرطة بيساعد الضابط النهاردة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Water buffalo help farmers in the fields every day.",
+  "ar": "الجاموسة بتساعد الفلاحين في الحقول كل يوم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The pigeon is carrying a message now.",
+  "ar": "الحمامة شايلة رسالة دلوقتي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Geckos eat insects at night.",
+  "ar": "البرص بياكل الحشرات بالليل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Farmers are ploughing the field this morning.",
+  "ar": "الفلاحين بيحرثوا الأرض الصبح ده.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The falcon is watching over the crops.",
+  "ar": "الصقر بيراقب المحاصيل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Scarab beetles push balls of dung along the ground.",
+  "ar": "خنافس الجعران بتدفع كور الزبل على الأرض.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u9l1": [
  {
   "text": "suitcase",
