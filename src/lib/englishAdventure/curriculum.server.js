@@ -1069,7 +1069,7 @@ export const demoLessons=[{
   order("g5u1b15","Put the words in order.","إحنا دايمًا بنهتم بالحيوانات.",["for", "the", "animals", "We", "always", "care"],"We always care for the animals."),
   order("g5u1b16","Put the words in order.","الشجرة بتدينا ظل.",["shade", "The", "tree", "gives", "us"],"The tree gives us shade.")
  ]},
-,{
+{
  id:"g5u2l1",hidden:true,name:"الوحدة ٢: جسمي الصحي",en:"My Healthy Body",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن أجهزة جسمه وعن عادات صحية، ويستخدم a و an و some و any.",
  vocab:[["fit, mental health, stressed", "لائق, الصحة النفسية, متوتر"], ["lungs, muscels, organ", "الرئتين, العضلات, عضو"], ["blood vessels, fist, oxygen", "الأوعية الدموية, قبضة اليد, أكسجين"], ["nutrients, a healthy habit, rest", "عناصر غذائية, عادة صحية, يرتاح"]],
