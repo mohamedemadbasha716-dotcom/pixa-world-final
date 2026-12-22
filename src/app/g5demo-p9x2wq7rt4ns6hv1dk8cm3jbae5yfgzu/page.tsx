@@ -58,9 +58,9 @@ const PINS: [number, number][] = [
   [36, 47],
   [61, 47],
   [87, 47],
-  [12, 73],
   [36, 81],
   [61, 80],
+  [12, 73],
   [87, 77],
 ];
 // The portrait picture is a different composition, so the phone carries its own
