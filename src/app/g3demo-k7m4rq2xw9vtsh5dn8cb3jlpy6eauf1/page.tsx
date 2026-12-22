@@ -82,12 +82,14 @@ export default function Grade3Demo() {
     try { wanted = new URLSearchParams(location.search).get('lesson') || ''; } catch { return; }
     if (wanted && BUILT.has(wanted)) setOpen(wanted);
   }, [signedIn]);
-  const PREVIEW_DOOR = process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview';
+  // The production host is the only one that refuses the door; everywhere else the
+  // server-side guard decides, and it answers 404 unless this is a preview build.
+  const previewDoor = () => { try { return location.hostname !== 'pixa-world.vercel.app'; } catch { return false; } };
   const tap = (id: string) => {
     if (!LESSON_READY || !BUILT.has(id)) return;
     // A preview build is for review: the demo door plays without an account there, and
     // nowhere else. Production always sends the child to sign in.
-    if (signedIn || PREVIEW_DOOR) { setOpen(id); return; }
+    if (signedIn || previewDoor()) { setOpen(id); return; }
     router.push('/login?next=' + encodeURIComponent('/g3demo-k7m4rq2xw9vtsh5dn8cb3jlpy6eauf1?lesson=' + id));
   };
   if (open) {
