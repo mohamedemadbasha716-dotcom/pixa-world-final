@@ -182,7 +182,7 @@ export const demoLessons=[{
 {
  id:"g2u4l1",hidden:true,name:"الوحدة ٤: حياتنا اليومية",en:"Everyday Life",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرّف أفراد أسرته ويسأل عنهم.",
- vocab:[["mother, father, sister", "أم, أب, أخت"], ["brother, grandmother, grandfather", "أخ, جدّة, جدّ"], ["family, baby, nose", "أسرة, طفل رضيع, مناخير"], ["rose, glue, cube", "وردة, صمغ, مكعب"], ["thin, thick, thumb", "رقيق, تخين, إبهام"], ["tooth, thunder, math", "سنة, رعد, حساب"]],
+ vocab:[["mother, father, sister", "أم, أب, أخت"], ["brother, grandmother, grandfather", "أخ, جدّة, جدّ"], ["family, baby, nose", "أسرة, طفل رضيع, مناخير"], ["rose, glue, cube", "وردة, صمغ, مكعب"], ["thin, thick, thumb", "رقيق, تخين, إبهام"], ["teeth, thunder, math", "أسنان, رعد, حساب"]],
  tasks:[
   {...choice("g2u4o1","Someone knocks. You open the door and see your family. What do you say?","حد خبط. فتحت الباب ولقيت أسرتك. تقول إيه؟","Hello!",["Goodbye!", "Hello!", "Thank you!"]),type:'word-use',opener:true},
   {...choice("g2u4b1","Which word means أم؟","اختار كلمة أم.","mother",["mother", "father", "sister"]),type:'word-use'},
@@ -200,7 +200,7 @@ export const demoLessons=[{
   {...choice("g2u4b13","Which one is thin?","اختار رقيق.","thin",["thin", "mother", "father"]),type:'word-use'},
   {...choice("g2u4b14","Which word means تخين؟","اختار كلمة تخين.","thick",["thick", "mother", "father"]),type:'word-use'},
   listen("g2u4b15","thumb","thumb",["mother", "thumb", "father"]),
-  {...choice("g2u4b16","Which word means سنة؟","اختار كلمة سنة.","tooth",["tooth", "mother", "father"]),type:'word-use'},
+  {...choice("g2u4b16","Which word means أسنان؟","اختار كلمة أسنان.","teeth",["teeth", "mother", "father"]),type:'word-use'},
   listen("g2u4b17","thunder","thunder",["mother", "thunder", "father"]),
   {...choice("g2u4b18","Which one is the math?","اختار حساب.","math",["math", "mother", "father"]),type:'word-use'},
   order("g2u4b19","Put the words in order.","ده مين؟",["this", "Who's"],"Who's this?"),

@@ -2593,11 +2593,11 @@ const data:Record<string,TeachingItem[]>={
   }
  },
  {
-  "text": "tooth",
-  "ar": "سنة",
+  "text": "teeth",
+  "ar": "أسنان",
   "kind": "word",
   "art": {
-   "img": "illustrated/tooth.webp"
+   "img": "illustrated/teeth.webp"
   }
  },
  {

@@ -1,5 +1,5 @@
 import {chromium} from 'playwright';
-const U='https://pixa-world-qcs37trfr-mo10.vercel.app/g4demo-rpe915vtm0az9h0h73sfm0p4ra1mvxos';
+const U='https://pixa-world-1wkzrbgx9-mo10.vercel.app/g4demo-rpe915vtm0az9h0h73sfm0p4ra1mvxos';
 const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome'});
 const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
 const p=await c.newPage();
