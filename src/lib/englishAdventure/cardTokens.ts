@@ -82,6 +82,8 @@ export const CARD_CSS = `
 .tw-lesson{flex:0 0 auto!important;max-width:max-content!important;width:auto!important;display:inline-block!important;background:rgba(11,18,32,.92)!important;border:1px solid rgba(253,230,138,.4)!important;border-radius:999px!important;padding:5px 12px!important;font-size:13px!important}
 .tw-hud .tw-logo{width:34px!important;height:34px!important}
 ${WRITE_CARD_CSS}
+.tw-prompt{max-width:560px;margin:0 auto 10px;text-align:center;font-weight:900;font-size:19px;line-height:1.35;color:#fff0cf;direction:ltr;unicode-bidi:isolate}
+@media(max-width:700px){.tw-prompt{font-size:17px;margin-bottom:8px}}
 `;
 
 /**
