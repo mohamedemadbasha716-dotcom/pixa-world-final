@@ -32,6 +32,15 @@ const PINS_TALL: [number, number][] = [
   [20, 88], [63, 79], [40, 67], [22, 54], [80, 51], [80, 38],
   [25, 40], [17, 29], [78, 28], [55, 20], [40, 12], [80, 8],
 ];
+// Where each plate sits relative to its number on the phone, in px. The picture is
+// crowded at the top and in the middle: a plate that is merely centred on its own
+// number there lands on the next landmark's plate. Each pair is pulled apart and a
+// few plates are lifted above their number, so every landmark stays visible under
+// its own plate.
+const PLATE_SHIFT: [number, number][] = [
+  [0, 0], [0, 0], [0, 0], [0, 0], [-18, 0], [-18, 0],
+  [0, 0], [14, 0], [0, -40], [0, 0], [0, 0], [-22, 8],
+];
 
 export default function Grade2Demo() {
   return (
@@ -44,22 +53,23 @@ export default function Grade2Demo() {
         .um-art--tall{display:none}
         .u-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
         .u-num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#020617;background:linear-gradient(#fef3c7,#f59e0b);border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
-        .u-plate{background:#0b1220;border:1px solid rgba(253,230,138,.55);border-radius:12px;padding:3px 8px;font-size:10px;font-weight:800;max-width:112px;text-align:center;color:#f8fafc;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+        .u-plate{background:rgba(11,18,32,.72);border:1px solid rgba(253,230,138,.5);border-radius:12px;padding:3px 8px;font-size:10px;font-weight:800;max-width:104px;line-height:1.3;text-align:center;color:#f8fafc;box-shadow:0 6px 16px rgba(0,0,0,.45)}
         .u-lock{opacity:.55;cursor:default}
         .u-lock .u-num{background:linear-gradient(#475569,#1e293b);color:#e2e8f0;border-color:#94a3b8}
         .u-hint{display:none}
         /* The number always sits on its landmark. On a phone the plate of a pin
            near an edge is nudged inwards, so a long unit name is not cut off. */
-        .u-pin--edge .u-plate{transform:translateX(48px)}
-        .u-pin--edge-r .u-plate{transform:translateX(-14px)}
+        .u-pin--edge .u-plate{transform:translate(48px,var(--py,0px))}
+        .u-pin--edge-r .u-plate{transform:translate(-14px,var(--py,0px))}
+        @media(max-width:700px){.u-plate{transform:translate(var(--px,0px),var(--py,0px))}}
         @media(max-width:700px){
           .um-scroll{position:absolute;inset:0;width:auto;aspect-ratio:auto;height:100%;max-height:none;overflow:hidden;display:flex;justify-content:center;direction:ltr}
-          .um-track{position:relative;inset:auto;height:100%;width:max-content}
+          .um-track{position:relative;inset:auto;height:calc(100% - 50px);margin-top:50px;width:max-content}
           .um-art--wide{display:none}
           .um-art--tall{display:block;position:relative;inset:auto;width:auto;height:100%;max-width:none;object-fit:fill}
           .u-pin{left:var(--mx);top:var(--my)}
           .u-num{width:44px;height:44px;font-size:19px}
-          .u-plate{font-size:12px;max-width:130px}
+          .u-plate{font-size:10.5px;max-width:96px;line-height:1.3;padding:2px 6px;background:rgba(11,18,32,.7)}
           .u-hint{display:grid;place-items:center;position:absolute;top:0;bottom:0;right:0;width:54px;background:linear-gradient(90deg,#02061700,#020617e0);color:#fde68a;pointer-events:none;animation:umHint 1.9s ease-in-out infinite}
         }
         @keyframes umHint{0%,100%{opacity:.45;transform:translateX(4px)}50%{opacity:1;transform:translateX(-4px)}}
@@ -71,7 +81,7 @@ export default function Grade2Demo() {
             <img className="um-art um-art--wide" src="/api/english-adventure/assets/grade2-map.webp" alt="خريطة وحدات الصف الثاني: مدرسة وجنينة الأشكال وملعب وبيوت الحتة وبيت البوابة وبيت مفتوح من جوه وحديقة فيها مقعد وسلة دكاكين وملعب رياضي وطريق فيه أتوبيس وعربية وعجلة وأهرامات بجمل وبيك نيك العيلة"/>
             <img className="um-art um-art--tall" src="/api/english-adventure/assets/grade2-map-portrait.webp" alt="خريطة وحدات الصف الثاني على الموبايل: نفس الاثناشر محطة"/>
             {UNITS.map((name, i) => (
-              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%'} as React.CSSProperties} onClick={LESSON_READY && i === 0 ? () => {} : undefined} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
+              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%', ['--px' as string]: PLATE_SHIFT[i][0] + 'px', ['--py' as string]: PLATE_SHIFT[i][1] + 'px'} as React.CSSProperties} onClick={LESSON_READY && i === 0 ? () => {} : undefined} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
                 <span className="u-num">{i + 1}</span>
                 <span className="u-plate" lang="en" dir="ltr">{name}</span>
               </button>
