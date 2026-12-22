@@ -3,8 +3,151 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u9l1": [
+ {
+  "text": "a carton of",
+  "ar": "كرتونة من",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "a bar of",
+  "ar": "قطعة (شوكولاتة)",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "a packet of",
+  "ar": "كيس من",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "a bottle of",
+  "ar": "إزازة من",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "a slice of",
+  "ar": "شريحة من",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "a piece of",
+  "ar": "حِتّة من",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "food packaging",
+  "ar": "تغليف الأكل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "neighborhood",
+  "ar": "حيّ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "vegetables",
+  "ar": "خضار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "elderly lady",
+  "ar": "ست كبيرة في السن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "climb the steps",
+  "ar": "يطلع السلالم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "delivering",
+  "ar": "بيوصّل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "promised",
+  "ar": "وعد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "picnic",
+  "ar": "فسحة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "healthy",
+  "ar": "صحي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "share",
+  "ar": "يشارك",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/share.webp"
+  }
+ },
+ {
+  "text": "dessert",
+  "ar": "حلو",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "leftovers",
+  "ar": "بواقي الأكل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "crunchy",
+  "ar": "مقرمش",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I bought a carton of milk.",
+  "ar": "أنا اشتريت كرتونة لبن.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "She ate a slice of cake.",
+  "ar": "هي أكلت شريحة تورتة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We had a picnic in the park.",
+  "ar": "إحنا عملنا فسحة في الحديقة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Don't waste the leftovers.",
+  "ar": "مترميش بواقي الأكل.",
+  "kind": "sentence",
+  "art": {}
+ }
+ ],
+
  "g4u8l1": [
  {
   "text": "reuse",

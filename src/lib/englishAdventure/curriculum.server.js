@@ -957,6 +957,36 @@ export const demoLessons=[{
   order("g4u8b17","Put the words in order.","إعادة التدوير بتساعد كوكبنا.",["planet", "Recycling", "helps", "our"],"Recycling helps our planet."),
   order("g4u8b18","Put the words in order.","مترميش زبالة في الشارع.",["the", "street", "Don't", "throw", "litter", "in"],"Don't throw litter in the street.")
  ]},
+{
+ id:"g4u9l1",hidden:true,name:"الوحدة ٩: إيه اللي في الشنطة؟",en:"What's in the Package?",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن الكميات والتغليف والأكل.",
+ vocab:[["a carton of, a bar of, a packet of", "كرتونة من, قطعة (شوكولاتة), كيس من"], ["a bottle of, a slice of, a piece of", "إزازة من, شريحة من, حِتّة من"], ["food packaging, neighborhood, vegetables", "تغليف الأكل, حيّ, خضار"], ["elderly lady, climb the steps, delivering", "ست كبيرة في السن, يطلع السلالم, بيوصّل"], ["promised, picnic, healthy", "وعد, فسحة, صحي"], ["share, dessert, leftovers", "يشارك, حلو, بواقي الأكل"], ["crunchy", "مقرمش"]],
+ tasks:[
+  {...choice("g4u9o1","You are carrying a heavy bag of food to your grandmother's house. What are you doing?","إنت شايل شنطة أكل تقيلة وتروح بيها لبيت ستك. إنت بتعمل إيه؟","Delivering food.",["Delivering food.", "Climbing the steps.", "Eating dessert."]),type:'word-use',opener:true},
+  {...choice("g4u9b1","Which word means كرتونة من؟","اختار كلمة كرتونة من.","a carton of",["a carton of", "a bar of", "a packet of"]),type:'word-use'},
+  listen("g4u9b2","a bar of","a bar of",["a carton of", "a bar of", "a packet of"]),
+  {...choice("g4u9b3","Which one is the a packet of?","اختار كيس من.","a packet of",["a packet of", "a carton of", "a bar of"]),type:'word-use'},
+  {...choice("g4u9b4","Which word means إزازة من؟","اختار كلمة إزازة من.","a bottle of",["a bottle of", "a carton of", "a bar of"]),type:'word-use'},
+  listen("g4u9b5","a slice of","a slice of",["a carton of", "a slice of", "a bar of"]),
+  {...choice("g4u9b6","Which word means حِتّة من؟","اختار كلمة حِتّة من.","a piece of",["a piece of", "a carton of", "a bar of"]),type:'word-use'},
+  listen("g4u9b7","food packaging","food packaging",["a carton of", "food packaging", "a bar of"]),
+  {...choice("g4u9b8","Which one is the neighborhood?","اختار حيّ.","neighborhood",["neighborhood", "a carton of", "a bar of"]),type:'word-use'},
+  {...choice("g4u9b9","Which word means خضار؟","اختار كلمة خضار.","vegetables",["vegetables", "a carton of", "a bar of"]),type:'word-use'},
+  listen("g4u9b10","elderly lady","elderly lady",["a carton of", "elderly lady", "a bar of"]),
+  {...choice("g4u9b11","Which word means يطلع السلالم؟","اختار كلمة يطلع السلالم.","climb the steps",["climb the steps", "a carton of", "a bar of"]),type:'word-use'},
+  listen("g4u9b12","delivering","delivering",["a carton of", "delivering", "a bar of"]),
+  {...choice("g4u9b13","Which one is the promised?","اختار وعد.","promised",["promised", "a carton of", "a bar of"]),type:'word-use'},
+  {...choice("g4u9b14","Which word means فسحة؟","اختار كلمة فسحة.","picnic",["picnic", "a carton of", "a bar of"]),type:'word-use'},
+  listen("g4u9b15","healthy","healthy",["a carton of", "healthy", "a bar of"]),
+  {...choice("g4u9b16","Which word means يشارك؟","اختار كلمة يشارك.","share",["share", "a carton of", "a bar of"]),type:'word-use'},
+  listen("g4u9b17","dessert","dessert",["a carton of", "dessert", "a bar of"]),
+  {...choice("g4u9b18","Which one is the leftovers?","اختار بواقي الأكل.","leftovers",["leftovers", "a carton of", "a bar of"]),type:'word-use'},
+  {...choice("g4u9b19","Which word means مقرمش؟","اختار كلمة مقرمش.","crunchy",["crunchy", "a carton of", "a bar of"]),type:'word-use'},
+  order("g4u9b20","Put the words in order.","أنا اشتريت كرتونة لبن.",["bought", "a", "carton", "of", "milk", "I"],"I bought a carton of milk."),
+  order("g4u9b21","Put the words in order.","هي أكلت شريحة تورتة.",["a", "slice", "of", "cake", "She", "ate"],"She ate a slice of cake."),
+  order("g4u9b22","Put the words in order.","إحنا عملنا فسحة في الحديقة.",["picnic", "in", "the", "park", "We", "had", "a"],"We had a picnic in the park."),
+  order("g4u9b23","Put the words in order.","مترميش بواقي الأكل.",["waste", "the", "leftovers", "Don't"],"Don't waste the leftovers.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
