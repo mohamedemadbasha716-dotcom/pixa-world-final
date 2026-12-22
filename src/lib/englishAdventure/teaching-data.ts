@@ -156,7 +156,7 @@ const data:Record<string,TeachingItem[]>={
  },
  {
   "text": "careful",
-  "ar": "خد بالك",
+  "ar": "حذر",
   "kind": "word",
   "art": {}
  },
@@ -256,7 +256,7 @@ const data:Record<string,TeachingItem[]>={
  },
  {
   "text": "Vegetables are healthy.",
-  "ar": "الخضار صحي.",
+  "ar": "الخضار صحية.",
   "kind": "sentence",
   "art": {}
  },
@@ -296,7 +296,7 @@ const data:Record<string,TeachingItem[]>={
  },
  {
   "text": "helpful",
-  "ar": "بيساعد",
+  "ar": "متعاون",
   "kind": "word",
   "art": {
    "img": "illustrated/giving-hands.webp"
@@ -541,25 +541,25 @@ const data:Record<string,TeachingItem[]>={
  {
   "text": "good morning",
   "ar": "صباح الخير",
-  "kind": "word",
+  "kind": "sentence",
   "art": {}
  },
  {
   "text": "see you later",
   "ar": "أشوفك بعدين",
-  "kind": "word",
+  "kind": "sentence",
   "art": {}
  },
  {
   "text": "nice to meet you",
   "ar": "تشرّفت بمعرفتك",
-  "kind": "word",
+  "kind": "sentence",
   "art": {}
  },
  {
   "text": "thank you",
   "ar": "شكرًا",
-  "kind": "word",
+  "kind": "sentence",
   "art": {
    "img": "illustrated/thanks.webp"
   }
@@ -908,7 +908,7 @@ const data:Record<string,TeachingItem[]>={
  },
  {
   "text": "practice",
-  "ar": "يتدرب",
+  "ar": "تدريب",
   "kind": "word",
   "art": {}
  },
@@ -1329,7 +1329,7 @@ const data:Record<string,TeachingItem[]>={
   "ar": "صاحب",
   "kind": "word",
   "art": {
-   "img": "illustrated/family.webp"
+   "img": "illustrated/friend.webp"
   }
  },
  {
@@ -2937,8 +2937,8 @@ const data:Record<string,TeachingItem[]>={
 ],
  "u1l1": [
   {"text": "book", "ar": "كتاب", "kind": "word", "art": {"svg": "<rect x=\"6\" y=\"6\" width=\"308\" height=\"328\" rx=\"34\" fill=\"#f7efe0\"/><rect x=\"74\" y=\"92\" width=\"172\" height=\"156\" rx=\"14\" fill=\"#3887dc\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"3\"/><rect x=\"90\" y=\"108\" width=\"140\" height=\"124\" rx=\"8\" fill=\"#f7f6ed\"/><path d=\"M160 108v124\" stroke=\"#c9c3b0\" stroke-width=\"5\"/><path d=\"M104 128h40M104 146h40M104 164h40M176 128h40M176 146h40M176 164h40\" stroke=\"#b9c6d6\" stroke-width=\"7\" stroke-linecap=\"round\"/><rect x=\"74\" y=\"92\" width=\"18\" height=\"156\" rx=\"8\" fill=\"#2b6cb0\"/>"}},
-  {"text": "pen", "ar": "قلم", "kind": "word", "art": {"svg": "<rect x=\"6\" y=\"6\" width=\"308\" height=\"328\" rx=\"34\" fill=\"#f7efe0\"/><g transform=\"rotate(38 160 170)\"><rect x=\"138\" y=\"74\" width=\"44\" height=\"150\" rx=\"10\" fill=\"#f4ca47\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"3\"/><rect x=\"138\" y=\"74\" width=\"44\" height=\"26\" rx=\"10\" fill=\"#e0453f\"/><path d=\"M138 224h44l-22 42z\" fill=\"#35486b\"/><circle cx=\"160\" cy=\"252\" r=\"4\" fill=\"#f7f6ed\"/></g><path d=\"M104 236h112\" stroke=\"#d9d2c2\" stroke-width=\"6\" stroke-linecap=\"round\" opacity=\".6\"/>"}},
-  {"text": "bag", "ar": "شنطة", "kind": "word", "art": {"svg": "<rect x=\"6\" y=\"6\" width=\"308\" height=\"328\" rx=\"34\" fill=\"#f7efe0\"/><path d=\"M126 104q34 -44 68 0\" stroke=\"#8a5a2b\" stroke-width=\"12\" fill=\"none\" stroke-linecap=\"round\"/><rect x=\"84\" y=\"104\" width=\"152\" height=\"132\" rx=\"22\" fill=\"#e0699a\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"3\"/><rect x=\"84\" y=\"150\" width=\"152\" height=\"26\" fill=\"#c9557f\"/><rect x=\"140\" y=\"140\" width=\"40\" height=\"46\" rx=\"8\" fill=\"#f4ca47\" stroke=\"rgba(0,0,0,.12)\" stroke-width=\"2\"/><rect x=\"96\" y=\"188\" width=\"34\" height=\"30\" rx=\"8\" fill=\"#f7f6ed\" opacity=\".55\"/>"}},
+  {"text": "pen", "ar": "قلم", "kind": "word", "art": {"img": "illustrated/pen.webp"}},
+  {"text": "bag", "ar": "شنطة", "kind": "word", "art": {"img": "illustrated/schoolbag.webp"}},
   {"text": "desk", "ar": "مكتب", "kind": "word", "art": {"svg": "<rect x=\"6\" y=\"6\" width=\"308\" height=\"328\" rx=\"34\" fill=\"#f7efe0\"/><rect x=\"66\" y=\"126\" width=\"188\" height=\"24\" rx=\"8\" fill=\"#b5793f\" stroke=\"rgba(0,0,0,.14)\" stroke-width=\"3\"/><rect x=\"84\" y=\"150\" width=\"18\" height=\"86\" rx=\"6\" fill=\"#8a5a2b\"/><rect x=\"218\" y=\"150\" width=\"18\" height=\"86\" rx=\"6\" fill=\"#8a5a2b\"/><rect x=\"150\" y=\"150\" width=\"66\" height=\"58\" rx=\"8\" fill=\"#9c6733\"/><rect x=\"158\" y=\"160\" width=\"50\" height=\"14\" rx=\"6\" fill=\"#f7f6ed\" opacity=\".8\"/><rect x=\"158\" y=\"180\" width=\"50\" height=\"14\" rx=\"6\" fill=\"#f7f6ed\" opacity=\".55\"/><rect x=\"104\" y=\"96\" width=\"46\" height=\"30\" rx=\"5\" fill=\"#3887dc\"/><rect x=\"108\" y=\"90\" width=\"38\" height=\"8\" rx=\"4\" fill=\"#2b6cb0\"/>"}}
  ],
  "family": [

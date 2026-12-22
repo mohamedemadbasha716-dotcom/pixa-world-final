@@ -1,0 +1,14 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome'});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
+await c.addInitScript(()=>localStorage.setItem('pixa_a2hs_installed','1'));
+const p=await c.newPage();
+p.on('pageerror',e=>console.log('PAGEERR', String(e).slice(0,180)));
+await p.goto('http://localhost:3144/g3demo-k7m4rq2xw9vtsh5dn8cb3jlpy6eauf1',{waitUntil:'domcontentloaded'});
+await p.waitForSelector('.u-pin');
+await p.locator('.u-pin').nth(0).click({force:true});
+await p.waitForTimeout(2500);
+await p.screenshot({path:'/downloads/door-after-pin.png'});
+console.log('after pin body:', (await p.evaluate(()=>document.body.innerText)).slice(0,200).replace(/\n+/g,' | '));
+console.log('iframes:', p.frames().length);
+await b.close();

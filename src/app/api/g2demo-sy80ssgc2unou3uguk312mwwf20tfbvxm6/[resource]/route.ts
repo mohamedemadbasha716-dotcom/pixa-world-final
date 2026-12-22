@@ -30,5 +30,13 @@ export async function GET(request: Request, ctx: {params: Promise<{resource: str
   const secret = process.env.PIXA_QA_UNLOCK === '1' ? process.env.PIXA_QA_UNLOCK_TOKEN || '' : '';
   const headers = new Headers(request.headers);
   headers.set('cookie', 'pixa-qa=' + secret);
-  return resource(new Request(url.toString(), {headers, method: 'GET'}), {params: Promise.resolve({resource: name})});
+  const answer = await resource(new Request(url.toString(), {headers, method: 'GET'}), {params: Promise.resolve({resource: name})});
+  // The lesson's own calls come from the child's browser, not from this route. Hand the
+  // browser the same cookie on the way out, or the play app cannot bootstrap and every
+  // station answers «المحطة مش متاحة». This route 404s anywhere but a preview build, so
+  // the cookie cannot leave preview.
+  if (!secret) return answer;
+  const out = new Response(answer.body, answer);
+  out.headers.set('Set-Cookie', 'pixa-qa=' + secret + '; Path=/; SameSite=Lax');
+  return out;
 }

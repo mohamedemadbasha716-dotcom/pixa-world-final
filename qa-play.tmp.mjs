@@ -1,0 +1,12 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome'});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
+await c.addCookies([{name:'pixa-qa',value:'localdevtoken',domain:'localhost',path:'/'}]);
+const p=await c.newPage();
+p.on('console',m=>{ if(m.type()==='error') console.log('ERR:', m.text().slice(0,220)); });
+p.on('pageerror',e=>console.log('PAGEERR:', String(e).slice(0,220)));
+await p.goto('http://localhost:3144/api/g3demo-k7m4rq2xw9vtsh5dn8cb3jlpy6eauf1/play?practice=1&map=1&identity=1&lesson=g3u1l1',{waitUntil:'domcontentloaded'});
+await p.waitForTimeout(6000);
+console.log('body:', (await p.evaluate(()=>document.body.innerText)).slice(0,300).replace(/\n+/g,' | '));
+await p.screenshot({path:'/downloads/play-direct.png'});
+await b.close();
