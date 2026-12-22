@@ -4,7 +4,11 @@ const U = process.argv[2];
 const PIN = Number(process.argv[3] || 0);
 const TAG = process.argv[4] || 'unit';
 const MAX = Number(process.argv[5] || 400);
-const T = JSON.parse(fs.readFileSync('/tmp/l.json', 'utf8')).tasks;
+const LJSON = process.env.LJSON || '/tmp/l.json';
+const T = JSON.parse(fs.readFileSync(LJSON, 'utf8')).tasks;
+// The lesson json must be the one for TAG: a stale /tmp/l.json gave the walker
+// another unit's words, which is why unit 10's gloss lookup kept missing.
+if (process.env.VERBOSE) console.log('lesson json', LJSON, 'tasks', T.length);
 
 const bare = (w) => String(w).replace(/[.,!?؛]+$/, '').trim();
 const key = (prompt, opts) => String(prompt).trim() + '||' + opts.map((o) => String(o).trim()).sort().join('|');
