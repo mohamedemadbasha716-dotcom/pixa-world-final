@@ -1,6 +1,10 @@
 /**
  * The illustrated map's plates and pins, in one place.
  *
+ * --plate-fs / --plate-max (and the -m pair for the phone) are the one knob a map
+ * sets for its own picture: a map whose labels have room takes the defaults, and a
+ * map whose pins are packed sets a smaller plate until its labels are re-measured.
+ *
  * Every grade's map is the same landscape component with its own picture, its own
  * twelve places and its own unit names, so the label styling lives here once: a
  * near-solid plate with full-contrast text, sized to read at arm's length on a 390
@@ -15,7 +19,7 @@ export const MAP_CSS = `
         .um-art--tall{display:none}
         .u-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
         .u-num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#020617;background:linear-gradient(#fef3c7,#f59e0b);border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
-        .u-plate{background:rgba(9,16,30,.95);border:1.5px solid rgba(253,230,138,.9);border-radius:12px;padding:4px 9px;font-size:12px;font-weight:900;max-width:128px;line-height:1.3;text-align:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 8px 20px rgba(0,0,0,.6)}
+        .u-plate{background:rgba(9,16,30,.95);border:1.5px solid rgba(253,230,138,.9);border-radius:12px;padding:4px 9px;font-size:var(--plate-fs,12px);font-weight:900;max-width:var(--plate-max,128px);line-height:1.3;text-align:center;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.6);box-shadow:0 8px 20px rgba(0,0,0,.6)}
         .u-lock{opacity:.55;cursor:default}
         .u-lock .u-num{background:linear-gradient(#475569,#1e293b);color:#e2e8f0;border-color:#94a3b8}
         .u-hint{display:none}
@@ -36,7 +40,7 @@ export const MAP_CSS = `
           .um-art--tall{display:block;position:relative;inset:auto;width:auto;height:100%;max-width:none;object-fit:fill}
           .u-pin{left:var(--mx);top:var(--my)}
           .u-num{width:44px;height:44px;font-size:19px}
-          .u-plate{font-size:13px;max-width:120px;line-height:1.3;padding:3px 8px;background:rgba(9,16,30,.96)}
+          .u-plate{font-size:var(--plate-fs-m,13px);max-width:var(--plate-max-m,120px);line-height:1.3;padding:3px 8px;background:rgba(9,16,30,.96)}
           .u-hint{display:grid;place-items:center;position:absolute;top:0;bottom:0;right:0;width:54px;background:linear-gradient(90deg,#02061700,#020617e0);color:#fde68a;pointer-events:none;animation:umHint 1.9s ease-in-out infinite}
         }
         @keyframes umHint{0%,100%{opacity:.45;transform:translateX(4px)}50%{opacity:1;transform:translateX(-4px)}}

@@ -144,7 +144,7 @@ export default function Grade4Demo() {
     );
   }
   return (
-    <main dir="rtl" style={{position: 'fixed', inset: 0, overflow: 'hidden', background: '#020617', color: '#fff'}}>
+    <main dir="rtl" style={{position: 'fixed', inset: 0, overflow: 'hidden', background: '#020617', color: '#fff', ['--plate-fs' as string]: '10.5px', ['--plate-max' as string]: '96px', ['--plate-fs-m' as string]: '10.5px', ['--plate-max-m' as string]: '96px'} as React.CSSProperties}>
       <style>{MAP_CSS}</style>
       <div className="um-wrap">
         <div className="um-scroll">
