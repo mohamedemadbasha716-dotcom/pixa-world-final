@@ -857,6 +857,26 @@ export const demoLessons=[{
   order("g4u4b15","Put the words in order.","برج القاهرة عالي جدًا.",["is", "very", "tall", "The", "Cairo", "Tower"],"The Cairo Tower is very tall."),
   order("g4u4b16","Put the words in order.","الناس بنت الأهرامات بحجارة ضخمة.",["to", "build", "the", "Pyramids", "People", "used", "giant", "stones"],"People used giant stones to build the Pyramids.")
  ]},
+{
+ id:"g4u5l1",hidden:true,name:"الوحدة ٥: يوم في الشغل",en:"A Day at Work",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمّي الوظايف ويقول كل واحد بيعمل إيه.",
+ vocab:[["doctor, nurse, teacher", "دكتور, ممرضة, مدرس"], ["engineer, firefighter, police officer", "مهندس, رجل مطافي, شرطي"], ["design, stop fires, save people", "يصمّم, يطفّي الحرائق, ينقذ الناس"]],
+ tasks:[
+  {...choice("g4u5o1","This person wears a white coat and helps people who are sick. Who is it?","الشخص ده بيلبس بالطو أبيض وبيساعد الناس اللي تعبانة. مين هو؟","A doctor.",["A doctor.", "A firefighter.", "An engineer."]),type:'word-use',opener:true},
+  {...choice("g4u5b1","Which word means دكتور؟","اختار كلمة دكتور.","doctor",["doctor", "nurse", "teacher"]),type:'word-use'},
+  listen("g4u5b2","nurse","nurse",["doctor", "nurse", "teacher"]),
+  {...choice("g4u5b3","Which one is the teacher?","اختار مدرس.","teacher",["teacher", "doctor", "nurse"]),type:'word-use'},
+  {...choice("g4u5b4","Which word means مهندس؟","اختار كلمة مهندس.","engineer",["engineer", "doctor", "nurse"]),type:'word-use'},
+  listen("g4u5b5","firefighter","firefighter",["doctor", "firefighter", "nurse"]),
+  {...choice("g4u5b6","Which word means شرطي؟","اختار كلمة شرطي.","police officer",["police officer", "doctor", "nurse"]),type:'word-use'},
+  listen("g4u5b7","design","design",["doctor", "design", "nurse"]),
+  {...choice("g4u5b8","Which one is the stop fires?","اختار يطفّي الحرائق.","stop fires",["stop fires", "doctor", "nurse"]),type:'word-use'},
+  {...choice("g4u5b9","Which word means ينقذ الناس؟","اختار كلمة ينقذ الناس.","save people",["save people", "doctor", "nurse"]),type:'word-use'},
+  order("g4u5b10","Put the words in order.","الدكتور بيلبس بالطو أبيض.",["doctor", "wears", "a", "white", "coat", "A"],"A doctor wears a white coat."),
+  order("g4u5b11","Put the words in order.","الممرضة بتلبس يونيفورم أبيض وطاقية.",["wears", "a", "white", "uniform", "and", "a", "cap", "A", "nurse"],"A nurse wears a white uniform and a cap."),
+  order("g4u5b12","Put the words in order.","رجل المطافي بيطفّي الحرائق.",["fires", "A", "firefighter", "stops"],"A firefighter stops fires."),
+  order("g4u5b13","Put the words in order.","الشرطي بينقذ الناس.",["people", "A", "police", "officer", "saves"],"A police officer saves people.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
