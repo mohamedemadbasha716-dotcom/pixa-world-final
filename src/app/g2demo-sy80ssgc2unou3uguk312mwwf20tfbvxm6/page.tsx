@@ -1,4 +1,7 @@
 'use client';
+import {useState} from 'react';
+import PracticeLesson from '@/app/english-identity/PracticeLesson';
+
 /**
  * PREVIEW DEMO DOOR - delete before merge.
  *
@@ -6,10 +9,11 @@
  * of the ministry's own Grade 2 English book, in the book's own order and with the
  * book's own names. No account, no token, no link back into the app.
  *
- * The lesson door is not open yet: unit 1 opens into a lesson that is still being
- * built from the book. Until it exists, tapping it does nothing.
+ * Unit 1 opens into its lesson: the book's own unit, taught by Leo.
  */
-const LESSON_READY = false;
+const LESSON_READY = true;
+const DEMO_LESSON = {id: 'g2u1l1', name: 'الوحدة ١: يلا نبدأ!'};
+const FRAME = '/api/g2demo-sy80ssgc2unou3uguk312mwwf20tfbvxm6/play';
 
 // The ministry's Grade 2 English student book, term 1 then term 2, in its order.
 const UNITS = [
@@ -43,6 +47,19 @@ const PLATE_SHIFT: [number, number][] = [
 ];
 
 export default function Grade2Demo() {
+  const [open, setOpen] = useState(false);
+  if (open) {
+    return (
+      <PracticeLesson
+        map={1}
+        lesson={DEMO_LESSON}
+        member={false}
+        frameBase={FRAME}
+        onExit={() => setOpen(false)}
+        onCharacter={() => {}}
+      />
+    );
+  }
   return (
     <main dir="rtl" style={{position: 'fixed', inset: 0, overflow: 'hidden', background: '#020617', color: '#fff'}}>
       <style>{`
@@ -81,7 +98,7 @@ export default function Grade2Demo() {
             <img className="um-art um-art--wide" src="/api/english-adventure/assets/grade2-map.webp" alt="خريطة وحدات الصف الثاني: مدرسة وجنينة الأشكال وملعب وبيوت الحتة وبيت البوابة وبيت مفتوح من جوه وحديقة فيها مقعد وسلة دكاكين وملعب رياضي وطريق فيه أتوبيس وعربية وعجلة وأهرامات بجمل وبيك نيك العيلة"/>
             <img className="um-art um-art--tall" src="/api/english-adventure/assets/grade2-map-portrait.webp" alt="خريطة وحدات الصف الثاني على الموبايل: نفس الاثناشر محطة"/>
             {UNITS.map((name, i) => (
-              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%', ['--px' as string]: PLATE_SHIFT[i][0] + 'px', ['--py' as string]: PLATE_SHIFT[i][1] + 'px'} as React.CSSProperties} onClick={LESSON_READY && i === 0 ? () => {} : undefined} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
+              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%', ['--px' as string]: PLATE_SHIFT[i][0] + 'px', ['--py' as string]: PLATE_SHIFT[i][1] + 'px'} as React.CSSProperties} onClick={LESSON_READY && i === 0 ? () => setOpen(true) : undefined} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
                 <span className="u-num">{i + 1}</span>
                 <span className="u-plate" lang="en" dir="ltr">{name}</span>
               </button>

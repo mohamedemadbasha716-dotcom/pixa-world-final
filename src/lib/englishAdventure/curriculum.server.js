@@ -88,6 +88,38 @@ export const demoLessons=[{
   {id:'u1s1',type:'word-order',prompt:'Put the words in order.',ar:'رتّب الجملة.',words:['Omar.','am','I'],answer:'I am Omar.',gloss:SENTENCE_AR['I am Omar.'],teach:true,kind:'sentence',text:'I am Omar.',i:0,n:1},
   {...choice('u1g2','Where is the book?','فين الكتاب؟','book',['pen','book','bag']),type:'word-use',teach:true,kind:'word',text:'book',ar:'كتاب',i:0,n:1},
   {id:'u1g3',type:'word-order',prompt:'Open your book, please.',ar:'رتّب الأمر.',words:['your','Open','please.','book,'],answer:'Open your book, please.',gloss:SENTENCE_AR['Open your book, please.'],teach:true,kind:'sentence',text:'Open your book, please.',i:0,n:1}
+ ]},
+/**
+ * Grade 2, unit 1: the ministry's own Grade 2 English book, term 1, unit 1
+ * "Let's Get Started!" - greetings and the classroom objects the unit itself
+ * names, its own sentences, and its own short vowels a, e, i. Hidden from the
+ * map: it is a station on the Grade 2 map, not on map 1.
+ */
+{
+ id:'g2u1l1',hidden:true,name:'الوحدة ١: يلا نبدأ!',en:"Let's Get Started!",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:'يسلّم على معلّمه وزمايله، ويتعلم أدوات الفصل اللي في كتابه.',
+ vocab:[['teacher · chair · desk','معلّم · كرسي · مكتب'],['eraser · book · ruler','ممحاة · كتاب · مسطرة'],['bag · window · door','شنطة · شباك · باب'],['board · pencil case','سبورة · مقلمة'],["Hello, I'm Ali.",'أهلًا، أنا علي.'],["What's your name?",'إيه اسمك؟']],
+ tasks:[
+  // The situation opens before the teaching: the child walks in and greets.
+  {...choice('g2o1','Ms. Amira comes into the classroom. What do you say?','مس أمل دخلت الفصل. تقول إيه؟','Good morning, Ms. Amira.',['Goodbye, Ms. Amira.','Good morning, Ms. Amira.','Thank you!']),type:'word-use',opener:true},
+  // After the first five items: teacher, chair, desk, eraser, book.
+  {...choice('g2b1','Who teaches the class?','مين اللي بيعلّم الفصل؟','teacher',['teacher','chair','desk']),type:'word-use'},
+  listen('g2b2','chair','chair',['desk','chair','book']),
+  {...choice('g2b3','You write on it at school. What is it?','بتكتب عليه في المدرسة. ده إيه؟','desk',['desk','eraser','book']),type:'word-use'},
+  listen('g2b4','eraser','eraser',['book','eraser','ruler']),
+  {...choice('g2b5','Which word means كتاب؟','اختار كلمة كتاب.','book',['book','bag','board']),type:'word-use'},
+  // After the next five: ruler, bag, window, door, board.
+  listen('g2b6','ruler','ruler',['ruler','eraser','chair']),
+  {...choice('g2b7','Which word means شباك؟','اختار كلمة شباك.','window',['door','window','board']),type:'word-use'},
+  listen('g2b8','door','door',['board','window','door']),
+  {...choice('g2b9','The teacher writes on it. What is it?','المعلّم بيكتب عليه. ده إيه؟','board',['door','board','desk']),type:'word-use'},
+  {...choice('g2b10','You carry your books in it. What is it?','بتحط كتبك فيه. ده إيه؟','bag',['bag','chair','window']),type:'word-use'},
+  // After the last block: pencil case and the unit's own sentences.
+  {...choice('g2b11','Which word means مقلمة؟','اختار كلمة مقلمة.','pencil case',['pencil case','eraser','board']),type:'word-use'},
+  order('g2b12','Ali introduces himself. Put the words in order.','علي بيعرّف نفسه. رتّب الكلام. معناها: أهلًا، أنا علي.',["I'm","Hello,","Ali."],"Hello, I'm Ali."),
+  order('g2b13','Say that this is a chair.','قول إن ده كرسي. رتّب الكلام.',['a','This','chair.','is'],'This is a chair.'),
+  {...choice('g2b14','Ali wants to know your name. What does he ask?','علي عايز يعرف اسمك. بيسأل إيه؟',"What's your name?",["What's your name?",'This is a chair.',"Hello, I'm Ali."]),type:'word-use'},
+  order('g2b15','Say that that is a desk.','قول إن ده مكتب. رتّب الكلام.',['is','That','desk.','a'],'That is a desk.')
  ]}];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
