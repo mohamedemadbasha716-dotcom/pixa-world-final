@@ -513,6 +513,54 @@ const data:Record<string,TeachingItem[]>={
   "art": {}
  },
  {
+  "text": "aunt",
+  "ar": "عمة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/aunt.webp"
+  }
+ },
+ {
+  "text": "cousin",
+  "ar": "ابن عم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cousin.webp"
+  }
+ },
+ {
+  "text": "uncle",
+  "ar": "عم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/uncle.webp"
+  }
+ },
+ {
+  "text": "baker",
+  "ar": "خبّاز",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/baker.webp"
+  }
+ },
+ {
+  "text": "farmer",
+  "ar": "فلاح",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/farmer.webp"
+  }
+ },
+ {
+  "text": "pilot",
+  "ar": "طيّار",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pilot.webp"
+  }
+ },
+ {
   "text": "This is my brother.",
   "ar": "ده أخويا.",
   "kind": "sentence",

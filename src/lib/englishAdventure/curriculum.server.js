@@ -523,7 +523,7 @@ export const demoLessons=[{
 {
  id:"g3u2l1",hidden:true,name:"الوحدة ٢: أسرتي وأنا",en:"My Family and I",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرّف أسرته ويسمّي شغل الناس حواليه.",
- vocab:[["father, mother, brother", "أب, أم, أخ"], ["sister, grandmother, grandfather", "أخت, جدّة, جدّ"], ["teacher, doctor", "معلّم, دكتور"]],
+ vocab:[["father, mother, brother", "أب, أم, أخ"], ["sister, grandmother, grandfather", "أخت, جدّة, جدّ"], ["teacher, doctor, aunt", "معلّم, دكتور, عمة"], ["cousin, uncle, baker", "ابن عم, عم, خبّاز"], ["farmer, pilot", "فلاح, طيّار"]],
  tasks:[
   {...choice("g3u2o1","You show a photo of your family to a friend. What do you say?","بتوري صورة أسرتك لصاحبك. تقول إيه؟","This is my family.",["This is my family.", "Goodbye.", "I'm fine."]),type:'word-use',opener:true},
   {...choice("g3u2b1","Which word means أب؟","اختار كلمة أب.","father",["father", "mother", "brother"]),type:'word-use'},
@@ -534,8 +534,14 @@ export const demoLessons=[{
   {...choice("g3u2b6","Which word means جدّ؟","اختار كلمة جدّ.","grandfather",["grandfather", "father", "mother"]),type:'word-use'},
   listen("g3u2b7","teacher","teacher",["father", "teacher", "mother"]),
   {...choice("g3u2b8","Which one is the doctor?","اختار دكتور.","doctor",["doctor", "father", "mother"]),type:'word-use'},
-  order("g3u2b9","Put the words in order.","ده أخويا.",["is", "my", "brother", "This"],"This is my brother."),
-  order("g3u2b10","Put the words in order.","ماما معلّمة.",["is", "a", "teacher", "My", "mother"],"My mother is a teacher.")
+  {...choice("g3u2b9","Which word means عمة؟","اختار كلمة عمة.","aunt",["aunt", "father", "mother"]),type:'word-use'},
+  listen("g3u2b10","cousin","cousin",["father", "cousin", "mother"]),
+  {...choice("g3u2b11","Which word means عم؟","اختار كلمة عم.","uncle",["uncle", "father", "mother"]),type:'word-use'},
+  listen("g3u2b12","baker","baker",["father", "baker", "mother"]),
+  {...choice("g3u2b13","Which one is the farmer?","اختار فلاح.","farmer",["farmer", "father", "mother"]),type:'word-use'},
+  {...choice("g3u2b14","Which word means طيّار؟","اختار كلمة طيّار.","pilot",["pilot", "father", "mother"]),type:'word-use'},
+  order("g3u2b15","Put the words in order.","ده أخويا.",["is", "my", "brother", "This"],"This is my brother."),
+  order("g3u2b16","Put the words in order.","ماما معلّمة.",["is", "a", "teacher", "My", "mother"],"My mother is a teacher.")
  ]},
 
 {
