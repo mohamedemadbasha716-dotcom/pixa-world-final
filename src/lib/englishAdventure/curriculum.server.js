@@ -400,6 +400,108 @@ export const demoLessons=[{
   {...choice("g1u6b6","Which word means تعبان؟","اختار كلمة تعبان.","snake",["snake", "bird", "lion"]),type:'word-use'},
   order("g1u6b7","Put the words in order.","الأسد عنده أربع رجلين.",["lion", "has", "4", "legs", "The"],"The lion has 4 legs."),
   order("g1u6b8","Put the words in order.","الطير في القفص.",["is", "in", "the", "cage", "The", "bird"],"The bird is in the cage.")
+ ]},
+
+{
+ id:"g1u7l1",hidden:true,name:"الوحدة ٧: أسبوعي",en:"My Week",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف أيام الأسبوع ويقول بيأكل إيه.",
+ vocab:[["Saturday, Sunday, Monday", "السبت, الحد, الاتنين"], ["Tuesday, Wednesday, Thursday", "التلات, الأربع, الخميس"], ["Friday, breakfast", "الجمعة, فطار"]],
+ tasks:[
+  {...choice("g1u7o1","It is morning and you are at school. What do you say?","الصبح وإنت في المدرسة. تقول إيه؟","Good morning!",["Good night!", "Good morning!", "Goodbye!"]),type:'word-use',opener:true},
+  {...choice("g1u7b1","Which word means السبت؟","اختار كلمة السبت.","Saturday",["Saturday", "Sunday", "Monday"]),type:'word-use'},
+  listen("g1u7b2","Sunday","Sunday",["Saturday", "Sunday", "Monday"]),
+  {...choice("g1u7b3","Which one is the Monday?","اختار الاتنين.","Monday",["Monday", "Saturday", "Sunday"]),type:'word-use'},
+  {...choice("g1u7b4","Which word means التلات؟","اختار كلمة التلات.","Tuesday",["Tuesday", "Saturday", "Sunday"]),type:'word-use'},
+  listen("g1u7b5","Wednesday","Wednesday",["Saturday", "Wednesday", "Sunday"]),
+  {...choice("g1u7b6","Which word means الخميس؟","اختار كلمة الخميس.","Thursday",["Thursday", "Saturday", "Sunday"]),type:'word-use'},
+  listen("g1u7b7","Friday","Friday",["Saturday", "Friday", "Sunday"]),
+  {...choice("g1u7b8","Which one is the breakfast?","اختار فطار.","breakfast",["breakfast", "Saturday", "Sunday"]),type:'word-use'},
+  order("g1u7b9","Put the words in order.","النهارده يوم إيه؟",["day", "is", "it", "today", "What"],"What day is it today?"),
+  order("g1u7b10","Put the words in order.","بأكل عيش وبيض.",["bread", "and", "eggs", "I", "eat"],"I eat bread and eggs.")
+ ]},
+
+{
+ id:"g1u8l1",hidden:true,name:"الوحدة ٨: مشاعري",en:"Feelings",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يقول إحساسه ويسأل غيره.",
+ vocab:[["happy, sad, tired", "مبسوط, زعلان, تعبان"], ["hot, cold, hungry", "سخنان, بردان, جعان"]],
+ tasks:[
+  {...choice("g1u8o1","Your friend gives you a present. How do you feel?","صاحبك جابلك هدية. حاسس بإيه؟","I am happy.",["I am sad.", "I am happy.", "I am tired."]),type:'word-use',opener:true},
+  {...choice("g1u8b1","Which word means مبسوط؟","اختار كلمة مبسوط.","happy",["happy", "sad", "tired"]),type:'word-use'},
+  listen("g1u8b2","sad","sad",["happy", "sad", "tired"]),
+  {...choice("g1u8b3","Which one is the tired?","اختار تعبان.","tired",["tired", "happy", "sad"]),type:'word-use'},
+  {...choice("g1u8b4","Which word means سخنان؟","اختار كلمة سخنان.","hot",["hot", "happy", "sad"]),type:'word-use'},
+  listen("g1u8b5","cold","cold",["happy", "cold", "sad"]),
+  {...choice("g1u8b6","Which word means جعان؟","اختار كلمة جعان.","hungry",["hungry", "happy", "sad"]),type:'word-use'},
+  order("g1u8b7","Put the words in order.","أنا مبسوط.",["am", "happy", "I"],"I am happy."),
+  order("g1u8b8","Put the words in order.","حاسس بإيه؟",["you", "feel", "How", "do"],"How do you feel?")
+ ]},
+
+{
+ id:"g1u9l1",hidden:true,name:"الوحدة ٩: الفصول",en:"Seasons",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف الفصول والجو في كل فصل.",
+ vocab:[["spring, summer, fall", "الربيع, الصيف, الخريف"], ["winter, sunny, windy", "الشتا, مشمس, فيه هوا"], ["rainy, cloudy", "بتمطر, مغيّم"]],
+ tasks:[
+  {...choice("g1u9o1","It is your birthday. What do you say?","عيد ميلادك. تقول إيه؟","Thank you!",["Goodbye!", "Thank you!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g1u9b1","Which word means الربيع؟","اختار كلمة الربيع.","spring",["spring", "summer", "fall"]),type:'word-use'},
+  listen("g1u9b2","summer","summer",["spring", "summer", "fall"]),
+  {...choice("g1u9b3","Which one is the fall?","اختار الخريف.","fall",["fall", "spring", "summer"]),type:'word-use'},
+  {...choice("g1u9b4","Which word means الشتا؟","اختار كلمة الشتا.","winter",["winter", "spring", "summer"]),type:'word-use'},
+  listen("g1u9b5","sunny","sunny",["spring", "sunny", "summer"]),
+  {...choice("g1u9b6","Which word means فيه هوا؟","اختار كلمة فيه هوا.","windy",["windy", "spring", "summer"]),type:'word-use'},
+  listen("g1u9b7","rainy","rainy",["spring", "rainy", "summer"]),
+  {...choice("g1u9b8","Which one is the cloudy?","اختار مغيّم.","cloudy",["cloudy", "spring", "summer"]),type:'word-use'},
+  order("g1u9b9","Put the words in order.","الجو في الصيف عامل إيه؟",["the", "weather", "like", "in", "summer", "What's"],"What's the weather like in summer?"),
+  order("g1u9b10","Put the words in order.","عيد ميلادك إمتى؟",["your", "birthday", "When", "is"],"When is your birthday?")
+ ]},
+
+{
+ id:"g1u10l1",hidden:true,name:"الوحدة ١٠: بيتي",en:"My House",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف أوض البيت ويقول بينام فين.",
+ vocab:[["bedroom, bathroom, kitchen", "أوضة النوم, حمّام, مطبخ"], ["living room, bed, fridge", "أوضة القعدة, سرير, تلاجة"]],
+ tasks:[
+  {...choice("g1u10o1","You are home and it is late. What do you say?","إنت في البيت والوقت اتأخر. تقول إيه؟","Good night!",["Good morning!", "Good night!", "Hello!"]),type:'word-use',opener:true},
+  {...choice("g1u10b1","Which word means أوضة النوم؟","اختار كلمة أوضة النوم.","bedroom",["bedroom", "bathroom", "kitchen"]),type:'word-use'},
+  listen("g1u10b2","bathroom","bathroom",["bedroom", "bathroom", "kitchen"]),
+  {...choice("g1u10b3","Which one is the kitchen?","اختار مطبخ.","kitchen",["kitchen", "bedroom", "bathroom"]),type:'word-use'},
+  {...choice("g1u10b4","Which word means أوضة القعدة؟","اختار كلمة أوضة القعدة.","living room",["living room", "bedroom", "bathroom"]),type:'word-use'},
+  listen("g1u10b5","bed","bed",["bedroom", "bed", "bathroom"]),
+  {...choice("g1u10b6","Which word means تلاجة؟","اختار كلمة تلاجة.","fridge",["fridge", "bedroom", "bathroom"]),type:'word-use'},
+  order("g1u10b7","Put the words in order.","دي أوضة القعدة.",["is", "the", "living", "room", "This"],"This is the living room."),
+  order("g1u10b8","Put the words in order.","أنا بنام في أوضة النوم.",["in", "the", "bedroom", "I", "sleep"],"I sleep in the bedroom.")
+ ]},
+
+{
+ id:"g1u11l1",hidden:true,name:"الوحدة ١١: الحتة بتاعتنا",en:"Neighborhood",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف أماكن الحتة ويقول بيروح فين.",
+ vocab:[["hospital, school, shop", "مستشفى, مدرسة, دكان"], ["street, car, bus", "شارع, عربية, أتوبيس"], ["park", "جنينة"]],
+ tasks:[
+  {...choice("g1u11o1","You are ill and your mother takes you out. Where do you go?","إنت تعبان وماما طلعت بيك. بتروح فين؟","The hospital.",["The park.", "The hospital.", "The zoo."]),type:'word-use',opener:true},
+  {...choice("g1u11b1","Which word means مستشفى؟","اختار كلمة مستشفى.","hospital",["hospital", "school", "shop"]),type:'word-use'},
+  listen("g1u11b2","school","school",["hospital", "school", "shop"]),
+  {...choice("g1u11b3","Which one is the shop?","اختار دكان.","shop",["shop", "hospital", "school"]),type:'word-use'},
+  {...choice("g1u11b4","Which word means شارع؟","اختار كلمة شارع.","street",["street", "hospital", "school"]),type:'word-use'},
+  listen("g1u11b5","car","car",["hospital", "car", "school"]),
+  {...choice("g1u11b6","Which word means أتوبيس؟","اختار كلمة أتوبيس.","bus",["bus", "hospital", "school"]),type:'word-use'},
+  listen("g1u11b7","park","park",["hospital", "park", "school"]),
+  order("g1u11b8","Put the words in order.","بتروح فين لما تكون تعبان؟",["do", "you", "go", "when", "you're", "sick", "Where"],"Where do you go when you're sick?"),
+  order("g1u11b9","Put the words in order.","شايف عربية نقل.",["a", "truck", "I", "see"],"I see a truck.")
+ ]},
+
+{
+ id:"g1u12l1",hidden:true,name:"الوحدة ١٢: حكاية صاحبين وتفاحة",en:"Story: Two Friends and One Apple",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي حكاية صاحبين وتفاحة واحدة.",
+ vocab:[["sunny, park, apple", "مشمس, جنينة, تفاحة"], ["happy, sad, smile", "مبسوط, زعلان, يبتسم"], ["friend", "صاحب"]],
+ tasks:[
+  {...choice("g1u12o1","Two friends find one apple. What do they say?","صاحبين لقوا تفاحة واحدة. يقولوا إيه؟","Let's share!",["Let's share!", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g1u12b1","Which word means مشمس؟","اختار كلمة مشمس.","sunny",["sunny", "park", "apple"]),type:'word-use'},
+  listen("g1u12b2","park","park",["sunny", "park", "apple"]),
+  {...choice("g1u12b3","Which one is the apple?","اختار تفاحة.","apple",["apple", "sunny", "park"]),type:'word-use'},
+  {...choice("g1u12b4","Which word means مبسوط؟","اختار كلمة مبسوط.","happy",["happy", "sunny", "park"]),type:'word-use'},
+  listen("g1u12b5","sad","sad",["sunny", "sad", "park"]),
+  {...choice("g1u12b6","Which word means يبتسم؟","اختار كلمة يبتسم.","smile",["smile", "sunny", "park"]),type:'word-use'},
+  listen("g1u12b7","friend","friend",["sunny", "friend", "park"]),
+  order("g1u12b8","Put the words in order.","ده صاحبي.",["is", "my", "friend", "This"],"This is my friend."),
+  order("g1u12b9","Put the words in order.","إحنا مبسوطين.",["happy", "We", "are"],"We are happy.")
  ]}
 ];
 lessons.push(...demoLessons);

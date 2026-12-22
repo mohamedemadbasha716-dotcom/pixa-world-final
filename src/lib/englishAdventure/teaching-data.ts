@@ -3,8 +3,420 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g1u7l1": [
+ {
+  "text": "Saturday",
+  "ar": "السبت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Sunday",
+  "ar": "الحد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Monday",
+  "ar": "الاتنين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Tuesday",
+  "ar": "التلات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Wednesday",
+  "ar": "الأربع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Thursday",
+  "ar": "الخميس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Friday",
+  "ar": "الجمعة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "breakfast",
+  "ar": "فطار",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/have-breakfast.webp"
+  }
+ },
+ {
+  "text": "What day is it today?",
+  "ar": "النهارده يوم إيه؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I eat bread and eggs.",
+  "ar": "بأكل عيش وبيض.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/bread.webp"
+  }
+ }
+],
+ "g1u8l1": [
+ {
+  "text": "happy",
+  "ar": "مبسوط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ },
+ {
+  "text": "sad",
+  "ar": "زعلان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sad.webp"
+  }
+ },
+ {
+  "text": "tired",
+  "ar": "تعبان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/tired.webp"
+  }
+ },
+ {
+  "text": "hot",
+  "ar": "سخنان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hot.webp"
+  }
+ },
+ {
+  "text": "cold",
+  "ar": "بردان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cold.webp"
+  }
+ },
+ {
+  "text": "hungry",
+  "ar": "جعان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hungry.webp"
+  }
+ },
+ {
+  "text": "I am happy.",
+  "ar": "أنا مبسوط.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ },
+ {
+  "text": "How do you feel?",
+  "ar": "حاسس بإيه؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/sad.webp"
+  }
+ }
+],
+ "g1u9l1": [
+ {
+  "text": "spring",
+  "ar": "الربيع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "summer",
+  "ar": "الصيف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fall",
+  "ar": "الخريف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "winter",
+  "ar": "الشتا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sunny",
+  "ar": "مشمس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sunny.webp"
+  }
+ },
+ {
+  "text": "windy",
+  "ar": "فيه هوا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/windy.webp"
+  }
+ },
+ {
+  "text": "rainy",
+  "ar": "بتمطر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/rainy.webp"
+  }
+ },
+ {
+  "text": "cloudy",
+  "ar": "مغيّم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cloudy.webp"
+  }
+ },
+ {
+  "text": "What's the weather like in summer?",
+  "ar": "الجو في الصيف عامل إيه؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/sunny.webp"
+  }
+ },
+ {
+  "text": "When is your birthday?",
+  "ar": "عيد ميلادك إمتى؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/birthday-cake.webp"
+  }
+ }
+],
+ "g1u10l1": [
+ {
+  "text": "bedroom",
+  "ar": "أوضة النوم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bedroom.webp"
+  }
+ },
+ {
+  "text": "bathroom",
+  "ar": "حمّام",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bathroom.webp"
+  }
+ },
+ {
+  "text": "kitchen",
+  "ar": "مطبخ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/kitchen.webp"
+  }
+ },
+ {
+  "text": "living room",
+  "ar": "أوضة القعدة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/living-room.webp"
+  }
+ },
+ {
+  "text": "bed",
+  "ar": "سرير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bed.webp"
+  }
+ },
+ {
+  "text": "fridge",
+  "ar": "تلاجة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "This is the living room.",
+  "ar": "دي أوضة القعدة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/living-room.webp"
+  }
+ },
+ {
+  "text": "I sleep in the bedroom.",
+  "ar": "أنا بنام في أوضة النوم.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/bedroom.webp"
+  }
+ }
+],
+ "g1u11l1": [
+ {
+  "text": "hospital",
+  "ar": "مستشفى",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hospital.webp"
+  }
+ },
+ {
+  "text": "school",
+  "ar": "مدرسة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/school.webp"
+  }
+ },
+ {
+  "text": "shop",
+  "ar": "دكان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/shop.webp"
+  }
+ },
+ {
+  "text": "street",
+  "ar": "شارع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "car",
+  "ar": "عربية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/car.webp"
+  }
+ },
+ {
+  "text": "bus",
+  "ar": "أتوبيس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bus.webp"
+  }
+ },
+ {
+  "text": "park",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "Where do you go when you're sick?",
+  "ar": "بتروح فين لما تكون تعبان؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/hospital.webp"
+  }
+ },
+ {
+  "text": "I see a truck.",
+  "ar": "شايف عربية نقل.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g1u12l1": [
+ {
+  "text": "sunny",
+  "ar": "مشمس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sunny.webp"
+  }
+ },
+ {
+  "text": "park",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "apple",
+  "ar": "تفاحة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/apple.webp"
+  }
+ },
+ {
+  "text": "happy",
+  "ar": "مبسوط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ },
+ {
+  "text": "sad",
+  "ar": "زعلان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sad.webp"
+  }
+ },
+ {
+  "text": "smile",
+  "ar": "يبتسم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "friend",
+  "ar": "صاحب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "This is my friend.",
+  "ar": "ده صاحبي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "We are happy.",
+  "ar": "إحنا مبسوطين.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ }
+],
  "g1u2l1": [
  {
   "text": "red",
