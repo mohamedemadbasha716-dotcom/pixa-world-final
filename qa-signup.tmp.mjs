@@ -1,0 +1,12 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome'});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
+await c.addInitScript(()=>localStorage.setItem('pixa_a2hs_installed','1'));
+const p=await c.newPage();
+p.on('console',m=>{ if(m.type()==='error') console.log('console:', m.text().slice(0,160)); });
+await p.goto('http://localhost:3144/signup?plan=free&next=%2Fu1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e%3Flesson%3Dg1u2l1',{waitUntil:'networkidle'});
+await p.waitForTimeout(1500);
+const inputs=await p.locator('input').evaluateAll(ns=>ns.map(n=>({type:n.type,ph:n.placeholder,name:n.name})));
+console.log('inputs', JSON.stringify(inputs));
+await p.screenshot({path:'/downloads/signup-form.png',fullPage:true});
+await b.close();

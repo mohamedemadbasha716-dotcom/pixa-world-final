@@ -67,9 +67,12 @@ export default function Unit1Demo() {
     try { wanted = new URLSearchParams(location.search).get('lesson') || ''; } catch { return; }
     if (wanted && BUILT.has(wanted)) setOpen(wanted);
   }, [signedIn]);
+  const PREVIEW_DOOR = process.env.NEXT_PUBLIC_VERCEL_ENV === 'preview';
   const tap = (id: string) => {
     if (!LESSON_READY || !BUILT.has(id)) return;
-    if (signedIn) { setOpen(id); return; }
+    // A preview build is for review: the demo door plays without an account there, and
+    // nowhere else. Production always sends the child to sign in.
+    if (signedIn || PREVIEW_DOOR) { setOpen(id); return; }
     router.push('/login?next=' + encodeURIComponent('/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e?lesson=' + id));
   };
   useEffect(() => {

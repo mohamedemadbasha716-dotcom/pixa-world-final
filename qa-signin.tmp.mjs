@@ -1,0 +1,17 @@
+import {chromium} from 'playwright';
+const b=await chromium.launch({executablePath:'/home/sandbox/.cache/ms-playwright/chromium-1259/chrome-linux64/chrome'});
+const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2});
+await c.addInitScript(()=>localStorage.setItem('pixa_a2hs_installed','1'));
+const p=await c.newPage();
+p.on('response', async r=>{ if(r.url().includes('/auth/v1/token')) { try{const j=await r.json(); console.log('signin', r.status(), j?.access_token?'token yes':'no token', j?.error_description||j?.msg||'');}catch{} } });
+await p.goto('http://localhost:3144/login',{waitUntil:'networkidle'});
+await p.waitForTimeout(1000);
+const inputs=p.locator('input');
+await inputs.nth(0).fill('qa-curriculum@mailinator.com');
+await inputs.nth(1).fill('QaCurriculum!2026x');
+await p.locator('button[type=submit], button:has-text("تسجيل دخول")').last().click();
+await p.waitForTimeout(4000);
+console.log('url', p.url());
+console.log('body', (await p.evaluate(()=>document.body.innerText)).slice(0,180).replace(/\n+/g,' | '));
+console.log('cookie', (await c.cookies()).map(x=>x.name).join(','));
+await b.close();
