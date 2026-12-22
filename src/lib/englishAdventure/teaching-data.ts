@@ -3,8 +3,374 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g3u1l1": [
+ {
+  "text": "hello",
+  "ar": "أهلًا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/wave-hello.webp"
+  }
+ },
+ {
+  "text": "goodbye",
+  "ar": "مع السلامة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "good morning",
+  "ar": "صباح الخير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "see you later",
+  "ar": "أشوفك بعدين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "nice to meet you",
+  "ar": "تشرّفت بمعرفتك",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "thank you",
+  "ar": "شكرًا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thanks.webp"
+  }
+ },
+ {
+  "text": "How are you?",
+  "ar": "إزي حالك؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I'm fine, thank you.",
+  "ar": "أنا بخير، شكرًا.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/thanks.webp"
+  }
+ }
+],
+ "g3u2l1": [
+ {
+  "text": "father",
+  "ar": "أب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/father.webp"
+  }
+ },
+ {
+  "text": "mother",
+  "ar": "أم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mother.webp"
+  }
+ },
+ {
+  "text": "brother",
+  "ar": "أخ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/brother.webp"
+  }
+ },
+ {
+  "text": "sister",
+  "ar": "أخت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sister.webp"
+  }
+ },
+ {
+  "text": "grandmother",
+  "ar": "جدّة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandmother.webp"
+  }
+ },
+ {
+  "text": "grandfather",
+  "ar": "جدّ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandfather.webp"
+  }
+ },
+ {
+  "text": "teacher",
+  "ar": "معلّم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/teacher.webp"
+  }
+ },
+ {
+  "text": "doctor",
+  "ar": "دكتور",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "This is my brother.",
+  "ar": "ده أخويا.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/brother.webp"
+  }
+ },
+ {
+  "text": "My mother is a teacher.",
+  "ar": "ماما معلّمة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/teacher.webp"
+  }
+ }
+],
+ "g3u3l1": [
+ {
+  "text": "house",
+  "ar": "بيت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/house.webp"
+  }
+ },
+ {
+  "text": "park",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "library",
+  "ar": "مكتبة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/library.webp"
+  }
+ },
+ {
+  "text": "supermarket",
+  "ar": "سوبر ماركت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/shop.webp"
+  }
+ },
+ {
+  "text": "museum",
+  "ar": "متحف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "train station",
+  "ar": "محطة القطر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/train.webp"
+  }
+ },
+ {
+  "text": "Let's go to the park.",
+  "ar": "يلا نروح الجنينة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "The library is big.",
+  "ar": "المكتبة كبيرة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/library.webp"
+  }
+ }
+],
+ "g3u4l1": [
+ {
+  "text": "happy",
+  "ar": "مبسوط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ },
+ {
+  "text": "sad",
+  "ar": "زعلان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sad.webp"
+  }
+ },
+ {
+  "text": "tired",
+  "ar": "تعبان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/tired.webp"
+  }
+ },
+ {
+  "text": "excited",
+  "ar": "متحمّس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "scared",
+  "ar": "خايف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "angry",
+  "ar": "غضبان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bored",
+  "ar": "زهقان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I am happy.",
+  "ar": "أنا مبسوط.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ },
+ {
+  "text": "The story is funny.",
+  "ar": "الحكاية مضحكة.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g3u5l1": [
+ {
+  "text": "share",
+  "ar": "يشارك",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "care",
+  "ar": "يهتم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "help",
+  "ar": "يساعد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/giving-hands.webp"
+  }
+ },
+ {
+  "text": "cheer",
+  "ar": "يشجّع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "plant",
+  "ar": "يزرع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "tidy up",
+  "ar": "يرتّب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Let's tidy up together.",
+  "ar": "يلا نرتّب مع بعض.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We share the toys.",
+  "ar": "إحنا بنشارك اللعب.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g3u6l1": [
+ {
+  "text": "goal",
+  "ar": "هدف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "try",
+  "ar": "يحاول",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "plan",
+  "ar": "خطة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "practice",
+  "ar": "يتدرب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "success",
+  "ar": "نجاح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "celebrate",
+  "ar": "يحتفل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I try again.",
+  "ar": "بحاول تاني.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We celebrate success.",
+  "ar": "إحنا بنحتفل بالنجاح.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g1u7l1": [
  {
   "text": "Saturday",

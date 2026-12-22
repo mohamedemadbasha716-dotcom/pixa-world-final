@@ -502,6 +502,105 @@ export const demoLessons=[{
   listen("g1u12b7","friend","friend",["sunny", "friend", "park"]),
   order("g1u12b8","Put the words in order.","ده صاحبي.",["is", "my", "friend", "This"],"This is my friend."),
   order("g1u12b9","Put the words in order.","إحنا مبسوطين.",["happy", "We", "are"],"We are happy.")
+ ]},
+
+{
+ id:"g3u1l1",hidden:true,name:"الوحدة ١: نتعلم مع بعض",en:"Let's Learn Together!",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسلّم ويعرّف نفسه ويقول إزي حاله.",
+ vocab:[["hello, goodbye, good morning", "أهلًا, مع السلامة, صباح الخير"], ["see you later, nice to meet you, thank you", "أشوفك بعدين, تشرّفت بمعرفتك, شكرًا"]],
+ tasks:[
+  {...choice("g3u1o1","A new pupil joins your class. What do you say?","طالب جديد دخل فصلك. تقول إيه؟","Nice to meet you.",["Goodbye.", "Nice to meet you.", "See you later."]),type:'word-use',opener:true},
+  {...choice("g3u1b1","Which word means أهلًا؟","اختار كلمة أهلًا.","hello",["hello", "goodbye", "good morning"]),type:'word-use'},
+  listen("g3u1b2","goodbye","goodbye",["hello", "goodbye", "good morning"]),
+  {...choice("g3u1b3","Which one is the good morning?","اختار صباح الخير.","good morning",["good morning", "hello", "goodbye"]),type:'word-use'},
+  {...choice("g3u1b4","Which word means أشوفك بعدين؟","اختار كلمة أشوفك بعدين.","see you later",["see you later", "hello", "goodbye"]),type:'word-use'},
+  listen("g3u1b5","nice to meet you","nice to meet you",["hello", "nice to meet you", "goodbye"]),
+  {...choice("g3u1b6","Which word means شكرًا؟","اختار كلمة شكرًا.","thank you",["thank you", "hello", "goodbye"]),type:'word-use'},
+  order("g3u1b7","Put the words in order.","إزي حالك؟",["are", "you", "How"],"How are you?"),
+  order("g3u1b8","Put the words in order.","أنا بخير، شكرًا.",["thank", "you", "I'm", "fine,"],"I'm fine, thank you.")
+ ]},
+
+{
+ id:"g3u2l1",hidden:true,name:"الوحدة ٢: أسرتي وأنا",en:"My Family and I",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرّف أسرته ويسمّي شغل الناس حواليه.",
+ vocab:[["father, mother, brother", "أب, أم, أخ"], ["sister, grandmother, grandfather", "أخت, جدّة, جدّ"], ["teacher, doctor", "معلّم, دكتور"]],
+ tasks:[
+  {...choice("g3u2o1","You show a photo of your family to a friend. What do you say?","بتوري صورة أسرتك لصاحبك. تقول إيه؟","This is my family.",["This is my family.", "Goodbye.", "I'm fine."]),type:'word-use',opener:true},
+  {...choice("g3u2b1","Which word means أب؟","اختار كلمة أب.","father",["father", "mother", "brother"]),type:'word-use'},
+  listen("g3u2b2","mother","mother",["father", "mother", "brother"]),
+  {...choice("g3u2b3","Which one is the brother?","اختار أخ.","brother",["brother", "father", "mother"]),type:'word-use'},
+  {...choice("g3u2b4","Which word means أخت؟","اختار كلمة أخت.","sister",["sister", "father", "mother"]),type:'word-use'},
+  listen("g3u2b5","grandmother","grandmother",["father", "grandmother", "mother"]),
+  {...choice("g3u2b6","Which word means جدّ؟","اختار كلمة جدّ.","grandfather",["grandfather", "father", "mother"]),type:'word-use'},
+  listen("g3u2b7","teacher","teacher",["father", "teacher", "mother"]),
+  {...choice("g3u2b8","Which one is the doctor?","اختار دكتور.","doctor",["doctor", "father", "mother"]),type:'word-use'},
+  order("g3u2b9","Put the words in order.","ده أخويا.",["is", "my", "brother", "This"],"This is my brother."),
+  order("g3u2b10","Put the words in order.","ماما معلّمة.",["is", "a", "teacher", "My", "mother"],"My mother is a teacher.")
+ ]},
+
+{
+ id:"g3u3l1",hidden:true,name:"الوحدة ٣: مغامرات جديدة",en:"New Adventures",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف أماكن في المدينة ويقول بيروح فين.",
+ vocab:[["house, park, library", "بيت, جنينة, مكتبة"], ["supermarket, museum, train station", "سوبر ماركت, متحف, محطة القطر"]],
+ tasks:[
+  {...choice("g3u3o1","It is the weekend. Where do you want to go?","إجازة. عايز تروح فين؟","The park!",["The park!", "Goodbye!", "I'm fine."]),type:'word-use',opener:true},
+  {...choice("g3u3b1","Which word means بيت؟","اختار كلمة بيت.","house",["house", "park", "library"]),type:'word-use'},
+  listen("g3u3b2","park","park",["house", "park", "library"]),
+  {...choice("g3u3b3","Which one is the library?","اختار مكتبة.","library",["library", "house", "park"]),type:'word-use'},
+  {...choice("g3u3b4","Which word means سوبر ماركت؟","اختار كلمة سوبر ماركت.","supermarket",["supermarket", "house", "park"]),type:'word-use'},
+  listen("g3u3b5","museum","museum",["house", "museum", "park"]),
+  {...choice("g3u3b6","Which word means محطة القطر؟","اختار كلمة محطة القطر.","train station",["train station", "house", "park"]),type:'word-use'},
+  order("g3u3b7","Put the words in order.","يلا نروح الجنينة.",["go", "to", "the", "park", "Let's"],"Let's go to the park."),
+  order("g3u3b8","Put the words in order.","المكتبة كبيرة.",["is", "big", "The", "library"],"The library is big.")
+ ]},
+
+{
+ id:"g3u4l1",hidden:true,name:"الوحدة ٤: يلا نحكي حكايات",en:"Let's Tell Stories!",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يقول إحساسه في الحكاية.",
+ vocab:[["happy, sad, tired", "مبسوط, زعلان, تعبان"], ["excited, scared, angry", "متحمّس, خايف, غضبان"], ["bored", "زهقان"]],
+ tasks:[
+  {...choice("g3u4o1","The story is funny. How do you feel?","الحكاية مضحكة. حاسس بإيه؟","I am happy.",["I am sad.", "I am happy.", "I am bored."]),type:'word-use',opener:true},
+  {...choice("g3u4b1","Which word means مبسوط؟","اختار كلمة مبسوط.","happy",["happy", "sad", "tired"]),type:'word-use'},
+  listen("g3u4b2","sad","sad",["happy", "sad", "tired"]),
+  {...choice("g3u4b3","Which one is the tired?","اختار تعبان.","tired",["tired", "happy", "sad"]),type:'word-use'},
+  {...choice("g3u4b4","Which word means متحمّس؟","اختار كلمة متحمّس.","excited",["excited", "happy", "sad"]),type:'word-use'},
+  listen("g3u4b5","scared","scared",["happy", "scared", "sad"]),
+  {...choice("g3u4b6","Which word means غضبان؟","اختار كلمة غضبان.","angry",["angry", "happy", "sad"]),type:'word-use'},
+  listen("g3u4b7","bored","bored",["happy", "bored", "sad"]),
+  order("g3u4b8","Put the words in order.","أنا مبسوط.",["am", "happy", "I"],"I am happy."),
+  order("g3u4b9","Put the words in order.","الحكاية مضحكة.",["is", "funny", "The", "story"],"The story is funny.")
+ ]},
+
+{
+ id:"g3u5l1",hidden:true,name:"الوحدة ٥: مع بعض أحسن",en:"Together Is Better",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن المساعدة والشغل مع بعض.",
+ vocab:[["share, care, help", "يشارك, يهتم, يساعد"], ["cheer, plant, tidy up", "يشجّع, يزرع, يرتّب"]],
+ tasks:[
+  {...choice("g3u5o1","Your friend is carrying a heavy box. What do you say?","صاحبك شايل صندوق تقيل. تقول إيه؟","Let me help you.",["Goodbye.", "Let me help you.", "I'm fine."]),type:'word-use',opener:true},
+  {...choice("g3u5b1","Which word means يشارك؟","اختار كلمة يشارك.","share",["share", "care", "help"]),type:'word-use'},
+  listen("g3u5b2","care","care",["share", "care", "help"]),
+  {...choice("g3u5b3","Which one is the help?","اختار يساعد.","help",["help", "share", "care"]),type:'word-use'},
+  {...choice("g3u5b4","Which word means يشجّع؟","اختار كلمة يشجّع.","cheer",["cheer", "share", "care"]),type:'word-use'},
+  listen("g3u5b5","plant","plant",["share", "plant", "care"]),
+  {...choice("g3u5b6","Which word means يرتّب؟","اختار كلمة يرتّب.","tidy up",["tidy up", "share", "care"]),type:'word-use'},
+  order("g3u5b7","Put the words in order.","يلا نرتّب مع بعض.",["tidy", "up", "together", "Let's"],"Let's tidy up together."),
+  order("g3u5b8","Put the words in order.","إحنا بنشارك اللعب.",["the", "toys", "We", "share"],"We share the toys.")
+ ]},
+
+{
+ id:"g3u6l1",hidden:true,name:"الوحدة ٦: جرّب تحلم",en:"Dare to Dream",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن هدفه وإنه بيحاول.",
+ vocab:[["goal, try, plan", "هدف, يحاول, خطة"], ["practice, success, celebrate", "يتدرب, نجاح, يحتفل"]],
+ tasks:[
+  {...choice("g3u6o1","You finish a hard task. What do you say?","خلّصت حاجة صعبة. تقول إيه؟","I did it!",["I did it!", "Goodbye.", "I'm sad."]),type:'word-use',opener:true},
+  {...choice("g3u6b1","Which word means هدف؟","اختار كلمة هدف.","goal",["goal", "try", "plan"]),type:'word-use'},
+  listen("g3u6b2","try","try",["goal", "try", "plan"]),
+  {...choice("g3u6b3","Which one is the plan?","اختار خطة.","plan",["plan", "goal", "try"]),type:'word-use'},
+  {...choice("g3u6b4","Which word means يتدرب؟","اختار كلمة يتدرب.","practice",["practice", "goal", "try"]),type:'word-use'},
+  listen("g3u6b5","success","success",["goal", "success", "try"]),
+  {...choice("g3u6b6","Which word means يحتفل؟","اختار كلمة يحتفل.","celebrate",["celebrate", "goal", "try"]),type:'word-use'},
+  order("g3u6b7","Put the words in order.","بحاول تاني.",["try", "again", "I"],"I try again."),
+  order("g3u6b8","Put the words in order.","إحنا بنحتفل بالنجاح.",["success", "We", "celebrate"],"We celebrate success.")
  ]}
 ];
 lessons.push(...demoLessons);
