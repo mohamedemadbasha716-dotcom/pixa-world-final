@@ -2067,6 +2067,166 @@ const data:Record<string,TeachingItem[]>={
   }
  },
  {
+  "text": "one",
+  "ar": "واحد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-1.webp"
+  }
+ },
+ {
+  "text": "two",
+  "ar": "اتنين",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-2.webp"
+  }
+ },
+ {
+  "text": "three",
+  "ar": "تلاتة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-3.webp"
+  }
+ },
+ {
+  "text": "four",
+  "ar": "أربعة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-4.webp"
+  }
+ },
+ {
+  "text": "five",
+  "ar": "خمسة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-5.webp"
+  }
+ },
+ {
+  "text": "six",
+  "ar": "ستة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-6.webp"
+  }
+ },
+ {
+  "text": "seven",
+  "ar": "سبعة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-7.webp"
+  }
+ },
+ {
+  "text": "eight",
+  "ar": "تمانية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-8.webp"
+  }
+ },
+ {
+  "text": "nine",
+  "ar": "تسعة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-9.webp"
+  }
+ },
+ {
+  "text": "ten",
+  "ar": "عشرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-10.webp"
+  }
+ },
+ {
+  "text": "eleven",
+  "ar": "حداشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-11.webp"
+  }
+ },
+ {
+  "text": "twelve",
+  "ar": "اتناشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-12.webp"
+  }
+ },
+ {
+  "text": "thirteen",
+  "ar": "تلتاشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-13.webp"
+  }
+ },
+ {
+  "text": "fourteen",
+  "ar": "أربعتاشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-14.webp"
+  }
+ },
+ {
+  "text": "fifteen",
+  "ar": "خمستاشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-15.webp"
+  }
+ },
+ {
+  "text": "sixteen",
+  "ar": "ستاشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-16.webp"
+  }
+ },
+ {
+  "text": "seventeen",
+  "ar": "سبعتاشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-17.webp"
+  }
+ },
+ {
+  "text": "eighteen",
+  "ar": "تمنتاشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-18.webp"
+  }
+ },
+ {
+  "text": "nineteen",
+  "ar": "تسعتاشر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-19.webp"
+  }
+ },
+ {
+  "text": "twenty",
+  "ar": "عشرين",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/num-20.webp"
+  }
+ },
+ {
   "text": "This is a red circle.",
   "ar": "دي دايرة حمرا.",
   "kind": "sentence",
@@ -2247,6 +2407,86 @@ const data:Record<string,TeachingItem[]>={
   }
  },
  {
+  "text": "nose",
+  "ar": "مناخير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/nose.webp"
+  }
+ },
+ {
+  "text": "rose",
+  "ar": "وردة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/rose.webp"
+  }
+ },
+ {
+  "text": "glue",
+  "ar": "صمغ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/glue.webp"
+  }
+ },
+ {
+  "text": "cube",
+  "ar": "مكعب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cube.webp"
+  }
+ },
+ {
+  "text": "thin",
+  "ar": "رقيق",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thin.webp"
+  }
+ },
+ {
+  "text": "thick",
+  "ar": "تخين",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thick.webp"
+  }
+ },
+ {
+  "text": "thumb",
+  "ar": "إبهام",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thumb.webp"
+  }
+ },
+ {
+  "text": "tooth",
+  "ar": "سنة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/tooth.webp"
+  }
+ },
+ {
+  "text": "thunder",
+  "ar": "رعد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thunder.webp"
+  }
+ },
+ {
+  "text": "math",
+  "ar": "حساب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/math.webp"
+  }
+ },
+ {
   "text": "Who's this?",
   "ar": "ده مين؟",
   "kind": "sentence",
@@ -2384,6 +2624,46 @@ const data:Record<string,TeachingItem[]>={
   "kind": "word",
   "art": {
    "img": "illustrated/house.webp"
+  }
+ },
+ {
+  "text": "dining room",
+  "ar": "أوضة السفرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/dining-room.webp"
+  }
+ },
+ {
+  "text": "garden",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/garden.webp"
+  }
+ },
+ {
+  "text": "chair",
+  "ar": "كرسي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/chair.webp"
+  }
+ },
+ {
+  "text": "chin",
+  "ar": "دقن",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/face.webp"
+  }
+ },
+ {
+  "text": "lunch",
+  "ar": "غداء",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/rice.webp"
   }
  },
  {

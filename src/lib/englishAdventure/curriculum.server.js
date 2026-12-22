@@ -125,7 +125,7 @@ export const demoLessons=[{
 {
  id:"g2u2l1",hidden:true,name:"الوحدة ٢: ألوان وأشكال وأرقام",en:"Colors, Shapes, and Numbers",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرف الألوان والأشكال، ويسأل عن اللون.",
- vocab:[["red, blue, green", "أحمر, أزرق, أخضر"], ["yellow, circle, square", "أصفر, دايرة, مربع"], ["triangle", "مثلث"]],
+ vocab:[["red, blue, green", "أحمر, أزرق, أخضر"], ["yellow, circle, square", "أصفر, دايرة, مربع"], ["triangle, one, two", "مثلث, واحد, اتنين"], ["three, four, five", "تلاتة, أربعة, خمسة"], ["six, seven, eight", "ستة, سبعة, تمانية"], ["nine, ten, eleven", "تسعة, عشرة, حداشر"], ["twelve, thirteen, fourteen", "اتناشر, تلتاشر, أربعتاشر"], ["fifteen, sixteen, seventeen", "خمستاشر, ستاشر, سبعتاشر"], ["eighteen, nineteen, twenty", "تمنتاشر, تسعتاشر, عشرين"]],
  tasks:[
   {...choice("g2u2o1","A new box of pencils arrives. What do you say?","علبة ألوان جديدة وصلت. تقول إيه؟","Thank you!",["Goodbye!", "Thank you!", "I am seven."]),type:'word-use',opener:true},
   {...choice("g2u2b1","Which word means أحمر؟","اختار كلمة أحمر.","red",["red", "blue", "green"]),type:'word-use'},
@@ -135,9 +135,29 @@ export const demoLessons=[{
   listen("g2u2b5","circle","circle",["red", "circle", "blue"]),
   {...choice("g2u2b6","Which word means مربع؟","اختار كلمة مربع.","square",["square", "red", "blue"]),type:'word-use'},
   listen("g2u2b7","triangle","triangle",["red", "triangle", "blue"]),
-  order("g2u2b8","Put the words in order.","دي دايرة حمرا.",["is", "a", "red", "circle", "This"],"This is a red circle."),
-  order("g2u2b9","Put the words in order.","ده لونه إيه؟",["is", "this", "What", "color"],"What color is this?"),
-  order("g2u2b10","Put the words in order.","عندك كام قلم؟",["do", "you", "have", "How", "many", "pencils"],"How many pencils do you have?")
+  {...choice("g2u2b8","Which one is the one?","اختار واحد.","one",["one", "red", "blue"]),type:'word-use'},
+  {...choice("g2u2b9","Which word means اتنين؟","اختار كلمة اتنين.","two",["two", "red", "blue"]),type:'word-use'},
+  listen("g2u2b10","three","three",["red", "three", "blue"]),
+  {...choice("g2u2b11","Which word means أربعة؟","اختار كلمة أربعة.","four",["four", "red", "blue"]),type:'word-use'},
+  listen("g2u2b12","five","five",["red", "five", "blue"]),
+  {...choice("g2u2b13","Which one is the six?","اختار ستة.","six",["six", "red", "blue"]),type:'word-use'},
+  {...choice("g2u2b14","Which word means سبعة؟","اختار كلمة سبعة.","seven",["seven", "red", "blue"]),type:'word-use'},
+  listen("g2u2b15","eight","eight",["red", "eight", "blue"]),
+  {...choice("g2u2b16","Which word means تسعة؟","اختار كلمة تسعة.","nine",["nine", "red", "blue"]),type:'word-use'},
+  listen("g2u2b17","ten","ten",["red", "ten", "blue"]),
+  {...choice("g2u2b18","Which one is the eleven?","اختار حداشر.","eleven",["eleven", "red", "blue"]),type:'word-use'},
+  {...choice("g2u2b19","Which word means اتناشر؟","اختار كلمة اتناشر.","twelve",["twelve", "red", "blue"]),type:'word-use'},
+  listen("g2u2b20","thirteen","thirteen",["red", "thirteen", "blue"]),
+  {...choice("g2u2b21","Which word means أربعتاشر؟","اختار كلمة أربعتاشر.","fourteen",["fourteen", "red", "blue"]),type:'word-use'},
+  listen("g2u2b22","fifteen","fifteen",["red", "fifteen", "blue"]),
+  {...choice("g2u2b23","Which one is the sixteen?","اختار ستاشر.","sixteen",["sixteen", "red", "blue"]),type:'word-use'},
+  {...choice("g2u2b24","Which word means سبعتاشر؟","اختار كلمة سبعتاشر.","seventeen",["seventeen", "red", "blue"]),type:'word-use'},
+  listen("g2u2b25","eighteen","eighteen",["red", "eighteen", "blue"]),
+  {...choice("g2u2b26","Which word means تسعتاشر؟","اختار كلمة تسعتاشر.","nineteen",["nineteen", "red", "blue"]),type:'word-use'},
+  listen("g2u2b27","twenty","twenty",["red", "twenty", "blue"]),
+  order("g2u2b28","Put the words in order.","دي دايرة حمرا.",["is", "a", "red", "circle", "This"],"This is a red circle."),
+  order("g2u2b29","Put the words in order.","ده لونه إيه؟",["is", "this", "What", "color"],"What color is this?"),
+  order("g2u2b30","Put the words in order.","عندك كام قلم؟",["do", "you", "have", "How", "many", "pencils"],"How many pencils do you have?")
  ]},
 
 {
@@ -162,7 +182,7 @@ export const demoLessons=[{
 {
  id:"g2u4l1",hidden:true,name:"الوحدة ٤: حياتنا اليومية",en:"Everyday Life",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرّف أفراد أسرته ويسأل عنهم.",
- vocab:[["mother, father, sister", "أم, أب, أخت"], ["brother, grandmother, grandfather", "أخ, جدّة, جدّ"], ["family, baby", "أسرة, طفل رضيع"]],
+ vocab:[["mother, father, sister", "أم, أب, أخت"], ["brother, grandmother, grandfather", "أخ, جدّة, جدّ"], ["family, baby, nose", "أسرة, طفل رضيع, مناخير"], ["rose, glue, cube", "وردة, صمغ, مكعب"], ["thin, thick, thumb", "رقيق, تخين, إبهام"], ["tooth, thunder, math", "سنة, رعد, حساب"]],
  tasks:[
   {...choice("g2u4o1","Someone knocks. You open the door and see your family. What do you say?","حد خبط. فتحت الباب ولقيت أسرتك. تقول إيه؟","Hello!",["Goodbye!", "Hello!", "Thank you!"]),type:'word-use',opener:true},
   {...choice("g2u4b1","Which word means أم؟","اختار كلمة أم.","mother",["mother", "father", "sister"]),type:'word-use'},
@@ -173,9 +193,19 @@ export const demoLessons=[{
   {...choice("g2u4b6","Which word means جدّ؟","اختار كلمة جدّ.","grandfather",["grandfather", "mother", "father"]),type:'word-use'},
   listen("g2u4b7","family","family",["mother", "family", "father"]),
   {...choice("g2u4b8","Which one is the baby?","اختار طفل رضيع.","baby",["baby", "mother", "father"]),type:'word-use'},
-  order("g2u4b9","Put the words in order.","ده مين؟",["this", "Who's"],"Who's this?"),
-  order("g2u4b10","Put the words in order.","دي أختي.",["my", "sister", "This", "is"],"This is my sister."),
-  order("g2u4b11","Put the words in order.","ده أخوك.",["brother", "This", "is", "your"],"This is your brother.")
+  {...choice("g2u4b9","Which word means مناخير؟","اختار كلمة مناخير.","nose",["nose", "mother", "father"]),type:'word-use'},
+  listen("g2u4b10","rose","rose",["mother", "rose", "father"]),
+  {...choice("g2u4b11","Which word means صمغ؟","اختار كلمة صمغ.","glue",["glue", "mother", "father"]),type:'word-use'},
+  listen("g2u4b12","cube","cube",["mother", "cube", "father"]),
+  {...choice("g2u4b13","Which one is the thin?","اختار رقيق.","thin",["thin", "mother", "father"]),type:'word-use'},
+  {...choice("g2u4b14","Which word means تخين؟","اختار كلمة تخين.","thick",["thick", "mother", "father"]),type:'word-use'},
+  listen("g2u4b15","thumb","thumb",["mother", "thumb", "father"]),
+  {...choice("g2u4b16","Which word means سنة؟","اختار كلمة سنة.","tooth",["tooth", "mother", "father"]),type:'word-use'},
+  listen("g2u4b17","thunder","thunder",["mother", "thunder", "father"]),
+  {...choice("g2u4b18","Which one is the math?","اختار حساب.","math",["math", "mother", "father"]),type:'word-use'},
+  order("g2u4b19","Put the words in order.","ده مين؟",["this", "Who's"],"Who's this?"),
+  order("g2u4b20","Put the words in order.","دي أختي.",["my", "sister", "This", "is"],"This is my sister."),
+  order("g2u4b21","Put the words in order.","ده أخوك.",["brother", "This", "is", "your"],"This is your brother.")
  ]},
 
 {
@@ -197,7 +227,7 @@ export const demoLessons=[{
 {
  id:"g2u6l1",hidden:true,name:"الوحدة ٦: أوض البيت",en:"Rooms at Home",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يسمّي أوض البيت ويقول إيه اللي جواها.",
- vocab:[["kitchen, living room, bedroom", "مطبخ, أوضة القعدة, أوضة النوم"], ["bathroom, sofa, house", "حمّام, كنبة, بيت"]],
+ vocab:[["kitchen, living room, bedroom", "مطبخ, أوضة القعدة, أوضة النوم"], ["bathroom, sofa, house", "حمّام, كنبة, بيت"], ["dining room, garden, chair", "أوضة السفرة, جنينة, كرسي"], ["chin, lunch", "دقن, غداء"]],
  tasks:[
   {...choice("g2u6o1","A friend visits your home. What do you say?","صاحبك زار بيتك. تقول إيه؟","Welcome!",["Goodbye!", "Welcome!", "Thank you!"]),type:'word-use',opener:true},
   {...choice("g2u6b1","Which word means مطبخ؟","اختار كلمة مطبخ.","kitchen",["kitchen", "living room", "bedroom"]),type:'word-use'},
@@ -206,8 +236,13 @@ export const demoLessons=[{
   {...choice("g2u6b4","Which word means حمّام؟","اختار كلمة حمّام.","bathroom",["bathroom", "kitchen", "living room"]),type:'word-use'},
   listen("g2u6b5","sofa","sofa",["kitchen", "sofa", "living room"]),
   {...choice("g2u6b6","Which word means بيت؟","اختار كلمة بيت.","house",["house", "kitchen", "living room"]),type:'word-use'},
-  order("g2u6b7","Put the words in order.","في مطبخ في بيتي.",["is", "a", "kitchen", "in", "my", "house", "There"],"There is a kitchen in my house."),
-  order("g2u6b8","Put the words in order.","في سرير في أوضتي.",["a", "bed", "in", "my", "room", "There", "is"],"There is a bed in my room.")
+  listen("g2u6b7","dining room","dining room",["kitchen", "dining room", "living room"]),
+  {...choice("g2u6b8","Which one is the garden?","اختار جنينة.","garden",["garden", "kitchen", "living room"]),type:'word-use'},
+  {...choice("g2u6b9","Which word means كرسي؟","اختار كلمة كرسي.","chair",["chair", "kitchen", "living room"]),type:'word-use'},
+  listen("g2u6b10","chin","chin",["kitchen", "chin", "living room"]),
+  {...choice("g2u6b11","Which word means غداء؟","اختار كلمة غداء.","lunch",["lunch", "kitchen", "living room"]),type:'word-use'},
+  order("g2u6b12","Put the words in order.","في مطبخ في بيتي.",["is", "a", "kitchen", "in", "my", "house", "There"],"There is a kitchen in my house."),
+  order("g2u6b13","Put the words in order.","في سرير في أوضتي.",["a", "bed", "in", "my", "room", "There", "is"],"There is a bed in my room.")
  ]},
 {
  id:"g2u7l1",hidden:true,name:"الوحدة ٧: بيئتنا",en:"Our Environment",icon:'⌂',color:'#e7a876',x:50,y:50,
