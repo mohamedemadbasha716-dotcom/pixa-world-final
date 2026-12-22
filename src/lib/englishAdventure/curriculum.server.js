@@ -1046,6 +1046,29 @@ export const demoLessons=[{
   order("g4u11b20","Put the words in order.","إحنا شوفنا نجوم البحر والشعاب المرجانية.",["and", "corals", "We", "saw", "starfish"],"We saw starfish and corals."),
   order("g4u11b21","Put the words in order.","النسيم في المعدية كان مش هيتنسي.",["ferry", "was", "memorable", "The", "breeze", "on", "the"],"The breeze on the ferry was memorable.")
  ]},
+{
+ id:"g5u1l1",hidden:true,name:"الوحدة ١: الأكل والطبيعة والثقافة",en:"Food, Nature, and Culture",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن حيوانات النيل والأكل المصري، ويقول بيعمل إيه دايمًا.",
+ vocab:[["crocodile, hunt, water weeds", "تمساح, يصطاد, حشائش المية"], ["insects, trunk, crown", "حشرات, خرطوم, تاج"], ["care for, selfish, shade", "يهتم بـ, أناني, ظل"], ["branch, recipe, flyer", "فرع, وصفة, منشور"]],
+ tasks:[
+  {...choice("g5u1o1","A big animal with a long body and strong teeth lives in the Nile. What is it?","حيوان كبير جسمه طويل وسنانه قوية، عايش في النيل. إيه هو؟","A crocodile.",["A crocodile.", "An insect.", "A branch."]),type:'word-use',opener:true},
+  {...choice("g5u1b1","Which word means تمساح؟","اختار كلمة تمساح.","crocodile",["crocodile", "hunt", "water weeds"]),type:'word-use'},
+  listen("g5u1b2","hunt","hunt",["crocodile", "hunt", "water weeds"]),
+  {...choice("g5u1b3","Which one is the water weeds?","اختار حشائش المية.","water weeds",["water weeds", "crocodile", "hunt"]),type:'word-use'},
+  {...choice("g5u1b4","Which word means حشرات؟","اختار كلمة حشرات.","insects",["insects", "crocodile", "hunt"]),type:'word-use'},
+  listen("g5u1b5","trunk","trunk",["crocodile", "trunk", "hunt"]),
+  {...choice("g5u1b6","Which word means تاج؟","اختار كلمة تاج.","crown",["crown", "crocodile", "hunt"]),type:'word-use'},
+  listen("g5u1b7","care for","care for",["crocodile", "care for", "hunt"]),
+  {...choice("g5u1b8","Which one is the selfish?","اختار أناني.","selfish",["selfish", "crocodile", "hunt"]),type:'word-use'},
+  {...choice("g5u1b9","Which word means ظل؟","اختار كلمة ظل.","shade",["shade", "crocodile", "hunt"]),type:'word-use'},
+  listen("g5u1b10","branch","branch",["crocodile", "branch", "hunt"]),
+  {...choice("g5u1b11","Which word means وصفة؟","اختار كلمة وصفة.","recipe",["recipe", "crocodile", "hunt"]),type:'word-use'},
+  listen("g5u1b12","flyer","flyer",["crocodile", "flyer", "hunt"]),
+  order("g5u1b13","Put the words in order.","التمساح بيصطاد في النهر.",["crocodile", "hunts", "in", "the", "river", "The"],"The crocodile hunts in the river."),
+  order("g5u1b14","Put the words in order.","الحشرات عايشة على حشائش المية.",["on", "the", "water", "weeds", "Insects", "live"],"Insects live on the water weeds."),
+  order("g5u1b15","Put the words in order.","إحنا دايمًا بنهتم بالحيوانات.",["for", "the", "animals", "We", "always", "care"],"We always care for the animals."),
+  order("g5u1b16","Put the words in order.","الشجرة بتدينا ظل.",["shade", "The", "tree", "gives", "us"],"The tree gives us shade.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;

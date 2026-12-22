@@ -3,8 +3,107 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u1l1": [
+ {
+  "text": "crocodile",
+  "ar": "تمساح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "hunt",
+  "ar": "يصطاد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "water weeds",
+  "ar": "حشائش المية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "insects",
+  "ar": "حشرات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "trunk",
+  "ar": "خرطوم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "crown",
+  "ar": "تاج",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "care for",
+  "ar": "يهتم بـ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "selfish",
+  "ar": "أناني",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "shade",
+  "ar": "ظل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "branch",
+  "ar": "فرع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "recipe",
+  "ar": "وصفة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "flyer",
+  "ar": "منشور",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The crocodile hunts in the river.",
+  "ar": "التمساح بيصطاد في النهر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Insects live on the water weeds.",
+  "ar": "الحشرات عايشة على حشائش المية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We always care for the animals.",
+  "ar": "إحنا دايمًا بنهتم بالحيوانات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The tree gives us shade.",
+  "ar": "الشجرة بتدينا ظل.",
+  "kind": "sentence",
+  "art": {}
+ }
+ ],
+
  "g4u11l1": [
  {
   "text": "water springs",
