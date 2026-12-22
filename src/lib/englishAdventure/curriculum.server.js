@@ -803,6 +803,37 @@ export const demoLessons=[{
   order("g4u2b23","Put the words in order.","أنا بطعّم الكلاب والقطط.",["dogs", "and", "cats", "I", "feed", "the"],"I feed the dogs and cats."),
   order("g4u2b24","Put the words in order.","لما كلنا نساعد، بنخلّي مجتمعنا أحسن.",["we", "make", "our", "community", "great", "When", "we", "all", "help,"],"When we all help, we make our community great.")
  ]},
+{
+ id:"g4u3l1",hidden:true,name:"الوحدة ٣: الحيوانات في عالمنا",en:"Animals In Our World",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمّي الحيوانات ويوصفها، ويقارن بينها.",
+ vocab:[["lion, monkey, elephant", "أسد, قرد, فيل"], ["giraffe, zebra, bear", "زرافة, حمار وحشي, دب"], ["forest, park, guide", "غابة, حديقة عامة, مرشد"], ["vet, challenge, owner", "طبيب بيطري, تحدي, صاحب"], ["safe, birds, hunt", "آمن, طيور, يصطاد"], ["weak, catch, trick", "ضعيف, يمسك, حيلة"], ["pretend, cave", "يتظاهر, كهف"]],
+ tasks:[
+  {...choice("g4u3o1","You see an animal with a very long neck eating leaves from a tall tree. What is it?","شوفت حيوان رقبته طويلة جدًا وبيأكل ورق من شجرة عالية. إيه هو؟","A giraffe.",["A giraffe.", "A zebra.", "A bear."]),type:'word-use',opener:true},
+  {...choice("g4u3b1","Which word means أسد؟","اختار كلمة أسد.","lion",["lion", "monkey", "elephant"]),type:'word-use'},
+  listen("g4u3b2","monkey","monkey",["lion", "monkey", "elephant"]),
+  {...choice("g4u3b3","Which one is the elephant?","اختار فيل.","elephant",["elephant", "lion", "monkey"]),type:'word-use'},
+  {...choice("g4u3b4","Which word means زرافة؟","اختار كلمة زرافة.","giraffe",["giraffe", "lion", "monkey"]),type:'word-use'},
+  listen("g4u3b5","zebra","zebra",["lion", "zebra", "monkey"]),
+  {...choice("g4u3b6","Which word means دب؟","اختار كلمة دب.","bear",["bear", "lion", "monkey"]),type:'word-use'},
+  listen("g4u3b7","forest","forest",["lion", "forest", "monkey"]),
+  {...choice("g4u3b8","Which one is the park?","اختار حديقة عامة.","park",["park", "lion", "monkey"]),type:'word-use'},
+  {...choice("g4u3b9","Which word means مرشد؟","اختار كلمة مرشد.","guide",["guide", "lion", "monkey"]),type:'word-use'},
+  listen("g4u3b10","vet","vet",["lion", "vet", "monkey"]),
+  {...choice("g4u3b11","Which word means تحدي؟","اختار كلمة تحدي.","challenge",["challenge", "lion", "monkey"]),type:'word-use'},
+  listen("g4u3b12","owner","owner",["lion", "owner", "monkey"]),
+  {...choice("g4u3b13","Which one is safe?","اختار آمن.","safe",["safe", "lion", "monkey"]),type:'word-use'},
+  {...choice("g4u3b14","Which word means طيور؟","اختار كلمة طيور.","birds",["birds", "lion", "monkey"]),type:'word-use'},
+  listen("g4u3b15","hunt","hunt",["lion", "hunt", "monkey"]),
+  {...choice("g4u3b16","Which word means ضعيف؟","اختار كلمة ضعيف.","weak",["weak", "lion", "monkey"]),type:'word-use'},
+  listen("g4u3b17","catch","catch",["lion", "catch", "monkey"]),
+  {...choice("g4u3b18","Which one is the trick?","اختار حيلة.","trick",["trick", "lion", "monkey"]),type:'word-use'},
+  {...choice("g4u3b19","Which word means يتظاهر؟","اختار كلمة يتظاهر.","pretend",["pretend", "lion", "monkey"]),type:'word-use'},
+  listen("g4u3b20","cave","cave",["lion", "cave", "monkey"]),
+  order("g4u3b21","Put the words in order.","الفيل عنده خرطوم طويل.",["elephant", "has", "a", "long", "trunk", "The"],"The elephant has a long trunk."),
+  order("g4u3b22","Put the words in order.","الحمار الوحشي عنده جلد مخطط.",["has", "a", "striped", "coat", "The", "zebra"],"The zebra has a striped coat."),
+  order("g4u3b23","Put the words in order.","الدب عنده فرو تقيل.",["heavy", "fur", "The", "bear", "has"],"The bear has heavy fur."),
+  order("g4u3b24","Put the words in order.","الأفيال محتاجة مساحات أكبر من القرود.",["than", "monkeys", "Elephants", "need", "bigger", "spaces"],"Elephants need bigger spaces than monkeys.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;

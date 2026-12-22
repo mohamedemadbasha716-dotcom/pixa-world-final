@@ -3,8 +3,171 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u3l1": [
+ {
+  "text": "lion",
+  "ar": "أسد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/lion.webp"
+  }
+ },
+ {
+  "text": "monkey",
+  "ar": "قرد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/monkey.webp"
+  }
+ },
+ {
+  "text": "elephant",
+  "ar": "فيل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/elephant.webp"
+  }
+ },
+ {
+  "text": "giraffe",
+  "ar": "زرافة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/giraffe.webp"
+  }
+ },
+ {
+  "text": "zebra",
+  "ar": "حمار وحشي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/zebra.webp"
+  }
+ },
+ {
+  "text": "bear",
+  "ar": "دب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bear.webp"
+  }
+ },
+ {
+  "text": "forest",
+  "ar": "غابة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "park",
+  "ar": "حديقة عامة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "guide",
+  "ar": "مرشد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "vet",
+  "ar": "طبيب بيطري",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "challenge",
+  "ar": "تحدي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "owner",
+  "ar": "صاحب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/owner.webp"
+  }
+ },
+ {
+  "text": "safe",
+  "ar": "آمن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "birds",
+  "ar": "طيور",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "hunt",
+  "ar": "يصطاد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "weak",
+  "ar": "ضعيف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "catch",
+  "ar": "يمسك",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "trick",
+  "ar": "حيلة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pretend",
+  "ar": "يتظاهر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cave",
+  "ar": "كهف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The elephant has a long trunk.",
+  "ar": "الفيل عنده خرطوم طويل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The zebra has a striped coat.",
+  "ar": "الحمار الوحشي عنده جلد مخطط.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The bear has heavy fur.",
+  "ar": "الدب عنده فرو تقيل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Elephants need bigger spaces than monkeys.",
+  "ar": "الأفيال محتاجة مساحات أكبر من القرود.",
+  "kind": "sentence",
+  "art": {}
+ }
+ ],
+
  "g4u2l1": [
  {
   "text": "collect",
