@@ -16,9 +16,7 @@ const data:Record<string,TeachingItem[]>={
   "text": "plant",
   "ar": "يزرع",
   "kind": "word",
-  "art": {
-   "img": "illustrated/park.webp"
-  }
+  "art": {}
  },
  {
   "text": "clean",
@@ -30,9 +28,7 @@ const data:Record<string,TeachingItem[]>={
   "text": "help",
   "ar": "يساعد",
   "kind": "word",
-  "art": {
-   "img": "illustrated/help.webp"
-  }
+  "art": {}
  },
  {
   "text": "feed",
@@ -134,17 +130,13 @@ const data:Record<string,TeachingItem[]>={
   "text": "I clean trash from the streets.",
   "ar": "أنا بنضّف الزبالة من الشوارع.",
   "kind": "sentence",
-  "art": {
-   "img": "illustrated/park.webp"
-  }
+  "art": {}
  },
  {
   "text": "Do you plant trees?",
   "ar": "إنت بتزرع شجر؟",
   "kind": "sentence",
-  "art": {
-   "img": "illustrated/park.webp"
-  }
+  "art": {}
  },
  {
   "text": "I feed the dogs and cats.",
@@ -156,9 +148,7 @@ const data:Record<string,TeachingItem[]>={
   "text": "When we all help, we make our community great.",
   "ar": "لما كلنا نساعد، بنخلّي مجتمعنا أحسن.",
   "kind": "sentence",
-  "art": {
-   "img": "illustrated/help.webp"
-  }
+  "art": {}
  }
  ],
 
