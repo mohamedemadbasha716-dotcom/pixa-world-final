@@ -46,7 +46,10 @@ export default function AddToHomeScreen() {
   // offer, not an install prompt. The home page keeps its own "ثبّت التطبيق" button.
   const sellingPage = ['/', '/plans', '/pricing', '/checkout', '/books', '/coming-soon'].includes(pathname);
   // The unit 1 demo door is a lesson, not a page: nothing may cover it.
-  const demoDoor = pathname.startsWith('/u1demo-');
+  // Every grade map door, and the selector that leads to them, is a map: nothing may
+  // cover it on first load. The old check only knew the Grade 1 door, so the sheet sat
+  // over Grade 2 and Grade 3 and stopped the pins being tapped at all.
+  const demoDoor = pathname.includes('demo-') || pathname.startsWith('/english-grades');
   const noPopup = formPage || lessonFlow || sellingPage || demoDoor;
   const noPopupRef = useRef(noPopup);
   noPopupRef.current = noPopup;

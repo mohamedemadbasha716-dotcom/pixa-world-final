@@ -35,7 +35,10 @@ function LoginContent() {
     // Where to land after sign-in: only the two known entry points, matched exactly, so a
     // crafted ?next= can never send anyone off-site. Anything else falls through to '/'.
     const next = searchParams.get('next');
-    const destination = next === 'english-entry' ? '/english-entry'
+    // An internal path with a query (a map pin the child tapped) is a safe place to
+    // return to; anything with a scheme or a double slash is not.
+    const internal = !!next && next.startsWith('/') && !next.startsWith('//') && !next.includes('://');
+    const destination = internal ? next : next === 'english-entry' ? '/english-entry'
       : next === 'english-preview' ? '/english-adventure?practice=1&map=1'
       : '/';
     router.replace(destination);
@@ -172,7 +175,7 @@ function LoginContent() {
           <div className="text-center space-y-2">
             <p className="text-white/60 text-sm font-bold">
               معندكش حساب؟{' '}
-              <button onClick={() => router.push(`/signup?plan=${planType}`)}
+              <button onClick={() => router.push(`/signup?plan=${planType}` + (searchParams.get('next') ? `&next=${encodeURIComponent(searchParams.get('next') as string)}` : ''))}
                 className="text-[#FF4D6D] font-black hover:underline"
               >
                 أنشئ حساب

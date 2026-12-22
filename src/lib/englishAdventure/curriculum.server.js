@@ -101,7 +101,7 @@ export const demoLessons=[{
  vocab:[['teacher · chair · desk','معلّم · كرسي · مكتب'],['eraser · book · ruler','ممحاة · كتاب · مسطرة'],['bag · window · door','شنطة · شباك · باب'],['board · pencil case','سبورة · مقلمة'],["Hello, I'm Ali.",'أهلًا، أنا علي.'],["What's your name?",'إيه اسمك؟']],
  tasks:[
   // The situation opens before the teaching: the child walks in and greets.
-  {...choice('g2o1','Ms. Amira comes into the classroom. What do you say?','مس أمل دخلت الفصل. تقول إيه؟','Good morning, Ms. Amira.',['Goodbye, Ms. Amira.','Good morning, Ms. Amira.','Thank you!']),type:'word-use',opener:true},
+  {...choice('g2o1','Ms. Amira comes into the classroom. What do you say?','مس أميرة دخلت الفصل الصبح. تقول إيه؟','Good morning, Ms. Amira.',['Goodbye, Ms. Amira.','Good morning, Ms. Amira.','Thank you!']),type:'word-use',opener:true},
   // After the first five items: teacher, chair, desk, eraser, book.
   {...choice('g2b1','Who teaches the class?','مين اللي بيعلّم الفصل؟','teacher',['teacher','chair','desk']),type:'word-use'},
   listen('g2b2','chair','chair',['desk','chair','book']),

@@ -1,6 +1,8 @@
 'use client';
 import {useEffect, useRef, useState} from 'react';
 import PracticeLesson from '@/app/english-identity/PracticeLesson';
+import {supabase} from '@/lib/supabase';
+import {useRouter} from 'next/navigation';
 
 /**
  * PREVIEW DEMO DOOR - delete before merge.
@@ -15,6 +17,7 @@ const LESSON_IDS = [
 ];
 // Units that already have a lesson page. A pin whose unit is not built stays locked.
 const BUILT = new Set(['u1l1', 'g1u2l1', 'g1u3l1', 'g1u4l1', 'g1u5l1', 'g1u6l1', 'g1u7l1', 'g1u8l1', 'g1u9l1', 'g1u10l1', 'g1u11l1', 'g1u12l1']);
+const LESSON_READY = true;
 const FRAME = '/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play';
 
 const UNITS = [
@@ -39,6 +42,36 @@ const PINS_TALL: [number, number][] = [
 export default function Unit1Demo() {
   const [ready, setReady] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
+  const router = useRouter();
+  // A pin leads to a lesson only through the real lesson endpoint, and that endpoint
+  // answers a signed-in child. Signed out, the pin sends them to sign in and back to
+  // the very lesson they tapped; nothing here plays without an account.
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      try {
+        const {data} = await supabase.auth.getSession();
+        const token = data.session?.access_token;
+        if (!live || !token) return;
+        setSignedIn(true);
+        await fetch('/api/english-adventure/bootstrap', {method: 'POST', headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'}, body: '{}', cache: 'no-store'});
+      } catch { /* no session: the pins send the child to sign in */ }
+    })();
+    return () => { live = false };
+  }, []);
+  // Coming back from sign-in lands on the pin that was tapped, not on the map.
+  useEffect(() => {
+    if (!signedIn) return;
+    let wanted = '';
+    try { wanted = new URLSearchParams(location.search).get('lesson') || ''; } catch { return; }
+    if (wanted && BUILT.has(wanted)) setOpen(wanted);
+  }, [signedIn]);
+  const tap = (id: string) => {
+    if (!LESSON_READY || !BUILT.has(id)) return;
+    if (signedIn) { setOpen(id); return; }
+    router.push('/login?next=' + encodeURIComponent('/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e?lesson=' + id));
+  };
   useEffect(() => {
     fetch(FRAME.replace('/play', '/unlock'), {cache: 'no-store'}).finally(() => setReady(true));
   }, []);
@@ -49,8 +82,8 @@ export default function Unit1Demo() {
       <PracticeLesson
         map={1}
         lesson={{id: open, name: UNITS[LESSON_IDS.indexOf(open)] ?? ''}}
-        member={false}
-        frameBase={FRAME}
+        member={signedIn}
+        frameBase={signedIn ? '/api/english-adventure/play' : FRAME}
         onExit={() => setOpen(null)}
         onCharacter={() => {}}
       />

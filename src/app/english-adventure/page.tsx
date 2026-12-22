@@ -15,7 +15,7 @@ import {unlockGuideAudio} from '@/lib/guide/speaker';
  * entry, this route lands on the book's Grade 1 map rather than on a world with
  * no stations.
  */
-const GRADE_ONE_MAP = '/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e';
+const GRADE_ONE_MAP = '/english-grades';
 export default function EnglishAdventurePage(){
  const [hero,setHero]=useState<'boy'|'girl'|null>(null),[heroName,setHeroName]=useState(''),[started,setStarted]=useState(false);
  const [practice,setPractice]=useState(false),[mapId,setMapId]=useState('1'),[flow,setFlow]=useState<''|'letters'|'numbers'>('');

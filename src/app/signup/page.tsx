@@ -93,7 +93,11 @@ function SignUpContent() {
     }
     // The install popup shows itself once, right after a new account lands on the map.
     try { localStorage.setItem('pixa_a2hs_signup', '1'); } catch { /* storage blocked */ }
-    router.replace('/');
+    // A pin the visitor tapped before signing up is where they land, not the home page.
+    let back = '';
+    try { back = searchParams.get('next') || ''; } catch { back = ''; }
+    const internal = back.startsWith('/') && !back.startsWith('//') && !back.includes('://');
+    router.replace(internal ? back : '/');
   };
 
   return (

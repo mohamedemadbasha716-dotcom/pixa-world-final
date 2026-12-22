@@ -1,6 +1,8 @@
 'use client';
-import {useState} from 'react';
+import {useEffect, useState} from 'react';
 import PracticeLesson from '@/app/english-identity/PracticeLesson';
+import {supabase} from '@/lib/supabase';
+import {useRouter} from 'next/navigation';
 
 /**
  * PREVIEW DEMO DOOR - delete before merge.
@@ -55,13 +57,43 @@ const PLATE_SHIFT: [number, number][] = [
 
 export default function Grade3Demo() {
   const [open, setOpen] = useState<string | null>(null);
+  const [signedIn, setSignedIn] = useState(false);
+  const router = useRouter();
+  // A pin leads to a lesson only through the real lesson endpoint, and that endpoint
+  // answers a signed-in child. Signed out, the pin sends them to sign in and back to
+  // the very lesson they tapped; nothing here plays without an account.
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      try {
+        const {data} = await supabase.auth.getSession();
+        const token = data.session?.access_token;
+        if (!live || !token) return;
+        setSignedIn(true);
+        await fetch('/api/english-adventure/bootstrap', {method: 'POST', headers: {Authorization: 'Bearer ' + token, 'Content-Type': 'application/json'}, body: '{}', cache: 'no-store'});
+      } catch { /* no session: the pins send the child to sign in */ }
+    })();
+    return () => { live = false };
+  }, []);
+  // Coming back from sign-in lands on the pin that was tapped, not on the map.
+  useEffect(() => {
+    if (!signedIn) return;
+    let wanted = '';
+    try { wanted = new URLSearchParams(location.search).get('lesson') || ''; } catch { return; }
+    if (wanted && BUILT.has(wanted)) setOpen(wanted);
+  }, [signedIn]);
+  const tap = (id: string) => {
+    if (!LESSON_READY || !BUILT.has(id)) return;
+    if (signedIn) { setOpen(id); return; }
+    router.push('/login?next=' + encodeURIComponent('/g3demo-k7m4rq2xw9vtsh5dn8cb3jlpy6eauf1?lesson=' + id));
+  };
   if (open) {
     return (
       <PracticeLesson
         map={1}
         lesson={{id: open, name: UNITS[LESSON_IDS.indexOf(open)] ?? ''}}
-        member={false}
-        frameBase={FRAME}
+        member={signedIn}
+        frameBase={signedIn ? '/api/english-adventure/play' : FRAME}
         onExit={() => setOpen(null)}
         onCharacter={() => {}}
       />
@@ -105,7 +137,7 @@ export default function Grade3Demo() {
             <img className="um-art um-art--wide" src="/api/english-adventure/assets/grade3-map.webp" alt="خريطة وحدات الصف الثالث: ساحة مدرسة وبيت عيلة وهضبة فيها شنطة وتخييم حكايات وطفلين شايلين صندوق وتلسكوب ومعبر مشاة ودكان فاكهة ومطافي وورشة روبوت وحيوانات وحي وبيت في قعدة تحت شجرة"/>
             <img className="um-art um-art--tall" src="/api/english-adventure/assets/grade3-map-portrait.webp" alt="خريطة وحدات الصف الثالث على الموبايل: نفس الاثناشر محطة"/>
             {UNITS.map((name, i) => (
-              <button key={i} className={'u-pin' + (BUILT.has(LESSON_IDS[i]) ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%', ['--px' as string]: PLATE_SHIFT[i][0] + 'px', ['--py' as string]: PLATE_SHIFT[i][1] + 'px'} as React.CSSProperties} onClick={LESSON_READY && BUILT.has(LESSON_IDS[i]) ? () => setOpen(LESSON_IDS[i]) : undefined} aria-disabled={!BUILT.has(LESSON_IDS[i])} aria-label={'الوحدة ' + (i + 1) + (BUILT.has(LESSON_IDS[i]) ? '، مفتوحة' : '، مقفولة')}>
+              <button key={i} className={'u-pin' + (BUILT.has(LESSON_IDS[i]) ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%', ['--px' as string]: PLATE_SHIFT[i][0] + 'px', ['--py' as string]: PLATE_SHIFT[i][1] + 'px'} as React.CSSProperties} onClick={LESSON_READY && BUILT.has(LESSON_IDS[i]) ? () => tap(LESSON_IDS[i]) : undefined} aria-disabled={!BUILT.has(LESSON_IDS[i])} aria-label={'الوحدة ' + (i + 1) + (BUILT.has(LESSON_IDS[i]) ? '، مفتوحة' : '، مقفولة')}>
                 <span className="u-num">{i + 1}</span>
                 <span className="u-plate" lang="en" dir="ltr">{name}</span>
               </button>

@@ -17,11 +17,11 @@ export default function EnglishEntry(){
     const {data,error}=await Promise.race([supabase.auth.getSession(),new Promise((res)=>setTimeout(()=>res({data:{session:null},error:null}),3500))]) as {data:{session:any},error:any};
     if(!active)return;
     if(error){setState('error');setMessage('تعذّر الاتصال بحسابك. جرّب تاني.');return}
-    if(!data.session){/* a visitor with no account walks English as a guest: station 1 only, nothing saved */location.replace('/english-adventure?map=1');return}
+    if(!data.session){/* a visitor with no account walks English as a guest: station 1 only, nothing saved */location.replace('/english-grades');return}
     const r=await fetch('/api/english-adventure/owner',{headers:{Authorization:'Bearer '+data.session.access_token},cache:'no-store'});
     if(!active)return;
-    if(r.ok){location.replace('/english-adventure?practice=1&map=1');return}
-    if(r.status===403){setState('member');setMessage('بنفتح رحلتك المحفوظة بحسابك...');location.replace('/english-adventure?map=1');return}
+    if(r.ok){location.replace('/english-grades');return}
+    if(r.status===403){setState('member');setMessage('بنفتح رحلتك المحفوظة بحسابك...');location.replace('/english-grades');return}
     if(r.status===401){setState('login');setMessage('جلسة الدخول محتاجة تتجدد. سجّل دخولك تاني وكمّل.');return}
     setState('error');setMessage('مقدرناش نفتح رحلتك دلوقتي. بياناتك لم تتغير، جرّب تاني.');
   }catch{if(active){setState('error');setMessage('مقدرناش نتصل دلوقتي. جرّب تاني.')}}};
