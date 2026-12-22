@@ -3,8 +3,137 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u11l1": [
+ {
+  "text": "water springs",
+  "ar": "عيون مية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "tents",
+  "ar": "خيام",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Bedouins",
+  "ar": "بدو",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "traditional life",
+  "ar": "حياة تقليدية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "spiritual site",
+  "ar": "مكان روحاني",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "scuba diving",
+  "ar": "غطس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "snorkeling",
+  "ar": "سنوركل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "starfish",
+  "ar": "نجمة بحر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "hiking",
+  "ar": "مشي طويل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "horseback riding",
+  "ar": "ركوب خيل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "corals",
+  "ar": "شعاب مرجانية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "ferry",
+  "ar": "معدية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "seagulls",
+  "ar": "نوارس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Corniche",
+  "ar": "الكورنيش",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Suez Canal",
+  "ar": "قناة السويس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "breeze",
+  "ar": "نسيم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "memorable",
+  "ar": "مش هيتنسي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "You should visit the Corniche in the evening.",
+  "ar": "لازم تزور الكورنيش بالليل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "You shouldn't throw rubbish in the sea.",
+  "ar": "مينفعش ترمي زبالة في البحر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We saw starfish and corals.",
+  "ar": "إحنا شوفنا نجوم البحر والشعاب المرجانية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The breeze on the ferry was memorable.",
+  "ar": "النسيم في المعدية كان مش هيتنسي.",
+  "kind": "sentence",
+  "art": {}
+ }
+ ],
+
  "g4u10l1": [
  {
   "text": "exchange gifts",

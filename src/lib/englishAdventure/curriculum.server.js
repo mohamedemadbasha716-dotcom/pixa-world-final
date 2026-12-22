@@ -1013,6 +1013,34 @@ export const demoLessons=[{
   order("g4u10b18","Put the words in order.","الضيوف مبسوطين.",["cheerful", "The", "guests", "are"],"The guests are cheerful."),
   order("g4u10b19","Put the words in order.","إحنا بناخد صور وبنشوف الألعاب النارية.",["watch", "the", "fireworks", "We", "take", "photos", "and"],"We take photos and watch the fireworks.")
  ]},
+{
+ id:"g4u11l1",hidden:true,name:"الوحدة ١١: عجائب مصر",en:"Exploring Wonders in Egypt",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي عن رحلة في مصر وينصح غيره يعمل إيه.",
+ vocab:[["water springs, tents, Bedouins", "عيون مية, خيام, بدو"], ["traditional life, spiritual site, scuba diving", "حياة تقليدية, مكان روحاني, غطس"], ["snorkeling, starfish, hiking", "سنوركل, نجمة بحر, مشي طويل"], ["horseback riding, corals, ferry", "ركوب خيل, شعاب مرجانية, معدية"], ["seagulls, Corniche, Suez Canal", "نوارس, الكورنيش, قناة السويس"], ["breeze, memorable", "نسيم, مش هيتنسي"]],
+ tasks:[
+  {...choice("g4u11o1","You are in the Red Sea and you want to see the corals and the fish under the water. What do you do?","إنت في البحر الأحمر وعايز تشوف الشعاب المرجانية والسمك تحت المية. تعمل إيه؟","Go scuba diving.",["Go scuba diving.", "Ride a horse.", "Climb a tent."]),type:'word-use',opener:true},
+  {...choice("g4u11b1","Which word means عيون مية؟","اختار كلمة عيون مية.","water springs",["water springs", "tents", "Bedouins"]),type:'word-use'},
+  listen("g4u11b2","tents","tents",["water springs", "tents", "Bedouins"]),
+  {...choice("g4u11b3","Which one is the Bedouins?","اختار بدو.","Bedouins",["Bedouins", "water springs", "tents"]),type:'word-use'},
+  {...choice("g4u11b4","Which word means حياة تقليدية؟","اختار كلمة حياة تقليدية.","traditional life",["traditional life", "water springs", "tents"]),type:'word-use'},
+  listen("g4u11b5","spiritual site","spiritual site",["water springs", "spiritual site", "tents"]),
+  {...choice("g4u11b6","Which word means غطس؟","اختار كلمة غطس.","scuba diving",["scuba diving", "water springs", "tents"]),type:'word-use'},
+  listen("g4u11b7","snorkeling","snorkeling",["water springs", "snorkeling", "tents"]),
+  {...choice("g4u11b8","Which one is the starfish?","اختار نجمة بحر.","starfish",["starfish", "water springs", "tents"]),type:'word-use'},
+  {...choice("g4u11b9","Which word means مشي طويل؟","اختار كلمة مشي طويل.","hiking",["hiking", "water springs", "tents"]),type:'word-use'},
+  listen("g4u11b10","horseback riding","horseback riding",["water springs", "horseback riding", "tents"]),
+  {...choice("g4u11b11","Which word means شعاب مرجانية؟","اختار كلمة شعاب مرجانية.","corals",["corals", "water springs", "tents"]),type:'word-use'},
+  listen("g4u11b12","ferry","ferry",["water springs", "ferry", "tents"]),
+  {...choice("g4u11b13","Which one is the seagulls?","اختار نوارس.","seagulls",["seagulls", "water springs", "tents"]),type:'word-use'},
+  {...choice("g4u11b14","Which word means الكورنيش؟","اختار كلمة الكورنيش.","Corniche",["Corniche", "water springs", "tents"]),type:'word-use'},
+  listen("g4u11b15","Suez Canal","Suez Canal",["water springs", "Suez Canal", "tents"]),
+  {...choice("g4u11b16","Which word means نسيم؟","اختار كلمة نسيم.","breeze",["breeze", "water springs", "tents"]),type:'word-use'},
+  listen("g4u11b17","memorable","memorable",["water springs", "memorable", "tents"]),
+  order("g4u11b18","Put the words in order.","لازم تزور الكورنيش بالليل.",["should", "visit", "the", "Corniche", "in", "the", "evening", "You"],"You should visit the Corniche in the evening."),
+  order("g4u11b19","Put the words in order.","مينفعش ترمي زبالة في البحر.",["throw", "rubbish", "in", "the", "sea", "You", "shouldn't"],"You shouldn't throw rubbish in the sea."),
+  order("g4u11b20","Put the words in order.","إحنا شوفنا نجوم البحر والشعاب المرجانية.",["and", "corals", "We", "saw", "starfish"],"We saw starfish and corals."),
+  order("g4u11b21","Put the words in order.","النسيم في المعدية كان مش هيتنسي.",["ferry", "was", "memorable", "The", "breeze", "on", "the"],"The breeze on the ferry was memorable.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
