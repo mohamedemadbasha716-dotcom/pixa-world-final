@@ -82,6 +82,7 @@ export const TEACHING_TAKES: Record<string, TeachingTake> = {
   "u1:word-i-insect": { folder: "u1", slug: "word-i-insect", line: "دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: insect، يعني حشرة. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.", audio: "/guide/en/teaching/u1/word-i-insect.wav" },
   "u1:word-i-ill": { folder: "u1", slug: "word-i-ill", line: "دي الكلمة اللي هنتعلمها بالحرف اللي اتعلمناه: ill، يعني تعبان. عشان تسمع الكلمة تاني، دوس على السماعة. وبعدين اكتب الكلمة في مكانها.", audio: "/guide/en/teaching/u1/word-i-ill.wav" },
   "u1:u1-how-old": { folder: "u1", slug: "u1-how-old", line: "How old are you، معناها عندك كام سنة؟", audio: "/guide/en/teaching/u1/u1-how-old.wav" },
+  "u1:u1s-i-am-omar": { folder: "u1", slug: "u1s-i-am-omar", line: "I am Omar. معناها: أنا عمر.", audio: "/guide/en/teaching/u1/u1s-i-am-omar.wav" },
   "u1:u1s-hello-omar": { folder: "u1", slug: "u1s-hello-omar", line: "Hello, I am Omar. معناها: أهلًا، أنا عمر.", audio: "/guide/en/teaching/u1/u1s-hello-omar.wav" },
   "u1:u1s-this-is-my-friend": { folder: "u1", slug: "u1s-this-is-my-friend", line: "This is my friend. معناها: ده صاحبي.", audio: "/guide/en/teaching/u1/u1s-this-is-my-friend.wav" },
   "u1:u1s-open-book-please": { folder: "u1", slug: "u1s-open-book-please", line: "Open your book, please. معناها: افتح كتابك لو سمحت.", audio: "/guide/en/teaching/u1/u1s-open-book-please.wav" },

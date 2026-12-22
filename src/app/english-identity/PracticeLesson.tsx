@@ -5,7 +5,7 @@ import {TopHUD,BottomHUD} from './Lesson';
 import ReturnMenu from './ReturnMenu';
 import LeoGuide, {type LeoMood} from './LeoGuide';
 import {englishPracticeGuide, lineFor, type GuideEntry} from '@/lib/guide/script';
-import {teachingPlan, missingTakes, gameLine, sayLine} from '@/lib/guide/teaching';
+import {wordTakes, againEntry, cardEntry, WELCOME_ENTRY, gameLine, sayLine} from '@/lib/guide/teaching';
 import {speakGuideLine, stopGuide, unlockGuideAudio, isGuideAudioUnlocked, preloadGuideTakes, type GuidePlayResult} from '@/lib/guide/speaker';
 
 /**
@@ -65,7 +65,8 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  // made it play again on father, mother and every item after them.
  const openingPlayedRef=useRef(false);
  const saidStageRef=useRef('');
- const taughtRef=useRef<Set<string>>(new Set());
+ // The welcome belongs to the lesson, once, before its opening line.
+ const welcomePlayedRef=useRef(false);
 
  const runGuideLine=useCallback(async(entry:GuideEntry|null):Promise<GuidePlayResult>=>{
   if(!entry)return 'failed';
@@ -110,44 +111,37 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   saidStageRef.current=key;
   const opening=!openingPlayedRef.current&&index===0?lineFor(englishPracticeGuide,'open:'+lesson.id,{}):null;
   if(opening)openingPlayedRef.current=true;
-  // Teaching first: the framing line and the words this card uses, each one
-  // said with its meaning, before the card asks for anything.
-  // A word card teaches the word it is about, not the distractors around it: the
-  // options on a pick card are other items, and teaching them here would put a
-  // word in the child's hands before its own block ever reaches it.
-  // A sentence card is taught by its own meaning line, not word by word: the
-  // words of a sentence are not new vocabulary and saying them alone teaches
-  // nothing. It also must not keep the previous card's caption on screen while
-  // it waits, so the caption is cleared the moment the stage changes.
-  const teachingWords=kind==='write'||kind==='say'||kind==='pick'?words.slice(0,1):words;
-  const teaching=kind==='order'?[]:teachingPlan(kind,teachingWords).filter(take=>!taughtRef.current.has(take.slug));
-  if(!opening&&teaching.length===0)setGuideText(null);
-  for(const take of teaching)taughtRef.current.add(take.slug);
-  try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<60)w.__pixaTeach.push({plan:teaching.map(take=>take.slug),words:words.slice(0,3)})}catch{/* trace only */}
-  // A pick card asks for the word that matches the picture. Leo's pick line asks a
-  // different question - which word was just heard - and the card plays nothing, so
-  // the caption contradicted the card and could not be answered from the screen.
-  const stageLine=kind&&kind!=='pick'?lineFor(englishPracticeGuide,kind,{}):null;
+  const welcome=welcomePlayedRef.current?null:WELCOME_ENTRY;
+  if(welcome)welcomePlayedRef.current=true;
+  // The order he set, on every card: he says the word himself, then tells the
+  // child to hear it again from the speaker, then says what this card wants.
+  // A word card teaches the word it is about, not the distractors around it.
+  const plan: GuideEntry[]=[];
+  if(welcome)plan.push(welcome);
+  if(opening)plan.push(opening);
+  const target=kind==='paint'||kind==='body'?words:words.slice(0,1);
+  for(const take of wordTakes(target)){
+   plan.push({id:take.slug,text:take.line,audio:take.audio,recordedOnly:true});
+  }
+  const again=againEntry(kind);
+  if(again)plan.push(again);
+  const card=cardEntry(kind);
+  if(card)plan.push(card);
+  // The cards that are not one of the three keep their own line: arranging a
+  // sentence, colouring, touching a part of the body.
+  if(!card&&kind!=='listen'&&kind!=='load'){
+   const stageLine=lineFor(englishPracticeGuide,kind,{});
+   if(stageLine)plan.push(stageLine);
+  }
+  if(plan.length===0)setGuideText(null);
+  // A short trace so a QA harness can see which lines the page decided to say,
+  // in the order it decided to say them.
+  try{const w=window as unknown as {__pixaTeach?: unknown[]};w.__pixaTeach=w.__pixaTeach||[];if(w.__pixaTeach.length<80)w.__pixaTeach.push({stage:key,plan:plan.map(entry=>entry.id),words:words.slice(0,2),t:Date.now()})}catch{/* trace only */}
   // Said directly, not through the queue: the queue's generation check ran the
   // stage line against a counter that the player's own stage message kept
   // bumping, so the line was dropped a moment before it could play.
   void (async()=>{
-   // The lesson's own opening comes first, once, before any word: it is what
-   // tells the child where they are. Then the words this card uses, then the
-   // line for this kind of card.
-   if(opening){
-    const result=await runGuideLine(opening);
-    if(announcedRef.current!==key)return;
-    if(result==='blocked')unlockGuideAudio();
-   }
-   for(const take of teaching){
-    if(announcedRef.current!==key)return;
-    const result=await speakGuideLine({id:take.slug,text:take.line,audio:take.audio,recordedOnly:true},englishPracticeGuide.voiceLocale);
-    if(announcedRef.current!==key)return;
-    if(result==='blocked')unlockGuideAudio();
-   }
-   for(const entry of [stageLine]){
-    if(!entry)continue;
+   for(const entry of plan){
     if(announcedRef.current!==key)return;
     const result=await runGuideLine(entry);
     if(announcedRef.current!==key)return;
@@ -278,6 +272,9 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   preloadGuideTakes([
    '/guide/en/'+lesson.id+'/lesson-open.mp3',
    '/guide/en/stages/choice.mp3',
+   '/guide/en/stages/pick.mp3',
+   '/guide/en/stages/write.wav',
+   '/guide/en/letters/speak-word.mp3',
    '/guide/en/stages/listen.mp3',
    '/guide/en/stages/order.mp3',
    '/guide/en/stages/paint.mp3',

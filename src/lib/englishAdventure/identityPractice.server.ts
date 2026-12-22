@@ -45,7 +45,7 @@ const identityTell=function(){
  // he just said. The words and the question travel with the announcement.
  // The answer is not always a string - a numbers card answers with a digit -
  // and a dropped answer is a card with nothing taught for it.
- const identityWords=[identityTask.answer,...(Array.isArray(identityTask.words)?identityTask.words:[]),identityTask.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
+ const identityWords=[(identityTask.answer??identityTask.text),...(Array.isArray(identityTask.words)?identityTask.words:[]),identityTask.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
  try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:identityTask.type||'',words:identityWords,prompt:String(identityTask.prompt||'')},location.origin)}catch(err){}
 };
 // A card answers: the page needs to know so Leo can praise or correct it before
@@ -187,7 +187,7 @@ const identityTell=function(){
  if(key===identitySaid)return;
  identitySaid=key;
  try{window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:state.index,kind:task.type||''},location.origin)}catch(err){}
- const words=[task.answer,...(Array.isArray(task.words)?task.words:[]),task.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
+ const words=[(task.answer??task.text),...(Array.isArray(task.words)?task.words:[]),task.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
  try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:task.type||'',words,prompt:String(task.prompt||'')},location.origin)}catch(err){}
 };
 setInterval(()=>{try{identityTell()}catch(err){}},250);

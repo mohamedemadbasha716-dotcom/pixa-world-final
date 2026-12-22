@@ -1,3 +1,4 @@
+import type {GuideEntry} from './script';
 import {teachingTake, type TeachingTake} from './teachingTakes';
 
 /**
@@ -10,18 +11,72 @@ import {teachingTake, type TeachingTake} from './teachingTakes';
  * pronunciation take the lesson already has, then the card itself.
  */
 
-/** The framing line that belongs to a kind of card. */
-const KIND_INTRO: Record<string, string> = {
-  choice: 'word-intro',
-  listen: 'word-intro',
-  paint: 'colour-intro',
-  body: 'body-intro',
-  // The write, say and pick screens are the three steps of one new word, so the
-  // word is introduced once, on the first of them.
-  write: 'word-intro',
-  say: 'word-intro',
-  pick: 'word-intro',
+/**
+ * The lines that carry one card, in his order: he says the word himself, then
+ * tells the child to hear it again from the speaker, then says what this card
+ * wants from him. One line per kind of card - a choice card, a writing card and
+ * a speaking card never share one generic sentence, and a card with no writing
+ * on it never mentions writing.
+ *
+ * Every line here is a recorded take or silence. The caption and the voice are
+ * the same record, and a line in another voice in the middle of a lesson is
+ * worse than a moment of quiet.
+ */
+
+/** Leo opens the lesson: who he is, and what he does for the child. */
+export const WELCOME_ENTRY: GuideEntry = {
+  id: 'welcome-en',
+  text: 'أهلاً بيك! أنا ليو، صاحبك في رحلة تعلم الإنجليزي. أنا هعلّمك كل كلمة الأول، وبعدين تسمعها من السماعة.',
+  audio: '/guide/en/teaching/intro/welcome-en.wav',
+  recordedOnly: true,
 };
+
+/** After he has said the word: hear that same word again from the speaker. */
+export const HEAR_AGAIN_ENTRY: GuideEntry = {
+  id: 'hear-again',
+  text: 'دلوقتي اسمعها تاني من السماعة.',
+  audio: '/guide/en/teaching/card/hear-again.wav',
+  recordedOnly: true,
+};
+
+/** What this kind of card wants, said only after the word has been said. */
+const CARD_ENTRY: Record<string, GuideEntry> = {
+  choice: {
+    id: 'card-choice',
+    text: 'اختر الكلمة',
+    audio: '/guide/en/teaching/card/card-choice.wav',
+    // Until the short take is recorded, the card keeps the longer line he
+    // already recorded for it, in his voice, rather than going quiet.
+    audioFallback: '/guide/en/stages/pick.mp3',
+    recordedOnly: true,
+  },
+  write: {
+    id: 'card-write',
+    text: 'اكتب الكلمة',
+    audio: '/guide/en/teaching/card/card-write.wav',
+    audioFallback: '/guide/en/stages/write.wav',
+    recordedOnly: true,
+  },
+  say: {
+    id: 'card-say',
+    text: 'اضغط على المايك وقول الكلمة اللي سمعتها بصوتك.',
+    audio: '/guide/en/teaching/card/card-say.wav',
+    audioFallback: '/guide/en/letters/speak-word.mp3',
+    recordedOnly: true,
+  },
+};
+CARD_ENTRY.pick = CARD_ENTRY.choice;
+
+/** The card line for a kind of card, or null when the card is not one of the three. */
+export function cardEntry(kind: string): GuideEntry | null {
+  return CARD_ENTRY[kind] ?? null;
+}
+
+/** The "hear it again from the speaker" step, on every card that plays a sound. */
+export function againEntry(kind: string): GuideEntry | null {
+  if (kind === 'order' || kind === 'load') return null;
+  return HEAR_AGAIN_ENTRY;
+}
 
 /** A word the lesson teaches, by its English spelling, to its teaching take. */
 const WORD_SLUGS: Record<string, string> = {
@@ -76,6 +131,7 @@ const SENTENCE_SLUGS: Record<string, string> = {
   'i am six': 'num-sentence-six',
   // unit 1 sentences
   'hello, i am omar': 'u1s-hello-omar',
+  'i am omar': 'u1s-i-am-omar',
   'this is my friend': 'u1s-this-is-my-friend',
   'open your book, please': 'u1s-open-book-please',
   'sit down, please': 'u1s-sit-down-please',
@@ -115,8 +171,13 @@ function take(slug: string | undefined, folder: 'intro' | 'words' | 'fw'): Teach
   return null;
 }
 
-/** The teaching takes a card needs, in the order he set. */
-export function teachingPlan(kind: string, words: string[]): TeachingTake[] {
+/**
+ * The takes that pronounce a card's own word, or its sentence, in his voice.
+ * This is the first thing a child hears on a card: the word from Leo, before
+ * the speaker and before anything is asked. It plays on every card that shows
+ * the word, not once per lesson, because the card is where the child needs it.
+ */
+export function wordTakes(words: string[]): TeachingTake[] {
   const plan: TeachingTake[] = [];
   const seen = new Set<string>();
   const push = (slug: string | undefined, folder: 'intro' | 'words' | 'fw' = 'words') => {
@@ -126,19 +187,16 @@ export function teachingPlan(kind: string, words: string[]): TeachingTake[] {
     seen.add(slug);
     plan.push(found);
   };
-  push(KIND_INTRO[kind], 'intro');
   for (const raw of words) {
     if (raw === null || raw === undefined || raw === '') continue;
     const word = clean(raw);
+    // A sentence is one thing to say, not its words one by one: the words of a
+    // sentence are not new vocabulary and saying them alone teaches nothing.
     const sentence = SENTENCE_SLUGS[word];
     if (sentence) {
-      // A sentence is only asked after its small words have each been taught.
-      for (const part of word.split(' ')) push(FUNCTION_SLUGS[part], 'fw');
       push(sentence);
       continue;
     }
-    // A card's own words include the small ones ("is", "my", "this"), and those
-    // live in their own folder.
     const named = WORD_SLUGS[word];
     if (named) push(named);
     else push(FUNCTION_SLUGS[word], 'fw');
