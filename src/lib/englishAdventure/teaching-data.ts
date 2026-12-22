@@ -3,8 +3,348 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u10l1","g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u12l1","g5u11l1","g5u10l1","g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u12l1": [
+ {
+  "text": "tablet",
+  "ar": "تابلت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Wi-Fi",
+  "ar": "واي فاي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "level",
+  "ar": "مستوى في اللعبة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "excited",
+  "ar": "متحمس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bored",
+  "ar": "زهقان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "lonely",
+  "ar": "حاسس بوحدة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "rode",
+  "ar": "ركب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "called out",
+  "ar": "نادى بصوت عالي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "whispered",
+  "ar": "همس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "breeze",
+  "ar": "نسيم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sidewalk",
+  "ar": "رصيف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "chalk",
+  "ar": "طباشير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sticks",
+  "ar": "عصيان خشب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sunset",
+  "ar": "الغروب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I played on my tablet all morning.",
+  "ar": "أنا لعبت على التابلت الصبح كله.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The Wi-Fi stopped, so we went outside.",
+  "ar": "الواي فاي وقف، فنزلنا برة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "She rode her bike down the sidewalk.",
+  "ar": "هي ركبت عجلتها على الرصيف.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We drew a game with chalk on the ground.",
+  "ar": "إحنا رسمنا لعبة بالطباشير على الأرض.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "He whispered, then called out my name.",
+  "ar": "هو همس، وبعدين نادى على اسمي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We watched the sunset together.",
+  "ar": "إحنا اتفرجنا على الغروب مع بعض.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g5u11l1": [
+ {
+  "text": "solar system",
+  "ar": "المجموعة الشمسية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "galaxy",
+  "ar": "مجرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "planetarium",
+  "ar": "القبة السماوية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Mercury",
+  "ar": "عطارد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Venus",
+  "ar": "الزهرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Earth",
+  "ar": "الأرض",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Mars",
+  "ar": "المريخ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Jupiter",
+  "ar": "المشتري",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Saturn",
+  "ar": "زحل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Uranus",
+  "ar": "أورانوس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Neptune",
+  "ar": "نبتون",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Milky Way",
+  "ar": "درب التبانة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "space",
+  "ar": "الفضاء",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "astronaut",
+  "ar": "رائد فضاء",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "farther",
+  "ar": "أبعد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "describe",
+  "ar": "يوصف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "imagine",
+  "ar": "يتخيل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "realize",
+  "ar": "يدرك",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "universe",
+  "ar": "الكون",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "messy",
+  "ar": "فوضوي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "shook",
+  "ar": "هزّ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sighed",
+  "ar": "تنهد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "spaceship",
+  "ar": "مركبة فضائية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "rocket",
+  "ar": "صاروخ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "landed",
+  "ar": "هبط",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "star ball",
+  "ar": "كرة من النجوم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "rolling",
+  "ar": "بيتدحرج",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "alien",
+  "ar": "كائن فضائي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "soft clouds",
+  "ar": "سحاب ناعم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "glowing",
+  "ar": "متوهج",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Jupiter is bigger than Earth.",
+  "ar": "المشتري أكبر من الأرض.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Mercury is the smallest planet in our solar system.",
+  "ar": "عطارد أصغر كوكب في مجموعتنا الشمسية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Saturn is farther from the sun than Mars.",
+  "ar": "زحل أبعد عن الشمس من المريخ.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The Milky Way is a huge galaxy.",
+  "ar": "درب التبانة مجرة ضخمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I imagine a planet that is the most beautiful of all.",
+  "ar": "أنا بتخيل كوكب هو الأحلى من الكل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The rocket landed on the moon.",
+  "ar": "الصاروخ هبط على القمر.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u10l1": [
  {
   "text": "police dog",
