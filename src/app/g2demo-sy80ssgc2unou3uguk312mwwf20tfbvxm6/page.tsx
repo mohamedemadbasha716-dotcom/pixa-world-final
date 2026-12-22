@@ -1,0 +1,87 @@
+'use client';
+/**
+ * PREVIEW DEMO DOOR - delete before merge.
+ *
+ * Grade 2's map: the year laid out on one illustrated landscape, one pin per unit
+ * of the ministry's own Grade 2 English book, in the book's own order and with the
+ * book's own names. No account, no token, no link back into the app.
+ *
+ * The lesson door is not open yet: unit 1 opens into a lesson that is still being
+ * built from the book. Until it exists, tapping it does nothing.
+ */
+const LESSON_READY = false;
+
+// The ministry's Grade 2 English student book, term 1 then term 2, in its order.
+const UNITS = [
+  "Let's Get Started!", 'Colors, Shapes, and Numbers', 'Classroom Actions & Routines',
+  'Everyday Life', 'My Home', 'Rooms at Home',
+  'Our Environment', 'At the Store', 'Sports',
+  'Transportation', 'The Pyramids', 'A Day with My Family',
+];
+// Where each unit sits on the illustrated map, as fractions of the picture:
+// school, shapes garden, playground, neighbourhood houses, gate house,
+// cutaway doll-house, park bench and bin, shops row, sports field,
+// road with bus and car, pyramids with the camel, family picnic.
+const PINS: [number, number][] = [
+  [11, 76], [30, 72], [47, 78], [69, 66], [88, 58], [78, 36],
+  [42, 50], [18, 41], [40, 22], [60, 17], [75, 12], [91, 10],
+];
+// The portrait picture is a different composition, so the phone carries its own
+// fractions for the same twelve units.
+const PINS_TALL: [number, number][] = [
+  [20, 88], [63, 79], [40, 67], [22, 54], [80, 51], [80, 38],
+  [25, 40], [17, 29], [78, 28], [55, 20], [40, 12], [80, 8],
+];
+
+export default function Grade2Demo() {
+  return (
+    <main dir="rtl" style={{position: 'fixed', inset: 0, overflow: 'hidden', background: '#020617', color: '#fff'}}>
+      <style>{`
+        .um-wrap{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#162f49}
+        .um-scroll{position:relative;width:100%;aspect-ratio:1672/941;max-height:100%;overflow:hidden}
+        .um-track{position:absolute;inset:0}
+        .um-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+        .um-art--tall{display:none}
+        .u-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+        .u-num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#020617;background:linear-gradient(#fef3c7,#f59e0b);border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+        .u-plate{background:#0b1220;border:1px solid rgba(253,230,138,.55);border-radius:12px;padding:3px 8px;font-size:10px;font-weight:800;max-width:112px;text-align:center;color:#f8fafc;box-shadow:0 6px 16px rgba(0,0,0,.55)}
+        .u-lock{opacity:.55;cursor:default}
+        .u-lock .u-num{background:linear-gradient(#475569,#1e293b);color:#e2e8f0;border-color:#94a3b8}
+        .u-hint{display:none}
+        /* The number always sits on its landmark. On a phone the plate of a pin
+           near an edge is nudged inwards, so a long unit name is not cut off. */
+        .u-pin--edge .u-plate{transform:translateX(48px)}
+        .u-pin--edge-r .u-plate{transform:translateX(-14px)}
+        @media(max-width:700px){
+          .um-scroll{position:absolute;inset:0;width:auto;aspect-ratio:auto;height:100%;max-height:none;overflow:hidden;display:flex;justify-content:center;direction:ltr}
+          .um-track{position:relative;inset:auto;height:100%;width:max-content}
+          .um-art--wide{display:none}
+          .um-art--tall{display:block;position:relative;inset:auto;width:auto;height:100%;max-width:none;object-fit:fill}
+          .u-pin{left:var(--mx);top:var(--my)}
+          .u-num{width:44px;height:44px;font-size:19px}
+          .u-plate{font-size:12px;max-width:130px}
+          .u-hint{display:grid;place-items:center;position:absolute;top:0;bottom:0;right:0;width:54px;background:linear-gradient(90deg,#02061700,#020617e0);color:#fde68a;pointer-events:none;animation:umHint 1.9s ease-in-out infinite}
+        }
+        @keyframes umHint{0%,100%{opacity:.45;transform:translateX(4px)}50%{opacity:1;transform:translateX(-4px)}}
+        @media(prefers-reduced-motion:reduce){.u-hint{animation:none}}
+      `}</style>
+      <div className="um-wrap">
+        <div className="um-scroll">
+          <div className="um-track">
+            <img className="um-art um-art--wide" src="/api/english-adventure/assets/grade2-map.webp" alt="خريطة وحدات الصف الثاني: مدرسة وجنينة الأشكال وملعب وبيوت الحتة وبيت البوابة وبيت مفتوح من جوه وحديقة فيها مقعد وسلة دكاكين وملعب رياضي وطريق فيه أتوبيس وعربية وعجلة وأهرامات بجمل وبيك نيك العيلة"/>
+            <img className="um-art um-art--tall" src="/api/english-adventure/assets/grade2-map-portrait.webp" alt="خريطة وحدات الصف الثاني على الموبايل: نفس الاثناشر محطة"/>
+            {UNITS.map((name, i) => (
+              <button key={i} className={'u-pin' + (i === 0 ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%'} as React.CSSProperties} onClick={LESSON_READY && i === 0 ? () => {} : undefined} aria-disabled={i !== 0} aria-label={'الوحدة ' + (i + 1) + (i === 0 ? '، مفتوحة' : '، مقفولة')}>
+                <span className="u-num">{i + 1}</span>
+                <span className="u-plate" lang="en" dir="ltr">{name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div style={{position: 'absolute', top: 10, right: 10, left: 10, zIndex: 20, borderRadius: 12, background: 'rgba(2,6,23,.85)', border: '1px solid rgba(253,230,138,.5)', padding: '6px 10px', textAlign: 'center', fontSize: 12, fontWeight: 900, color: '#fde68a'}}>
+        الخريطة ٢ · الصف الثاني · ١٢ وحدة
+      </div>
+    </main>
+  );
+}
