@@ -3,8 +3,112 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u2l1": [
+ {
+  "text": "fit",
+  "ar": "لائق",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "mental health",
+  "ar": "الصحة النفسية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "stressed",
+  "ar": "متوتر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "lungs",
+  "ar": "الرئتين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "muscels",
+  "ar": "العضلات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "organ",
+  "ar": "عضو",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "blood vessels",
+  "ar": "الأوعية الدموية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fist",
+  "ar": "قبضة اليد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "oxygen",
+  "ar": "أكسجين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "nutrients",
+  "ar": "عناصر غذائية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "a healthy habit",
+  "ar": "عادة صحية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "rest",
+  "ar": "يرتاح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "My heart is an organ in my chest.",
+  "ar": "قلبي عضو في صدري.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The lungs take in oxygen.",
+  "ar": "الرئتين بتاخد أكسجين.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I have some healthy habits.",
+  "ar": "عندي شوية عادات صحية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Do you have any nutrients in your lunch?",
+  "ar": "عندك أي عناصر غذائية في غداك؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I am not stressed after I rest.",
+  "ar": "أنا مش متوتر بعد ما أرتاح.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u1l1": [
  {
   "text": "crocodile",

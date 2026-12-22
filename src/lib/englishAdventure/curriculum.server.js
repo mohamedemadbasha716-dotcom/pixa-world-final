@@ -1069,6 +1069,30 @@ export const demoLessons=[{
   order("g5u1b15","Put the words in order.","إحنا دايمًا بنهتم بالحيوانات.",["for", "the", "animals", "We", "always", "care"],"We always care for the animals."),
   order("g5u1b16","Put the words in order.","الشجرة بتدينا ظل.",["shade", "The", "tree", "gives", "us"],"The tree gives us shade.")
  ]},
+,{
+ id:"g5u2l1",hidden:true,name:"الوحدة ٢: جسمي الصحي",en:"My Healthy Body",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يتكلم عن أجهزة جسمه وعن عادات صحية، ويستخدم a و an و some و any.",
+ vocab:[["fit, mental health, stressed", "لائق, الصحة النفسية, متوتر"], ["lungs, muscels, organ", "الرئتين, العضلات, عضو"], ["blood vessels, fist, oxygen", "الأوعية الدموية, قبضة اليد, أكسجين"], ["nutrients, a healthy habit, rest", "عناصر غذائية, عادة صحية, يرتاح"]],
+ tasks:[
+  {...choice("g5u2o1","It is in your chest. It pumps blood all around your body. What is it?","موجود في صدرك، وبيدفع الدم لكل جسمك. إيه هو؟","The heart.",["The heart.", "The lungs.", "A fist."]),type:'word-use',opener:true},
+  {...choice("g5u2b1","Which word means لائق؟","اختار كلمة لائق.","fit",["fit", "mental health", "stressed"]),type:'word-use'},
+  listen("g5u2b2","mental health","mental health",["fit", "mental health", "stressed"]),
+  {...choice("g5u2b3","Which one is the stressed?","اختار متوتر.","stressed",["stressed", "fit", "mental health"]),type:'word-use'},
+  {...choice("g5u2b4","Which word means الرئتين؟","اختار كلمة الرئتين.","lungs",["lungs", "fit", "mental health"]),type:'word-use'},
+  listen("g5u2b5","muscels","muscels",["fit", "muscels", "mental health"]),
+  {...choice("g5u2b6","Which word means عضو؟","اختار كلمة عضو.","organ",["organ", "fit", "mental health"]),type:'word-use'},
+  listen("g5u2b7","blood vessels","blood vessels",["fit", "blood vessels", "mental health"]),
+  {...choice("g5u2b8","Which one is the fist?","اختار قبضة اليد.","fist",["fist", "fit", "mental health"]),type:'word-use'},
+  {...choice("g5u2b9","Which word means أكسجين؟","اختار كلمة أكسجين.","oxygen",["oxygen", "fit", "mental health"]),type:'word-use'},
+  listen("g5u2b10","nutrients","nutrients",["fit", "nutrients", "mental health"]),
+  {...choice("g5u2b11","Which word means عادة صحية؟","اختار كلمة عادة صحية.","a healthy habit",["a healthy habit", "fit", "mental health"]),type:'word-use'},
+  listen("g5u2b12","rest","rest",["fit", "rest", "mental health"]),
+  order("g5u2b13","Put the words in order.","قلبي عضو في صدري.",["heart", "is", "an", "organ", "in", "my", "chest", "My"],"My heart is an organ in my chest."),
+  order("g5u2b14","Put the words in order.","الرئتين بتاخد أكسجين.",["take", "in", "oxygen", "The", "lungs"],"The lungs take in oxygen."),
+  order("g5u2b15","Put the words in order.","عندي شوية عادات صحية.",["healthy", "habits", "I", "have", "some"],"I have some healthy habits."),
+  order("g5u2b16","Put the words in order.","عندك أي عناصر غذائية في غداك؟",["nutrients", "in", "your", "lunch", "Do", "you", "have", "any"],"Do you have any nutrients in your lunch?"),
+  order("g5u2b17","Put the words in order.","أنا مش متوتر بعد ما أرتاح.",["I", "rest", "I", "am", "not", "stressed", "after"],"I am not stressed after I rest.")
+ ]}
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
