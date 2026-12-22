@@ -1247,6 +1247,37 @@ export const demoLessons=[{
   order("g5u8b25","Put the words in order.","ممنوع تلعب بالمقص.",["the", "scissors", "You", "mustn't", "play", "with"],"You mustn't play with the scissors."),
   order("g5u8b26","Put the words in order.","شنطة الإسعافات فيها أربطة ولزقات.",["bandages", "and", "plasters", "The", "first", "aid", "kit", "has"],"The first aid kit has bandages and plasters."),
   order("g5u8b27","Put the words in order.","محتاجين إذن عشان نتبرع بالدوا؟",["medicine", "Do", "we", "need", "permission", "to", "donate"],"Do we need permission to donate medicine?")
+ ]},
+{
+ id:"g5u9l1",hidden:true,name:"الوحدة ٩: حكايات الشنطة",en:"Suitcase Stories",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي عن رحلة هو ناوي يعملها، ويقول رايح فين وهيعمل إيه.",
+ vocab:[["suitcase, pack, travel", "شنطة سفر, يحزم, يسافر"], ["crowded, citadel, beach", "مزحوم, قلعة, شاطئ"], ["ticket, abroad, tombs", "تذكرة, برّة البلد, مقابر أثرية"], ["ancient, Nile cruise, sandcastles", "قديم, رحلة نيلية, قلاع رمل"], ["temples, campsite, warm", "معابد, مكان التخييم, دافي"], ["campfire, hike, trail", "نار المخيم, رحلة مشي طويلة, مسار"]],
+ tasks:[
+  {...choice("g5u9o1","You put your clothes in it before you travel. What is it?","بتحط هدومك فيه قبل ما تسافر. إيه هو؟","A suitcase.",["A suitcase.", "A ticket.", "A campsite."]),type:'word-use',opener:true},
+  {...choice("g5u9b1","Which word means شنطة سفر؟","اختار كلمة شنطة سفر.","suitcase",["suitcase", "pack", "travel"]),type:'word-use'},
+  listen("g5u9b2","pack","pack",["suitcase", "pack", "travel"]),
+  {...choice("g5u9b3","Which one is the travel?","اختار يسافر.","travel",["travel", "suitcase", "pack"]),type:'word-use'},
+  {...choice("g5u9b4","Which word means مزحوم؟","اختار كلمة مزحوم.","crowded",["crowded", "suitcase", "pack"]),type:'word-use'},
+  listen("g5u9b5","citadel","citadel",["suitcase", "citadel", "pack"]),
+  {...choice("g5u9b6","Which word means شاطئ؟","اختار كلمة شاطئ.","beach",["beach", "suitcase", "pack"]),type:'word-use'},
+  listen("g5u9b7","ticket","ticket",["suitcase", "ticket", "pack"]),
+  {...choice("g5u9b8","Which one is the abroad?","اختار برّة البلد.","abroad",["abroad", "suitcase", "pack"]),type:'word-use'},
+  {...choice("g5u9b9","Which word means مقابر أثرية؟","اختار كلمة مقابر أثرية.","tombs",["tombs", "suitcase", "pack"]),type:'word-use'},
+  listen("g5u9b10","ancient","ancient",["suitcase", "ancient", "pack"]),
+  {...choice("g5u9b11","Which word means رحلة نيلية؟","اختار كلمة رحلة نيلية.","Nile cruise",["Nile cruise", "suitcase", "pack"]),type:'word-use'},
+  listen("g5u9b12","sandcastles","sandcastles",["suitcase", "sandcastles", "pack"]),
+  {...choice("g5u9b13","Which one is the temples?","اختار معابد.","temples",["temples", "suitcase", "pack"]),type:'word-use'},
+  {...choice("g5u9b14","Which word means مكان التخييم؟","اختار كلمة مكان التخييم.","campsite",["campsite", "suitcase", "pack"]),type:'word-use'},
+  listen("g5u9b15","warm","warm",["suitcase", "warm", "pack"]),
+  {...choice("g5u9b16","Which word means نار المخيم؟","اختار كلمة نار المخيم.","campfire",["campfire", "suitcase", "pack"]),type:'word-use'},
+  listen("g5u9b17","hike","hike",["suitcase", "hike", "pack"]),
+  {...choice("g5u9b18","Which one is the trail?","اختار مسار.","trail",["trail", "suitcase", "pack"]),type:'word-use'},
+  order("g5u9b19","Put the words in order.","أنا هحزم شنطتي الليلة.",["am", "going", "to", "pack", "my", "suitcase", "tonight", "I"],"I am going to pack my suitcase tonight."),
+  order("g5u9b20","Put the words in order.","إحنا هنسافر برّة البلد الصيف الجاي.",["going", "to", "travel", "abroad", "next", "summer", "We", "are"],"We are going to travel abroad next summer."),
+  order("g5u9b21","Put the words in order.","هي هتبني قلاع رمل على الشاطئ.",["to", "build", "sandcastles", "on", "the", "beach", "She", "is", "going"],"She is going to build sandcastles on the beach."),
+  order("g5u9b22","Put the words in order.","إنت رايح تزور المقابر الأثرية؟",["visit", "the", "ancient", "tombs", "Are", "you", "going", "to"],"Are you going to visit the ancient tombs?"),
+  order("g5u9b23","Put the words in order.","هما مش هيفضلوا في مكان التخييم.",["stay", "at", "the", "campsite", "They", "are", "not", "going", "to"],"They are not going to stay at the campsite."),
+  order("g5u9b24","Put the words in order.","إنت رايح تمشي فين على المسار؟",["on", "the", "trail", "Where", "are", "you", "going", "to", "hike"],"Where are you going to hike on the trail?")
  ]}
 ];
 lessons.push(...demoLessons);
