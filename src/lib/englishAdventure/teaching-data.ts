@@ -3,8 +3,312 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u8l1": [
+ {
+  "text": "headache",
+  "ar": "صداع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sore throat",
+  "ar": "التهاب في الزور",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cough",
+  "ar": "كحة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "stomachache",
+  "ar": "وجع في البطن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "waiting room",
+  "ar": "غرفة الانتظار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "examination room",
+  "ar": "غرفة الكشف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fever",
+  "ar": "حرارة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "serious",
+  "ar": "خطير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pharmacy",
+  "ar": "صيدلية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "medicine",
+  "ar": "دوا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "first aid kit",
+  "ar": "شنطة إسعافات أولية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "accidents",
+  "ar": "حوادث",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bandages",
+  "ar": "أربطة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "plasters",
+  "ar": "لزقات جروح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "scissors",
+  "ar": "مقص",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "permission",
+  "ar": "إذن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "dangerous",
+  "ar": "خطر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "treatment",
+  "ar": "علاج",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "donate",
+  "ar": "يتبرع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "receptionist",
+  "ar": "موظف الاستقبال",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "check-in donations",
+  "ar": "تسليم التبرعات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I have to see the doctor today.",
+  "ar": "لازم أشوف الدكتور النهاردة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "She has to stay in the waiting room.",
+  "ar": "لازم تقعد في غرفة الانتظار.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "You must take your medicine after food.",
+  "ar": "لازم تاخد الدوا بعد الأكل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "You mustn't play with the scissors.",
+  "ar": "ممنوع تلعب بالمقص.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The first aid kit has bandages and plasters.",
+  "ar": "شنطة الإسعافات فيها أربطة ولزقات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Do we need permission to donate medicine?",
+  "ar": "محتاجين إذن عشان نتبرع بالدوا؟",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g5u7l1": [
+ {
+  "text": "board games",
+  "ar": "ألعاب اللوحة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cycling",
+  "ar": "ركوب العجلة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "skating",
+  "ar": "التزحلق",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "painting",
+  "ar": "الرسم بالألوان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "singing",
+  "ar": "الغنا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "building puzzles",
+  "ar": "تركيب البازل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "playing the piano",
+  "ar": "العزف على البيانو",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "crafting with paper",
+  "ar": "الشغل بالورق",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "chores",
+  "ar": "شغل البيت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "hobby",
+  "ar": "هواية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "talent show",
+  "ar": "حفلة المواهب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "perform",
+  "ar": "يقدّم عرض",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "arrangement",
+  "ar": "ترتيب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "excitement",
+  "ar": "حماس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "caring for",
+  "ar": "الاهتمام بـ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "discussion",
+  "ar": "مناقشة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "survey",
+  "ar": "استبيان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I can play the piano, but I cannot skate.",
+  "ar": "أنا بعرف أعزف بيانو، بس مش بعرف أتزحلق.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "She can build puzzles quickly.",
+  "ar": "هي بتعرف تركّب البازل بسرعة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We did a survey about hobbies yesterday.",
+  "ar": "إحنا عملنا استبيان عن الهوايات امبارح.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "My brother performs in the talent show every year.",
+  "ar": "أخويا بيقدّم عرض في حفلة المواهب كل سنة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Can you do your chores and still have time for a hobby?",
+  "ar": "تقدر تعمل شغل البيت ويبقى عندك وقت لهواية؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Caring for a pet is a hobby too.",
+  "ar": "الاهتمام بحيوان أليف هواية كمان.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u6l1": [
  {
   "text": "hill",
