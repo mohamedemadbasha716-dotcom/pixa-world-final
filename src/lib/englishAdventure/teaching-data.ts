@@ -3,8 +3,420 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g2u7l1": [
+ {
+  "text": "park",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "tree",
+  "ar": "شجرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "grass",
+  "ar": "نجيلة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "river",
+  "ar": "نهر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "flower",
+  "ar": "زهرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bench",
+  "ar": "دكّة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bin",
+  "ar": "سلة زبالة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "rubbish",
+  "ar": "زبالة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "There is a park in my city.",
+  "ar": "في جنينة في مدينتي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "There is a bin.",
+  "ar": "في سلة زبالة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We must keep it clean.",
+  "ar": "لازم نحافظ عليها نضيفة.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g2u8l1": [
+ {
+  "text": "ruler",
+  "ar": "مسطرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/ruler.webp"
+  }
+ },
+ {
+  "text": "bag",
+  "ar": "شنطة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/schoolbag.webp"
+  }
+ },
+ {
+  "text": "pen",
+  "ar": "قلم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pen.webp"
+  }
+ },
+ {
+  "text": "book",
+  "ar": "كتاب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/book.webp"
+  }
+ },
+ {
+  "text": "shoes",
+  "ar": "جزمة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/shoes.webp"
+  }
+ },
+ {
+  "text": "shop",
+  "ar": "دكان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/shop.webp"
+  }
+ },
+ {
+  "text": "shelf",
+  "ar": "رف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "There are books on the shelf.",
+  "ar": "في كتب على الرف.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/book.webp"
+  }
+ },
+ {
+  "text": "There is a ruler in my bag.",
+  "ar": "في مسطرة في شنطتي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/ruler.webp"
+  }
+ }
+],
+ "g2u9l1": [
+ {
+  "text": "football",
+  "ar": "كورة قدم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "basketball",
+  "ar": "كرة سلة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "tennis",
+  "ar": "تنس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "swimming",
+  "ar": "سباحة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/swim.webp"
+  }
+ },
+ {
+  "text": "running",
+  "ar": "جري",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/run.webp"
+  }
+ },
+ {
+  "text": "racket",
+  "ar": "مضرب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "ball",
+  "ar": "كورة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/ball.webp"
+  }
+ },
+ {
+  "text": "goal",
+  "ar": "جون",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I play football.",
+  "ar": "أنا بلعب كورة قدم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "How many players are there?",
+  "ar": "في كام لاعب؟",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g2u10l1": [
+ {
+  "text": "car",
+  "ar": "عربية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/car.webp"
+  }
+ },
+ {
+  "text": "bus",
+  "ar": "أتوبيس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bus.webp"
+  }
+ },
+ {
+  "text": "bicycle",
+  "ar": "عجلة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bike.webp"
+  }
+ },
+ {
+  "text": "walk",
+  "ar": "يمشي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/walk.webp"
+  }
+ },
+ {
+  "text": "train",
+  "ar": "قطر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/train.webp"
+  }
+ },
+ {
+  "text": "boat",
+  "ar": "مركب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/boat.webp"
+  }
+ },
+ {
+  "text": "library",
+  "ar": "مكتبة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/library.webp"
+  }
+ },
+ {
+  "text": "I go to school by bus.",
+  "ar": "أنا بروح المدرسة بالأتوبيس.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/bus.webp"
+  }
+ },
+ {
+  "text": "The car is fast.",
+  "ar": "العربية سريعة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/car.webp"
+  }
+ }
+],
+ "g2u11l1": [
+ {
+  "text": "pyramids",
+  "ar": "أهرامات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "desert",
+  "ar": "صحرا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "camel",
+  "ar": "جمل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "juice",
+  "ar": "عصير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/juice.webp"
+  }
+ },
+ {
+  "text": "camera",
+  "ar": "كاميرا",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "trip",
+  "ar": "رحلة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "statue",
+  "ar": "تمثال",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "guide",
+  "ar": "مرشد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The Pyramids are in Egypt.",
+  "ar": "الأهرامات في مصر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I take pictures.",
+  "ar": "أنا باخد صور.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g2u12l1": [
+ {
+  "text": "family",
+  "ar": "أسرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "park",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "bus",
+  "ar": "أتوبيس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bus.webp"
+  }
+ },
+ {
+  "text": "juice",
+  "ar": "عصير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/juice.webp"
+  }
+ },
+ {
+  "text": "tree",
+  "ar": "شجرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "story",
+  "ar": "حكاية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "We go to the park.",
+  "ar": "إحنا بنروح الجنينة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "I play football with my father.",
+  "ar": "بلعب كورة مع بابا.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/father.webp"
+  }
+ }
+],
  "g2u2l1": [
  {
   "text": "red",

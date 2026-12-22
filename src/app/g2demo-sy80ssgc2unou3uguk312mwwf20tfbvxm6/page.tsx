@@ -19,7 +19,7 @@ const LESSON_IDS = [
 ];
 // The units that already have a lesson page. A pin whose unit is not built stays
 // visibly locked rather than opening something that does not exist.
-const BUILT = new Set(['g2u1l1', 'g2u2l1', 'g2u3l1', 'g2u4l1', 'g2u5l1', 'g2u6l1']);
+const BUILT = new Set(['g2u1l1', 'g2u2l1', 'g2u3l1', 'g2u4l1', 'g2u5l1', 'g2u6l1', 'g2u7l1', 'g2u8l1', 'g2u9l1', 'g2u10l1', 'g2u11l1', 'g2u12l1']);
 const FRAME = '/api/g2demo-sy80ssgc2unou3uguk312mwwf20tfbvxm6/play';
 
 // The ministry's Grade 2 English student book, term 1 then term 2, in its order.

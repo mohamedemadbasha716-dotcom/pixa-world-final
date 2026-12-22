@@ -208,6 +208,110 @@ export const demoLessons=[{
   {...choice("g2u6b6","Which word means بيت؟","اختار كلمة بيت.","house",["house", "kitchen", "living room"]),type:'word-use'},
   order("g2u6b7","Put the words in order.","في مطبخ في بيتي.",["is", "a", "kitchen", "in", "my", "house", "There"],"There is a kitchen in my house."),
   order("g2u6b8","Put the words in order.","في سرير في أوضتي.",["a", "bed", "in", "my", "room", "There", "is"],"There is a bed in my room.")
+ ]},
+{
+ id:"g2u7l1",hidden:true,name:"الوحدة ٧: بيئتنا",en:"Our Environment",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف حاجات الجنينة ويحافظ على نظافتها.",
+ vocab:[["park, tree, grass", "جنينة, شجرة, نجيلة"], ["river, flower, bench", "نهر, زهرة, دكّة"], ["bin, rubbish", "سلة زبالة, زبالة"]],
+ tasks:[
+  {...choice("g2u7o1","You are in the park and see rubbish on the grass. What do you do?","إنت في الجنينة وشفت زبالة على النجيلة. تعمل إيه؟","Pick it up.",["Throw it.", "Pick it up.", "Pick a flower."]),type:'word-use',opener:true},
+  {...choice("g2u7b1","Which word means جنينة؟","اختار كلمة جنينة.","park",["park", "tree", "grass"]),type:'word-use'},
+  listen("g2u7b2","tree","tree",["park", "tree", "grass"]),
+  {...choice("g2u7b3","Which one is the grass?","اختار نجيلة.","grass",["grass", "park", "tree"]),type:'word-use'},
+  {...choice("g2u7b4","Which word means نهر؟","اختار كلمة نهر.","river",["river", "park", "tree"]),type:'word-use'},
+  listen("g2u7b5","flower","flower",["park", "flower", "tree"]),
+  {...choice("g2u7b6","Which word means دكّة؟","اختار كلمة دكّة.","bench",["bench", "park", "tree"]),type:'word-use'},
+  listen("g2u7b7","bin","bin",["park", "bin", "tree"]),
+  {...choice("g2u7b8","Which one is the rubbish?","اختار زبالة.","rubbish",["rubbish", "park", "tree"]),type:'word-use'},
+  order("g2u7b9","Put the words in order.","في جنينة في مدينتي.",["is", "a", "park", "in", "my", "city", "There"],"There is a park in my city."),
+  order("g2u7b10","Put the words in order.","في سلة زبالة.",["a", "bin", "There", "is"],"There is a bin."),
+  order("g2u7b11","Put the words in order.","لازم نحافظ عليها نضيفة.",["it", "clean", "We", "must", "keep"],"We must keep it clean.")
+ ]},
+
+{
+ id:"g2u8l1",hidden:true,name:"الوحدة ٨: في الدكان",en:"At the Store",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يشتري حاجات المدرسة ويقول عايز إيه.",
+ vocab:[["ruler, bag, pen", "مسطرة, شنطة, قلم"], ["book, shoes, shop", "كتاب, جزمة, دكان"], ["shelf", "رف"]],
+ tasks:[
+  {...choice("g2u8o1","You enter the shop. What do you say?","دخلت الدكان. تقول إيه؟","Hello!",["Goodbye!", "Hello!", "Thank you!"]),type:'word-use',opener:true},
+  {...choice("g2u8b1","Which word means مسطرة؟","اختار كلمة مسطرة.","ruler",["ruler", "bag", "pen"]),type:'word-use'},
+  listen("g2u8b2","bag","bag",["ruler", "bag", "pen"]),
+  {...choice("g2u8b3","Which one is the pen?","اختار قلم.","pen",["pen", "ruler", "bag"]),type:'word-use'},
+  {...choice("g2u8b4","Which word means كتاب؟","اختار كلمة كتاب.","book",["book", "ruler", "bag"]),type:'word-use'},
+  listen("g2u8b5","shoes","shoes",["ruler", "shoes", "bag"]),
+  {...choice("g2u8b6","Which word means دكان؟","اختار كلمة دكان.","shop",["shop", "ruler", "bag"]),type:'word-use'},
+  listen("g2u8b7","shelf","shelf",["ruler", "shelf", "bag"]),
+  order("g2u8b8","Put the words in order.","في كتب على الرف.",["are", "books", "on", "the", "shelf", "There"],"There are books on the shelf."),
+  order("g2u8b9","Put the words in order.","في مسطرة في شنطتي.",["a", "ruler", "in", "my", "bag", "There", "is"],"There is a ruler in my bag.")
+ ]},
+
+{
+ id:"g2u9l1",hidden:true,name:"الوحدة ٩: الرياضة",en:"Sports",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمّي الألعاب الرياضية ويقول بيلعب إيه.",
+ vocab:[["football, basketball, tennis", "كورة قدم, كرة سلة, تنس"], ["swimming, running, racket", "سباحة, جري, مضرب"], ["ball, goal", "كورة, جون"]],
+ tasks:[
+  {...choice("g2u9o1","Your friend asks you to play. What do you say?","صاحبك بيقولك نلعب. تقول إيه؟","Let's play!",["Let's play!", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g2u9b1","Which word means كورة قدم؟","اختار كلمة كورة قدم.","football",["football", "basketball", "tennis"]),type:'word-use'},
+  listen("g2u9b2","basketball","basketball",["football", "basketball", "tennis"]),
+  {...choice("g2u9b3","Which one is the tennis?","اختار تنس.","tennis",["tennis", "football", "basketball"]),type:'word-use'},
+  {...choice("g2u9b4","Which word means سباحة؟","اختار كلمة سباحة.","swimming",["swimming", "football", "basketball"]),type:'word-use'},
+  listen("g2u9b5","running","running",["football", "running", "basketball"]),
+  {...choice("g2u9b6","Which word means مضرب؟","اختار كلمة مضرب.","racket",["racket", "football", "basketball"]),type:'word-use'},
+  listen("g2u9b7","ball","ball",["football", "ball", "basketball"]),
+  {...choice("g2u9b8","Which one is the goal?","اختار جون.","goal",["goal", "football", "basketball"]),type:'word-use'},
+  order("g2u9b9","Put the words in order.","أنا بلعب كورة قدم.",["play", "football", "I"],"I play football."),
+  order("g2u9b10","Put the words in order.","في كام لاعب؟",["players", "are", "there", "How", "many"],"How many players are there?")
+ ]},
+
+{
+ id:"g2u10l1",hidden:true,name:"الوحدة ١٠: المواصلات",en:"Transportation",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف وسايل المواصلات ويقول بيروح إزاي.",
+ vocab:[["car, bus, bicycle", "عربية, أتوبيس, عجلة"], ["walk, train, boat", "يمشي, قطر, مركب"], ["library", "مكتبة"]],
+ tasks:[
+  {...choice("g2u10o1","The school bus is here. What do you say to your mother?","أتوبيس المدرسة وصل. تقول لماما إيه؟","Goodbye!",["Goodbye!", "Hello!", "Thank you!"]),type:'word-use',opener:true},
+  {...choice("g2u10b1","Which word means عربية؟","اختار كلمة عربية.","car",["car", "bus", "bicycle"]),type:'word-use'},
+  listen("g2u10b2","bus","bus",["car", "bus", "bicycle"]),
+  {...choice("g2u10b3","Which one is the bicycle?","اختار عجلة.","bicycle",["bicycle", "car", "bus"]),type:'word-use'},
+  {...choice("g2u10b4","Which word means يمشي؟","اختار كلمة يمشي.","walk",["walk", "car", "bus"]),type:'word-use'},
+  listen("g2u10b5","train","train",["car", "train", "bus"]),
+  {...choice("g2u10b6","Which word means مركب؟","اختار كلمة مركب.","boat",["boat", "car", "bus"]),type:'word-use'},
+  listen("g2u10b7","library","library",["car", "library", "bus"]),
+  order("g2u10b8","Put the words in order.","أنا بروح المدرسة بالأتوبيس.",["go", "to", "school", "by", "bus", "I"],"I go to school by bus."),
+  order("g2u10b9","Put the words in order.","العربية سريعة.",["is", "fast", "The", "car"],"The car is fast.")
+ ]},
+
+{
+ id:"g2u11l1",hidden:true,name:"الوحدة ١١: الأهرامات",en:"The Pyramids",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يعرف الأهرامات والجمل والصحراء ويحكي عن الرحلة.",
+ vocab:[["pyramids, desert, camel", "أهرامات, صحرا, جمل"], ["juice, camera, trip", "عصير, كاميرا, رحلة"], ["statue, guide", "تمثال, مرشد"]],
+ tasks:[
+  {...choice("g2u11o1","You see the Pyramids for the first time. What do you say?","شفت الأهرامات أول مرة. تقول إيه؟","Wow!",["Wow!", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g2u11b1","Which word means أهرامات؟","اختار كلمة أهرامات.","pyramids",["pyramids", "desert", "camel"]),type:'word-use'},
+  listen("g2u11b2","desert","desert",["pyramids", "desert", "camel"]),
+  {...choice("g2u11b3","Which one is the camel?","اختار جمل.","camel",["camel", "pyramids", "desert"]),type:'word-use'},
+  {...choice("g2u11b4","Which word means عصير؟","اختار كلمة عصير.","juice",["juice", "pyramids", "desert"]),type:'word-use'},
+  listen("g2u11b5","camera","camera",["pyramids", "camera", "desert"]),
+  {...choice("g2u11b6","Which word means رحلة؟","اختار كلمة رحلة.","trip",["trip", "pyramids", "desert"]),type:'word-use'},
+  listen("g2u11b7","statue","statue",["pyramids", "statue", "desert"]),
+  {...choice("g2u11b8","Which one is the guide?","اختار مرشد.","guide",["guide", "pyramids", "desert"]),type:'word-use'},
+  order("g2u11b9","Put the words in order.","الأهرامات في مصر.",["Pyramids", "are", "in", "Egypt", "The"],"The Pyramids are in Egypt."),
+  order("g2u11b10","Put the words in order.","أنا باخد صور.",["pictures", "I", "take"],"I take pictures.")
+ ]},
+
+{
+ id:"g2u12l1",hidden:true,name:"الوحدة ١٢: يوم مع أسرتي",en:"A Day with My Family",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي عن يوم مع أسرته في الجنينة.",
+ vocab:[["family, park, bus", "أسرة, جنينة, أتوبيس"], ["juice, tree, story", "عصير, شجرة, حكاية"]],
+ tasks:[
+  {...choice("g2u12o1","It is Friday morning. What do you say to your family?","صباح الجمعة. تقول لأسرتك إيه؟","Good morning!",["Good night!", "Good morning!", "Goodbye!"]),type:'word-use',opener:true},
+  {...choice("g2u12b1","Which word means أسرة؟","اختار كلمة أسرة.","family",["family", "park", "bus"]),type:'word-use'},
+  listen("g2u12b2","park","park",["family", "park", "bus"]),
+  {...choice("g2u12b3","Which one is the bus?","اختار أتوبيس.","bus",["bus", "family", "park"]),type:'word-use'},
+  {...choice("g2u12b4","Which word means عصير؟","اختار كلمة عصير.","juice",["juice", "family", "park"]),type:'word-use'},
+  listen("g2u12b5","tree","tree",["family", "tree", "park"]),
+  {...choice("g2u12b6","Which word means حكاية؟","اختار كلمة حكاية.","story",["story", "family", "park"]),type:'word-use'},
+  order("g2u12b7","Put the words in order.","إحنا بنروح الجنينة.",["go", "to", "the", "park", "We"],"We go to the park."),
+  order("g2u12b8","Put the words in order.","بلعب كورة مع بابا.",["football", "with", "my", "father", "I", "play"],"I play football with my father.")
  ]}
 ];
 lessons.push(...demoLessons);

@@ -10,7 +10,7 @@ import {GET as resource} from '@/app/api/english-adventure/[resource]/route';
  */
 const DEMO_LESSON = 'g2u1l1';
 /** The twelve units of the book's Grade 2 year. A pin names its own unit. */
-const UNITS = new Set(['g2u1l1','g2u2l1','g2u3l1','g2u4l1','g2u5l1','g2u6l1']);
+const UNITS = new Set(['g2u1l1','g2u2l1','g2u3l1','g2u4l1','g2u5l1','g2u6l1','g2u7l1','g2u8l1','g2u9l1','g2u10l1','g2u11l1','g2u12l1']);
 
 export async function GET(request: Request, ctx: {params: Promise<{resource: string}>}) {
   if (process.env.VERCEL_ENV !== 'preview') return new Response('Not found', {status: 404});
