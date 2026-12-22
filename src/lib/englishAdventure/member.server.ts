@@ -10,12 +10,19 @@ import {sequenceLessons,marketProfile} from './marketProfile';
 export const MAP_IDS=['1','2','3','4','5'] as const;
 export type MapId=typeof MAP_IDS[number];
 export function isMapId(value:string):value is MapId{return (MAP_IDS as readonly string[]).includes(value)}
+/**
+ * RETIRED LESSONS: the five-station curriculum that came before the ministry's
+ * books (hello, numbers, family, colours, body). They are not the book's units,
+ * so they are out of what a visitor can reach, the same way the discovery-world
+ * drafts went. The lessons, their data and their art stay in the repo.
+ */
+export const RETIRED_LESSONS=new Set(['hello','numbers','family','colours','body']);
 export function mapLessons(mapId:MapId):any[]{
  const base:any[]=mapId==='1'?mapOneLessons:mapId==='2'?mapTwoCurriculum.lessons:advancedMaps[mapId].lessons;
  // The teaching order is the market's, not the file's: one profile per market
  // names the order, so the same lessons can be sequenced differently without
  // touching the player.
- return sequenceLessons(base, marketProfile(process.env.PIXA_MARKET)).map(withTeaching);
+ return sequenceLessons(base, marketProfile(process.env.PIXA_MARKET)).filter(l=>!RETIRED_LESSONS.has(l.id)).map(withTeaching);
 }
 /** The lesson payload a signed-in learner may see: no answers. */
 export function publicLesson<T extends {tasks:any[]}>(lesson:T){return {...lesson,tasks:lesson.tasks.map(({answer,...task}:any)=>task)}}
