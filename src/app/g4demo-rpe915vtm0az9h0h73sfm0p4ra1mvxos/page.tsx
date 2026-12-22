@@ -21,10 +21,10 @@ const LESSON_IDS = [
 ];
 // The units that already have a lesson page. A pin whose unit is not built stays
 // visibly locked rather than opening something that does not exist.
-const BUILT = new Set<string>([]);
+const BUILT = new Set<string>(['g4u1l1']);
 const FRAME = '/api/g4demo-rpe915vtm0az9h0h73sfm0p4ra1mvxos/play';
 
-// The ministry's Grade 2 English student book, term 1 then term 2, in its order.
+// The ministry's Grade 4 English student book, term 1 then term 2, in its order.
 const UNITS = [
   "The Five Senses",
   "My Community",
