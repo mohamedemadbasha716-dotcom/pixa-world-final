@@ -1,0 +1,121 @@
+'use client';
+import {useState} from 'react';
+import PracticeLesson from '@/app/english-identity/PracticeLesson';
+
+/**
+ * PREVIEW DEMO DOOR - delete before merge.
+ *
+ * Grade 3's map: the year laid out on one illustrated landscape, one pin per unit
+ * of the ministry's own Grade 3 English book, in the book's own order and with the
+ * book's own names. No account, no token, no link back into the app.
+ *
+ * Unit 1 opens into its lesson: the book's own unit, taught by Leo.
+ */
+const LESSON_READY = true;
+// One lesson id per unit of the book's Grade 2 year, in the book's order.
+const LESSON_IDS = [
+  'g3u1l1', 'g3u2l1', 'g3u3l1', 'g3u4l1', 'g3u5l1', 'g3u6l1',
+  'g3u7l1', 'g3u8l1', 'g3u9l1', 'g3u10l1', 'g3u11l1', 'g3u12l1',
+];
+// The units that already have a lesson page. A pin whose unit is not built stays
+// visibly locked rather than opening something that does not exist.
+const BUILT = new Set<string>([]);
+const FRAME = '/api/g3demo-k7m4rq2xw9vtsh5dn8cb3jlpy6eauf1/play';
+
+// The ministry's Grade 2 English student book, term 1 then term 2, in its order.
+const UNITS = [
+  "Let's Learn Together!", 'My Family and I', 'New Adventures',
+  "Let's Tell Stories!", 'Together Is Better', 'Dare to Dream',
+  'Safety', 'Food and Health', 'Heroes Around Us',
+  'Living with Technology', 'Animals & Habitats', 'Story: The Honest Choice',
+];
+// Where each unit sits on the illustrated map, as fractions of the picture:
+// school, shapes garden, playground, neighbourhood houses, gate house,
+// cutaway doll-house, park bench and bin, shops row, sports field,
+// road with bus and car, pyramids with the camel, family picnic.
+const PINS: [number, number][] = [
+  [10, 84], [34, 72], [52, 60], [72, 79], [89, 66], [86, 42],
+  [57, 39], [30, 42], [53, 20], [72, 26], [30, 17], [90, 12],
+];
+// The portrait picture is a different composition, so the phone carries its own
+// fractions for the same twelve units.
+const PINS_TALL: [number, number][] = [
+  [45, 90], [20, 66], [52, 75], [78, 70], [80, 49], [88, 35],
+  [42, 45], [18, 34], [40, 22], [72, 26], [17, 12], [50, 8],
+];
+// Where each plate sits relative to its number on the phone, in px. The picture is
+// crowded at the top and in the middle: a plate that is merely centred on its own
+// number there lands on the next landmark's plate. Each pair is pulled apart and a
+// few plates are lifted above their number, so every landmark stays visible under
+// its own plate.
+const PLATE_SHIFT: [number, number][] = [
+  [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [-20, 0],
+  [0, 0], [16, 0], [0, 0], [0, 0], [0, 0], [0, 0],
+];
+
+export default function Grade3Demo() {
+  const [open, setOpen] = useState<string | null>(null);
+  if (open) {
+    return (
+      <PracticeLesson
+        map={1}
+        lesson={{id: open, name: UNITS[LESSON_IDS.indexOf(open)] ?? ''}}
+        member={false}
+        frameBase={FRAME}
+        onExit={() => setOpen(null)}
+        onCharacter={() => {}}
+      />
+    );
+  }
+  return (
+    <main dir="rtl" style={{position: 'fixed', inset: 0, overflow: 'hidden', background: '#020617', color: '#fff'}}>
+      <style>{`
+        .um-wrap{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden;background:#162f49}
+        .um-scroll{position:relative;width:100%;aspect-ratio:1672/941;max-height:100%;overflow:hidden}
+        .um-track{position:absolute;inset:0}
+        .um-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+        .um-art--tall{display:none}
+        .u-pin{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;color:inherit;font:inherit;padding:0;cursor:pointer}
+        .u-num{width:34px;height:34px;border-radius:9999px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#020617;background:linear-gradient(#fef3c7,#f59e0b);border:2px solid #fffbeb;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+        .u-plate{background:rgba(11,18,32,.72);border:1px solid rgba(253,230,138,.5);border-radius:12px;padding:3px 8px;font-size:10px;font-weight:800;max-width:104px;line-height:1.3;text-align:center;color:#f8fafc;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+        .u-lock{opacity:.55;cursor:default}
+        .u-lock .u-num{background:linear-gradient(#475569,#1e293b);color:#e2e8f0;border-color:#94a3b8}
+        .u-hint{display:none}
+        /* The number always sits on its landmark. On a phone the plate of a pin
+           near an edge is nudged inwards, so a long unit name is not cut off. */
+        .u-pin--edge .u-plate{transform:translate(48px,var(--py,0px))}
+        .u-pin--edge-r .u-plate{transform:translate(-14px,var(--py,0px))}
+        @media(max-width:700px){.u-plate{transform:translate(var(--px,0px),var(--py,0px))}}
+        @media(max-width:700px){
+          .um-scroll{position:absolute;inset:0;width:auto;aspect-ratio:auto;height:100%;max-height:none;overflow:hidden;display:flex;justify-content:center;direction:ltr}
+          .um-track{position:relative;inset:auto;height:calc(100% - 50px);margin-top:50px;width:max-content}
+          .um-art--wide{display:none}
+          .um-art--tall{display:block;position:relative;inset:auto;width:auto;height:100%;max-width:none;object-fit:fill}
+          .u-pin{left:var(--mx);top:var(--my)}
+          .u-num{width:44px;height:44px;font-size:19px}
+          .u-plate{font-size:10.5px;max-width:96px;line-height:1.3;padding:2px 6px;background:rgba(11,18,32,.7)}
+          .u-hint{display:grid;place-items:center;position:absolute;top:0;bottom:0;right:0;width:54px;background:linear-gradient(90deg,#02061700,#020617e0);color:#fde68a;pointer-events:none;animation:umHint 1.9s ease-in-out infinite}
+        }
+        @keyframes umHint{0%,100%{opacity:.45;transform:translateX(4px)}50%{opacity:1;transform:translateX(-4px)}}
+        @media(prefers-reduced-motion:reduce){.u-hint{animation:none}}
+      `}</style>
+      <div className="um-wrap">
+        <div className="um-scroll">
+          <div className="um-track">
+            <img className="um-art um-art--wide" src="/api/english-adventure/assets/grade3-map.webp" alt="خريطة وحدات الصف الثالث: ساحة مدرسة وبيت عيلة وهضبة فيها شنطة وتخييم حكايات وطفلين شايلين صندوق وتلسكوب ومعبر مشاة ودكان فاكهة ومطافي وورشة روبوت وحيوانات وحي وبيت في قعدة تحت شجرة"/>
+            <img className="um-art um-art--tall" src="/api/english-adventure/assets/grade3-map-portrait.webp" alt="خريطة وحدات الصف الثالث على الموبايل: نفس الاثناشر محطة"/>
+            {UNITS.map((name, i) => (
+              <button key={i} className={'u-pin' + (BUILT.has(LESSON_IDS[i]) ? '' : ' u-lock') + (PINS_TALL[i][0] <= 25 ? ' u-pin--edge' : PINS_TALL[i][0] >= 78 ? ' u-pin--edge-r' : '')} style={{['--x' as string]: PINS[i][0] + '%', ['--y' as string]: PINS[i][1] + '%', ['--mx' as string]: PINS_TALL[i][0] + '%', ['--my' as string]: PINS_TALL[i][1] + '%', ['--px' as string]: PLATE_SHIFT[i][0] + 'px', ['--py' as string]: PLATE_SHIFT[i][1] + 'px'} as React.CSSProperties} onClick={LESSON_READY && BUILT.has(LESSON_IDS[i]) ? () => setOpen(LESSON_IDS[i]) : undefined} aria-disabled={!BUILT.has(LESSON_IDS[i])} aria-label={'الوحدة ' + (i + 1) + (BUILT.has(LESSON_IDS[i]) ? '، مفتوحة' : '، مقفولة')}>
+                <span className="u-num">{i + 1}</span>
+                <span className="u-plate" lang="en" dir="ltr">{name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div style={{position: 'absolute', top: 10, right: 10, left: 10, zIndex: 20, borderRadius: 12, background: 'rgba(2,6,23,.85)', border: '1px solid rgba(253,230,138,.5)', padding: '6px 10px', textAlign: 'center', fontSize: 12, fontWeight: 900, color: '#fde68a'}}>
+        الخريطة ٣ · الصف الثالث · ١٢ وحدة
+      </div>
+    </main>
+  );
+}
