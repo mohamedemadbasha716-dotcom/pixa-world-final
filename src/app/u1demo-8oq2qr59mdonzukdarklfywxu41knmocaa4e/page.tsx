@@ -73,7 +73,12 @@ export default function Unit1Demo() {
     router.push('/login?next=' + encodeURIComponent('/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e?lesson=' + id));
   };
   useEffect(() => {
-    fetch(FRAME.replace('/play', '/unlock'), {cache: 'no-store'}).finally(() => setReady(true));
+    // This used to fetch the door's /unlock on load, which handed every visitor the QA
+    // cookie and switched the lesson into the harness: a fake recogniser that answers
+    // with the card's own word, so a recording card passed with no microphone and no
+    // speech. Nothing here may turn that on. A child now plays through their own
+    // session, and QA turns the harness on deliberately, per browser.
+    setReady(true);
   }, []);
   // The phone has its own portrait picture, so the map does not pan: nothing to drag,
   // no chevron, no landmark off the screen.
