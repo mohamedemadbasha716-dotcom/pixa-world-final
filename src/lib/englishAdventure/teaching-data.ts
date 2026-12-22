@@ -3,8 +3,112 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g5u3l1": [
+ {
+  "text": "storm",
+  "ar": "عاصفة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "flood",
+  "ar": "فيضان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "drought",
+  "ar": "جفاف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "wildfire",
+  "ar": "حريق في الغابة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "heatwave",
+  "ar": "موجة حر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "safely",
+  "ar": "بأمان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "peaceful",
+  "ar": "هادي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "leaped",
+  "ar": "نطّ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pond",
+  "ar": "بركة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "well",
+  "ar": "بئر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "flies",
+  "ar": "بيطير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The storm came at night.",
+  "ar": "العاصفة جت بالليل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "There was a flood in the village.",
+  "ar": "كان في فيضان في القرية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Did the drought last a long time?",
+  "ar": "الجفاف كمل وقت طويل؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We did not go out in the heatwave.",
+  "ar": "إحنا مخرجناش في موجة الحر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The frog leaped into the pond and we watched safely.",
+  "ar": "الضفدع نط في البركة وإحنا اتفرجنا بأمان.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Why was the forest peaceful after the rain?",
+  "ar": "ليه الغابة كانت هادية بعد المطر؟",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u2l1": [
  {
   "text": "fit",

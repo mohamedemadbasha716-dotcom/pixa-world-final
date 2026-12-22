@@ -1092,6 +1092,30 @@ export const demoLessons=[{
   order("g5u2b15","Put the words in order.","عندي شوية عادات صحية.",["healthy", "habits", "I", "have", "some"],"I have some healthy habits."),
   order("g5u2b16","Put the words in order.","عندك أي عناصر غذائية في غداك؟",["nutrients", "in", "your", "lunch", "Do", "you", "have", "any"],"Do you have any nutrients in your lunch?"),
   order("g5u2b17","Put the words in order.","أنا مش متوتر بعد ما أرتاح.",["I", "rest", "I", "am", "not", "stressed", "after"],"I am not stressed after I rest.")
+ ]},
+{
+ id:"g5u3l1",hidden:true,name:"الوحدة ٣: لما الطبيعة بتتغير",en:"When Nature Changes",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي عن الطقس الجامد اللي حصل، ويقول إيه اللي عمله عشان يبقى في أمان.",
+ vocab:[["storm, flood, drought", "عاصفة, فيضان, جفاف"], ["wildfire, heatwave, safely", "حريق في الغابة, موجة حر, بأمان"], ["peaceful, leaped, pond", "هادي, نطّ, بركة"], ["well, flies", "بئر, بيطير"]],
+ tasks:[
+  {...choice("g5u3o1","The sky went dark and the wind was very strong. What came?","الدنيا غمقت والريح كانت قوية جدًا. إيه اللي جه؟","A storm.",["A storm.", "A drought.", "A pond."]),type:'word-use',opener:true},
+  {...choice("g5u3b1","Which word means عاصفة؟","اختار كلمة عاصفة.","storm",["storm", "flood", "drought"]),type:'word-use'},
+  listen("g5u3b2","flood","flood",["storm", "flood", "drought"]),
+  {...choice("g5u3b3","Which one is the drought?","اختار جفاف.","drought",["drought", "storm", "flood"]),type:'word-use'},
+  {...choice("g5u3b4","Which word means حريق في الغابة؟","اختار كلمة حريق في الغابة.","wildfire",["wildfire", "storm", "flood"]),type:'word-use'},
+  listen("g5u3b5","heatwave","heatwave",["storm", "heatwave", "flood"]),
+  {...choice("g5u3b6","Which word means بأمان؟","اختار كلمة بأمان.","safely",["safely", "storm", "flood"]),type:'word-use'},
+  listen("g5u3b7","peaceful","peaceful",["storm", "peaceful", "flood"]),
+  {...choice("g5u3b8","Which one is the leaped?","اختار نطّ.","leaped",["leaped", "storm", "flood"]),type:'word-use'},
+  {...choice("g5u3b9","Which word means بركة؟","اختار كلمة بركة.","pond",["pond", "storm", "flood"]),type:'word-use'},
+  listen("g5u3b10","well","well",["storm", "well", "flood"]),
+  {...choice("g5u3b11","Which word means بيطير؟","اختار كلمة بيطير.","flies",["flies", "storm", "flood"]),type:'word-use'},
+  order("g5u3b12","Put the words in order.","العاصفة جت بالليل.",["storm", "came", "at", "night", "The"],"The storm came at night."),
+  order("g5u3b13","Put the words in order.","كان في فيضان في القرية.",["a", "flood", "in", "the", "village", "There", "was"],"There was a flood in the village."),
+  order("g5u3b14","Put the words in order.","الجفاف كمل وقت طويل؟",["last", "a", "long", "time", "Did", "the", "drought"],"Did the drought last a long time?"),
+  order("g5u3b15","Put the words in order.","إحنا مخرجناش في موجة الحر.",["out", "in", "the", "heatwave", "We", "did", "not", "go"],"We did not go out in the heatwave."),
+  order("g5u3b16","Put the words in order.","الضفدع نط في البركة وإحنا اتفرجنا بأمان.",["pond", "and", "we", "watched", "safely", "The", "frog", "leaped", "into", "the"],"The frog leaped into the pond and we watched safely."),
+  order("g5u3b17","Put the words in order.","ليه الغابة كانت هادية بعد المطر؟",["the", "rain", "Why", "was", "the", "forest", "peaceful", "after"],"Why was the forest peaceful after the rain?")
  ]}
 ];
 lessons.push(...demoLessons);
