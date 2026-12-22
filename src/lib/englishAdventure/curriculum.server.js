@@ -834,6 +834,29 @@ export const demoLessons=[{
   order("g4u3b23","Put the words in order.","الدب عنده فرو تقيل.",["heavy", "fur", "The", "bear", "has"],"The bear has heavy fur."),
   order("g4u3b24","Put the words in order.","الأفيال محتاجة مساحات أكبر من القرود.",["than", "monkeys", "Elephants", "need", "bigger", "spaces"],"Elephants need bigger spaces than monkeys.")
  ]},
+{
+ id:"g4u4l1",hidden:true,name:"الوحدة ٤: مصر بلدي",en:"Egypt - My Homeland",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسمّي أشهر الأماكن في مصر ويوصفها.",
+ vocab:[["Pyramids, Nile River, Cairo Tower", "الأهرامات, نهر النيل, برج القاهرة"], ["Siwa Oasis, Egyptian Museum, Khan Al-Khalili Bazaar", "واحة سيوة, المتحف المصري, خان الخليلي"], ["treasures, tour guide, tourists", "كنوز, مرشد سياحي, سائحين"], ["gifts, borrow, post office", "هدايا, يستعير, مكتب بريد"]],
+ tasks:[
+  {...choice("g4u4o1","You are in Cairo and you want to see the whole city from high up. Where do you go?","إنت في القاهرة وعايز تشوف البلد كلها من فوق. تروح فين؟","The Cairo Tower.",["The Cairo Tower.", "The post office.", "The museum."]),type:'word-use',opener:true},
+  {...choice("g4u4b1","Which word means الأهرامات؟","اختار كلمة الأهرامات.","Pyramids",["Pyramids", "Nile River", "Cairo Tower"]),type:'word-use'},
+  listen("g4u4b2","Nile River","Nile River",["Pyramids", "Nile River", "Cairo Tower"]),
+  {...choice("g4u4b3","Which one is the Cairo Tower?","اختار برج القاهرة.","Cairo Tower",["Cairo Tower", "Pyramids", "Nile River"]),type:'word-use'},
+  {...choice("g4u4b4","Which word means واحة سيوة؟","اختار كلمة واحة سيوة.","Siwa Oasis",["Siwa Oasis", "Pyramids", "Nile River"]),type:'word-use'},
+  listen("g4u4b5","Egyptian Museum","Egyptian Museum",["Pyramids", "Egyptian Museum", "Nile River"]),
+  {...choice("g4u4b6","Which word means خان الخليلي؟","اختار كلمة خان الخليلي.","Khan Al-Khalili Bazaar",["Khan Al-Khalili Bazaar", "Pyramids", "Nile River"]),type:'word-use'},
+  listen("g4u4b7","treasures","treasures",["Pyramids", "treasures", "Nile River"]),
+  {...choice("g4u4b8","Which one is the tour guide?","اختار مرشد سياحي.","tour guide",["tour guide", "Pyramids", "Nile River"]),type:'word-use'},
+  {...choice("g4u4b9","Which word means سائحين؟","اختار كلمة سائحين.","tourists",["tourists", "Pyramids", "Nile River"]),type:'word-use'},
+  listen("g4u4b10","gifts","gifts",["Pyramids", "gifts", "Nile River"]),
+  {...choice("g4u4b11","Which word means يستعير؟","اختار كلمة يستعير.","borrow",["borrow", "Pyramids", "Nile River"]),type:'word-use'},
+  listen("g4u4b12","post office","post office",["Pyramids", "post office", "Nile River"]),
+  order("g4u4b13","Put the words in order.","واحة سيوة فيها شجر ومية كتير.",["Siwa", "Oasis", "has", "lots", "of", "trees", "and", "water", "The"],"The Siwa Oasis has lots of trees and water."),
+  order("g4u4b14","Put the words in order.","نهر النيل نهر طويل جدًا في مصر.",["River", "is", "a", "very", "long", "river", "in", "Egypt", "The", "Nile"],"The Nile River is a very long river in Egypt."),
+  order("g4u4b15","Put the words in order.","برج القاهرة عالي جدًا.",["is", "very", "tall", "The", "Cairo", "Tower"],"The Cairo Tower is very tall."),
+  order("g4u4b16","Put the words in order.","الناس بنت الأهرامات بحجارة ضخمة.",["to", "build", "the", "Pyramids", "People", "used", "giant", "stones"],"People used giant stones to build the Pyramids.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
