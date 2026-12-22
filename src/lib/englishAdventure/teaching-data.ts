@@ -3,8 +3,107 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u6l1": [
+ {
+  "text": "nail",
+  "ar": "مسمار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "hammer",
+  "ar": "شاكوش",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "carpenter",
+  "ar": "نجار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "dress",
+  "ar": "فستان",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "closet",
+  "ar": "دولاب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "playground",
+  "ar": "ملعب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "competition",
+  "ar": "مسابقة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "drawings",
+  "ar": "رسومات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "medal",
+  "ar": "ميدالية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sign",
+  "ar": "لافتة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "letter",
+  "ar": "جواب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "announce",
+  "ar": "يعلن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Wanda says she has a hundred dresses.",
+  "ar": "واندا بتقول عندها مية فستان.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The girls look at her drawings.",
+  "ar": "البنات بيبصّوا على رسوماتها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "He won a medal in the competition.",
+  "ar": "هو كسب ميدالية في المسابقة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The carpenter uses a hammer and nails.",
+  "ar": "النجار بيستخدم شاكوش ومسامير.",
+  "kind": "sentence",
+  "art": {}
+ }
+ ],
+
  "g4u5l1": [
  {
   "text": "doctor",

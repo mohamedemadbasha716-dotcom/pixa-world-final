@@ -877,6 +877,29 @@ export const demoLessons=[{
   order("g4u5b12","Put the words in order.","رجل المطافي بيطفّي الحرائق.",["fires", "A", "firefighter", "stops"],"A firefighter stops fires."),
   order("g4u5b13","Put the words in order.","الشرطي بينقذ الناس.",["people", "A", "police", "officer", "saves"],"A police officer saves people.")
  ]},
+{
+ id:"g4u6l1",hidden:true,name:"الوحدة ٦: الفساتين المية",en:"The Hundred Dresses",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي قصة قصيرة ويوصف الشخصيات والأحداث.",
+ vocab:[["nail, hammer, carpenter", "مسمار, شاكوش, نجار"], ["dress, closet, playground", "فستان, دولاب, ملعب"], ["competition, drawings, medal", "مسابقة, رسومات, ميدالية"], ["sign, letter, announce", "لافتة, جواب, يعلن"]],
+ tasks:[
+  {...choice("g4u6o1","Wanda says she has a hundred dresses in her closet. What does she really have?","واندا بتقول عندها مية فستان في الدولاب. هي عندها إيه بجد؟","A hundred drawings.",["A hundred drawings.", "A hundred medals.", "A hundred signs."]),type:'word-use',opener:true},
+  {...choice("g4u6b1","Which word means مسمار؟","اختار كلمة مسمار.","nail",["nail", "hammer", "carpenter"]),type:'word-use'},
+  listen("g4u6b2","hammer","hammer",["nail", "hammer", "carpenter"]),
+  {...choice("g4u6b3","Which one is the carpenter?","اختار نجار.","carpenter",["carpenter", "nail", "hammer"]),type:'word-use'},
+  {...choice("g4u6b4","Which word means فستان؟","اختار كلمة فستان.","dress",["dress", "nail", "hammer"]),type:'word-use'},
+  listen("g4u6b5","closet","closet",["nail", "closet", "hammer"]),
+  {...choice("g4u6b6","Which word means ملعب؟","اختار كلمة ملعب.","playground",["playground", "nail", "hammer"]),type:'word-use'},
+  listen("g4u6b7","competition","competition",["nail", "competition", "hammer"]),
+  {...choice("g4u6b8","Which one is the drawings?","اختار رسومات.","drawings",["drawings", "nail", "hammer"]),type:'word-use'},
+  {...choice("g4u6b9","Which word means ميدالية؟","اختار كلمة ميدالية.","medal",["medal", "nail", "hammer"]),type:'word-use'},
+  listen("g4u6b10","sign","sign",["nail", "sign", "hammer"]),
+  {...choice("g4u6b11","Which word means جواب؟","اختار كلمة جواب.","letter",["letter", "nail", "hammer"]),type:'word-use'},
+  listen("g4u6b12","announce","announce",["nail", "announce", "hammer"]),
+  order("g4u6b13","Put the words in order.","واندا بتقول عندها مية فستان.",["says", "she", "has", "a", "hundred", "dresses", "Wanda"],"Wanda says she has a hundred dresses."),
+  order("g4u6b14","Put the words in order.","البنات بيبصّوا على رسوماتها.",["look", "at", "her", "drawings", "The", "girls"],"The girls look at her drawings."),
+  order("g4u6b15","Put the words in order.","هو كسب ميدالية في المسابقة.",["medal", "in", "the", "competition", "He", "won", "a"],"He won a medal in the competition."),
+  order("g4u6b16","Put the words in order.","النجار بيستخدم شاكوش ومسامير.",["hammer", "and", "nails", "The", "carpenter", "uses", "a"],"The carpenter uses a hammer and nails.")
+ ]},
 ];
 lessons.push(...demoLessons);
 export const allLessons=lessons;
