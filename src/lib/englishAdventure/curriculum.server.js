@@ -288,7 +288,7 @@ export const demoLessons=[{
 {
  id:"g2u9l1",hidden:true,name:"الوحدة ٩: الرياضة",en:"Sports",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يسمّي الألعاب الرياضية ويقول بيلعب إيه.",
- vocab:[["football, basketball, tennis", "كورة قدم, كرة سلة, تنس"], ["swimming, running, racket", "سباحة, جري, مضرب"], ["ball, goal", "كورة, جون"]],
+ vocab:[["football, basketball, tennis", "كورة قدم, كرة سلة, تنس"], ["swimming, running, racket", "سباحة, جري, مضرب"], ["ball, goal", "كورة, هدف"]],
  tasks:[
   {...choice("g2u9o1","Your friend asks you to play. What do you say?","صاحبك بيقولك نلعب. تقول إيه؟","Let's play!",["Let's play!", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
   {...choice("g2u9b1","Which word means this?","اختار الكلمة اللي معناها كورة قدم.","football",["football", "basketball", "tennis"]),type:'word-use'},
@@ -298,7 +298,7 @@ export const demoLessons=[{
   listen("g2u9b5","running","running",["football", "running", "basketball"]),
   {...choice("g2u9b6","Which word means this?","اختار الكلمة اللي معناها مضرب.","racket",["racket", "football", "basketball"]),type:'word-use'},
   listen("g2u9b7","ball","ball",["football", "ball", "basketball"]),
-  {...choice("g2u9b8","Which one is \"goal\"?","اختار جون.","goal",["goal", "football", "basketball"]),type:'word-use'},
+  {...choice("g2u9b8","Which one is \"goal\"?","اختار هدف.","goal",["goal", "football", "basketball"]),type:'word-use'},
   order("g2u9b9","Put the words in order.","أنا بلعب كورة قدم.",["play", "football", "I"],"I play football."),
   order("g2u9b10","Put the words in order.","في كام لاعب؟",["players", "are", "there", "How", "many"],"How many players are there?")
  ]},
@@ -481,7 +481,7 @@ export const demoLessons=[{
  goal:"يعرف الفصول والجو في كل فصل.",
  vocab:[["spring, summer, fall", "الربيع, الصيف, الخريف"], ["winter, sunny, windy", "الشتا, مشمس, فيه هوا"], ["rainy, cloudy", "بتمطر, مغيّم"]],
  tasks:[
-  {...choice("g1u9o1","It is your birthday. What do you say?","عيد ميلادك. تقول إيه؟","Thank you!",["Goodbye!", "Thank you!", "I am seven."]),type:'word-use',opener:true},
+  {...choice("g1u9o1","It is your friend's birthday. What do you say?","عيد ميلاد صاحبك. تقول إيه؟","Happy birthday!",["Happy birthday!", "Goodbye!", "I am seven."]),type:'word-use',opener:true},
   {...choice("g1u9b1","Which word means this?","اختار الكلمة اللي معناها الربيع.","spring",["spring", "summer", "fall"]),type:'word-use'},
   listen("g1u9b2","summer","summer",["spring", "summer", "fall"]),
   {...choice("g1u9b3","Which one is the fall?","اختار الخريف.","fall",["fall", "spring", "summer"]),type:'word-use'},
@@ -636,13 +636,13 @@ export const demoLessons=[{
 {
  id:"g3u6l1",hidden:true,name:"الوحدة ٦: جرّب تحلم",en:"Dare to Dream",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن هدفه وإنه بيحاول.",
- vocab:[["goal, try, plan", "جون, يحاول, خطة"], ["practice, success, celebrate", "يتدرب, نجاح, يحتفل"]],
+ vocab:[["goal, try, plan", "هدف, يحاول, خطة"], ["practice, success, celebrate", "تدريب, نجاح, يحتفل"]],
  tasks:[
   {...choice("g3u6o1","You finish a hard task. What do you say?","خلّصت حاجة صعبة. تقول إيه؟","I did it!",["I did it!", "Goodbye.", "I'm sad."]),type:'word-use',opener:true},
-  {...choice("g3u6b1","Which word means this?","اختار الكلمة اللي معناها جون.","goal",["goal", "try", "plan"]),type:'word-use'},
+  {...choice("g3u6b1","Which word means this?","اختار الكلمة اللي معناها هدف.","goal",["goal", "try", "plan"]),type:'word-use'},
   listen("g3u6b2","try","try",["goal", "try", "plan"]),
   {...choice("g3u6b3","Which one is the plan?","اختار خطة.","plan",["plan", "goal", "try"]),type:'word-use'},
-  {...choice("g3u6b4","Which word means this?","اختار الكلمة اللي معناها يتدرب.","practice",["practice", "goal", "try"]),type:'word-use'},
+  {...choice("g3u6b4","Which word means this?","اختار الكلمة اللي معناها تدريب.","practice",["practice", "goal", "try"]),type:'word-use'},
   listen("g3u6b5","success","success",["goal", "success", "try"]),
   {...choice("g3u6b6","Which word means this?","اختار الكلمة اللي معناها يحتفل.","celebrate",["celebrate", "goal", "try"]),type:'word-use'},
   order("g3u6b7","Put the words in order.","بحاول تاني.",["try", "again", "I"],"I try again."),
@@ -652,13 +652,13 @@ export const demoLessons=[{
 {
  id:"g3u7l1",hidden:true,name:"الوحدة ٧: الأمان",en:"Safety",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرف قواعد الأمان في الشارع والبيت.",
- vocab:[["safety, dangerous, safe", "أمان, خطير, آمن"], ["careful, helmet, street", "خد بالك, خوذة, شارع"], ["signs, rules", "علامات, قواعد"]],
+ vocab:[["safety, dangerous, safe", "أمان, خطير, آمن"], ["careful, helmet, street", "حذر, خوذة, شارع"], ["signs, rules", "علامات, قواعد"]],
  tasks:[
   {...choice("g3u7o1","You are about to cross the street. What do you do?","هتعدّي الشارع. تعمل إيه؟","Look both ways.",["Run fast.", "Look both ways.", "Close your eyes."]),type:'word-use',opener:true},
   {...choice("g3u7b1","Which word means this?","اختار الكلمة اللي معناها أمان.","safety",["safety", "dangerous", "safe"]),type:'word-use'},
   listen("g3u7b2","dangerous","dangerous",["safety", "dangerous", "safe"]),
   {...choice("g3u7b3","Which one is \"safe\"?","اختار آمن.","safe",["safe", "safety", "dangerous"]),type:'word-use'},
-  {...choice("g3u7b4","Which word means this?","اختار الكلمة اللي معناها خد بالك.","careful",["careful", "safety", "dangerous"]),type:'word-use'},
+  {...choice("g3u7b4","Which word means this?","اختار الكلمة اللي معناها حذر.","careful",["careful", "safety", "dangerous"]),type:'word-use'},
   listen("g3u7b5","helmet","helmet",["safety", "helmet", "dangerous"]),
   {...choice("g3u7b6","Which word means this?","اختار الكلمة اللي معناها شارع.","street",["street", "safety", "dangerous"]),type:'word-use'},
   listen("g3u7b7","signs","signs",["safety", "signs", "dangerous"]),
@@ -670,7 +670,7 @@ export const demoLessons=[{
 {
  id:"g3u8l1",hidden:true,name:"الوحدة ٨: الأكل والصحة",en:"Food and Health",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يفرّق بين الأكل الصحي وغير الصحي.",
- vocab:[["healthy, unhealthy, vegetables", "صحي, غير صحي, خضار"], ["fruit, bread, milk", "فاكهة, عيش, لبن"], ["water, exercise", "مياه, رياضة"]],
+ vocab:[["healthy, unhealthy, vegetables", "صحي, غير صحي, خضار"], ["fruit, bread, milk", "فاكهة, عيش, لبن"], ["water, exercise", "مياه, تمرين"]],
  tasks:[
   {...choice("g3u8o1","You want a snack. What is a healthy choice?","عايز سناك. إيه الاختيار الصحي؟","An apple.",["Sweets.", "An apple.", "Soda."]),type:'word-use',opener:true},
   {...choice("g3u8b1","Which word means this?","اختار الكلمة اللي معناها صحي.","healthy",["healthy", "unhealthy", "vegetables"]),type:'word-use'},
@@ -680,15 +680,15 @@ export const demoLessons=[{
   listen("g3u8b5","bread","bread",["healthy", "bread", "unhealthy"]),
   {...choice("g3u8b6","Which word means this?","اختار الكلمة اللي معناها لبن.","milk",["milk", "healthy", "unhealthy"]),type:'word-use'},
   listen("g3u8b7","water","water",["healthy", "water", "unhealthy"]),
-  {...choice("g3u8b8","Which one is the exercise?","اختار رياضة.","exercise",["exercise", "healthy", "unhealthy"]),type:'word-use'},
-  order("g3u8b9","Put the words in order.","الخضار صحي.",["are", "healthy", "Vegetables"],"Vegetables are healthy."),
+  {...choice("g3u8b8","Which one is the exercise?","اختار تمرين.","exercise",["exercise", "healthy", "unhealthy"]),type:'word-use'},
+  order("g3u8b9","Put the words in order.","الخضار صحية.",["are", "healthy", "Vegetables"],"Vegetables are healthy."),
   order("g3u8b10","Put the words in order.","بشرب مياه كل يوم.",["water", "every", "day", "I", "drink"],"I drink water every day.")
  ]},
 
 {
  id:"g3u9l1",hidden:true,name:"الوحدة ٩: أبطال حوالينا",en:"Heroes Around Us",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن الأبطال اللي بيساعدوا الناس.",
- vocab:[["hero, brave, kind", "بطل, شجاع, طيب"], ["strong, helpful, policeman", "قوي, بيساعد, شرطي"], ["doctor, teacher", "دكتور, معلّم"]],
+ vocab:[["hero, brave, kind", "بطل, شجاع, طيب"], ["strong, helpful, policeman", "قوي, متعاون, شرطي"], ["doctor, teacher", "دكتور, معلّم"]],
  tasks:[
   {...choice("g3u9o1","A fire engine passes with its alarm on. What do you say?","عربية مطافي عدّت بالإنذار. تقول إيه؟","They help people.",["They help people.", "Goodbye.", "I'm bored."]),type:'word-use',opener:true},
   {...choice("g3u9b1","Which word means this?","اختار الكلمة اللي معناها بطل.","hero",["hero", "brave", "kind"]),type:'word-use'},
@@ -724,10 +724,10 @@ export const demoLessons=[{
 {
  id:"g3u11l1",hidden:true,name:"الوحدة ١١: الحيوانات وبيوتها",en:"Animals & Habitats",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرف بيوت الحيوانات وإيه اللي بيحميها.",
- vocab:[["habitat, forest, ocean", "بيت الحيوان, غابة, محيط"], ["desert, lion, elephant", "صحراء, أسد, فيل"], ["monkey, bird", "قرد, طير"]],
+ vocab:[["habitat, forest, ocean", "موطن, غابة, محيط"], ["desert, lion, elephant", "صحراء, أسد, فيل"], ["monkey, bird", "قرد, طير"]],
  tasks:[
   {...choice("g3u11o1","You see a wild animal in the forest. What do you do?","شفت حيوان بري في الغابة. تعمل إيه؟","Stay away and watch.",["Run to it.", "Stay away and watch.", "Touch it."]),type:'word-use',opener:true},
-  {...choice("g3u11b1","Which word means this?","اختار الكلمة اللي معناها بيت الحيوان.","habitat",["habitat", "forest", "ocean"]),type:'word-use'},
+  {...choice("g3u11b1","Which word means this?","اختار الكلمة اللي معناها موطن.","habitat",["habitat", "forest", "ocean"]),type:'word-use'},
   listen("g3u11b2","forest","forest",["habitat", "forest", "ocean"]),
   {...choice("g3u11b3","Which one is the ocean?","اختار محيط.","ocean",["ocean", "habitat", "forest"]),type:'word-use'},
   {...choice("g3u11b4","Which word means this?","اختار الكلمة اللي معناها صحراء.","desert",["desert", "habitat", "forest"]),type:'word-use'},
@@ -780,7 +780,7 @@ export const demoLessons=[{
 {
  id:"g4u2l1",hidden:true,name:"الوحدة ٢: مجتمعي",en:"My Community",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يقول إيه اللي بيعمله عشان يساعد مجتمعه، ويسأل غيره بيعمل إيه.",
- vocab:[["collect, plant, clean", "يجمع, يزرع, ينضّف"], ["help, feed, volunteer", "يساعد, يطعّم, يتطوّع"], ["community, neighbor, neighborhood", "مجتمع, جار, حيّ"], ["solution, trash bin, traffic", "حل, سلة قمامة, مرور"], ["culture, festival, harvest", "ثقافة, مهرجان, حصاد"], ["turban, sugarcane, Nubia", "عمامة, قصب, النوبة"], ["train station, history", "محطة القطر, تاريخ"]],
+ vocab:[["collect, plant, clean", "يجمع, يزرع, ينضّف"], ["help, feed, volunteer", "يساعد, يغذّي, يتطوّع"], ["community, neighbor, neighborhood", "مجتمع, جار, حيّ"], ["solution, trash bin, traffic", "حل, سلة قمامة, مرور"], ["culture, festival, harvest", "ثقافة, مهرجان, حصاد"], ["turban, sugarcane, Nubia", "عمامة, قصب, النوبة"], ["train station, history", "محطة القطر, تاريخ"]],
  tasks:[
   {...choice("g4u2o1","Your street is dirty and your neighbors need help. What can you do?","شارعكم مليان زبالة وجيرانك محتاجين مساعدة. تعمل إيه؟","Collect the trash.",["Collect the trash.", "Watch TV all day.", "Go to sleep."]),type:'word-use',opener:true},
   {...choice("g4u2b1","Which word means this?","اختار الكلمة اللي معناها يجمع.","collect",["collect", "plant", "clean"]),type:'word-use'},
@@ -865,7 +865,7 @@ export const demoLessons=[{
 {
  id:"g4u5l1",hidden:true,name:"الوحدة ٥: يوم في الشغل",en:"A Day at Work",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يسمّي الوظايف ويقول كل واحد بيعمل إيه.",
- vocab:[["doctor, nurse, teacher", "دكتور, ممرضة, معلّم"], ["engineer, firefighter, police officer", "مهندس, رجل مطافي, شرطي"], ["design, stop fires, save people", "يصمّم, يطفّي الحرائق, ينقذ الناس"]],
+ vocab:[["doctor, nurse, teacher", "دكتور, ممرضة, معلّم"], ["engineer, firefighter, police officer", "مهندس, رجل إطفاء, شرطي"], ["design, stop fires, save people", "يصمّم, يطفّي الحرائق, ينقذ الناس"]],
  tasks:[
   {...choice("g4u5o1","This person wears a white coat and helps people who are sick. Who is it?","الشخص ده بيلبس بالطو أبيض وبيساعد الناس اللي تعبانة. مين هو؟","A doctor.",["A doctor.", "A firefighter.", "An engineer."]),type:'word-use',opener:true},
   {...choice("g4u5b1","Which word means this?","اختار الكلمة اللي معناها دكتور.","doctor",["doctor", "nurse", "teacher"]),type:'word-use'},
@@ -908,7 +908,7 @@ export const demoLessons=[{
 {
  id:"g4u7l1",hidden:true,name:"الوحدة ٧: هنا اللي أنا عايش فيه",en:"This Is Where I Live",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يوصف المكان اللي عايش فيه ويحكي عن الماضي.",
- vocab:[["environment, buildings, city", "بيئة, مباني, مدينة"], ["desert, forest, oasis", "صحراء, غابة, واحة"], ["river, village, wells", "نهر, قرية, آبار"], ["farmed, raised, realized", "زرعوا, ربّوا, أدركوا"], ["advantages, challenges, adapted", "مزايا, تحديات, اتأقلموا"], ["simply, fisherman, sail", "ببساطة, صياد, يبحر"], ["boat, riverbank, palm trees", "مركب, ضفة النهر, نخل"]],
+ vocab:[["environment, buildings, city", "بيئة, مباني, مدينة"], ["desert, forest, oasis", "صحراء, غابة, واحة"], ["river, village, wells", "نهر, قرية, آبار"], ["farmed, raised, realized", "زرعوا, ربّوا, أدركوا"], ["advantages, challenges, adapted", "مزايا, تحديات, اتأقلموا"], ["simply, fisherman, sail", "ببساطة, صياد, شراع"], ["boat, riverbank, palm trees", "مركب, ضفة النهر, نخل"]],
  tasks:[
   {...choice("g4u7o1","Your village is next to the river and the men catch fish for a living. What are they?","قريتك جنب النهر والرجالة بيصطادوا سمك عشان يعيشوا. هما مين؟","Fishermen.",["Fishermen.", "Builders.", "Teachers."]),type:'word-use',opener:true},
   {...choice("g4u7b1","Which word means this?","اختار الكلمة اللي معناها بيئة.","environment",["environment", "buildings", "city"]),type:'word-use'},
@@ -928,7 +928,7 @@ export const demoLessons=[{
   listen("g4u7b15","adapted","adapted",["environment", "adapted", "buildings"]),
   {...choice("g4u7b16","Which word means this?","اختار الكلمة اللي معناها ببساطة.","simply",["simply", "environment", "buildings"]),type:'word-use'},
   listen("g4u7b17","fisherman","fisherman",["environment", "fisherman", "buildings"]),
-  {...choice("g4u7b18","Which one is the sail?","اختار يبحر.","sail",["sail", "environment", "buildings"]),type:'word-use'},
+  {...choice("g4u7b18","Which one is the sail?","اختار شراع.","sail",["sail", "environment", "buildings"]),type:'word-use'},
   {...choice("g4u7b19","Which word means this?","اختار الكلمة اللي معناها مركب.","boat",["boat", "environment", "buildings"]),type:'word-use'},
   listen("g4u7b20","riverbank","riverbank",["environment", "riverbank", "buildings"]),
   {...choice("g4u7b21","Which word means this?","اختار الكلمة اللي معناها نخل.","palm trees",["palm trees", "environment", "buildings"]),type:'word-use'},
@@ -965,7 +965,7 @@ export const demoLessons=[{
 {
  id:"g4u9l1",hidden:true,name:"الوحدة ٩: إيه اللي في الشنطة؟",en:"What's in the Package?",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن الكميات والتغليف والأكل.",
- vocab:[["a carton of, a bar of, a packet of", "كرتونة من, قطعة (شوكولاتة), كيس من"], ["a bottle of, a slice of, a piece of", "إزازة من, شريحة من, حِتّة من"], ["food packaging, neighborhood, vegetables", "تغليف الأكل, حيّ, خضار"], ["elderly lady, climb the steps, delivering", "ست كبيرة في السن, يطلع السلالم, بيوصّل"], ["promised, picnic, healthy", "وعد, فسحة, صحي"], ["share, dessert, leftovers", "يشارك, تحلية, بواقي الأكل"], ["crunchy", "مقرمش"]],
+ vocab:[["a carton of, a bar of, a packet of", "كرتونة من, قطعة (شوكولاتة), كيس من"], ["a bottle of, a slice of, a piece of", "إزازة من, شريحة من, حِتّة من"], ["food packaging, neighborhood, vegetables", "تغليف الأكل, حيّ, خضار"], ["elderly lady, climb the steps, delivering", "ست كبيرة في السن, يطلع السلالم, بيوصّل"], ["promised, picnic, healthy", "وعدَ, فسحة, صحي"], ["share, dessert, leftovers", "يشارك, تحلية, بواقي الأكل"], ["crunchy", "مقرمش"]],
  tasks:[
   {...choice("g4u9o1","You are carrying a heavy bag of food to your grandmother's house. What are you doing?","إنت شايل شنطة أكل تقيلة وتروح بيها لبيت ستك. إنت بتعمل إيه؟","Delivering food.",["Delivering food.", "Climbing the steps.", "Eating dessert."]),type:'word-use',opener:true},
   {...choice("g4u9b1","Which word means this?","اختار الكلمة اللي معناها كرتونة من.","a carton of",["a carton of", "a bar of", "a packet of"]),type:'word-use'},
@@ -980,7 +980,7 @@ export const demoLessons=[{
   listen("g4u9b10","elderly lady","elderly lady",["a carton of", "elderly lady", "a bar of"]),
   {...choice("g4u9b11","Which word means this?","اختار الكلمة اللي معناها يطلع السلالم.","climb the steps",["climb the steps", "a carton of", "a bar of"]),type:'word-use'},
   listen("g4u9b12","delivering","delivering",["a carton of", "delivering", "a bar of"]),
-  {...choice("g4u9b13","Which one is \"promised\"?","اختار وعد.","promised",["promised", "a carton of", "a bar of"]),type:'word-use'},
+  {...choice("g4u9b13","Which one is \"promised\"?","اختار وعدَ.","promised",["promised", "a carton of", "a bar of"]),type:'word-use'},
   {...choice("g4u9b14","Which word means this?","اختار الكلمة اللي معناها فسحة.","picnic",["picnic", "a carton of", "a bar of"]),type:'word-use'},
   listen("g4u9b15","healthy","healthy",["a carton of", "healthy", "a bar of"]),
   {...choice("g4u9b16","Which word means this?","اختار الكلمة اللي معناها يشارك.","share",["share", "a carton of", "a bar of"]),type:'word-use'},
@@ -1242,7 +1242,7 @@ export const demoLessons=[{
   listen("g5u8b20","receptionist","receptionist",["headache", "receptionist", "sore throat"]),
   {...choice("g5u8b21","Which word means this?","اختار الكلمة اللي معناها تسليم التبرعات.","check-in donations",["check-in donations", "headache", "sore throat"]),type:'word-use'},
   order("g5u8b22","Put the words in order.","لازم أشوف الدكتور النهاردة.",["have", "to", "see", "the", "doctor", "today", "I"],"I have to see the doctor today."),
-  order("g5u8b23","Put the words in order.","لازم تقعد في غرفة الانتظار.",["to", "stay", "in", "the", "waiting", "room", "She", "has"],"She has to stay in the waiting room."),
+  order("g5u8b23","Put the words in order.","هي لازم تقعد في غرفة الانتظار.",["to", "stay", "in", "the", "waiting", "room", "She", "has"],"She has to stay in the waiting room."),
   order("g5u8b24","Put the words in order.","لازم تاخد الدوا بعد الأكل.",["your", "medicine", "after", "food", "You", "must", "take"],"You must take your medicine after food."),
   order("g5u8b25","Put the words in order.","ممنوع تلعب بالمقص.",["the", "scissors", "You", "mustn't", "play", "with"],"You mustn't play with the scissors."),
   order("g5u8b26","Put the words in order.","شنطة الإسعافات فيها أربطة ولزقات.",["bandages", "and", "plasters", "The", "first", "aid", "kit", "has"],"The first aid kit has bandages and plasters."),
@@ -1282,7 +1282,7 @@ export const demoLessons=[{
 {
  id:"g5u10l1",hidden:true,name:"الوحدة ١٠: وظايف في مملكة الحيوان",en:"Jobs in The Animal Kingdom",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن الحيوانات اللي بتساعد الإنسان، ويوصف اللي بيحصل كل يوم واللي بيحصل دلوقتي.",
- vocab:[["police dog, guide dog, criminals", "كلب شرطة, كلب بيقود المكفوفين, مجرمين"], ["water buffalo, pigeon, falcon", "جاموسة, حمامة, صقر"], ["gecko, scarab beetle, ploughs", "برص, خنفساء الجعران, يحرث"], ["crops, giants, loads", "محاصيل, عمالقة, أحمال"], ["containers, ripe, routes", "حاويات, ناضج, مسارات"], ["milking, sweeter, grain", "يحلب, أحلى, حبوب"], ["watching over, barn, carts", "بيراقب ويحرس, حظيرة, عربات"], ["narrator, egrets, raids", "راوي, أبو قردان, هجمات"], ["beak, hoppers, bother", "منقار, حشرات نطاطة, يزعج"], ["common sight, pest, elegant", "منظر مألوف, حشرة ضارة, أنيق"]],
+ vocab:[["police dog, guide dog, criminals", "كلب شرطة, كلب بيقود المكفوفين, مجرمين"], ["water buffalo, pigeon, falcon", "جاموسة, حمامة, صقر"], ["gecko, scarab beetle, ploughs", "برص, خنفساء الجعران, يحرث"], ["crops, giants, loads", "محاصيل, عمالقة, أحمال"], ["containers, ripe, routes", "حاويات, ناضج, مسارات"], ["milking, sweeter, grain", "الحلب, أحلى, حبوب"], ["watching over, barn, carts", "بيراقب ويحرس, حظيرة, عربات"], ["narrator, egrets, raids", "راوي, أبو قردان, هجمات"], ["beak, hoppers, bother", "منقار, حشرات نطاطة, يزعج"], ["common sight, pest, elegant", "منظر مألوف, حشرة ضارة, أنيق"]],
  tasks:[
   {...choice("g5u10o1","It works with police officers. It can smell very well. What is it?","بيشتغل مع ضباط الشرطة، وشمّه قوي جدًا. إيه هو؟","A police dog.",["A police dog.", "A gecko.", "A pigeon."]),type:'word-use',opener:true},
   {...choice("g5u10b1","Which word means this?","اختار الكلمة اللي معناها كلب شرطة.","police dog",["police dog", "guide dog", "criminals"]),type:'word-use'},
@@ -1300,7 +1300,7 @@ export const demoLessons=[{
   {...choice("g5u10b13","Which one is \"containers\"?","اختار حاويات.","containers",["containers", "police dog", "guide dog"]),type:'word-use'},
   {...choice("g5u10b14","Which word means this?","اختار الكلمة اللي معناها ناضج.","ripe",["ripe", "police dog", "guide dog"]),type:'word-use'},
   listen("g5u10b15","routes","routes",["police dog", "routes", "guide dog"]),
-  {...choice("g5u10b16","Which word means this?","اختار الكلمة اللي معناها يحلب.","milking",["milking", "police dog", "guide dog"]),type:'word-use'},
+  {...choice("g5u10b16","Which word means this?","اختار الكلمة اللي معناها الحلب.","milking",["milking", "police dog", "guide dog"]),type:'word-use'},
   listen("g5u10b17","sweeter","sweeter",["police dog", "sweeter", "guide dog"]),
   {...choice("g5u10b18","Which one is the grain?","اختار حبوب.","grain",["grain", "police dog", "guide dog"]),type:'word-use'},
   {...choice("g5u10b19","Which word means this?","اختار الكلمة اللي معناها بيراقب ويحرس.","watching over",["watching over", "police dog", "guide dog"]),type:'word-use'},
@@ -1316,9 +1316,9 @@ export const demoLessons=[{
   {...choice("g5u10b29","Which word means this?","اختار الكلمة اللي معناها حشرة ضارة.","pest",["pest", "police dog", "guide dog"]),type:'word-use'},
   listen("g5u10b30","elegant","elegant",["police dog", "elegant", "guide dog"]),
   order("g5u10b31","Put the words in order.","كلب الشرطة بيساعد الضابط النهاردة.",["police", "dog", "is", "helping", "the", "officer", "today", "The"],"The police dog is helping the officer today."),
-  order("g5u10b32","Put the words in order.","الجاموسة بتساعد الفلاحين في الحقول كل يوم.",["help", "farmers", "in", "the", "fields", "every", "day", "Water", "buffalo"],"Water buffalo help farmers in the fields every day."),
+  order("g5u10b32","Put the words in order.","الجاموس بيساعد الفلاحين في الحقول كل يوم.",["help", "farmers", "in", "the", "fields", "every", "day", "Water", "buffalo"],"Water buffalo help farmers in the fields every day."),
   order("g5u10b33","Put the words in order.","الحمامة شايلة رسالة دلوقتي.",["carrying", "a", "message", "now", "The", "pigeon", "is"],"The pigeon is carrying a message now."),
-  order("g5u10b34","Put the words in order.","البرص بياكل الحشرات بالليل.",["night", "Geckos", "eat", "insects", "at"],"Geckos eat insects at night."),
+  order("g5u10b34","Put the words in order.","البراصي بتاكل الحشرات بالليل.",["night", "Geckos", "eat", "insects", "at"],"Geckos eat insects at night."),
   order("g5u10b35","Put the words in order.","الفلاحين بيحرثوا الأرض الصبح ده.",["this", "morning", "Farmers", "are", "ploughing", "the", "field"],"Farmers are ploughing the field this morning."),
   order("g5u10b36","Put the words in order.","الصقر بيراقب المحاصيل.",["crops", "The", "falcon", "is", "watching", "over", "the"],"The falcon is watching over the crops."),
   order("g5u10b37","Put the words in order.","خنافس الجعران بتدفع كور الزبل على الأرض.",["the", "ground", "Scarab", "beetles", "push", "balls", "of", "dung", "along"],"Scarab beetles push balls of dung along the ground.")
@@ -1326,7 +1326,7 @@ export const demoLessons=[{
 {
  id:"g5u11l1",hidden:true,name:"الوحدة ١١: مجموعتنا الشمسية",en:"Our Solar System",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يقارن بين الكواكب باستخدام المقارنة والتفضيل، ويتكلم عن الفضاء.",
- vocab:[["solar system, galaxy, planetarium", "المجموعة الشمسية, مجرة, القبة السماوية"], ["Mercury, Venus, Earth", "عطارد, الزهرة, الأرض"], ["Mars, Jupiter, Saturn", "المريخ, المشتري, زحل"], ["Uranus, Neptune, Milky Way", "أورانوس, نبتون, درب التبانة"], ["space, astronaut, farther", "الفضاء, رائد فضاء, أبعد"], ["describe, imagine, realize", "يوصف, يتخيل, يدرك"], ["universe, messy, shook", "الكون, فوضوي, هزّ"], ["sighed, spaceship, rocket", "تنهد, مركبة فضائية, صاروخ"], ["landed, star ball, rolling", "هبط, كرة من النجوم, بيتدحرج"], ["alien, soft clouds, glowing", "كائن فضائي, سحاب ناعم, متوهج"]],
+ vocab:[["solar system, galaxy, planetarium", "المجموعة الشمسية, مجرة, القبة السماوية"], ["Mercury, Venus, Earth", "عطارد, الزهرة, الأرض"], ["Mars, Jupiter, Saturn", "المريخ, المشتري, زحل"], ["Uranus, Neptune, Milky Way", "أورانوس, نبتون, درب التبانة"], ["space, astronaut, farther", "الفضاء, رائد فضاء, أبعد"], ["describe, imagine, realize", "يوصف, يتخيل, يدرك"], ["universe, messy, shook", "الكون, فوضوي, هزّ"], ["sighed, spaceship, rocket", "تنهد, مركبة فضائية, صاروخ"], ["landed, ball of stars, rolling", "هبط, كرة من النجوم, بيتدحرج"], ["alien, soft clouds, glowing", "كائن فضائي, سحاب ناعم, متوهج"]],
  tasks:[
   {...choice("g5u11o1","It is a big ball of rock or gas that goes around the sun. What is it?","كورة كبيرة من الصخر أو الغاز بتلف حوالين الشمس. إيه هي؟","A planet.",["A planet.", "A rocket.", "A galaxy."]),type:'word-use',opener:true},
   {...choice("g5u11b1","Which word means this?","اختار الكلمة اللي معناها المجموعة الشمسية.","solar system",["solar system", "galaxy", "planetarium"]),type:'word-use'},
@@ -1354,7 +1354,7 @@ export const demoLessons=[{
   {...choice("g5u11b23","Which one is the spaceship?","اختار مركبة فضائية.","spaceship",["spaceship", "solar system", "galaxy"]),type:'word-use'},
   {...choice("g5u11b24","Which word means this?","اختار الكلمة اللي معناها صاروخ.","rocket",["rocket", "solar system", "galaxy"]),type:'word-use'},
   listen("g5u11b25","landed","landed",["solar system", "landed", "galaxy"]),
-  {...choice("g5u11b26","Which word means this?","اختار الكلمة اللي معناها كرة من النجوم.","star ball",["star ball", "solar system", "galaxy"]),type:'word-use'},
+  {...choice("g5u11b26","Which word means this?","اختار الكلمة اللي معناها كرة من النجوم.","ball of stars",["ball of stars", "solar system", "galaxy"]),type:'word-use'},
   listen("g5u11b27","rolling","rolling",["solar system", "rolling", "galaxy"]),
   {...choice("g5u11b28","Which one is the alien?","اختار كائن فضائي.","alien",["alien", "solar system", "galaxy"]),type:'word-use'},
   {...choice("g5u11b29","Which word means this?","اختار الكلمة اللي معناها سحاب ناعم.","soft clouds",["soft clouds", "solar system", "galaxy"]),type:'word-use'},
