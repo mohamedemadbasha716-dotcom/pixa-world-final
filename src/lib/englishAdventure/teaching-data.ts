@@ -3,8 +3,106 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g5u12l1","g5u11l1","g5u10l1","g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g4u12l1","g5u12l1","g5u11l1","g5u10l1","g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g4u12l1": [
+ {
+  "text": "river",
+  "ar": "نهر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sunny",
+  "ar": "مشمس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "village",
+  "ar": "قرية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "kite",
+  "ar": "طيارة ورقية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "dates",
+  "ar": "بلح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "field",
+  "ar": "حقل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "palm trees",
+  "ar": "نخيل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "wind",
+  "ar": "رياح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "house",
+  "ar": "بيت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "kindness",
+  "ar": "لطف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The kite flew over the river.",
+  "ar": "الطيارة الورقية طارت فوق النهر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It was a sunny day in the village.",
+  "ar": "كان يوم مشمس في القرية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We ate dates under the palm trees.",
+  "ar": "إحنا أكلنا بلح تحت النخيل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The wind took the kite far away.",
+  "ar": "الرياح خدت الطيارة بعيد.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "He ran across the field to the house.",
+  "ar": "هو جري في الحقل لحد البيت.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Her kindness brought the kite back.",
+  "ar": "لطفها رجّع الطيارة الورقية.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u12l1": [
   {
    "text": "tablet",

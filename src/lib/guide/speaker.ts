@@ -169,8 +169,8 @@ function speakWithDevice(text: string, locale: string, token: number): Promise<b
     setTimeout(() => {
       if (!synth.speaking && !synth.pending) done(false);
     }, 800);
-    // Some mobile browsers never fire onend; do not hang the caller.
-    setTimeout(() => done(true), 8000);
+    // Some mobile browsers never fire onend; do not hang the caller for long.
+    setTimeout(() => done(true), 1500);
   });
 }
 
@@ -217,7 +217,8 @@ function playUrl(url: string, token: number): Promise<GuidePlayResult> {
         });
     }
     // Never hang a caller if the element stalls.
-    setTimeout(() => done(audio.paused ? 'blocked' : 'played'), 15000);
+    // A missing or failed take must cost a second, not fifteen: the card moves on.
+    setTimeout(() => done(audio.paused ? 'blocked' : 'played'), 1500);
   });
 }
 

@@ -1392,6 +1392,29 @@ export const demoLessons=[{
   order("g5u12b18","Put the words in order.","إحنا رسمنا لعبة بالطباشير على الأرض.",["with", "chalk", "on", "the", "ground", "We", "drew", "a", "game"],"We drew a game with chalk on the ground."),
   order("g5u12b19","Put the words in order.","هو همس، وبعدين نادى على اسمي.",["my", "name", "He", "whispered,", "then", "called", "out"],"He whispered, then called out my name."),
   order("g5u12b20","Put the words in order.","إحنا اتفرجنا على الغروب مع بعض.",["the", "sunset", "together", "We", "watched"],"We watched the sunset together.")
+ ]},
+{
+ id:"g4u12l1",hidden:true,name:"الوحدة ١٢: حكاية الطيارة الورقية الضايعة",en:"Story Time - The Lost Kite",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يحكي حكاية بسيطة عن يوم في القرية باستخدام الماضي البسيط.",
+ vocab:[["river, sunny, village", "نهر, مشمس, قرية"], ["kite, dates, field", "طيارة ورقية, بلح, حقل"], ["palm trees, wind, house", "نخيل, رياح, بيت"], ["kindness", "لطف"]],
+ tasks:[
+  {...choice("g4u12o1","It flies in the sky on a windy day, and you hold it with a string. What is it?","بتطير في السما في يوم فيه رياح، وماسكها بخيط. إيه هي؟","A kite.",["A kite.", "A river.", "A house."]),type:'word-use',opener:true},
+  {...choice("g4u12b1","Which word means this?","اختار الكلمة اللي معناها نهر.","river",["river", "sunny", "village"]),type:'word-use'},
+  listen("g4u12b2","sunny","sunny",["river", "sunny", "village"]),
+  {...choice("g4u12b3","Which one is the village?","اختار قرية.","village",["village", "river", "sunny"]),type:'word-use'},
+  {...choice("g4u12b4","Which word means this?","اختار الكلمة اللي معناها طيارة ورقية.","kite",["kite", "river", "sunny"]),type:'word-use'},
+  listen("g4u12b5","dates","dates",["river", "dates", "sunny"]),
+  {...choice("g4u12b6","Which word means this?","اختار الكلمة اللي معناها حقل.","field",["field", "river", "sunny"]),type:'word-use'},
+  listen("g4u12b7","palm trees","palm trees",["river", "palm trees", "sunny"]),
+  {...choice("g4u12b8","Which one is the wind?","اختار رياح.","wind",["wind", "river", "sunny"]),type:'word-use'},
+  {...choice("g4u12b9","Which word means this?","اختار الكلمة اللي معناها بيت.","house",["house", "river", "sunny"]),type:'word-use'},
+  listen("g4u12b10","kindness","kindness",["river", "kindness", "sunny"]),
+  order("g4u12b11","Put the words in order.","الطيارة الورقية طارت فوق النهر.",["kite", "flew", "over", "the", "river", "The"],"The kite flew over the river."),
+  order("g4u12b12","Put the words in order.","كان يوم مشمس في القرية.",["a", "sunny", "day", "in", "the", "village", "It", "was"],"It was a sunny day in the village."),
+  order("g4u12b13","Put the words in order.","إحنا أكلنا بلح تحت النخيل.",["under", "the", "palm", "trees", "We", "ate", "dates"],"We ate dates under the palm trees."),
+  order("g4u12b14","Put the words in order.","الرياح خدت الطيارة بعيد.",["kite", "far", "away", "The", "wind", "took", "the"],"The wind took the kite far away."),
+  order("g4u12b15","Put the words in order.","هو جري في الحقل لحد البيت.",["to", "the", "house", "He", "ran", "across", "the", "field"],"He ran across the field to the house."),
+  order("g4u12b16","Put the words in order.","لطفها رجّع الطيارة الورقية.",["kindness", "brought", "the", "kite", "back", "Her"],"Her kindness brought the kite back.")
  ]}
 ];
 lessons.push(...demoLessons);
