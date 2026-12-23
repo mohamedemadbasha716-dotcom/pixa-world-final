@@ -1387,7 +1387,7 @@ const data:Record<string,TeachingItem[]>={
    "art": {}
   },
   {
-   "text": "Our neighbourhood is quieter than the main square.",
+   "text": "Our neighborhood is quieter than the main square.",
    "ar": "حيّنا أهدى من الميدان الرئيسي.",
    "kind": "sentence",
    "art": {}
