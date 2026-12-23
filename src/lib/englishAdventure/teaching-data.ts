@@ -1770,7 +1770,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "pack",
   "ar": "يحزم",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pack.webp"
+   }
  },
  {
   "text": "board",
@@ -2444,55 +2446,73 @@ const data:Record<string,TeachingItem[]>={
   "text": "buy souvenirs",
   "ar": "يشتري تذكارات",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/buy-souvenirs.webp"
+   }
  },
  {
   "text": "make furniture",
   "ar": "يصنع أثاث",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/make-furniture.webp"
+   }
  },
  {
   "text": "play music",
   "ar": "يعزف موسيقى",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/play-music.webp"
+   }
  },
  {
   "text": "walk to a small museum",
   "ar": "يمشي لمتحف صغير",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/walk-to-a-small-museum.webp"
+   }
  },
  {
   "text": "visit ancient sites",
   "ar": "يزور أماكن قديمة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/visit-ancient-sites.webp"
+   }
  },
  {
   "text": "take photos",
   "ar": "ياخد صور",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/take-photos.webp"
+   }
  },
  {
   "text": "coral reefs",
   "ar": "الشعاب المرجانية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/coral-reefs.webp"
+   }
  },
  {
   "text": "snorkel",
   "ar": "يغطس بالسنوركل",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/snorkel.webp"
+   }
  },
  {
   "text": "landscape",
   "ar": "منظر طبيعي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/landscape.webp"
+   }
  },
  {
   "text": "marine life",
@@ -3004,7 +3024,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "falcon",
    "ar": "صقر",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/falcon.webp"
+   }
   },
   {
    "text": "gecko",
@@ -3028,7 +3050,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "crops",
    "ar": "محاصيل",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/crops.webp"
+   }
   },
   {
    "text": "giants",
@@ -3198,13 +3222,17 @@ const data:Record<string,TeachingItem[]>={
    "text": "suitcase",
    "ar": "شنطة سفر",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/suitcase.webp"
+   }
   },
   {
    "text": "pack",
    "ar": "يحزم",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/pack.webp"
+   }
   },
   {
    "text": "travel",
@@ -3222,7 +3250,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "citadel",
    "ar": "قلعة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/citadel.webp"
+   }
   },
   {
    "text": "beach",
@@ -4408,7 +4438,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "take photos",
    "ar": "ياخدوا صور",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/take-photos.webp"
+   }
   },
   {
    "text": "fireworks",
@@ -4432,7 +4464,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "cheerful",
    "ar": "مبسوط",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/cheerful.webp"
+   }
   },
   {
    "text": "candies",
