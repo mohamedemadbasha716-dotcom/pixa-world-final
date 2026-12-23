@@ -18,6 +18,29 @@ export function isMapId(value:string):value is MapId{return (MAP_IDS as readonly
  * drafts went. The lessons, their data and their art stay in the repo.
  */
 export const RETIRED_LESSONS=new Set(['hello','numbers','family','colours','body']);
+/**
+ * The map a lesson belongs to, read off its id: g3u4l1 is Grade 3's, u1l1 is map 1's.
+ *
+ * One map per grade means the map a caller asked for and the map a lesson lives on are
+ * two different things, and narrowing a map changes what the old fallback served. This
+ * is the single place that answers the first question, so no route has to guess.
+ */
+export function mapIdOfLesson(id:string):MapId|null{
+ const m=/^g([1-6])u/.exec(id);
+ if(m)return m[1] as MapId;
+ return id==='u1l1'?'1':null;
+}
+/**
+ * A lesson with its teaching applied, looked up on the map that owns it first and on the
+ * requested map second. A lesson id asked for against the wrong map used to fall through
+ * to the raw curriculum entry - no Leo, no teaching cards - which is what every grade door
+ * was serving from 90f6692 until this. Never return a lesson without its teaching.
+ */
+export function lessonFor(id:string,mapId:MapId):any|undefined{
+ const own=mapIdOfLesson(id);
+ if(own&&own!==mapId){const found=mapLessons(own).find((l:any)=>l.id===id);if(found)return found}
+ return mapLessons(mapId).find((l:any)=>l.id===id);
+}
 export function mapLessons(mapId:MapId):any[]{
  // One map per grade: the map id IS the grade. Grade 1 opens with the hand-written door lesson
  // u1l1 and continues with the book's units 2 to 12; every other grade is its book's twelve units.
@@ -62,6 +85,7 @@ export function memberStyles(mapId:MapId){
 }
 
 const MAP_NAMES=['جزيرة البدايات','بيت الاكتشافات','الحديقة الحية','مدينة الرحلات','مهرجان الحكايات','أرض الكنوز'];
+export function mapName(id:string){return MAP_NAMES[Number(id)-1]||MAP_NAMES[0]}
 
 function must(app:string,from:string,to:string){if(!app.includes(from))throw new Error('member_ui_version_mismatch');return app.replace(from,to)}
 

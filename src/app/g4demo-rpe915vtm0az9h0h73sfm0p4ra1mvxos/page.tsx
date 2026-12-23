@@ -134,7 +134,7 @@ export default function Grade4Demo() {
   if (open) {
     return (
       <PracticeLesson
-        map={1}
+        map={4}
         lesson={{id: open, name: UNITS[LESSON_IDS.indexOf(open)] ?? ''}}
         member={signedIn}
         frameBase={signedIn ? '/api/english-adventure/play' : FRAME}

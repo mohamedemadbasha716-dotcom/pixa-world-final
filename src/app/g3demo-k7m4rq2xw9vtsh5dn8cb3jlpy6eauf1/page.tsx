@@ -95,7 +95,7 @@ export default function Grade3Demo() {
   if (open) {
     return (
       <PracticeLesson
-        map={1}
+        map={3}
         lesson={{id: open, name: UNITS[LESSON_IDS.indexOf(open)] ?? ''}}
         member={signedIn}
         frameBase={signedIn ? '/api/english-adventure/play' : FRAME}

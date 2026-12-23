@@ -24,7 +24,7 @@ export async function GET(request: Request, ctx: {params: Promise<{resource: str
   if (name === 'play') {
     const asked = url.searchParams.get('lesson') || DEMO_LESSON;
     url.searchParams.set('practice', '1');
-    url.searchParams.set('map', '1');
+    url.searchParams.set('map', '3');
     url.searchParams.set('identity', '1');
     url.searchParams.set('lesson', UNITS.has(asked) ? asked : DEMO_LESSON);
   }

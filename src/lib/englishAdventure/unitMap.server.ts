@@ -54,10 +54,10 @@ const unitPanSVG='<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="t
 function unitBottom(next){return '<section class="journey-bottom"><div class="next-stop"><div class="mini-icon">'+trainSVG+'</div><div><small>محطتك الجاية</small><h2>'+next.name+'</h2><p>'+next.goal+'</p></div><button class="primary" data-lesson="'+next.id+'">'+(progress()===5?'راجع والعب':'يلا نبدأ')+' <span>←</span></button></div><div class="finale-card"><span class="crown">♛</span><div><strong>تاج الجزيرة</strong><small>'+(progress()===5?'كمّلت دروس الخريطة الخمسة. تقدر ترجع لأي محطة.':'التحدّي الختامي جوا الدرس الخامس. كمّل الرحلة عشان تجمع التاج.')+'</small></div><span>'+(progress()===5?'✦':'◇')+'</span></div></section><footer><span>تعلم تأسيسي للأطفال · التقدّم مرتبط بحسابك</span><button class="text-button" id="about">للأهل والمعلّم</button></footer>'}
 function unitPanStart(){const hint=$('.unit-pan-hint');if(hint)hint.remove()}
 function unitsDone(){return lessons.length&&progress()>=lessons.length?1:0}
-function renderUnits(){stopAudio();state.screen='units';state.lesson=null;main.classList.add('units-screen');document.title='Pixa World | جزيرة البدايات';
+function renderUnits(){stopAudio();state.screen='units';state.lesson=null;main.classList.add('units-screen');document.title='Pixa World | '+UNIT_MAP_NAME;
  const next=lessons.find(l=>!saved.done.includes(l.id))||lessons[0];
  const points=UNIT_POINTS.map((p,i)=>{const open=i===0||(lessons[i]&&lessons.slice(0,i).every(l=>saved.done.includes(l.id)));const q=UNIT_POINTS_TALL[i];return '<button type="button" class="unit-point '+(open?'open':'locked')+'" style="--x:'+p[0]+'%;--y:'+p[1]+'%;--mx:'+q[0]+'%;--my:'+q[1]+'%" data-unit="'+(i+1)+'"'+(open?'':' disabled')+' aria-label="الوحدة '+(i+1)+(open?'، مفتوحة':'، مقفولة')+'"><span class="unit-dot">'+(open?'1':unitLockSVG)+'</span></button>'}).join('');
- main.innerHTML='<section class="map-intro"><div><p class="eyebrow">رحلة صغيرة، اكتشاف كبير</p><h1>جزيرة البدايات</h1><p class="intro">اكتشف الحروف، قابل أصدقاءك، واجمع نور الجزيرة.</p></div><div class="map-progress"><span class="star">✦</span><div><strong>'+unitsDone()+' / '+UNIT_POINTS.length+'</strong><small>وحدات اكتملت</small></div></div></section>'+guide('نكتشف الجزيرة سوا، محطة ورا محطة. جاهز للمغامرة؟')+'<div class="unit-map-wrap"><div class="unit-map" id="unit-map"><div class="unit-map-track"><img src="/api/english-adventure/assets/unit-map.webp" class="unit-map-art unit-map-art--wide" alt="خريطة الوحدات: اثناشر محطة على خريطة واحدة، كل محطة وحدة من وحدات السنة"><img src="/api/english-adventure/assets/unit-map-portrait.webp" class="unit-map-art unit-map-art--tall" alt="خريطة الوحدات على الموبايل: نفس الاثناشر محطة">'+points+'</div></div><div class="unit-pan-hint" aria-hidden="true">'+unitPanSVG+'</div></div>'+unitBottom(next);
+ main.innerHTML='<section class="map-intro"><div><p class="eyebrow">رحلة صغيرة، اكتشاف كبير</p><h1>'+UNIT_MAP_NAME+'</h1><p class="intro">اثناشر وحدة على خريطة واحدة. اختار محطتك، والوحدة الجديدة بتفتح بعد اللي قبلها.</p></div><div class="map-progress"><span class="star">✦</span><div><strong>'+unitsDone()+' / '+UNIT_POINTS.length+'</strong><small>وحدات اكتملت</small></div></div></section>'+guide('نكتشف الجزيرة سوا، محطة ورا محطة. جاهز للمغامرة؟')+'<div class="unit-map-wrap"><div class="unit-map" id="unit-map"><div class="unit-map-track"><img src="/api/english-adventure/assets/unit-map.webp" class="unit-map-art unit-map-art--wide" alt="خريطة الوحدات: اثناشر محطة على خريطة واحدة، كل محطة وحدة من وحدات السنة"><img src="/api/english-adventure/assets/unit-map-portrait.webp" class="unit-map-art unit-map-art--tall" alt="خريطة الوحدات على الموبايل: نفس الاثناشر محطة">'+points+'</div></div><div class="unit-pan-hint" aria-hidden="true">'+unitPanSVG+'</div></div>'+unitBottom(next);
  main.querySelectorAll('[data-unit]').forEach(b=>{b.onclick=()=>{const l=lessons[Number(b.dataset.unit)-1];if(l)overview(l.id)}});
  main.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>overview(b.dataset.lesson));
  $('#about').onclick=about;unitPanStart();heading()}
@@ -66,7 +66,7 @@ function renderUnits(){stopAudio();state.screen='units';state.lesson=null;main.c
 /** Map 1's first screen becomes the unit map. Everything else on the screen is kept:
  * the top bar, the guide, the progress, the bottom card and the footer. Tapping the
  * school opens unit 1, which is the station screen the child already knows. */
-export function unitMapApp(app:string){
+export function unitMapApp(app:string,mapName='جزيرة البدايات'){
  if(!app.includes('function renderMap(){'))throw new Error('unit_map_ui_version_mismatch');
  const unitOpen="function renderMap(){stopAudio();state.screen='map';state.lesson=null;";
  if(!app.includes(unitOpen))throw new Error('unit_map_station_missing');
@@ -76,7 +76,7 @@ export function unitMapApp(app:string){
   `main.querySelectorAll('[data-lesson]').forEach(b=>b.onclick=()=>overview(b.dataset.lesson));$('#about').onclick=about;if($('#units-back'))$('#units-back').onclick=renderUnits;heading()}`);
  if(!app.includes("if($('#units-back'))$('#units-back').onclick=renderUnits"))throw new Error('unit_map_back_missing');
  app=app.replace('<section class="island-map"','<button type="button" class="units-back" id="units-back">→ كل الوحدات</button><section class="island-map"');
- app=UNITS_JS+app;
+ app='const UNIT_MAP_NAME='+JSON.stringify(mapName)+';\n'+UNITS_JS+app;
  // Boot on the units, and the brand returns there.
  app=app.replace("$('.brand').onclick=e=>{e.preventDefault();renderMap()};","$('.brand').onclick=e=>{e.preventDefault();renderUnits()};");
  const tail="$('#close-dialog').onclick=()=>$('#dialog').close();renderMap();";
