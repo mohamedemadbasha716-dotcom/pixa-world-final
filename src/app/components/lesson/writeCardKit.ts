@@ -46,6 +46,7 @@ export const WRITE_CARD_CSS = `
 .wc-pill{background:${WRITE_CARD.pill.bg};color:${WRITE_CARD.pill.color};border-radius:${WRITE_CARD.pill.radius}px;padding:${WRITE_CARD.pill.pad};font-size:${WRITE_CARD.pill.font}px;font-weight:900;box-shadow:0 4px 14px rgba(0,0,0,.25);text-align:center}
 .wc-art{width:${WRITE_CARD.art.size}px;height:${WRITE_CARD.art.size}px;border-radius:${WRITE_CARD.art.radius}px;background:${WRITE_CARD.art.bg};border:${WRITE_CARD.art.border};box-shadow:${WRITE_CARD.art.shadow};display:grid;place-items:center;overflow:hidden;animation:wcFloat 3s ease-in-out infinite}
 .wc-art img,.wc-art svg{max-width:78%;max-height:78%}
+.wc-art-blank{background:none;border:0;box-shadow:none;animation:none}
 @keyframes wcFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 .wc-word{font-size:${WRITE_CARD.word}px;font-weight:900;color:#fff;line-height:1.1;text-shadow:0 0 20px ${WRITE_CARD.accent}aa,0 2px 6px rgba(0,0,0,.6)}
 .wc-gloss{font-size:${WRITE_CARD.gloss}px;font-weight:800;color:${WRITE_CARD.glossColor};margin-top:-4px}
@@ -97,7 +98,7 @@ function writePairHtml(o){
    +'</section>'
    +'<section class="wc-card wc-wordcard">'
    +'<div class="wc-pill">'+pill+'</div>'
-   +(o.art?'<div class="wc-art">'+o.art+'</div>':'')
+   +(o.art?'<div class="wc-art">'+o.art+'</div>':'<div class="wc-art wc-art-blank" aria-hidden="true"></div>')
    +'<div class="wc-word" lang="en" dir="ltr">'+(o.locked?o.word:'')+'</div>'
    +'<div class="wc-gloss">'+o.gloss+'</div>'
    +'<button class="wc-snd" id="tw-snd" aria-label="اسمع">'+WC_SPK+'</button>'

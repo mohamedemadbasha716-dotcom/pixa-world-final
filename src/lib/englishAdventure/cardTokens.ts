@@ -61,7 +61,7 @@ export const CARD_CSS = `
 .tw-card{background:${CARD.surface}!important;border:${CARD.border}!important;border-radius:${CARD.radius}px!important;box-shadow:${CARD.shadow}!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .tw-badge{background:${CARD.pillBg}!important;color:${CARD.pillColor}!important;border:0!important;border-radius:${CARD.pillRadius}px!important;padding:${CARD.pillPadding}!important;font-size:${CARD.pillFont}px!important;font-weight:900!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}
 .tw-art{background:${CARD.artBg}!important;border:${CARD.artBorder}!important;border-radius:${CARD.artRadius}px!important;box-shadow:${CARD.artShadow}!important;width:${CARD.artSize}px!important;height:${CARD.artSize}px!important}
-.tw-glyph{font-size:64px;line-height:1;display:block}
+.tw-art-blank{background:none!important;border:0!important;box-shadow:none!important;margin:${CARD.borderWidth}px!important}.tw-glyph{font-size:64px;line-height:1;display:block}
 .tw-word{font-size:${CARD.wordFont}px!important}
 .tw-ar{font-size:${CARD.glossFont}px!important;color:${CARD.glossColor}!important}
 .tw-opt,.tw-w{background:${CARD.optionBg}!important;color:${CARD.optionColor}!important;border:0!important;border-radius:${CARD.optionRadius}px!important;min-height:${CARD.optionHeight}px!important;font-size:${CARD.optionFont}px!important;font-weight:900!important;box-shadow:0 6px 16px rgba(0,0,0,.25)!important}
