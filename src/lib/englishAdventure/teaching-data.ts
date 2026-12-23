@@ -1482,19 +1482,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "palette",
   "ar": "لوحة ألوان",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/palette.webp"
+   }
  },
  {
   "text": "carve",
   "ar": "ينحت",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/carve.webp"
+   }
  },
  {
   "text": "sculpture",
   "ar": "تمثال / نحت",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/sculpture.webp"
+   }
  },
  {
   "text": "masterpiece",
@@ -1512,19 +1518,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "art gallery",
   "ar": "معرض فني",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/art-gallery.webp"
+   }
  },
  {
   "text": "mural",
   "ar": "جدارية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/mural.webp"
+   }
  },
  {
   "text": "sculptor",
   "ar": "نحّات",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/sculptor.webp"
+   }
  },
  {
   "text": "talented",
@@ -1542,7 +1554,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "sketch",
   "ar": "رسم سريع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/sketch.webp"
+   }
  },
  {
   "text": "The artist used a palette to mix red, blue, and yellow colors.",
