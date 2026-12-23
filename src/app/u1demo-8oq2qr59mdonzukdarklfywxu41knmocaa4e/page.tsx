@@ -12,11 +12,11 @@ import {useRouter} from 'next/navigation';
  * No account, no token, no link back into the app.
  */
 const LESSON_IDS = [
-  'u1l1', 'g1u2l1', 'g1u3l1', 'g1u4l1', 'g1u5l1', 'g1u6l1',
+  'g1u1l1', 'g1u2l1', 'g1u3l1', 'g1u4l1', 'g1u5l1', 'g1u6l1',
   'g1u7l1', 'g1u8l1', 'g1u9l1', 'g1u10l1', 'g1u11l1', 'g1u12l1',
 ];
 // Units that already have a lesson page. A pin whose unit is not built stays locked.
-const BUILT = new Set(['u1l1', 'g1u2l1', 'g1u3l1', 'g1u4l1', 'g1u5l1', 'g1u6l1', 'g1u7l1', 'g1u8l1', 'g1u9l1', 'g1u10l1', 'g1u11l1', 'g1u12l1']);
+const BUILT = new Set(['g1u1l1', 'g1u2l1', 'g1u3l1', 'g1u4l1', 'g1u5l1', 'g1u6l1', 'g1u7l1', 'g1u8l1', 'g1u9l1', 'g1u10l1', 'g1u11l1', 'g1u12l1']);
 const LESSON_READY = true;
 const FRAME = '/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play';
 

@@ -25,7 +25,7 @@ const lessonIds = new Set(lessons.map((l) => l.id));
 const itemIds = new Set<string>(teachingLessonIds as readonly string[]);
 
 function unitIds(n: number): string[] {
-  return Array.from({length: 12}, (_, i) => (n === 1 && i === 0 ? 'u1l1' : `g${n}u${i + 1}l1`));
+  return Array.from({length: 12}, (_, i) => (n === 1 && i === 0 ? 'g1u1l1' : `g${n}u${i + 1}l1`));
 }
 
 /**

@@ -3,8 +3,138 @@
 // Stage IDs per item index i: learn:<i>:write, learn:<i>:speech, learn:<i>:use. All three expect item.text.
 export type TeachingArt={img?:string;emoji?:string;swatch?:string;text?:string;label?:string;svg?:string};
 export type TeachingItem={text:string;ar:string;kind:'word'|'sentence';art?:TeachingArt};
-export const teachingLessonIds=["g6u12l1","g6u11l1","g6u10l1","g6u9l1","g6u8l1","g6u7l1","g6u6l1","g6u5l1","g6u4l1","g6u3l1","g6u2l1","g6u1l1","g4u12l1","g5u12l1","g5u11l1","g5u10l1","g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
+export const teachingLessonIds=["g1u1l1","g6u12l1","g6u11l1","g6u10l1","g6u9l1","g6u8l1","g6u7l1","g6u6l1","g6u5l1","g6u4l1","g6u3l1","g6u2l1","g6u1l1","g4u12l1","g5u12l1","g5u11l1","g5u10l1","g5u9l1","g5u8l1","g5u7l1","g5u6l1","g5u5l1","g5u4l1","g5u3l1","g5u2l1","g5u1l1","g4u11l1","g4u10l1","g4u9l1","g4u8l1","g4u7l1","g4u6l1","g4u5l1","g4u4l1","g4u3l1","g4u2l1","g4u1l1","g3u7l1","g3u8l1","g3u9l1","g3u10l1","g3u11l1","g3u12l1","g3u1l1","g3u2l1","g3u3l1","g3u4l1","g3u5l1","g3u6l1","g1u7l1","g1u8l1","g1u9l1","g1u10l1","g1u11l1","g1u12l1","g1u2l1","g1u3l1","g1u4l1","g1u5l1","g1u6l1","g2u7l1","g2u8l1","g2u9l1","g2u10l1","g2u11l1","g2u12l1","g2u2l1","g2u3l1","g2u4l1","g2u5l1","g2u6l1","g2u1l1","family","colours","body","home-rooms","home-furniture","school-tools","positions","classroom-mission","garden-pets","garden-wildlife","garden-actions","garden-picnic","garden-cafe","town-places","town-transport","town-clothes","town-weather","town-clock","festival-days","festival-routine","festival-feelings","festival-hobbies","festival-birthday"] as const;
 const data:Record<string,TeachingItem[]>={
+ "g1u1l1": [
+ {
+  "text": "hello",
+  "ar": "أهلًا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hello.webp"
+  }
+ },
+ {
+  "text": "goodbye",
+  "ar": "مع السلامة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/goodbye.webp"
+  }
+ },
+ {
+  "text": "teacher",
+  "ar": "معلّم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/teacher.webp"
+  }
+ },
+ {
+  "text": "chair",
+  "ar": "كرسي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/chair.webp"
+  }
+ },
+ {
+  "text": "desk",
+  "ar": "مكتب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/desk.webp"
+  }
+ },
+ {
+  "text": "eraser",
+  "ar": "ممحاة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/eraser.webp"
+  }
+ },
+ {
+  "text": "book",
+  "ar": "كتاب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/book.webp"
+  }
+ },
+ {
+  "text": "ruler",
+  "ar": "مسطرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/ruler.webp"
+  }
+ },
+ {
+  "text": "bag",
+  "ar": "شنطة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/schoolbag.webp"
+  }
+ },
+ {
+  "text": "window",
+  "ar": "شباك",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/window.webp"
+  }
+ },
+ {
+  "text": "door",
+  "ar": "باب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/door.webp"
+  }
+ },
+ {
+  "text": "board",
+  "ar": "سبورة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/board.webp"
+  }
+ },
+ {
+  "text": "pencil case",
+  "ar": "مقلمة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pencil-case.webp"
+  }
+ },
+ {
+  "text": "Hello, I'm Ali.",
+  "ar": "أهلًا، أنا علي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "What's your name?",
+  "ar": "إيه اسمك؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "This is a chair.",
+  "ar": "ده كرسي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "That is a desk.",
+  "ar": "ده مكتب.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g6u12l1": [
  {
   "text": "library",
@@ -1935,7 +2065,7 @@ const data:Record<string,TeachingItem[]>={
   "ar": "يركب (الطيارة)",
   "kind": "word",
   "art": {
-    "img": "illustrated/boarding.webp"
+    "img": "illustrated/board-a-plane.webp"
    }
  },
  {

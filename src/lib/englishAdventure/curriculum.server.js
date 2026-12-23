@@ -1918,6 +1918,30 @@ export const demoLessons=[{
   order("g6u12b52","Put the words in order.","الأصحاب بقوا أول متطوعين رسميين فيها، بيساعدوا غيرهم يلاقوا كتب وخرايط وأفكار.",["find", "books,", "maps,", "and", "ideas", "The", "friends", "became", "its", "first", "official", "volunteers,", "helping", "others"],"The friends became its first official volunteers, helping others find books, maps, and ideas."),
   order("g6u12b53","Put the words in order.","وهم واقفين مع بعض في حفل إعادة الافتتاح، فادي ابتسم.",["smiled", "As", "they", "stood", "together", "at", "the", "reopening", "ceremony,", "Fady"],"As they stood together at the reopening ceremony, Fady smiled."),
   order("g6u12b54","Put the words in order.","إحنا كنا فاكرين إن المفتاح فتح باب بس،\" قال، \"بس هو فعلاً فتح عقولنا.",["door,\"", "he", "said,", "\"but", "it", "actually", "opened", "our", "minds", "We", "thought", "the", "key", "only", "opened", "a"],"We thought the key only opened a door,\" he said, \"but it actually opened our minds.")
+ ]},
+{
+ id:"g1u1l1",hidden:true,name:"الوحدة ١: يلا نبدأ!",en:"Let's Get Started!",icon:'⌂',color:'#e7a876',x:50,y:50,
+ goal:"يسلّم على معلّمه وزمايله، ويعرف أدوات الفصل اللي في كتابه.",
+ vocab:[["hello, goodbye, teacher", "أهلًا, مع السلامة, معلّم"], ["chair, desk, eraser", "كرسي, مكتب, ممحاة"], ["book, ruler, bag", "كتاب, مسطرة, شنطة"], ["window, door, board", "شباك, باب, سبورة"], ["pencil case", "مقلمة"]],
+ tasks:[
+  {...choice("g1u1o1","You walk into your classroom for the first time. What do you say?","إنت داخل فصل لأول مرة. تقول إيه؟","Hello!",["Goodbye!", "Hello!", "I am nine."]),type:'word-use',opener:true},
+  {...choice("g1u1b1","Which word means this?","اختار الكلمة اللي معناها أهلًا.","hello",["hello", "goodbye", "teacher"]),type:'word-use'},
+  listen("g1u1b2","goodbye","goodbye",["hello", "goodbye", "teacher"]),
+  {...choice("g1u1b3","Which one is the teacher?","اختار معلّم.","teacher",["teacher", "hello", "goodbye"]),type:'word-use'},
+  {...choice("g1u1b4","Which word means this?","اختار الكلمة اللي معناها كرسي.","chair",["chair", "hello", "goodbye"]),type:'word-use'},
+  listen("g1u1b5","desk","desk",["hello", "desk", "goodbye"]),
+  {...choice("g1u1b6","Which word means this?","اختار الكلمة اللي معناها ممحاة.","eraser",["eraser", "hello", "goodbye"]),type:'word-use'},
+  listen("g1u1b7","book","book",["hello", "book", "goodbye"]),
+  {...choice("g1u1b8","Which one is the ruler?","اختار مسطرة.","ruler",["ruler", "hello", "goodbye"]),type:'word-use'},
+  {...choice("g1u1b9","Which word means this?","اختار الكلمة اللي معناها شنطة.","bag",["bag", "hello", "goodbye"]),type:'word-use'},
+  listen("g1u1b10","window","window",["hello", "window", "goodbye"]),
+  {...choice("g1u1b11","Which word means this?","اختار الكلمة اللي معناها باب.","door",["door", "hello", "goodbye"]),type:'word-use'},
+  listen("g1u1b12","board","board",["hello", "board", "goodbye"]),
+  {...choice("g1u1b13","Which word means this?","اختار مقلمة.","pencil case",["pencil case", "hello", "goodbye"]),type:'word-use'},
+  order("g1u1b14","Put the words in order.","أهلًا، أنا علي.",["I'm", "Ali", "Hello,"],"Hello, I'm Ali."),
+  order("g1u1b15","Put the words in order.","إيه اسمك؟",["name", "What's", "your"],"What's your name?"),
+  order("g1u1b16","Put the words in order.","ده كرسي.",["chair", "This", "is", "a"],"This is a chair."),
+  order("g1u1b17","Put the words in order.","ده مكتب.",["is", "a", "desk", "That"],"That is a desk.")
  ]}
 ];
 lessons.push(...demoLessons);
