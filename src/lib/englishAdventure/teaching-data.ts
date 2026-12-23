@@ -2467,9 +2467,7 @@ const data:Record<string,TeachingItem[]>={
    "text": "doctor",
    "ar": "دكتور",
    "kind": "word",
-   "art": {
-    "img": "illustrated/doctor.webp"
-   }
+   "art": {}
   },
   {
    "text": "nurse",
@@ -2691,9 +2689,7 @@ const data:Record<string,TeachingItem[]>={
    "text": "bear",
    "ar": "دب",
    "kind": "word",
-   "art": {
-    "img": "illustrated/bear.webp"
-   }
+   "art": {}
   },
   {
    "text": "forest",
@@ -5735,9 +5731,7 @@ const data:Record<string,TeachingItem[]>={
    "text": "chin",
    "ar": "دقن",
    "kind": "word",
-   "art": {
-    "img": "illustrated/face.webp"
-   }
+   "art": {}
   },
   {
    "text": "lunch",

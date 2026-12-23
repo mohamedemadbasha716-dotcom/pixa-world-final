@@ -10,7 +10,7 @@ export function teachingTasks(lessonId:string):any[]{
  const pool=(it:TeachingItem,i:number)=>{const own=it.kind==='word'?words:sentences;const alt=own.filter(x=>x!==it.text);const picked:string[]=[];for(let k=0;picked.length<2&&k<alt.length;k++)picked.push(alt[(i+k*2+1)%alt.length]);return [...new Set(picked)]};
  return items.flatMap((it,i)=>{const base={teach:true,i,n:items.length,kind:it.kind,text:it.text,gloss:it.ar,ar:it.ar,art:it.art,answer:it.text};
   const use=it.kind==='sentence'
-   ?{...base,id:'learn:'+i+':use',type:'word-order',prompt:'Put the words in order.',answer:String(it.text).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim(),words:(()=>{const w=String(it.text).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim().split(' ');const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()}
+   ?{...base,id:'learn:'+i+':use',type:'word-order',prompt:'Put the words in order.',answer:String(it.text).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim(),words:(()=>{const w=String(it.text).replace(/[.,!?;:\u060C\u061B\u061F()\[\]\u2026]/g,'').trim().split(/\s+/);const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()}
    :(()=>{const d=pool(it,i);const opts=[...d];opts.splice(i%(d.length+1),0,it.text);return {...base,id:'learn:'+i+':use',type:'word-use',prompt:'Choose the word.',options:opts}})();
   return [{...base,id:'learn:'+i+':teach',type:'word-teach',prompt:'Listen to the word.'},{...base,id:'learn:'+i+':write',type:'word-write',prompt:'Type the word.'},{...base,id:'learn:'+i+':speech',type:'word-speech',prompt:'Say the word.',technicalSkip:true},use]});
 }
