@@ -89,8 +89,11 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
   tasks.push(card);
  }
  /** A game over a set of taught items: the child picks the word, Leo answers him. */
- const gameOver=(id:string,set:TeachingItem[],last:number,review:boolean)=>{
-  const words=[...new Set(set.map(it=>cleanWord(it.text)))].sort((a,b)=>a.localeCompare(b));
+ const gameOver=(id:string,set:TeachingItem[],last:number,review:boolean,all?:TeachingItem[])=>{
+  // A block of one sentence cannot supply two wrong answers of its own, which is how a
+  // game ended up with a single option. Borrow from the rest of the lesson first.
+  const pool=[...set,...(all||[])];
+  const words=[...new Set(pool.map(it=>cleanWord(it.text)))].sort((a,b)=>a.localeCompare(b));
   const pick=review?set[Math.floor(set.length/2)]:set[0];
   const answer=cleanWord(pick.text);
   const options=[...new Set([answer,...words.filter(w=>w!==answer)])].slice(0,3);
@@ -104,7 +107,9 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
   for(const i of block)tasks.push(triples[i*PER],triples[i*PER+1],triples[i*PER+2],triples[i*PER+3]);
   // A game closes every block of new items, over exactly those items, whether or
   // not the lesson already carried one.
-  tasks.push(gameOver('block:'+b+':game',block.map(i=>items[i]),block[block.length-1],false));
+  const blockGame=gameOver('block:'+b+':game',block.map(i=>items[i]),block[block.length-1],false,items);
+   // A game the child cannot lose is not a game: leave it out rather than pad it.
+   if(blockGame.options&&blockGame.options.length>2)tasks.push(blockGame);
   for(const game of placed[b])tasks.push(game);
  });
  for(const game of unplaceable)tasks.push(game);
