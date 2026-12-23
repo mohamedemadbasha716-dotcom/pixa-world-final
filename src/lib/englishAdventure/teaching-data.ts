@@ -4109,33 +4109,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "spring",
   "ar": "الربيع",
   "kind": "word",
-  "art": {
-   "img": "illustrated/spring.webp"
-  }
+  "art": {}
  },
  {
   "text": "summer",
   "ar": "الصيف",
   "kind": "word",
-  "art": {
-   "img": "illustrated/summer.webp"
-  }
+  "art": {}
  },
  {
   "text": "fall",
   "ar": "الخريف",
   "kind": "word",
-  "art": {
-   "img": "illustrated/fall.webp"
-  }
+  "art": {}
  },
  {
   "text": "winter",
   "ar": "الشتا",
   "kind": "word",
-  "art": {
-   "img": "illustrated/winter.webp"
-  }
+  "art": {}
  },
  {
   "text": "sunny",
