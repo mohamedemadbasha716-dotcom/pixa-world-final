@@ -10,7 +10,7 @@ import {englishResources} from '@/lib/englishAdventure/resources.server';
 import {identity,database,privateHeaders,errorStatus} from '@/lib/englishAdventure/server';
 import {lessonAccess} from '@/lib/englishAdventure/access';
 import {allLessons,palette} from '@/lib/englishAdventure/curriculum.server';
-import {memberApp,memberStyles,mapLessons,lessonFor,mapName,publicLesson,isMapId} from '@/lib/englishAdventure/member.server';
+import {memberApp,memberStyles,mapLessons,lessonFor,legacyLesson,mapName,publicLesson,isMapId} from '@/lib/englishAdventure/member.server';
 import {unitMapApp,unitMapStyles} from '@/lib/englishAdventure/unitMap.server';
 import {enabled,bootstrapFor,statusFor} from '@/lib/adventure/server';
 export const runtime='nodejs';
@@ -28,7 +28,7 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(resource==='curriculum'){const lessons=selectedLessons.map(({tasks,...lesson})=>({...lesson,tasks:[]}));return new Response('export const lessons='+JSON.stringify(lessons)+';export const allLessons=lessons;export const palette='+JSON.stringify(palette)+';',{headers:{...privateHeaders,'Content-Type':'text/javascript; charset=utf-8'}})}
  if(resource==='lesson'){
  const id=new URL(request.url).searchParams.get('id')||'';
- const lesson=lessonFor(id,mapId)||allLessons.find((l:any)=>l.id===id);if(!lesson)throw new Error('unknown_lesson');
+ const lesson=lessonFor(id,mapId)||legacyLesson(id);if(!lesson)throw new Error('unknown_lesson');
  if(practice)return Response.json(lesson,{headers:privateHeaders});
  // Learners: content only for lessons the server has opened for this account; answers never leave the server.
  if(actor.isAdmin)throw new Error('forbidden');
@@ -46,7 +46,7 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(practice&&resource==='app')text=practiceNavigation(text);
  if(practice&&resource==='style')text+=navigationStyles;
  const identityMode=new URL(request.url).searchParams.get('identity')==='1';const identityLesson=new URL(request.url).searchParams.get('lesson')||'';
- if(identityMode&&!lessonFor(identityLesson,mapId))throw Error('unknown_lesson');
+ if(identityMode&&!lessonFor(identityLesson,mapId)&&!legacyLesson(identityLesson))throw Error('unknown_lesson');
  if(identityMode&&resource==='app')text=practice?identityPracticeApp(text,identityLesson):identityMemberApp(text,identityLesson);
  /* Map 1 opens on the unit map: the illustrated world, one point per landmark, unit 1 open. */
  if(resource==='app'&&!identityMode)text=unitMapApp(text,mapName(mapId));

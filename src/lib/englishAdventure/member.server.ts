@@ -36,6 +36,17 @@ export function mapIdOfLesson(id:string):MapId|null{
  * to the raw curriculum entry - no Leo, no teaching cards - which is what every grade door
  * was serving from 90f6692 until this. Never return a lesson without its teaching.
  */
+/**
+ * The five lessons that came before the ministry's books. They are in no map, but 'hello'
+ * is the guest demo and the rest are deep links that must keep answering, so they are
+ * resolved here by name. This is the only way a lesson outside a map is served: a general
+ * raw fallback underneath every lesson id is what served the book's pages with no Leo.
+ */
+export function legacyLesson(id:string):any|undefined{
+ if(!RETIRED_LESSONS.has(id))return undefined;
+ const raw=allLessons.find((l:any)=>l.id===id);
+ return raw?withTeaching(raw):undefined;
+}
 export function lessonFor(id:string,mapId:MapId):any|undefined{
  const own=mapIdOfLesson(id);
  if(own&&own!==mapId){const found=mapLessons(own).find((l:any)=>l.id===id);if(found)return found}
