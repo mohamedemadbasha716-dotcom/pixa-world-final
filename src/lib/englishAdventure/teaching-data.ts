@@ -1236,7 +1236,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "linen",
   "ar": "كتان",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/linen.webp"
+   }
  },
  {
   "text": "wooden",
@@ -1930,19 +1932,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "ancient",
   "ar": "قديم جدًا",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/ancient.webp"
+   }
  },
  {
   "text": "decorate",
   "ar": "يزيّن",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/decorate.webp"
+   }
  },
  {
   "text": "wrapped",
   "ar": "ملفوف",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/wrapped.webp"
+   }
  },
  {
   "text": "modern",
@@ -1954,13 +1962,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "solar panels",
   "ar": "ألواح طاقة شمسية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/solar-panels.webp"
+   }
  },
  {
   "text": "pollute",
   "ar": "يلوّث",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pollute.webp"
+   }
  },
  {
   "text": "careful",
@@ -1996,37 +2008,49 @@ const data:Record<string,TeachingItem[]>={
   "text": "papyrus",
   "ar": "بردية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/papyrus.webp"
+   }
  },
  {
   "text": "bricks",
   "ar": "طوب",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/bricks.webp"
+   }
  },
  {
   "text": "gold",
   "ar": "ذهب",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/gold.webp"
+   }
  },
  {
   "text": "granite",
   "ar": "جرانيت",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/granite.webp"
+   }
  },
  {
   "text": "clay",
   "ar": "طين / صلصال",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/clay.webp"
+   }
  },
  {
   "text": "colored stones",
   "ar": "أحجار ملوّنة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/colored-stones.webp"
+   }
  },
  {
   "text": "amulet",
@@ -2044,7 +2068,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "linen",
   "ar": "كتان",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/linen.webp"
+   }
  },
  {
   "text": "habitats",
@@ -2056,13 +2082,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "beak",
   "ar": "منقار",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/beak.webp"
+   }
  },
  {
   "text": "beach",
   "ar": "شاطئ",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/beach.webp"
+   }
  },
  {
   "text": "Ancient Egyptians used linen to wrap mummies.",
@@ -3186,7 +3216,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "beak",
    "ar": "منقار",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/beak.webp"
+   }
   },
   {
    "text": "hoppers",
@@ -3302,7 +3334,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "beach",
    "ar": "شاطئ",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/beach.webp"
+   }
   },
   {
    "text": "ticket",
@@ -3328,7 +3362,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "ancient",
    "ar": "قديم",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/ancient.webp"
+   }
   },
   {
    "text": "Nile cruise",
