@@ -11,7 +11,7 @@ export function teachingTasks(lessonId:string):any[]{
  return items.flatMap((it,i)=>{const base={teach:true,i,n:items.length,kind:it.kind,text:it.text,gloss:it.ar,ar:it.ar,art:it.art,answer:it.text};
   const use=it.kind==='sentence'
    ?{...base,id:'learn:'+i+':use',type:'word-order',prompt:'Put the words in order.',answer:String(it.text).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim(),words:(()=>{const w=String(it.text).replace(/[.,!?;:\u060C\u061B\u061F()\[\]\u2026]/g,'').trim().split(/\s+/);const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()}
-   :(()=>{const d=pool(it,i);const opts=[...d];opts.splice(i%(d.length+1),0,it.text);return {...base,id:'learn:'+i+':use',type:'word-use',prompt:'Choose the word.',options:opts}})();
+   :(()=>{const d=pool(it,i);const extra=sentences.filter(x=>!d.includes(x)&&x!==it.text);const wide=[...d,...extra].slice(0,2);const opts=[...wide];opts.splice(i%(wide.length+1),0,it.text);return {...base,id:'learn:'+i+':use',type:'word-use',prompt:'Choose the word.',options:opts}})();
   return [{...base,id:'learn:'+i+':teach',type:'word-teach',prompt:'Listen to the word.'},{...base,id:'learn:'+i+':write',type:'word-write',prompt:'Type the word.'},{...base,id:'learn:'+i+':speech',type:'word-speech',prompt:'Say the word.',technicalSkip:true},use]});
 }
 /**
@@ -92,11 +92,13 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  const gameOver=(id:string,set:TeachingItem[],last:number,review:boolean,all?:TeachingItem[])=>{
   // A block of one sentence cannot supply two wrong answers of its own, which is how a
   // game ended up with a single option. Borrow from the rest of the lesson first.
-  const pool=[...set,...(all||[])];
+  const kindOf=(x:string)=>/\s/.test(String(x).trim())?'sentence':'word';
+  const same=[...set,...(all||[])].filter(it=>kindOf(it.text)===kindOf(set[0]?set[0].text:''));
+  const pool=[...set,...same,...(all||[])];
   const words=[...new Set(pool.map(it=>cleanWord(it.text)))].sort((a,b)=>a.localeCompare(b));
   const pick=review?set[Math.floor(set.length/2)]:set[0];
   const answer=cleanWord(pick.text);
-  const options=[...new Set([answer,...words.filter(w=>w!==answer)])].slice(0,3);
+  const options=[...new Set([answer,...words.filter(w=>w!==answer&&!w.includes(answer)&&!answer.includes(w))])].slice(0,3);
   const it=pick;
   // The card submits the option's word, so the game needs its answer key like
   // every other card; without it no option could ever be accepted.

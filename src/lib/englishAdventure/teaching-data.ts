@@ -1915,7 +1915,7 @@ const data:Record<string,TeachingItem[]>={
    "art": {}
   },
   {
-   "text": "wrapped the giveaways",
+   "text": "wrapped the gifts",
    "ar": "غلّفوا الهدايا",
    "kind": "word",
    "art": {}
