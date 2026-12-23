@@ -958,7 +958,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "mummy",
   "ar": "مومياء",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/mummy.webp"
+   }
  },
  {
   "text": "discovery",
@@ -1724,25 +1726,33 @@ const data:Record<string,TeachingItem[]>={
   "text": "passport",
   "ar": "جواز سفر",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/passport.webp"
+   }
  },
  {
   "text": "luggage",
   "ar": "أمتعة / شنط",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/luggage.webp"
+   }
  },
  {
   "text": "souvenir",
   "ar": "تذكار",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/souvenir.webp"
+   }
  },
  {
   "text": "brochure",
   "ar": "كتيّب / بروشور",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/brochure.webp"
+   }
  },
  {
   "text": "travel plan",
@@ -1754,13 +1764,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "exhibition",
   "ar": "معرض",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/exhibition.webp"
+   }
  },
  {
   "text": "guided tour",
   "ar": "جولة بمرشد",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/guided-tour.webp"
+   }
  },
  {
   "text": "information desk",
@@ -1780,31 +1794,41 @@ const data:Record<string,TeachingItem[]>={
   "text": "board",
   "ar": "يركب (الطيارة)",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/boarding.webp"
+   }
  },
  {
   "text": "mummy",
   "ar": "مومياء",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/mummy.webp"
+   }
  },
  {
   "text": "entrance",
   "ar": "مدخل",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/entrance.webp"
+   }
  },
  {
   "text": "active displays",
   "ar": "شاشات تفاعلية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/active-displays.webp"
+   }
  },
  {
   "text": "cable car",
   "ar": "تلفريك",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/cable-car.webp"
+   }
  },
  {
   "text": "wisdom",
@@ -1828,13 +1852,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "bundle",
   "ar": "حُزمة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/bundle.webp"
+   }
  },
  {
   "text": "argued",
   "ar": "اتخانق / اختلف في الكلام",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/argued.webp"
+   }
  },
  {
   "text": "sustainable",
