@@ -2130,55 +2130,73 @@ const data:Record<string,TeachingItem[]>={
   "text": "paramedic",
   "ar": "مسعف",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/paramedic.webp"
+   }
  },
  {
   "text": "architect",
   "ar": "مهندس معماري",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/architect.webp"
+   }
  },
  {
   "text": "water engineer",
   "ar": "مهندس مياه",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/water-engineer.webp"
+   }
  },
  {
   "text": "mechanic",
   "ar": "ميكانيكي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/mechanic.webp"
+   }
  },
  {
   "text": "tailor",
   "ar": "خياط",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/tailor.webp"
+   }
  },
  {
   "text": "delivery worker",
   "ar": "عامل توصيل",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/delivery-worker.webp"
+   }
  },
  {
   "text": "street cleaner",
   "ar": "عامل نظافة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/street-cleaner.webp"
+   }
  },
  {
   "text": "traffic officer",
   "ar": "ضابط مرور",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/traffic-officer.webp"
+   }
  },
  {
   "text": "community",
   "ar": "مجتمع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/community.webp"
+   }
  },
  {
   "text": "research",
@@ -2190,7 +2208,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "vehicle",
   "ar": "مركبة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/vehicle.webp"
+   }
  },
  {
   "text": "emergency",
@@ -2214,7 +2234,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "creature",
   "ar": "كائن",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/creature.webp"
+   }
  },
  {
   "text": "unpleasant",
@@ -5444,7 +5466,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "community",
    "ar": "مجتمع",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/community.webp"
+   }
   },
   {
    "text": "neighbor",
