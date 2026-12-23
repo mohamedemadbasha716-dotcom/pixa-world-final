@@ -5565,175 +5565,175 @@ const data:Record<string,TeachingItem[]>={
   }
  ],
  "g2u4l1": [
-  {
-   "text": "mother",
-   "ar": "أم",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/mother.webp"
-   }
-  },
-  {
-   "text": "father",
-   "ar": "أب",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/father.webp"
-   }
-  },
-  {
-   "text": "sister",
-   "ar": "أخت",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/sister.webp"
-   }
-  },
-  {
-   "text": "brother",
-   "ar": "أخ",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/brother.webp"
-   }
-  },
-  {
-   "text": "grandmother",
-   "ar": "جدّة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/grandmother.webp"
-   }
-  },
-  {
-   "text": "grandfather",
-   "ar": "جدّ",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/grandfather.webp"
-   }
-  },
-  {
-   "text": "family",
-   "ar": "أسرة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/family.webp"
-   }
-  },
-  {
-   "text": "baby",
-   "ar": "طفل رضيع",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/baby.webp"
-   }
-  },
-  {
-   "text": "nose",
-   "ar": "مناخير",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/nose.webp"
-   }
-  },
-  {
-   "text": "rose",
-   "ar": "وردة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/rose.webp"
-   }
-  },
-  {
-   "text": "glue",
-   "ar": "صمغ",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/glue.webp"
-   }
-  },
-  {
-   "text": "cube",
-   "ar": "مكعب",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/cube.webp"
-   }
-  },
-  {
-   "text": "thin",
-   "ar": "رقيق",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/thin.webp"
-   }
-  },
-  {
-   "text": "thick",
-   "ar": "تخين",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/thick.webp"
-   }
-  },
-  {
-   "text": "thumb",
-   "ar": "إبهام",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/thumb.webp"
-   }
-  },
-  {
-   "text": "teeth",
-   "ar": "أسنان",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/teeth.webp"
-   }
-  },
-  {
-   "text": "thunder",
-   "ar": "رعد",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/thunder.webp"
-   }
-  },
-  {
-   "text": "math",
-   "ar": "حساب",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/math.webp"
-   }
-  },
-  {
-   "text": "Who's this?",
-   "ar": "ده مين؟",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/family.webp"
-   }
-  },
-  {
-   "text": "This is my sister.",
-   "ar": "دي أختي.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/sister.webp"
-   }
-  },
-  {
-   "text": "This is your brother.",
-   "ar": "ده أخوك.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/brother.webp"
-   }
+ {
+  "text": "mother",
+  "ar": "أم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mother-g2.webp"
   }
- ],
+ },
+ {
+  "text": "father",
+  "ar": "أب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/father-g2.webp"
+  }
+ },
+ {
+  "text": "sister",
+  "ar": "أخت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sister-g2.webp"
+  }
+ },
+ {
+  "text": "brother",
+  "ar": "أخ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/brother-g2.webp"
+  }
+ },
+ {
+  "text": "grandmother",
+  "ar": "جدّة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandmother-g2.webp"
+  }
+ },
+ {
+  "text": "grandfather",
+  "ar": "جدّ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grandfather-g2.webp"
+  }
+ },
+ {
+  "text": "family",
+  "ar": "أسرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "baby",
+  "ar": "طفل رضيع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/baby-g2.webp"
+  }
+ },
+ {
+  "text": "nose",
+  "ar": "مناخير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/nose-g2.webp"
+  }
+ },
+ {
+  "text": "rose",
+  "ar": "وردة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/rose.webp"
+  }
+ },
+ {
+  "text": "glue",
+  "ar": "صمغ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/glue.webp"
+  }
+ },
+ {
+  "text": "cube",
+  "ar": "مكعب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cube.webp"
+  }
+ },
+ {
+  "text": "thin",
+  "ar": "رقيق",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thin.webp"
+  }
+ },
+ {
+  "text": "thick",
+  "ar": "تخين",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thick.webp"
+  }
+ },
+ {
+  "text": "thumb",
+  "ar": "إبهام",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thumb-g2.webp"
+  }
+ },
+ {
+  "text": "teeth",
+  "ar": "أسنان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/teeth.webp"
+  }
+ },
+ {
+  "text": "thunder",
+  "ar": "رعد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/thunder.webp"
+  }
+ },
+ {
+  "text": "math",
+  "ar": "حساب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/math-g2.webp"
+  }
+ },
+ {
+  "text": "Who's this?",
+  "ar": "ده مين؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "This is my sister.",
+  "ar": "دي أختي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/sister.webp"
+  }
+ },
+ {
+  "text": "This is your brother.",
+  "ar": "ده أخوك.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/brother.webp"
+  }
+ }
+],
  "g2u5l1": [
   {
    "text": "table",
