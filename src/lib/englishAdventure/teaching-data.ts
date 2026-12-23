@@ -7561,7 +7561,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "river",
    "ar": "نهر",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/river.webp"
+   }
   },
   {
    "text": "flower",
