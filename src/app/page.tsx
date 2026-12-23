@@ -326,6 +326,7 @@ export default function PixiHomePage() {
             className="flex items-center justify-center gap-1.5 md:gap-2 text-[11px] md:text-sm font-bold text-gray-300 hover:text-white transition-all duration-300 px-2 sm:px-3 md:px-4 py-2 rounded-xl hover:bg-white/10"
             title="تسجيل خروج"
           >
+            <span className="md:hidden">خروج</span>
             <span className="hidden md:inline">تسجيل خروج</span>
             <span className="text-base md:text-lg">🚪</span>
           </button>
