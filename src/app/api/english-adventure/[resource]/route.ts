@@ -19,7 +19,7 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  /* RETIRED MAPS 2-5: the five-unit drafts that are not the ministry's books are out of what a visitor
     can reach. The code and the art stay in the repo; the map id is pinned to the one ministry-matched
     map, so a bookmarked or hand-edited ?map=3 opens map 1 instead of a lesson the school does not teach. */
- const requestedMap=q.get('map')||'1';const mapId='1';void requestedMap;if(!isMapId(mapId))throw new Error('unknown_lesson');if(guest&&(mapId!=='1'||(resource==='lesson'&&(q.get('id')||'')!=='hello')||(q.get('lesson')&&q.get('lesson')!=='hello')))throw new Error('forbidden');const member=!practice;if(member)enabled();const advanced=Object.hasOwn(advancedMaps,mapId)?advancedMaps[mapId as keyof typeof advancedMaps]:null;const second:boolean=false; /* retired maps 2-5: the discovery-world draft never serves */const selectedLessons:any[]=mapLessons(mapId);
+ const requestedMap=q.get('map')||'1';const mapId=(isMapId(requestedMap)?requestedMap:'1');if(!isMapId(mapId))throw new Error('unknown_lesson');if(guest&&(mapId!=='1'||(resource==='lesson'&&(q.get('id')||'')!=='hello')||(q.get('lesson')&&q.get('lesson')!=='hello')))throw new Error('forbidden');const member=!practice;if(member)enabled();const advanced=Object.hasOwn(advancedMaps,mapId)?advancedMaps[mapId as keyof typeof advancedMaps]:null;const second:boolean=false; /* retired maps 2-5: the discovery-world draft never serves */const selectedLessons:any[]=mapLessons(mapId);
  if(['journey','mechanics','speech','garden','scenes','device-audio'].includes(resource)){let code=resource==='device-audio'?mapTwoModules.deviceAudio:resource==='journey'?mapOneModules.journey:resource==='mechanics'?mapTwoModules.source:resource==='garden'?mapTwoModules.garden:resource==='scenes'?mapTwoModules.scenes:mapTwoModules.speech;
  // Modules are served identically in both modes, so a hard-coded practice flag inside one of them
  // is only ever a way to break the member import graph (a learner gets 403 on it).
@@ -28,7 +28,7 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(resource==='curriculum'){const lessons=selectedLessons.map(({tasks,...lesson})=>({...lesson,tasks:[]}));return new Response('export const lessons='+JSON.stringify(lessons)+';export const allLessons=lessons;export const palette='+JSON.stringify(palette)+';',{headers:{...privateHeaders,'Content-Type':'text/javascript; charset=utf-8'}})}
  if(resource==='lesson'){
  const id=new URL(request.url).searchParams.get('id')||'';
- const lesson=selectedLessons.find(l=>l.id===id);if(!lesson)throw new Error('unknown_lesson');
+ const lesson=selectedLessons.find(l=>l.id===id)||allLessons.find((l:any)=>l.id===id);if(!lesson)throw new Error('unknown_lesson');
  if(practice)return Response.json(lesson,{headers:privateHeaders});
  // Learners: content only for lessons the server has opened for this account; answers never leave the server.
  if(actor.isAdmin)throw new Error('forbidden');

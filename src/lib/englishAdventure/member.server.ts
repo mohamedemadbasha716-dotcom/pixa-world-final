@@ -4,6 +4,7 @@ import {advancedMaps,advancedApp,advancedStyles,illustratedMapStyles} from './ad
 import {mapOneLessons,mapOneApp,mapOneStyles} from './mapOne.server';
 import {mapTwoApp,mapTwoStyles,mapTwoCurriculum} from './mapTwo.server';
 import {sequenceLessons,marketProfile} from './marketProfile';
+import {allLessons} from './curriculum.server';
 
 /** Saved-progress (member) variant of the English iframe. Same curated apps as the owner preview,
  * without the preview-only no-save rewrites. All grading and progress live in the shared server plan. */
@@ -18,7 +19,12 @@ export function isMapId(value:string):value is MapId{return (MAP_IDS as readonly
  */
 export const RETIRED_LESSONS=new Set(['hello','numbers','family','colours','body']);
 export function mapLessons(mapId:MapId):any[]{
- const base:any[]=mapId==='1'?mapOneLessons:mapId==='2'?mapTwoCurriculum.lessons:advancedMaps[mapId].lessons;
+ // One map per grade: the map id IS the grade. Grade 1 opens with the hand-written door lesson
+ // u1l1 and continues with the book's units 2 to 12; every other grade is its book's twelve units.
+ // The map used to carry all sixty lessons of all five grades, so a child saw twelve pins in front
+ // of five grades' worth of work and the rest was reachable only through a next-stop button.
+ const grade='g'+mapId+'u';
+ const base:any[]=allLessons.filter((l:any)=>l.id.startsWith(grade)||(mapId==='1'&&l.id==='u1l1'));
  // The teaching order is the market's, not the file's: one profile per market
  // names the order, so the same lessons can be sequenced differently without
  // touching the player.
