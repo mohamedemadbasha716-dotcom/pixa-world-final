@@ -3270,7 +3270,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "abroad",
    "ar": "برّة البلد",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/abroad.webp"
+   }
   },
   {
    "text": "tombs",
@@ -4789,7 +4791,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "desert",
    "ar": "صحراء",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/desert.webp"
+   }
   },
   {
    "text": "forest",
@@ -5681,7 +5685,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "street",
    "ar": "شارع",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/street.webp"
+   }
   },
   {
    "text": "signs",
@@ -5823,7 +5829,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "doctor",
    "ar": "دكتور",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/doctor.webp"
+   }
   },
   {
    "text": "teacher",
@@ -5895,7 +5903,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "camera",
    "ar": "كاميرا",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/camera.webp"
+   }
   },
   {
    "text": "I use the computer at school.",
@@ -5933,7 +5943,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "desert",
    "ar": "صحراء",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/desert.webp"
+   }
   },
   {
    "text": "lion",
@@ -6151,7 +6163,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "doctor",
    "ar": "دكتور",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/doctor.webp"
+   }
   },
   {
    "text": "aunt",
@@ -6699,7 +6713,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "fridge",
    "ar": "تلاجة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/fridge.webp"
+   }
   },
   {
    "text": "This is the living room.",
@@ -6747,7 +6763,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "street",
    "ar": "شارع",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/street.webp"
+   }
   },
   {
    "text": "car",
@@ -6833,7 +6851,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "smile",
    "ar": "يبتسم",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/smile.webp"
+   }
   },
   {
    "text": "friend",
@@ -7123,25 +7143,33 @@ const data:Record<string,TeachingItem[]>={
    "text": "farm",
    "ar": "مزرعة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/farm.webp"
+   }
   },
   {
    "text": "cow",
    "ar": "بقرة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/cow.webp"
+   }
   },
   {
    "text": "duck",
    "ar": "بطة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/duck.webp"
+   }
   },
   {
    "text": "chicken",
    "ar": "فرخة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/chicken.webp"
+   }
   },
   {
    "text": "milk",
@@ -7219,7 +7247,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "snake",
    "ar": "تعبان",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/snake.webp"
+   }
   },
   {
    "text": "The lion has 4 legs.",
@@ -7251,7 +7281,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "tree",
    "ar": "شجرة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/tree.webp"
+   }
   },
   {
    "text": "grass",
@@ -7535,13 +7567,17 @@ const data:Record<string,TeachingItem[]>={
    "text": "desert",
    "ar": "صحراء",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/desert.webp"
+   }
   },
   {
    "text": "camel",
    "ar": "جمل",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/camel.webp"
+   }
   },
   {
    "text": "juice",
@@ -7555,7 +7591,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "camera",
    "ar": "كاميرا",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/camera.webp"
+   }
   },
   {
    "text": "trip",
@@ -7625,7 +7663,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "tree",
    "ar": "شجرة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/tree.webp"
+   }
   },
   {
    "text": "story",
