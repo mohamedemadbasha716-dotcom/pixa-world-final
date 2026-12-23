@@ -8,9 +8,9 @@ import {GET as resource} from '@/app/api/english-adventure/[resource]/route';
  * lesson on his phone. It must never run on production, and the whole route is
  * deleted before this branch is merged.
  */
-const DEMO_LESSON = 'g5u1l1';
-/** The units of the book's Grade 5 year that are built that have a lesson page. */
-const UNITS = new Set(['g5u1l1','g5u2l1','g5u3l1','g5u4l1','g5u5l1','g5u6l1','g5u7l1','g5u8l1','g5u9l1','g5u10l1','g5u11l1','g5u12l1']);
+const DEMO_LESSON = 'u1l1';
+/** The twelve stations of map 1, which is Grade 1: the hand-written first lesson and the book's units 2 to 12. */
+const UNITS = new Set(['u1l1','g1u2l1','g1u3l1','g1u4l1','g1u5l1','g1u6l1','g1u7l1','g1u8l1','g1u9l1','g1u10l1','g1u11l1','g1u12l1']);
 
 export async function GET(request: Request, ctx: {params: Promise<{resource: string}>}) {
   if (process.env.VERCEL_ENV !== 'preview') return new Response('Not found', {status: 404});
