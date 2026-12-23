@@ -3,9 +3,10 @@ import {teachingApp} from './teaching.server';
 import {mapThree} from './map-three.draft.server';
 import {mapFour} from './map-four.draft.server';
 import {mapFive} from './map-five.draft.server';
+import {mapSix} from './map-six.draft.server';
 import {mapOneApp} from './mapOne.server';
 import {mapTwoStyles} from './mapTwo.server';
-export const advancedMaps={'3':mapThree,'4':mapFour,'5':mapFive};
+export const advancedMaps={'3':mapThree,'4':mapFour,'5':mapFive,'6':mapSix};
 export function advancedApp(source:string,id:keyof typeof advancedMaps,member=false){
  const map=advancedMaps[id],final=map.lessons[map.lessons.length-1].id;
  let app=mapOneApp(source,member).replaceAll('practice=1&map=1','practice=1&map='+id);

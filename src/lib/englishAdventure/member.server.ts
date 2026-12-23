@@ -8,7 +8,7 @@ import {allLessons} from './curriculum.server';
 
 /** Saved-progress (member) variant of the English iframe. Same curated apps as the owner preview,
  * without the preview-only no-save rewrites. All grading and progress live in the shared server plan. */
-export const MAP_IDS=['1','2','3','4','5'] as const;
+export const MAP_IDS=['1','2','3','4','5','6'] as const;
 export type MapId=typeof MAP_IDS[number];
 export function isMapId(value:string):value is MapId{return (MAP_IDS as readonly string[]).includes(value)}
 /**
@@ -61,7 +61,7 @@ export function memberStyles(mapId:MapId){
  return css+memberNavigationStyles+memberCardStyles;
 }
 
-const MAP_NAMES=['جزيرة البدايات','بيت الاكتشافات','الحديقة الحية','مدينة الرحلات','مهرجان الحكايات'];
+const MAP_NAMES=['جزيرة البدايات','بيت الاكتشافات','الحديقة الحية','مدينة الرحلات','مهرجان الحكايات','أرض الكنوز'];
 
 function must(app:string,from:string,to:string){if(!app.includes(from))throw new Error('member_ui_version_mismatch');return app.replace(from,to)}
 
@@ -97,7 +97,7 @@ export function memberApp(source:string,mapId:MapId){
  app=app.replace("if(passed&&!saved.done.includes(l.id))saved.done.push(l.id);","");
  // Map switcher for learners: only maps the server has opened are links.
  const names=JSON.stringify(MAP_NAMES);
- app=must(app,"main.querySelectorAll('[data-lesson]').forEach","{const mapNav=document.createElement('nav');mapNav.className='practice-map-nav';mapNav.setAttribute('aria-label','خرائط الإنجليزية الخمس');const open=new Set((initial.maps||[]).filter(m=>m.open).map(m=>m.id));mapNav.innerHTML='<p>اختار عالم الاستكشاف</p><div>'+"+names+".map((name,i)=>{const id=String(i+1);return open.has(id)?'<a href=\"/api/english-adventure/play?map='+id+'\" target=\"_self\" aria-current=\"'+(id===MAP_ID?'page':'false')+'\">'+name+'</a>':'<span class=\"map-locked\" role=\"link\" aria-disabled=\"true\">'+name+' · مقفولة</span>'}).join('')+'</div>';main.querySelector('.map-intro').before(mapNav)}main.querySelectorAll('[data-lesson]').forEach");
+ app=must(app,"main.querySelectorAll('[data-lesson]').forEach","{const mapNav=document.createElement('nav');mapNav.className='practice-map-nav';mapNav.setAttribute('aria-label','خرائط الإنجليزية الست');const open=new Set((initial.maps||[]).filter(m=>m.open).map(m=>m.id));mapNav.innerHTML='<p>اختار عالم الاستكشاف</p><div>'+"+names+".map((name,i)=>{const id=String(i+1);return open.has(id)?'<a href=\"/api/english-adventure/play?map='+id+'\" target=\"_self\" aria-current=\"'+(id===MAP_ID?'page':'false')+'\">'+name+'</a>':'<span class=\"map-locked\" role=\"link\" aria-disabled=\"true\">'+name+' · مقفولة</span>'}).join('')+'</div>';main.querySelector('.map-intro').before(mapNav)}main.querySelectorAll('[data-lesson]').forEach");
  // Wording: progress is saved for learners.
  app=app.replaceAll('دي معاينة خاصة للأدمن من غير حفظ أو مكافآت.','التقدّم بيتحفظ على حسابك بعد اكتمال كل محطة.').replaceAll('دي معاينة خاصة للخريطة الثانية، مش تسليم المنهج كله.','').replaceAll('باقي خرائط الإنجليزية والفرنسية والإيطالية مش موجودة في الإصدار ده.','');
  return app;
