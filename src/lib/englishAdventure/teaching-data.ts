@@ -952,7 +952,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "archaeologist",
   "ar": "عالم آثار",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/archaeologist.webp"
+   }
  },
  {
   "text": "mummy",
@@ -972,7 +974,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "chamber",
   "ar": "حجرة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/chamber.webp"
+   }
  },
  {
   "text": "mystery",
@@ -990,13 +994,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "ruler",
   "ar": "حاكم",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/leader.webp"
+   }
  },
  {
   "text": "monument",
   "ar": "أثر / نصب تذكاري",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/monument.webp"
+   }
  },
  {
   "text": "border",
@@ -1008,19 +1016,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "restore",
   "ar": "يرمّم",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/restore.webp"
+   }
  },
  {
   "text": "tour guide",
   "ar": "مرشد سياحي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/guide.webp"
+   }
  },
  {
   "text": "craftsman",
   "ar": "حرفي / صانع ماهر",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/craftsman.webp"
+   }
  },
  {
   "text": "design",
@@ -1038,19 +1052,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "pattern",
   "ar": "نقشة / نمط",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pattern.webp"
+   }
  },
  {
   "text": "fossil",
   "ar": "حفرية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/fossil.webp"
+   }
  },
  {
   "text": "skeleton",
   "ar": "هيكل عظمي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/skeleton.webp"
+   }
  },
  {
   "text": "symbol",
@@ -1074,7 +1094,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "trails",
   "ar": "دروب / مسارات",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/trails.webp"
+   }
  },
  {
   "text": "In the desert near Minya lies Tuna el-Gebel, a mysterious burial site that has amazed archaeologists for years.",
