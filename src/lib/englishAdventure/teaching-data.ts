@@ -2300,49 +2300,65 @@ const data:Record<string,TeachingItem[]>={
   "text": "natural fertilizer",
   "ar": "سماد طبيعي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/natural-fertilizer.webp"
+   }
  },
  {
   "text": "weeds",
   "ar": "حشائش ضارة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/weeds.webp"
+   }
  },
  {
   "text": "hibiscus",
   "ar": "كركديه",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/hibiscus.webp"
+   }
  },
  {
   "text": "basil",
   "ar": "ريحان",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/basil.webp"
+   }
  },
  {
   "text": "pull out",
   "ar": "يقلع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pull-out.webp"
+   }
  },
  {
   "text": "water",
   "ar": "يسقي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/watering.webp"
+   }
  },
  {
   "text": "care for",
   "ar": "يعتني بـ",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/care-for.webp"
+   }
  },
  {
   "text": "grow",
   "ar": "يزرع / ينمو",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/grow.webp"
+   }
  },
  {
   "text": "flavor",
@@ -2378,19 +2394,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "shore",
   "ar": "شاطئ",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/shore.webp"
+   }
  },
  {
   "text": "lay",
   "ar": "تضع (بيض)",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/lay.webp"
+   }
  },
  {
   "text": "guide",
   "ar": "يرشد",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/guide.webp"
+   }
  },
  {
   "text": "rare",
@@ -4206,7 +4228,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "care for",
    "ar": "يهتم بـ",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/care-for.webp"
+   }
   },
   {
    "text": "selfish",
@@ -4950,7 +4974,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "dress",
    "ar": "فستان",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/dress.webp"
+   }
   },
   {
    "text": "closet",
@@ -5277,7 +5303,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "guide",
    "ar": "مرشد",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/guide.webp"
+   }
   },
   {
    "text": "vet",
@@ -5396,7 +5424,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "help",
    "ar": "يساعد",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/help.webp"
+   }
   },
   {
    "text": "feed",
@@ -6059,7 +6089,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "goodbye",
    "ar": "مع السلامة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/goodbye.webp"
+   }
   },
   {
    "text": "good morning",
@@ -7611,7 +7643,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "guide",
    "ar": "مرشد",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/guide.webp"
+   }
   },
   {
    "text": "The Pyramids are in Egypt.",
