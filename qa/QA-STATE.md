@@ -1,5 +1,14 @@
 # The browser suite: what it is and what it actually says
 
+## FIRST THING TO RUN WHEN THERE IS A REAL ENVIRONMENT (owner's instruction, 23 Dec)
+
+A stranger's path through the entry page is still UNPROVEN. Measured locally: no cookies, no
+storage, `/english-entry` stays on `/english-entry` showing «بنفتح رحلتك...» and never leaves, and no
+`practice=1` link exists anywhere on the page. So the owner preview is not reachable by a stranger,
+which is the part that matters - but a page that sits on "opening your journey" and never finishes is
+indistinguishable, from the outside, from a hang. That has to be watched against a host with real
+Supabase before anyone calls the entry page tested. It goes above everything else on this list.
+
 Written 23 Dec, in the window where picture generation was exhausted. Every line below comes from a
 real run of `npm run qa` against a locally started `next dev`, not from reading the scripts.
 
