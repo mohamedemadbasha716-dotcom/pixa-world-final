@@ -1610,49 +1610,65 @@ const data:Record<string,TeachingItem[]>={
   "text": "drip",
   "ar": "ينقّط",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/drip.webp"
+   }
  },
  {
   "text": "overflow",
   "ar": "يفيض",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/overflow.webp"
+   }
  },
  {
   "text": "puddles",
   "ar": "بِرَك مياه",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/puddles.webp"
+   }
  },
  {
   "text": "leak",
   "ar": "تسريب",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/leak.webp"
+   }
  },
  {
   "text": "hallway",
   "ar": "طرقة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/hallway.webp"
+   }
  },
  {
   "text": "hose",
   "ar": "خرطوم",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/hose.webp"
+   }
  },
  {
   "text": "tap",
   "ar": "صنبور",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/tap.webp"
+   }
  },
  {
   "text": "pipe",
   "ar": "ماسورة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pipe.webp"
+   }
  },
  {
   "text": "A tap in the school bathroom kept dripping, even when no one used it.",
