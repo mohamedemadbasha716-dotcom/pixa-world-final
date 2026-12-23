@@ -97,7 +97,7 @@ function writePairHtml(o){
    +'</section>'
    +'<section class="wc-card wc-wordcard">'
    +'<div class="wc-pill">'+pill+'</div>'
-   +'<div class="wc-art">'+o.art+'</div>'
+   +(o.art?'<div class="wc-art">'+o.art+'</div>':'')
    +'<div class="wc-word" lang="en" dir="ltr">'+(o.locked?o.word:'')+'</div>'
    +'<div class="wc-gloss">'+o.gloss+'</div>'
    +'<button class="wc-snd" id="tw-snd" aria-label="اسمع">'+WC_SPK+'</button>'
