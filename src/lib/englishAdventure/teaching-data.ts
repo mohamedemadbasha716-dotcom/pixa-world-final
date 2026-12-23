@@ -4105,79 +4105,87 @@ const data:Record<string,TeachingItem[]>={
   }
  ],
  "g1u9l1": [
-  {
-   "text": "spring",
-   "ar": "الربيع",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "summer",
-   "ar": "الصيف",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "fall",
-   "ar": "الخريف",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "winter",
-   "ar": "الشتا",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "sunny",
-   "ar": "مشمس",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/sunny.webp"
-   }
-  },
-  {
-   "text": "windy",
-   "ar": "فيه هوا",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/windy.webp"
-   }
-  },
-  {
-   "text": "rainy",
-   "ar": "بتمطر",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/rainy.webp"
-   }
-  },
-  {
-   "text": "cloudy",
-   "ar": "مغيّم",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/cloudy.webp"
-   }
-  },
-  {
-   "text": "What's the weather like in summer?",
-   "ar": "الجو في الصيف عامل إيه؟",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/sunny.webp"
-   }
-  },
-  {
-   "text": "When is your birthday?",
-   "ar": "عيد ميلادك إمتى؟",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/birthday-cake.webp"
-   }
+ {
+  "text": "spring",
+  "ar": "الربيع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/spring.webp"
   }
- ],
+ },
+ {
+  "text": "summer",
+  "ar": "الصيف",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/summer.webp"
+  }
+ },
+ {
+  "text": "fall",
+  "ar": "الخريف",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/fall.webp"
+  }
+ },
+ {
+  "text": "winter",
+  "ar": "الشتا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/winter.webp"
+  }
+ },
+ {
+  "text": "sunny",
+  "ar": "مشمس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sunny.webp"
+  }
+ },
+ {
+  "text": "windy",
+  "ar": "فيه هوا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/windy.webp"
+  }
+ },
+ {
+  "text": "rainy",
+  "ar": "بتمطر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/rainy.webp"
+  }
+ },
+ {
+  "text": "cloudy",
+  "ar": "مغيّم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cloudy.webp"
+  }
+ },
+ {
+  "text": "What's the weather like in summer?",
+  "ar": "الجو في الصيف عامل إيه؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/sunny.webp"
+  }
+ },
+ {
+  "text": "When is your birthday?",
+  "ar": "عيد ميلادك إمتى؟",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/birthday-cake.webp"
+  }
+ }
+],
  "g1u10l1": [
   {
    "text": "bedroom",
