@@ -336,49 +336,65 @@ const data:Record<string,TeachingItem[]>={
   "text": "monorail",
   "ar": "مونوريل / قطار على قضيب واحد",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/monorail.webp"
+   }
  },
  {
   "text": "electric bus",
   "ar": "أتوبيس كهربائي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/electric-bus.webp"
+   }
  },
  {
   "text": "ticket machine",
   "ar": "ماكينة تذاكر",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/ticket-machine.webp"
+   }
  },
  {
   "text": "elevator",
   "ar": "أسانسير / مصعد",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/elevator.webp"
+   }
  },
  {
   "text": "escalator",
   "ar": "سلم كهربائي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/escalator.webp"
+   }
  },
  {
   "text": "digital screen",
   "ar": "شاشة رقمية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/digital-screen.webp"
+   }
  },
  {
   "text": "pay by card",
   "ar": "يدفع بالكارت",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pay-by-card.webp"
+   }
  },
  {
   "text": "smart doors",
   "ar": "أبواب ذكية",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/smart-doors.webp"
+   }
  },
  {
   "text": "announcement",
@@ -390,7 +406,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "passengers",
   "ar": "ركاب",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/passengers.webp"
+   }
  },
  {
   "text": "eco-friendly",
@@ -402,7 +420,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "pollution",
   "ar": "تلوث",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pollute.webp"
+   }
  },
  {
   "text": "self-driving",
@@ -414,7 +434,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "renewable energy",
   "ar": "طاقة متجددة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/renewable-energy.webp"
+   }
  },
  {
   "text": "Egypt is changing the way people travel.",
