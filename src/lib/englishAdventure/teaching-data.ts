@@ -650,19 +650,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "textile",
   "ar": "منسوجات / قماش",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/textile.webp"
+   }
  },
  {
   "text": "manufacture",
   "ar": "يصنّع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/manufacture.webp"
+   }
  },
  {
   "text": "steel industry",
   "ar": "صناعة الحديد والصلب",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/steel-industry.webp"
+   }
  },
  {
   "text": "power source",
@@ -674,7 +680,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "industry",
   "ar": "صناعة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/industry.webp"
+   }
  },
  {
   "text": "self-reliant",
@@ -686,7 +694,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "highway",
   "ar": "طريق سريع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/highway.webp"
+   }
  },
  {
   "text": "infrastructure",
@@ -704,7 +714,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "goods",
   "ar": "بضايع / سلع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/goods.webp"
+   }
  },
  {
   "text": "industrial",
