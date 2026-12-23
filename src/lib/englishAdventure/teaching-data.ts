@@ -4960,7 +4960,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "bin",
    "ar": "سلة زبالة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/bin.webp"
+   }
   },
   {
    "text": "surroundings",
@@ -5368,7 +5370,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "Pyramids",
    "ar": "أهرامات",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/pyramids.webp"
+   }
   },
   {
    "text": "Nile River",
@@ -7549,7 +7553,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "grass",
    "ar": "نجيلة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/grass.webp"
+   }
   },
   {
    "text": "river",
@@ -7561,25 +7567,33 @@ const data:Record<string,TeachingItem[]>={
    "text": "flower",
    "ar": "زهرة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/flower.webp"
+   }
   },
   {
    "text": "bench",
    "ar": "دكّة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/bench.webp"
+   }
   },
   {
    "text": "bin",
    "ar": "سلة زبالة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/bin.webp"
+   }
   },
   {
    "text": "rubbish",
    "ar": "زبالة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/rubbish.webp"
+   }
   },
   {
    "text": "There is a park in my city.",
@@ -7655,7 +7669,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "shelf",
    "ar": "رف",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/shelf.webp"
+   }
   },
   {
    "text": "There are books on the shelf.",
@@ -7679,19 +7695,25 @@ const data:Record<string,TeachingItem[]>={
    "text": "football",
    "ar": "كورة قدم",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/football.webp"
+   }
   },
   {
    "text": "basketball",
    "ar": "كرة سلة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/basketball.webp"
+   }
   },
   {
    "text": "tennis",
    "ar": "تنس",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/tennis.webp"
+   }
   },
   {
    "text": "swimming",
@@ -7713,7 +7735,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "racket",
    "ar": "مضرب",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/racket.webp"
+   }
   },
   {
    "text": "ball",
@@ -7727,7 +7751,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "goal",
    "ar": "هدف",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/goal.webp"
+   }
   },
   {
    "text": "I play football.",
@@ -7821,7 +7847,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "pyramids",
    "ar": "أهرامات",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/pyramids.webp"
+   }
   },
   {
    "text": "desert",
@@ -7865,7 +7893,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "statue",
    "ar": "تمثال",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/statue.webp"
+   }
   },
   {
    "text": "guide",
@@ -7933,7 +7963,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "story",
    "ar": "حكاية",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/story.webp"
+   }
   },
   {
    "text": "We go to the park.",
