@@ -1202,25 +1202,33 @@ const data:Record<string,TeachingItem[]>={
   "text": "gadgets",
   "ar": "أجهزة صغيرة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/gadgets.webp"
+   }
  },
  {
   "text": "blueprint",
   "ar": "مخطط",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/blueprint.webp"
+   }
  },
  {
   "text": "tools",
   "ar": "أدوات",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/tools.webp"
+   }
  },
  {
   "text": "assemble",
   "ar": "يجمّع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/assemble.webp"
+   }
  },
  {
   "text": "create",
@@ -1232,7 +1240,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "fabric",
   "ar": "قماش",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/fabric.webp"
+   }
  },
  {
   "text": "linen",
@@ -1246,19 +1256,25 @@ const data:Record<string,TeachingItem[]>={
   "text": "wooden",
   "ar": "خشبي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/wooden.webp"
+   }
  },
  {
   "text": "threads",
   "ar": "خيوط",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/threads.webp"
+   }
  },
  {
   "text": "measure",
   "ar": "يقيس",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/measure.webp"
+   }
  },
  {
   "text": "time",
@@ -1270,13 +1286,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "gear",
   "ar": "ترس",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/gear.webp"
+   }
  },
  {
   "text": "pendulum",
   "ar": "بندول",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pendulum.webp"
+   }
  },
  {
   "text": "design",
@@ -1294,25 +1314,33 @@ const data:Record<string,TeachingItem[]>={
   "text": "machine",
   "ar": "ماكينة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/machine.webp"
+   }
  },
  {
   "text": "build",
   "ar": "يبني",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/build.webp"
+   }
  },
  {
   "text": "fix",
   "ar": "يصلّح",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/fix.webp"
+   }
  },
  {
   "text": "model",
   "ar": "موديل / نموذج",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/model.webp"
+   }
  },
  {
   "text": "idea",
