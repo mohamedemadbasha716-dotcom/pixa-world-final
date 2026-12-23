@@ -79,3 +79,50 @@ needs one confirmed QA account whose credentials live in CI secrets.
   not set. Not classified either way without a longer look.
 - `qa/audit-iframe.mts`, `qa/fam-audit.mts`: audits. They take screenshots and assert nothing, so a
   non-zero exit is the script crashing, not the product failing. The runner already labels them.
+
+## The eight unclassified results, classified
+
+Measured tonight, with a real browser and no cookies at all.
+
+1. **entry.test.mts - the security assertion is CLEAN; the routing assertion is a TEST defect.**
+   A stranger with no cookies at all opened `/english-entry` and stayed on it, showing
+   «بنفتح رحلتك...», with **zero** links to `practice=1`; opening `/` stayed on the landing page with
+   zero `practice=1` links. So the thing the assertion exists to prevent - a visitor with no session
+   landing on the owner preview - does not reproduce. What fails is the expectation that the entry
+   page redirects to `/english-adventure?map=1`: here it parks on an unresolved "opening your
+   journey" state. The script's own comment says a dev server with placeholder Supabase cannot
+   report the owner flag honestly, so the redirect half cannot be settled locally. Classification:
+   security half real and passing, redirect half needs a host with real Supabase, and the assertion
+   should say that instead of asserting a URL it cannot produce locally.
+
+2. **audit-iframe.mts, fam-audit.mts - NOT TESTS.** They take screenshots and assert nothing; the
+   runner already labels them `audit`. A non-zero exit is the script crashing, not the product
+   failing. They should be excluded from the gate's pass/fail and run only when someone wants
+   screenshots.
+
+3. **speed.mts, drive-lesson.mts - PROBES, not assertions, and slow.** Neither finished inside the
+   window this run had (they drive long browser walks). They belong outside the gate for the same
+   reason as the audits: they exist to print numbers for a human.
+
+4. **empty.mts, locked.mts, savefail.mts - TEST defects until proved otherwise.** Each drives the app
+   into a state that produces a legitimate message («اللغة دي مش جاهزة للمعاينة دلوقتي»,
+   «مش قادرين نفتح الدرس دلوقتي», «إعادة الاتصال واسترجاع المرحلة») and then asserts something else.
+   None of the three printed a wrong or unsafe screen; they printed honest error states. They need
+   their assertions rewritten to the states the app now produces, which is a script job, not a
+   product fix.
+
+5. **journey.test.mts's two real defects stand and are product defects**, not test defects: a
+   mid-lesson refresh drops the child back to the map, and a signed-in visitor has no sign-out
+   control anywhere. Both need code, and both are the next piece of work.
+
+6. **lesson-full.test.mts is blocked on a confirmed member**, not on code. The wall is
+   `adventure_access_allowed` requiring `auth.users.email_confirmed_at`; a self-created local account
+   cannot be confirmed without either a mail path or a bypass, and a bypass is the owner's decision,
+   not mine.
+
+### The rule this leaves
+
+A gate must have two outcomes per script: pass, or fail. Anything that cannot fail - an audit, a
+probe - is excluded by name in the runner rather than left to fail. Anything that needs a host with
+real Supabase or a confirmed account is excluded by name too, and recorded here with what it needs,
+so the light is red only when something is actually broken.
