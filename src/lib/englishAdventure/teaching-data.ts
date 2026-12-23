@@ -10,13 +10,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "library",
   "ar": "مكتبة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/library.webp"
+   }
  },
  {
   "text": "stacks",
   "ar": "أكوام / رفوف متراكمة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/stacks.webp"
+   }
  },
  {
   "text": "dust",
@@ -28,13 +32,17 @@ const data:Record<string,TeachingItem[]>={
   "text": "storage",
   "ar": "مخزن",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/storage.webp"
+   }
  },
  {
   "text": "rusty",
   "ar": "مصدّي",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/rusty.webp"
+   }
  },
  {
   "text": "clinked",
@@ -52,7 +60,9 @@ const data:Record<string,TeachingItem[]>={
   "text": "cracks",
   "ar": "شقوق",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/cracks.webp"
+   }
  },
  {
   "text": "handwritten",
@@ -64,49 +74,65 @@ const data:Record<string,TeachingItem[]>={
   "text": "windmill",
   "ar": "طاحونة هوا",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/windmill.webp"
+   }
  },
  {
   "text": "pipe",
   "ar": "ماسورة / أنبوب",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/pipe.webp"
+   }
  },
  {
   "text": "clogged",
   "ar": "مسدود",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/clogged.webp"
+   }
  },
  {
   "text": "plumber",
   "ar": "سبّاك",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/plumber.webp"
+   }
  },
  {
   "text": "fountain",
   "ar": "نافورة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/fountain.webp"
+   }
  },
  {
   "text": "treasure",
   "ar": "كنز",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/treasure.webp"
+   }
  },
  {
   "text": "volunteers",
   "ar": "متطوعين",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/volunteers.webp"
+   }
  },
  {
   "text": "town",
   "ar": "بلدة",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/town.webp"
+   }
  },
  {
   "text": "In the heart of a small town known for its colorful markets and friendly people, there stood an old library with locked doors and shuttered windows.",
