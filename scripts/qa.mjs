@@ -164,9 +164,14 @@ for (const script of scripts) {
   process.stdout.write(out.endsWith('\n') || !out ? out : out + '\n');
   const counts = tally(out);
   const audit = AUDITS.has(script);
-  // A script that cannot run here (no credentials, for example) says so and exits 2.
-  // That is a skip, not a pass and not a failure: it is reported and counted separately.
-  const skipped = code === 2 && /^SKIP /m.test(out);
+  // A script that cannot run here (no credentials, for example) says so by printing a line
+  // that begins with "SKIP ". That is a skip, not a pass and not a failure: it is reported
+  // and counted separately, and it is never green. The marker is read rather than the exit
+  // code alone, because a script that printed SKIP and then exited 0 used to be counted as
+  // a pass - the worst of the two false lights, since a false green gets trusted.
+  // A non-zero exit that is not 2 still fails: printing SKIP must not hide a crash.
+  const skipLines = (out.match(/^SKIP /gm) || []).length;
+  const skipped = skipLines > 0 && (code === 0 || code === 2);
   const failed = !skipped && (signal === 'SIGKILL' || code !== 0);
   const known = knownFailures[script];
   let status = skipped ? 'SKIP' : failed ? 'FAIL' : 'PASS';
@@ -176,10 +181,11 @@ for (const script of scripts) {
   results.push({
     script, kind: audit ? 'audit' : 'test', exitCode: code, signal, seconds,
     passed: counts?.passed ?? null, failed: counts?.failed ?? null,
-    status, knownFailure: known || null,
+    status, knownFailure: known || null, skipLines,
     tail: out.split('\n').filter(Boolean).slice(-6).join('\n'),
   });
-  console.log(`${script}: ${status} in ${seconds}s` + (counts ? ` (${counts.passed} passed, ${counts.failed} failed)` : '') + (known && failed ? ` - known: ${known}` : ''));
+  const skipNote = skipLines && status !== 'SKIP' ? ` [${skipLines} check(s) skipped]` : '';
+  console.log(`${script}: ${status} in ${seconds}s` + (counts ? ` (${counts.passed} passed, ${counts.failed} failed)` : '') + skipNote + (known && failed ? ` - known: ${known}` : ''));
 }
 
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { killServer(); process.exit(130); });

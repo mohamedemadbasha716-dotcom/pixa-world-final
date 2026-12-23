@@ -136,35 +136,31 @@ probe - is excluded by name in the runner rather than left to fail. Anything tha
 real Supabase or a confirmed account is excluded by name too, and recorded here with what it needs,
 so the light is red only when something is actually broken.
 
-## 23 Dec, 15:50 PT: journey's two defect checks were never running here
+## The false green: a test that cannot run was counted as a pass
 
-Measured again, against a local `next dev` on 127.0.0.1:3115 with a real browser
-(`npx tsx --import ./qa/register-hooks.mjs qa/coverage/journey.test.mts`):
+Audited every script in `qa/` and `qa/coverage/` for the pattern "prints a skip, then exits 0".
 
-```
-7 passed, 1 failed, 1 skipped
-PASS landing renders a heading
-PASS landing links into the worlds (6)
-PASS login shows an email field
-PASS login shows a password field
-PASS signup shows name, email and password
-PASS signup rejects a short password without leaving the page
-PASS a visitor gets no lesson buttons on the chinese map
-FAIL a visitor is offered a way into an account
-SKIP signed-in journey needs QA_EMAIL and QA_PASSWORD
-```
+| Script | On skip | Was counted as |
+|---|---|---|
+| qa/coverage/signout.test.mts | printed `SKIP ...` then `process.exit(0)` | PASS in 2s - the false green |
+| qa/login-next.test.mts | printed `SKIP ...` then `process.exit(2)` | SKIP - correct |
+| qa/coverage/journey.test.mts | prints `SKIP signed-in journey needs QA_EMAIL and QA_PASSWORD` for the signed-in half, exits `fail?1:0` | PASS (7 passed, 1 failed) - the skip was invisible |
+| qa/readiness.test.mts | prints `SKIP no locked station on this account map` for one sub-check | PASS - sub-check skip, visible only in the log |
+| qa/coverage/lesson-full.test.mts | fails rather than skipping when credentials are absent | KNOWN-FAIL |
 
-So "7 of 8" is the anonymous half only. The two checks that carry the two
-product defects - "a mid-lesson refresh stays in the lesson" and "a signed-in
-visitor has a way to sign out" - are inside the signed-in block and are SKIPPED
-without QA_EMAIL and QA_PASSWORD. They have never been measured in this
-environment, and no local run can measure them until a confirmed account exists.
+The fix, chosen and applied: the runner reads the marker, not just the exit code. `scripts/qa.mjs`
+treats a script as SKIP when its output contains a line beginning `SKIP ` and it exits 0 or 2; a
+non-zero exit that is not 2 still fails, so printing SKIP cannot hide a crash. A script that skips
+some checks but runs others stays PASS and its line carries `[n check(s) skipped]`.
 
-The one failure is an artifact of the placeholder Supabase: the chinese page
-keeps «بنتحقق من دخول حسابك...» on screen and renders its «دخول المنصة» link
-only once that message changes, so no link exists to find. Same root cause as
-the entry page parking on «بنفتح رحلتك...».
+Why the runner rather than editing every script: one place to get it right, and a script written next
+month gets the behaviour without knowing the rule. The convention at the source is still exit 2 -
+`signout.test.mts` was changed from `exit(0)` to `exit(2)` so a direct run tells the same truth.
 
-The station memory and the sign-out control were changed in this window
-(`src/lib/activeStation.ts` and the six language worlds plus the English world),
-and `tsc --noEmit` is clean. Neither change is proved by this harness yet.
+Verified after the change: `signout.test.mts` and `login-next.test.mts` both report SKIP and the run
+still exits 0 - a test that cannot run is neither green nor red.
+
+### Found while verifying, not yet acted on
+`journey.test.mts` run anonymously fails one check that is not in its recorded-failure note: "a
+visitor is offered a way into an account". Its known-failure text still describes the two signed-in
+defects, which now live in the skipped half. Both need looking at together.

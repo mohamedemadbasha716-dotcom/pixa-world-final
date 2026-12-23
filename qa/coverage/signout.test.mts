@@ -46,7 +46,7 @@ const storedSession = () => pg.evaluate(() => Object.keys(localStorage).filter((
 
 if (!email || !password) {
   console.log('SKIP signed-out session test needs QA_EMAIL and QA_PASSWORD');
-  process.exit(0);
+  process.exit(2);
 }
 
 // ---------- sign in and get into a lesson ----------
