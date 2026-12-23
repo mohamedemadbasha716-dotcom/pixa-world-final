@@ -135,3 +135,36 @@ A gate must have two outcomes per script: pass, or fail. Anything that cannot fa
 probe - is excluded by name in the runner rather than left to fail. Anything that needs a host with
 real Supabase or a confirmed account is excluded by name too, and recorded here with what it needs,
 so the light is red only when something is actually broken.
+
+## 23 Dec, 15:50 PT: journey's two defect checks were never running here
+
+Measured again, against a local `next dev` on 127.0.0.1:3115 with a real browser
+(`npx tsx --import ./qa/register-hooks.mjs qa/coverage/journey.test.mts`):
+
+```
+7 passed, 1 failed, 1 skipped
+PASS landing renders a heading
+PASS landing links into the worlds (6)
+PASS login shows an email field
+PASS login shows a password field
+PASS signup shows name, email and password
+PASS signup rejects a short password without leaving the page
+PASS a visitor gets no lesson buttons on the chinese map
+FAIL a visitor is offered a way into an account
+SKIP signed-in journey needs QA_EMAIL and QA_PASSWORD
+```
+
+So "7 of 8" is the anonymous half only. The two checks that carry the two
+product defects - "a mid-lesson refresh stays in the lesson" and "a signed-in
+visitor has a way to sign out" - are inside the signed-in block and are SKIPPED
+without QA_EMAIL and QA_PASSWORD. They have never been measured in this
+environment, and no local run can measure them until a confirmed account exists.
+
+The one failure is an artifact of the placeholder Supabase: the chinese page
+keeps «بنتحقق من دخول حسابك...» on screen and renders its «دخول المنصة» link
+only once that message changes, so no link exists to find. Same root cause as
+the entry page parking on «بنفتح رحلتك...».
+
+The station memory and the sign-out control were changed in this window
+(`src/lib/activeStation.ts` and the six language worlds plus the English world),
+and `tsc --noEmit` is clean. Neither change is proved by this harness yet.
