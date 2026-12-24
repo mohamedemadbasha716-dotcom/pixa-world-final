@@ -7,16 +7,33 @@ const {memberApp,memberStyles,mapLessons,publicLesson}=await import('../src/lib/
 const {bundledAudio,audioPhrases}=await import('../src/lib/englishAdventure/audio.server.ts');
 const {mapOneModules}=await import('../src/lib/englishAdventure/mapOne.server.ts');
 const {mapTwoModules}=await import('../src/lib/englishAdventure/mapTwo.server.ts');
+const {unitMapApp,unitMapStyles}=await import('../src/lib/englishAdventure/unitMap.server.ts');
+const {mapName}=await import('../src/lib/englishAdventure/member.server.ts');
 const {palette}=await import('../src/lib/englishAdventure/curriculum.server.js');
 export type Fake={completed:Set<string>;specialized:boolean;attempts:Map<string,any>;log:any[];ids:string[]};
 export function makeFake(specializedDone=true):Fake{return {completed:new Set(),specialized:specializedDone,attempts:new Map(),log:[],ids:[]}}
 const order=['1','2','3','4','5'].flatMap(m=>mapLessons(m as any).map((l:any)=>l.id as string));
 export function allowed(f:Fake){return order.filter((id,i)=>i===0||order.slice(0,i).every(p=>f.completed.has(p)))}
-function stagesFor(f:Fake,lessonId:string){
- const l=order.indexOf(lessonId);let lesson:any;for(const m of ['1','2','3','4','5'])lesson=lesson||mapLessons(m as any).find((x:any)=>x.id===lessonId);
- const pre:string[]=[];if(lessonId==='hello'&&!f.specialized)pre.push('en-alpha:A:letter','en-alpha:A:word');
- return {lesson,ids:[...pre,...lesson.tasks.map((t:any)=>t.id)],pre:pre.length};
+// The server's cursor runs over GRADED stages. A teach card is not one: the player advances past it
+// in the document without a call (teaching.server.ts teachNext), which is why the real plan
+// (src/lib/adventure/plan.ts, English branch) builds stages from the teaching items' write/speech/use
+// cards and from the lesson's own tasks, and never from a teach card. This models that rule for the
+// book lessons, whose ids the shipped catalog does not carry.
+export function stagesOf(lessonId:string){
+ let lesson:any;for(const m of ['1','2','3','4','5'])lesson=lesson||mapLessons(m as any).find((x:any)=>x.id===lessonId);
+ if(!lesson)throw new Error('unknown_lesson');
+ const stages=lesson.tasks.filter((t:any)=>t.type!=='word-teach').map((t:any)=>({id:String(t.id),expected:String(t.answer??''),technicalSkip:t.type==='word-speech'||t.technicalSkip===true,review:t.review===true}));
+ return {lesson,stages};
 }
+function stagesFor(f:Fake,lessonId:string){
+ const {lesson,stages}=stagesOf(lessonId);
+ const pre:{id:string;expected:string;technicalSkip:boolean;review:boolean}[]=[];
+ if(lessonId==='hello'&&!f.specialized)pre.push({id:'en-alpha:A:letter',expected:'A',technicalSkip:false,review:false},{id:'en-alpha:A:word',expected:'apple',technicalSkip:false,review:false});
+ return {lesson,stages:[...pre,...stages],pre:pre.length};
+}
+// English answers are compared on their words, as acceptStage does: case, spacing and punctuation
+// are ignored, the words and their order are not.
+const skeleton=(x:unknown)=>String(x??'').normalize('NFC').replace(/[\u2019\u2018]/g,"'").toLowerCase().replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim();
 import fs from 'node:fs';
 // Test-only: serve the real base64 assets from the root JSON resources, as the real (authenticated) assets route does.
 const ART:Record<string,string>={};for(const f of ['1-english-adventure-resources.json','3-english-adventure-art.json','4-english-adventure-audio.json','5-2-english-adventure-resources.json','6-2-english-adventure-resources-2.json','7-2-english-adventure-resources-3.json']){try{Object.assign(ART,JSON.parse(fs.readFileSync(f,'utf8')).assets||{})}catch{}}
@@ -26,8 +43,12 @@ export async function start(f:Fake,port=0){
   const send=(body:any,type='application/json',status=200)=>{rsp.writeHead(status,{'Content-Type':type});rsp.end(typeof body==='string'?body:JSON.stringify(body))};
   let body='';for await(const c of req)body+=c;
   if(p==='play'){let t=res.ui.play.replace('href="styles.css"','href="style"').replace('src="app.js"','src="app"');t=t.replace('href="style"','href="style?map='+map+'"').replace('src="app"','src="app?map='+map+'"');return send(t,'text/html')}
-  if(p==='style'){let t=res.ui.style.replaceAll('assets/','/api/english-adventure/assets/')+memberStyles(map as any);return send(t,'text/css')}
-  if(p==='app')return send(memberApp(res.ui.app,map as any),'text/javascript');
+  // The same order the route builds a learner page in (src/app/api/english-adventure/[resource]/
+  // route.ts): memberApp first, then unitMapApp, and the styles the same way. Without unitMapApp
+  // the harness booted a map 1 learner straight onto the station screen, while a child lands on
+  // the unit map and taps a unit first - a flow the suite was not testing.
+  if(p==='style'){let t=res.ui.style.replaceAll('assets/','/api/english-adventure/assets/')+memberStyles(map as any)+unitMapStyles;return send(t,'text/css')}
+  if(p==='app')return send(unitMapApp(memberApp(res.ui.app,map as any),mapName(map)),'text/javascript');
   if(p==='curriculum'){const ls=mapLessons(map as any).map(({tasks,...l}:any)=>({...l,tasks:[]}));return send('export const lessons='+JSON.stringify(ls)+';export const allLessons=lessons;export const palette='+JSON.stringify(palette)+';','text/javascript')}
   if(p==='audio')return send('export const audioFiles={};export const audioPhrases='+JSON.stringify(audioPhrases)+';','text/javascript');
   const mods:any={'device-audio':mapTwoModules.deviceAudio,journey:mapOneModules.journey,mechanics:mapTwoModules.source,garden:mapTwoModules.garden,scenes:mapTwoModules.scenes,speech:mapTwoModules.speech};
@@ -44,18 +65,21 @@ export async function start(f:Fake,port=0){
    const b=JSON.parse(body);f.log.push(b);
    if(b.action==='begin'){
     if(!allowed(f).includes(b.lessonId))return send({error:'lesson_locked'},'application/json',403);
-    const {ids,lesson}=stagesFor(f,b.lessonId);
+    const {stages,lesson}=stagesFor(f,b.lessonId);
     let a=[...f.attempts.values()].find(x=>x.lessonId===b.lessonId&&!x.terminal);
-    let resumed=true;if(!a){a={id:'att'+f.attempts.size,lessonId:b.lessonId,index:0,revision:0,review:0,terminal:false,ids,lesson};f.attempts.set(a.id,a);resumed=false}
-    return send({attemptId:a.id,revision:a.revision,index:a.index,stage:a.ids[a.index]??null,resumed,saved:true,stageIds:a.ids});
+    let resumed=true;if(!a){a={id:'att'+f.attempts.size,lessonId:b.lessonId,index:0,revision:0,review:0,terminal:false,stages,lesson};f.attempts.set(a.id,a);resumed=false}
+    return send({attemptId:a.id,revision:a.revision,index:a.index,stage:a.stages[a.index]?.id??null,resumed,saved:true,stageIds:a.stages.map((s:any)=>s.id)});
    }
    const a=f.attempts.get(b.attemptId);if(!a||a.revision!==b.revision)return send({error:'x'},'application/json',409);
-   if(a.ids[a.index]!==b.taskId)return send({error:'x'},'application/json',409);
-   const task=a.lesson.tasks.find((t:any)=>t.id===b.taskId);const correct=String(task.answer).trim()===String(b.answer).trim();
-   const adv=correct||!!task.review;if(adv){a.index++;if(task.review&&correct&&!(task.listening&&b.readingAlternative))a.review++}a.revision++;
-   const reviews=a.lesson.tasks.filter((t:any)=>t.review).length;const done=a.index===a.ids.length;const passed=done&&(!reviews||a.review>=Math.ceil(reviews*.8));
+   if(a.index>=a.stages.length)return send({error:'attempt_finished'},'application/json',409);
+   const stage=a.stages[a.index];if(stage.id!==b.taskId)return send({error:'out_of_sequence'},'application/json',409);
+   const skip=b.outcome==='technical-skip';
+   if(skip&&!stage.technicalSkip)return send({error:'forbidden'},'application/json',403);
+   const correct=!skip&&skeleton(b.answer)===skeleton(stage.expected);
+   const adv=correct||skip;if(adv){a.index++;if(stage.review&&correct&&!b.readingAlternative)a.review++}a.revision++;
+   const reviews=a.stages.filter((s:any)=>s.review).length;const done=a.index===a.stages.length;const passed=done&&(!reviews||a.review>=Math.ceil(reviews*.8));
    if(done&&!passed)a.terminal=true;if(passed)f.completed.add(a.lessonId);
-   return send({correct,advanced:adv,index:a.index,stage:a.ids[a.index]??null,revision:a.revision,completed:passed,complete:passed,finished:done,score:a.review,saved:true});
+   return send({correct,advanced:adv,index:a.index,stage:a.stages[a.index]?.id??null,revision:a.revision,completed:passed,complete:passed,finished:done,score:a.review,saved:true});
   }
   send('nf','text/plain',404);
  });

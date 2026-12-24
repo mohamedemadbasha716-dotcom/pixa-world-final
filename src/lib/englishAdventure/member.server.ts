@@ -114,13 +114,20 @@ export function memberApp(source:string,mapId:MapId){
  // The lesson opens in this page, not by a full navigation, when the page answers.
  app=app.replaceAll("location.href='/english-adventure?flow=letters&map='+MAP_ID;","startLesson('letters');")
        .replaceAll("location.href='/english-adventure?flow=numbers&map='+MAP_ID;","startLesson('numbers');");
- // The two rewrites above are best-effort string surgery on the map app's own markup. When
- // that markup changes shape the rewrite silently stops matching, and the fallback the comment
- // above START_LESSON_JS describes is exactly what happens next: a full navigation instead of
- // the in-page bridge. That is a degraded experience, not a broken app, so this warns instead
- // of throwing - a stale literal used to take down every caller of memberApp, including the
- // screenshot audits, with a stack trace that said nothing about what had moved.
- if(!app.includes("startLesson('letters')"))console.warn('member_ui_version_mismatch: the letters flow navigation was not rewritten; the app will fall back to a full navigation');
+ // The two rewrites above are best-effort string surgery on the map app's own markup, so they
+ // can stop matching without anything throwing. The warning below fires on the case that
+ // actually matters: the app still carries a full navigation to a flow page and the bridge did
+ // not take, which means a lesson tap would leave the document and lose the child's audio
+ // permission. It is checked against `source`, because the code injected further down carries
+ // that same literal on purpose (the specialised letters and numbers handoff).
+ //
+ // It must not fire merely because nothing matched. The map app now opens a lesson in its own
+ // document (`overview(id)` renders the lesson and its cards in place), so there is no flow
+ // navigation left to convert and the bridge is unused: the child keeps the tap either way.
+ // This used to warn on every single page load for that reason, and a warning that is always
+ // on is a warning nobody reads.
+ const flowNavigation=/location\.href=['"]\/english-adventure\?flow=(?:letters|numbers)/;
+ if(flowNavigation.test(source))console.warn('member_ui_version_mismatch: the map app navigates to a flow page and the in-page bridge did not take; the lesson will open with a full navigation');
  // Unlocking comes from the server's allowed list, not from local completion.
  app=app.replaceAll("!initial.admin&&lessons.slice(0,i).some(p=>!saved.done.includes(p.id))","!(initial.allowed||[]).includes(l.id)");
  app=must(app,"if(!initial.admin&&allLessons.slice(0,ix).some(l=>!saved.done.includes(l.id))){","if(!(initial.allowed||[]).includes(id)){");
