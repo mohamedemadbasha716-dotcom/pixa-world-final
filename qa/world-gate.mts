@@ -15,10 +15,21 @@
 // reason - it is never counted as a pass.
 import {chromium} from 'playwright';
 import {mkdirSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import path from 'node:path';
 
-const base = process.env.QA_URL || 'http://localhost:3114';
-const out = '/downloads/world-gate';
-mkdirSync(out, {recursive: true});
+// The app under test, by the runner's own names (scripts/qa.mjs sets QA_BASE and QA_BASE_URL).
+const base = process.env.QA_BASE_URL || process.env.QA_BASE || 'http://localhost:3114';
+// Screenshots are evidence, not assertions: they go to a temp directory that exists on any
+// machine, and if that directory cannot be made the measurement still runs and says so.
+// /downloads only exists on the author's machine - a gate that needs it is a gate that is red
+// on the runner for a reason that has nothing to do with the product.
+const out = process.env.QA_SHOTS_DIR || path.join(tmpdir(), 'pixa-world-gate');
+let shots = true;
+try { mkdirSync(out, {recursive: true}); } catch (e) {
+  shots = false;
+  console.log('SKIP screenshots: cannot create ' + out + ' (' + (e instanceof Error ? e.message : String(e)) + ') - assertions still run');
+}
 
 const worlds = [
   ['french', '/language-adventure'],
@@ -55,10 +66,10 @@ for (const [name, path] of worlds) {
       await page.goto(base + path, {waitUntil: 'domcontentloaded'});
       await page.getByRole('heading', {name: 'سجّل دخولك للمتابعة'}).waitFor({state: 'visible', timeout: 25000});
       await page.locator('main a[href="/login"]').first().waitFor({state: 'visible', timeout: 5000});
-      await page.screenshot({path: `${out}/${name}-login.png`});
+      if (shots) await page.screenshot({path: `${out}/${name}-login.png`});
       console.log(JSON.stringify({world: name, path: 'login', ok: true}));
     } catch (e) {
-      await page.screenshot({path: `${out}/${name}-login-error.png`}).catch(() => {});
+      if (shots) await page.screenshot({path: `${out}/${name}-login-error.png`}).catch(() => {});
       failures.push(`${name} login path: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`);
     }
     await ctx.close();
@@ -97,13 +108,13 @@ for (const [name, path] of worlds) {
       const reason = (await alert.innerText()).trim();
       await retry.waitFor({state: 'visible', timeout: 5000});
       await page.locator('main a[href="/login"]').first().waitFor({state: 'visible', timeout: 5000});
-      await page.screenshot({path: `${out}/${name}-failed.png`});
+      if (shots) await page.screenshot({path: `${out}/${name}-failed.png`});
       const before = bootstrapCalls;
       await retry.click();
       // the press has to be visible: the screen must leave the failure panel at once
       const placeholder = page.locator('.lesson-opening-placeholder');
       const visiblePress = await placeholder.isVisible({timeout: 2500}).catch(() => false);
-      await page.screenshot({path: `${out}/${name}-after-retry.png`});
+      if (shots) await page.screenshot({path: `${out}/${name}-after-retry.png`});
       // and it has to reach the network, not just repaint
       await page.waitForTimeout(4200);
       const called = bootstrapCalls > before;
@@ -115,7 +126,7 @@ for (const [name, path] of worlds) {
       if (!called) failures.push(`${name} failed path: retry pressed but no bootstrap call followed`);
       if (!returned) failures.push(`${name} failed path: panel never came back after the retry failed`);
     } catch (e) {
-      await page.screenshot({path: `${out}/${name}-failed-error.png`}).catch(() => {});
+      if (shots) await page.screenshot({path: `${out}/${name}-failed-error.png`}).catch(() => {});
       failures.push(`${name} failed path: ${e instanceof Error ? e.message.split('\n')[0] : String(e)}`);
     }
     await ctx.close();

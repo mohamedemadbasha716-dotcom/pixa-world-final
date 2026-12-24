@@ -89,9 +89,13 @@ const qaEnv = {
 const targetEnv = (url) => ({
   QA_BASE: url,
   QA_BASE_URL: url,
+  // same value under the older name, so a script that reads QA_URL is never handed nothing
+  QA_URL: url,
   QA_EMAIL: process.env.QA_EMAIL || '',
   QA_PASSWORD: process.env.QA_PASSWORD || '',
   QA_ENTRY_ROUTING: process.env.QA_ENTRY_ROUTING || '',
+  // where a script may write screenshots; empty means it picks its own temp directory
+  QA_SHOTS_DIR: process.env.QA_SHOTS_DIR || '',
 });
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

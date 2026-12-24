@@ -14,15 +14,19 @@ const b64=(o:any)=>Buffer.from(JSON.stringify(o)).toString('base64url');
 const jwt=b64({alg:'HS256',typ:'JWT'})+'.'+b64({sub:'u1',aud:'authenticated',role:'authenticated',email:'x@y.z',exp:Math.floor(Date.now()/1000)+3600})+'.sig';
 const session={access_token:jwt,refresh_token:'r',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,token_type:'bearer',user:{id:'u1',aud:'authenticated',role:'authenticated',email:'x@y.z',app_metadata:{},user_metadata:{}}};
 const cookie='base64-'+Buffer.from(JSON.stringify(session)).toString('base64url');
+// The app under test, by the runner's own names. The cookie and every goto follow it, so a run
+// on another port is still signed in - a cookie scoped to one literal port made this script
+// quietly test a signed-out visitor everywhere else.
+const BASE=process.env.QA_BASE_URL||process.env.QA_BASE||'http://localhost:3114';
 const ref=(process.env.NEXT_PUBLIC_SUPABASE_URL||'http://127.0.0.1:54321').replace(/^https?:\/\//,'').split('.')[0];
 const cookieName=`sb-${ref}-auth-token`;
 async function run(name:string,owner:(r:any)=>any,loggedIn=true){
- const ctx=await br.newContext();if(loggedIn)await ctx.addCookies([{name:cookieName,value:cookie,url:'http://localhost:3114'}]);
+ const ctx=await br.newContext();if(loggedIn)await ctx.addCookies([{name:cookieName,value:cookie,url:BASE}]);
  const pg=await ctx.newPage();const seen:string[]=[];
  await pg.route('**/api/english-adventure/owner',owner);
  await pg.route('**/api/english-adventure/**',(r:any)=>r.request().url().includes('/owner')?r.fallback():r.fulfill({status:200,contentType:'application/json',body:'{}'}));
  await pg.route('**/english-adventure?**',(r:any)=>r.request().isNavigationRequest()?r.fulfill({status:200,contentType:'text/html',body:'<html>adventure</html>'}):r.fallback());
- await pg.goto('http://localhost:3114/english-entry');await pg.waitForTimeout(3500);
+ await pg.goto(BASE+'/english-entry');await pg.waitForTimeout(3500);
  const url=pg.url(),text=await pg.locator('body').innerText();const html=await pg.content();
  await ctx.close();return {url,text,html};
 }
