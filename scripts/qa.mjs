@@ -76,6 +76,19 @@ const qaEnv = {
   NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || 'qa-anon-key',
 };
 
+// What a script is told about the app it is testing. Sixteen scripts read QA_BASE and the
+// runner used to set only QA_BASE_URL, so they fell back to their own default - a deployed
+// host - and fifteen of them spent a run testing a nine-day-old deployment instead of the
+// code in the job. Both names are set here, and every name a script reads is listed, so this
+// cannot silently drift again: grep the scripts for process.env before adding one.
+const targetEnv = (url) => ({
+  QA_BASE: url,
+  QA_BASE_URL: url,
+  QA_EMAIL: process.env.QA_EMAIL || '',
+  QA_PASSWORD: process.env.QA_PASSWORD || '',
+  QA_ENTRY_ROUTING: process.env.QA_ENTRY_ROUTING || '',
+});
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function portFree(p) {
@@ -164,7 +177,7 @@ const results = [];
 for (const script of scripts) {
   const started = Date.now();
   process.stdout.write(`\n=== ${script}\n`);
-  const {code, signal, out} = await run('npx', ['tsx', '--import', './qa/register-hooks.mjs', script], {timeoutMs: perScriptTimeoutMs, env: {...qaEnv, QA_BASE_URL: baseUrl}});
+  const {code, signal, out} = await run('npx', ['tsx', '--import', './qa/register-hooks.mjs', script], {timeoutMs: perScriptTimeoutMs, env: {...qaEnv, ...targetEnv(baseUrl)}});
   const seconds = Math.round((Date.now() - started) / 1000);
   process.stdout.write(out.endsWith('\n') || !out ? out : out + '\n');
   const counts = tally(out);
@@ -224,5 +237,32 @@ for (const r of fixed) console.log(`  now passing, remove it from qa/known-failu
 writeFileSync(path.join(root, 'qa', 'last-run.json'), JSON.stringify({
   ranAt: new Date().toISOString(), baseUrl, results,
 }, null, 2) + '\n');
+
+// The run page must carry the result without anyone opening a log: a failing job whose
+// output needs admin rights to read is half a gate.
+const stepSummary = process.env.GITHUB_STEP_SUMMARY;
+if (stepSummary) {
+  const icon = (st) => st === 'PASS' ? '✅' : st === 'SKIP' ? '⏭️' : st === 'KNOWN-FAIL' ? '⚠️' : st === 'FIXED' ? '🎉' : '❌';
+  const lines = [];
+  lines.push('## Browser suite');
+  lines.push('');
+  lines.push(`Target: \`${baseUrl}\`  `);
+  lines.push(`${passed.length} passed · ${skippedScripts.length} skipped · ${knownFails.length} known failures · ${failedTests.length + failedAudits.length} unexpected failures · ${fixed.length} newly passing · ${results.length} total`);
+  lines.push('');
+  lines.push('| | script | result | seconds | checks | note |');
+  lines.push('|---|---|---|---:|---|---|');
+  for (const r of results) {
+    const checks = r.passed === null ? '' : `${r.passed}p/${r.failed}f`;
+    const note = r.status === 'SKIP' ? (r.tail.split('\n')[0] || '').replace(/\|/g, '/')
+      : r.status === 'KNOWN-FAIL' ? 'recorded in qa/known-failures.json'
+      : r.skipLines ? `${r.skipLines} check(s) skipped` : '';
+    lines.push(`| ${icon(r.status)} | \`${r.script}\` | ${r.status} | ${r.seconds} | ${checks} | ${note} |`);
+  }
+  if (fixed.length) {
+    lines.push('');
+    lines.push('Newly passing, remove from `qa/known-failures.json`: ' + fixed.map((r) => '`' + r.script + '`').join(', '));
+  }
+  try { writeFileSync(stepSummary, lines.join('\n') + '\n', {flag: 'a'}); } catch {}
+}
 
 process.exit(unexpected ? 1 : 0);
