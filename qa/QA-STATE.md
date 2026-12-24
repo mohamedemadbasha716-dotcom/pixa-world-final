@@ -164,3 +164,25 @@ still exits 0 - a test that cannot run is neither green nor red.
 `journey.test.mts` run anonymously fails one check that is not in its recorded-failure note: "a
 visitor is offered a way into an account". Its known-failure text still describes the two signed-in
 defects, which now live in the skipped half. Both need looking at together.
+
+## The origin correction (23 Dec, after the run)
+
+Every "environment failure" recorded above was one wrong origin. The runner started the dev server and
+pointed every script at `http://127.0.0.1:3114`; at that origin the page returns its server HTML and
+never hydrates - no React root on `<main>`, no page errors, no effects, no timers, no auth call. Same
+build, same second:
+
+- `http://127.0.0.1:3114/language-adventure/chinese`, 9s: hydrated FALSE, «بنتحقق من دخول حسابك...», no controls.
+- `http://localhost:3114/language-adventure/chinese`, 9s: hydrated TRUE, «حفظ التقدم غير متاح حاليًا.» + «دخول المنصة».
+
+The runner now uses `localhost`. The six `QA_REAL_SUPABASE` guards were removed: they were written on
+the wrong diagnosis, and a false explanation committed to the repo is worse than a red.
+
+**The eight-second watchdogs are a safety net, not a fix.** They were added because a screenshot of a
+non-hydrating page looked exactly like a hang, and the evidence for the "blank screen forever" defect
+was that artifact. A real backend that never answers would still hang that way, so the floor and the
+retry stay - English world, italian, turkish, and a message flip on chinese, japanese and russian -
+but they are recorded here as defensive measures and nothing observed has been proven fixed by them.
+
+**Everything that was red before this correction is unknown, not fixed.** The first run that means
+anything is the one after the origin fix.
