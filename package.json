@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
+    "shots": "node scripts/qa.mjs --shots",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

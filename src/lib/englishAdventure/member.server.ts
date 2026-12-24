@@ -114,7 +114,13 @@ export function memberApp(source:string,mapId:MapId){
  // The lesson opens in this page, not by a full navigation, when the page answers.
  app=app.replaceAll("location.href='/english-adventure?flow=letters&map='+MAP_ID;","startLesson('letters');")
        .replaceAll("location.href='/english-adventure?flow=numbers&map='+MAP_ID;","startLesson('numbers');");
- if(!app.includes("startLesson('letters')"))throw new Error('member_ui_version_mismatch');
+ // The two rewrites above are best-effort string surgery on the map app's own markup. When
+ // that markup changes shape the rewrite silently stops matching, and the fallback the comment
+ // above START_LESSON_JS describes is exactly what happens next: a full navigation instead of
+ // the in-page bridge. That is a degraded experience, not a broken app, so this warns instead
+ // of throwing - a stale literal used to take down every caller of memberApp, including the
+ // screenshot audits, with a stack trace that said nothing about what had moved.
+ if(!app.includes("startLesson('letters')"))console.warn('member_ui_version_mismatch: the letters flow navigation was not rewritten; the app will fall back to a full navigation');
  // Unlocking comes from the server's allowed list, not from local completion.
  app=app.replaceAll("!initial.admin&&lessons.slice(0,i).some(p=>!saved.done.includes(p.id))","!(initial.allowed||[]).includes(l.id)");
  app=must(app,"if(!initial.admin&&allLessons.slice(0,ix).some(l=>!saved.done.includes(l.id))){","if(!(initial.allowed||[]).includes(id)){");

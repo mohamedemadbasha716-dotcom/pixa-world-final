@@ -30,6 +30,10 @@ const bootTimeoutMs = Number(process.env.QA_BOOT_TIMEOUT_MS || 240_000);
 // so a crash in them shows up, but they are labelled so nobody reads their exit
 // code as a pass/fail of the product.
 const AUDITS = new Set(['qa/audit-iframe.mts', 'qa/fam-audit.mts']);
+// Audits take screenshots and assert nothing, so they cannot pass or fail a gate. They are
+// left out of the default run and are run on purpose with --shots. A screenshot script that
+// crashes must never be the reason the suite is red, and must never be counted as a pass.
+const shotsOnly = args.includes('--shots');
 
 // Scripts that fail today for a reason we have recorded. A failure here does not
 // break the gate, but a pass does: the entry has to be removed so the file keeps
@@ -49,6 +53,7 @@ const scripts = scriptDirs
     const src = readFileSync(path.join(root, f), 'utf8');
     return /from ['"]playwright['"]|require\(['"]playwright['"]\)/.test(src);
   })
+  .filter((f) => (shotsOnly ? AUDITS.has(f) : !AUDITS.has(f)))
   .filter((f) => !only || typeof only !== 'string' || only.split(',').some((p) => f.includes(p.trim())))
   .sort();
 
@@ -171,7 +176,13 @@ for (const script of scripts) {
   // a pass - the worst of the two false lights, since a false green gets trusted.
   // A non-zero exit that is not 2 still fails: printing SKIP must not hide a crash.
   const skipLines = (out.match(/^SKIP /gm) || []).length;
-  const skipped = skipLines > 0 && (code === 0 || code === 2);
+  const passLines = (out.match(/^PASS /gm) || []).length;
+  const countMatch = out.match(/(\d+)\s+passed,\s*(\d+)\s+failed/);
+  const anyPassed = passLines > 0 || (countMatch ? Number(countMatch[1]) > 0 : false);
+  // A script that ran and passed checks is a PASS with skipped checks, never a SKIP:
+  // readiness opens the map on a desktop viewport and then skips its locked-station
+  // check, and calling that "skipped" hides a real pass.
+  const skipped = skipLines > 0 && !anyPassed && (code === 0 || code === 2);
   const failed = !skipped && (signal === 'SIGKILL' || code !== 0);
   const known = knownFailures[script];
   let status = skipped ? 'SKIP' : failed ? 'FAIL' : 'PASS';
