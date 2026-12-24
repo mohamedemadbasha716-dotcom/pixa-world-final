@@ -36,11 +36,14 @@ function humanReason(text?: string): string {
 
 export default function WorldAuthGate({
   state,
+  world,
   message,
   warning,
   onRetry,
 }: {
   state: WorldGateState;
+  /** اسم العالم اللي البوابة دي بتحرسه، عشان الشاشة تقول أي باب وقف */
+  world: string;
   message?: string;
   warning?: string;
   onRetry?: () => void;
@@ -49,12 +52,14 @@ export default function WorldAuthGate({
     <main className="language-world opening-world" dir="rtl" aria-busy={state === 'checking'}>
       {state === 'login' ? (
         <section>
+          <p className="gate-world-label">رحلة {world}</p>
           <h1>سجّل دخولك للمتابعة</h1>
           <p role="status">{message}</p>
           <Link href="/login">دخول المنصة</Link>
         </section>
       ) : state === 'failed' ? (
         <section>
+          <p className="gate-world-label">رحلة {world}</p>
           <h1>مش قادرين نفتح الرحلة</h1>
           <p role="alert">{humanReason(warning || message)}</p>
           <button type="button" onClick={onRetry}>إعادة المحاولة</button>
