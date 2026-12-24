@@ -170,7 +170,7 @@ const cursor=(fake:any,lessonId:string)=>{const a=[...fake.attempts.values()].fi
  // that stage's card rather than at the top of the lesson.
  attempt.index=third;
  await page.reload();
- await page.waitForSelector('[data-unit]');
+ try{await page.waitForSelector('[data-unit]',{timeout:15000})}catch(e){console.log('NO UNITS AFTER RESUME RELOAD url=',page.url(),'text=',(await page.locator('body').innerText()).slice(0,300));throw e}
  await page.click('[data-unit="1"]');
  try{await page.waitForSelector('.tw',{timeout:8000})}catch(e){console.log('NO CARD AFTER RESUME',(await page.locator('main').first().innerText()).slice(0,500));throw e}
  await nextGraded(page);
