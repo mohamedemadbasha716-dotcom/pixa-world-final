@@ -22,7 +22,12 @@ const flag = (name) => {const i = args.indexOf(name); return i === -1 ? null : (
 const only = flag('--only');
 const urlArg = flag('--url');
 const port = Number(flag('--port') || process.env.QA_PORT || 3114);
-const baseUrl = typeof urlArg === 'string' ? urlArg : `http://127.0.0.1:${port}`;
+// localhost, not 127.0.0.1: Next's dev server only hydrates the client for the origin it
+// considers its own, and at 127.0.0.1 the page renders its server HTML and never runs a line
+// of React - no effects, no timers, no auth call. Every "environment" failure tonight was
+// this: at 127.0.0.1 the Chinese world spins on «بنتحقق» forever, at localhost it resolves in
+// nine seconds to its own message and a login link.
+const baseUrl = typeof urlArg === 'string' ? urlArg : `http://localhost:${port}`;
 const perScriptTimeoutMs = Number(process.env.QA_TIMEOUT_MS || 240_000);
 const bootTimeoutMs = Number(process.env.QA_BOOT_TIMEOUT_MS || 240_000);
 
