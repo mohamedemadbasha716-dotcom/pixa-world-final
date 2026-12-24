@@ -6865,43 +6865,57 @@ const data:Record<string,TeachingItem[]>={
    "text": "Saturday",
    "ar": "السبت",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/saturday.webp"
+   }
   },
   {
    "text": "Sunday",
    "ar": "الحد",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/sunday.webp"
+   }
   },
   {
    "text": "Monday",
    "ar": "الاتنين",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/monday.webp"
+   }
   },
   {
    "text": "Tuesday",
    "ar": "التلات",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/tuesday.webp"
+   }
   },
   {
    "text": "Wednesday",
    "ar": "الأربع",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/wednesday.webp"
+   }
   },
   {
    "text": "Thursday",
    "ar": "الخميس",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/thursday.webp"
+   }
   },
   {
    "text": "Friday",
    "ar": "الجمعة",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/friday.webp"
+   }
   },
   {
    "text": "breakfast",
@@ -6997,25 +7011,33 @@ const data:Record<string,TeachingItem[]>={
   "text": "spring",
   "ar": "الربيع",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/spring.webp"
+   }
  },
  {
   "text": "summer",
   "ar": "الصيف",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/summer.webp"
+   }
  },
  {
   "text": "fall",
   "ar": "الخريف",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/fall.webp"
+   }
  },
  {
   "text": "winter",
   "ar": "الشتا",
   "kind": "word",
-  "art": {}
+  "art": {
+    "img": "illustrated/winter.webp"
+   }
  },
  {
   "text": "sunny",
