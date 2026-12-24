@@ -12,6 +12,16 @@ const maxSteps = Number(process.env.QA_MAX_STEPS || 60);
 let pass = 0, fail = 0;
 const ok = (c: boolean, m: string) => { console.log((c ? 'PASS ' : 'FAIL ') + m); c ? pass++ : fail++; };
 
+// THIS SCRIPT IS THE ONLY THING IN THE REPO THAT PROVES A LESSON OPENS AND COMPLETES END TO
+// END, AND IT HAS NEVER ONCE DONE THAT. It needs a confirmed member account and CI has none, so
+// it used to drive a browser until it failed - 1,906 seconds on 23 Dec, 79 per cent of the whole
+// suite's run time. It now says so in the first second instead. This is a debt, not a disabled
+// test: the day QA_EMAIL and QA_PASSWORD exist, this is the first thing that must go green.
+if (!email || !password) {
+  console.log('SKIP lesson-full: needs QA_EMAIL and QA_PASSWORD (a confirmed member). This script is the only end-to-end proof that a lesson opens and completes, and it has never run.');
+  process.exit(2);
+}
+
 const br = await chromium.launch();
 const ctx = await br.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
 const pg = await ctx.newPage();

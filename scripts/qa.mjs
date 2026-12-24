@@ -123,16 +123,33 @@ async function waitForApp(deadline) {
 
 function run(cmd, argv, opts = {}) {
   return new Promise((resolve) => {
-    const child = spawn(cmd, argv, {cwd: root, stdio: ['ignore', 'pipe', 'pipe'], env: {...process.env, ...opts.env}});
+    // detached: the script gets its own process group, so the kill below takes its children
+    // with it. A script that spawns its own browser used to survive the ceiling and run for
+    // 1,906 seconds against a 240-second limit while the runner waited for a pipe to close.
+    const child = spawn(cmd, argv, {cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true, env: {...process.env, ...opts.env}});
     let out = '';
+    let settled = false;
+    let timer = null, backstop = null;
+    const killGroup = () => {
+      try { process.kill(-child.pid, 'SIGKILL'); } catch { try { child.kill('SIGKILL'); } catch {} }
+    };
+    const finish = (res) => {
+      if (settled) return;
+      settled = true;
+      if (timer) clearTimeout(timer);
+      if (backstop) clearTimeout(backstop);
+      resolve(res);
+    };
     child.stdout.on('data', (d) => { out += d; if (opts.echo) process.stdout.write(d); });
     child.stderr.on('data', (d) => { out += d; if (opts.echo) process.stderr.write(d); });
-    let timer = null;
-    if (opts.timeoutMs) timer = setTimeout(() => { child.kill('SIGKILL'); }, opts.timeoutMs);
-    child.on('close', (code, signal) => {
-      if (timer) clearTimeout(timer);
-      resolve({code, signal, out});
-    });
+    if (opts.timeoutMs) {
+      timer = setTimeout(killGroup, opts.timeoutMs);
+      // Two independent mechanisms on purpose: even if the group survives or a pipe stays open
+      // and 'close' never fires, the runner stops waiting and reports the ceiling as a failure.
+      // A limit that does not limit is worse than no limit, because it says the suite is bounded.
+      backstop = setTimeout(() => { killGroup(); finish({code: null, signal: 'SIGKILL', out, hardTimeout: true}); }, opts.timeoutMs + 5000);
+    }
+    child.on('close', (code, signal) => finish({code, signal, out}));
   });
 }
 
