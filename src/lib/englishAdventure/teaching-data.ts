@@ -6695,69 +6695,77 @@ const data:Record<string,TeachingItem[]>={
   }
  ],
  "g3u4l1": [
-  {
-   "text": "happy",
-   "ar": "مبسوط",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/happy.webp"
-   }
-  },
-  {
-   "text": "sad",
-   "ar": "زعلان",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/sad.webp"
-   }
-  },
-  {
-   "text": "tired",
-   "ar": "تعبان",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/tired.webp"
-   }
-  },
-  {
-   "text": "excited",
-   "ar": "متحمّس",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "scared",
-   "ar": "خايف",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "angry",
-   "ar": "غضبان",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "bored",
-   "ar": "زهقان",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "I am happy.",
-   "ar": "أنا مبسوط.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/happy.webp"
-   }
-  },
-  {
-   "text": "The story is funny.",
-   "ar": "الحكاية مضحكة.",
-   "kind": "sentence",
-   "art": {}
+ {
+  "text": "happy",
+  "ar": "مبسوط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/happy-g3.webp"
   }
- ],
+ },
+ {
+  "text": "sad",
+  "ar": "زعلان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sad-g3.webp"
+  }
+ },
+ {
+  "text": "tired",
+  "ar": "تعبان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/tired-g3.webp"
+  }
+ },
+ {
+  "text": "excited",
+  "ar": "متحمّس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/excited-g3.webp"
+  }
+ },
+ {
+  "text": "scared",
+  "ar": "خايف",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/scared-g3.webp"
+  }
+ },
+ {
+  "text": "angry",
+  "ar": "غضبان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/angry-g3.webp"
+  }
+ },
+ {
+  "text": "bored",
+  "ar": "زهقان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bored-g3.webp"
+  }
+ },
+ {
+  "text": "I am happy.",
+  "ar": "أنا مبسوط.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/happy-g3.webp"
+  }
+ },
+ {
+  "text": "The story is funny.",
+  "ar": "الحكاية مضحكة.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g3u5l1": [
   {
    "text": "share",
