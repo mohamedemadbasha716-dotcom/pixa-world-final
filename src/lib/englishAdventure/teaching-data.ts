@@ -6111,147 +6111,147 @@ const data:Record<string,TeachingItem[]>={
   }
  ],
  "g3u8l1": [
-  {
-   "text": "healthy",
-   "ar": "صحي",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "unhealthy",
-   "ar": "غير صحي",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "vegetables",
-   "ar": "خضار",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "fruit",
-   "ar": "فاكهة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/apple.webp"
-   }
-  },
-  {
-   "text": "bread",
-   "ar": "عيش",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/bread.webp"
-   }
-  },
-  {
-   "text": "milk",
-   "ar": "لبن",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/milk.webp"
-   }
-  },
-  {
-   "text": "water",
-   "ar": "مياه",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/water.webp"
-   }
-  },
-  {
-   "text": "exercise",
-   "ar": "تمرين",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "Vegetables are healthy.",
-   "ar": "الخضار صحية.",
-   "kind": "sentence",
-   "art": {}
-  },
-  {
-   "text": "I drink water every day.",
-   "ar": "بشرب مياه كل يوم.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/water.webp"
-   }
+ {
+  "text": "healthy",
+  "ar": "صحي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "unhealthy",
+  "ar": "غير صحي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "vegetables",
+  "ar": "خضار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fruit",
+  "ar": "فاكهة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/fruit.webp"
   }
- ],
+ },
+ {
+  "text": "bread",
+  "ar": "عيش",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bread.webp"
+  }
+ },
+ {
+  "text": "milk",
+  "ar": "لبن",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/milk.webp"
+  }
+ },
+ {
+  "text": "water",
+  "ar": "مياه",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/water.webp"
+  }
+ },
+ {
+  "text": "exercise",
+  "ar": "تمرين",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Vegetables are healthy.",
+  "ar": "الخضار صحية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I drink water every day.",
+  "ar": "بشرب مياه كل يوم.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/water.webp"
+  }
+ }
+],
  "g3u9l1": [
-  {
-   "text": "hero",
-   "ar": "بطل",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "brave",
-   "ar": "شجاع",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "kind",
-   "ar": "طيب",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "strong",
-   "ar": "قوي",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "helpful",
-   "ar": "متعاون",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/giving-hands.webp"
-   }
-  },
-  {
-   "text": "policeman",
-   "ar": "شرطي",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "doctor",
-   "ar": "دكتور",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/doctor.webp"
-   }
-  },
-  {
-   "text": "teacher",
-   "ar": "معلّم",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/teacher.webp"
-   }
-  },
-  {
-   "text": "The doctor helps people.",
-   "ar": "الدكتور بيساعد الناس.",
-   "kind": "sentence",
-   "art": {}
-  },
-  {
-   "text": "My teacher is kind.",
-   "ar": "معلّمي طيب.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/teacher.webp"
-   }
+ {
+  "text": "hero",
+  "ar": "بطل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "brave",
+  "ar": "شجاع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "kind",
+  "ar": "طيب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "strong",
+  "ar": "قوي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "helpful",
+  "ar": "متعاون",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/helpful.webp"
   }
- ],
+ },
+ {
+  "text": "policeman",
+  "ar": "شرطي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "doctor",
+  "ar": "دكتور",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/doctor.webp"
+  }
+ },
+ {
+  "text": "teacher",
+  "ar": "معلّم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/teacher.webp"
+  }
+ },
+ {
+  "text": "The doctor helps people.",
+  "ar": "الدكتور بيساعد الناس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "My teacher is kind.",
+  "ar": "معلّمي طيب.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/teacher.webp"
+  }
+ }
+],
  "g3u10l1": [
   {
    "text": "computer",
@@ -7247,79 +7247,79 @@ const data:Record<string,TeachingItem[]>={
   }
  ],
  "g1u12l1": [
-  {
-   "text": "sunny",
-   "ar": "مشمس",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/sunny.webp"
-   }
-  },
-  {
-   "text": "park",
-   "ar": "جنينة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/park.webp"
-   }
-  },
-  {
-   "text": "apple",
-   "ar": "تفاحة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/apple.webp"
-   }
-  },
-  {
-   "text": "happy",
-   "ar": "مبسوط",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/happy.webp"
-   }
-  },
-  {
-   "text": "sad",
-   "ar": "زعلان",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/sad.webp"
-   }
-  },
-  {
-   "text": "smile",
-   "ar": "يبتسم",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/smile.webp"
-   }
-  },
-  {
-   "text": "friend",
-   "ar": "صاحب",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/family.webp"
-   }
-  },
-  {
-   "text": "This is my friend.",
-   "ar": "ده صاحبي.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/family.webp"
-   }
-  },
-  {
-   "text": "We are happy.",
-   "ar": "إحنا مبسوطين.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/happy.webp"
-   }
+ {
+  "text": "sunny",
+  "ar": "مشمس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sunny.webp"
   }
- ],
+ },
+ {
+  "text": "park",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "apple",
+  "ar": "تفاحة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/apple.webp"
+  }
+ },
+ {
+  "text": "happy",
+  "ar": "مبسوط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ },
+ {
+  "text": "sad",
+  "ar": "زعلان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sad.webp"
+  }
+ },
+ {
+  "text": "smile",
+  "ar": "يبتسم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/smile.webp"
+  }
+ },
+ {
+  "text": "friend",
+  "ar": "صاحب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/friend.webp"
+  }
+ },
+ {
+  "text": "This is my friend.",
+  "ar": "ده صاحبي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/family.webp"
+  }
+ },
+ {
+  "text": "We are happy.",
+  "ar": "إحنا مبسوطين.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/happy.webp"
+  }
+ }
+],
  "g1u2l1": [
   {
    "text": "red",
@@ -8731,109 +8731,109 @@ const data:Record<string,TeachingItem[]>={
   }
  ],
  "g2u6l1": [
-  {
-   "text": "kitchen",
-   "ar": "مطبخ",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/kitchen.webp"
-   }
-  },
-  {
-   "text": "living room",
-   "ar": "أوضة القعدة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/living-room.webp"
-   }
-  },
-  {
-   "text": "bedroom",
-   "ar": "أوضة النوم",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/bedroom.webp"
-   }
-  },
-  {
-   "text": "bathroom",
-   "ar": "حمّام",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/bathroom.webp"
-   }
-  },
-  {
-   "text": "sofa",
-   "ar": "كنبة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/sofa.webp"
-   }
-  },
-  {
-   "text": "house",
-   "ar": "بيت",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/house.webp"
-   }
-  },
-  {
-   "text": "dining room",
-   "ar": "أوضة السفرة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/dining-room.webp"
-   }
-  },
-  {
-   "text": "garden",
-   "ar": "جنينة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/garden.webp"
-   }
-  },
-  {
-   "text": "chair",
-   "ar": "كرسي",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/chair.webp"
-   }
-  },
-  {
-   "text": "chin",
-   "ar": "دقن",
-   "kind": "word",
-   "art": {}
-  },
-  {
-   "text": "lunch",
-   "ar": "غداء",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/rice.webp"
-   }
-  },
-  {
-   "text": "There is a kitchen in my house.",
-   "ar": "في مطبخ في بيتي.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/kitchen.webp"
-   }
-  },
-  {
-   "text": "There is a bed in my room.",
-   "ar": "في سرير في أوضتي.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/bed.webp"
-   }
+ {
+  "text": "kitchen",
+  "ar": "مطبخ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/kitchen.webp"
   }
- ],
+ },
+ {
+  "text": "living room",
+  "ar": "أوضة القعدة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/living-room.webp"
+  }
+ },
+ {
+  "text": "bedroom",
+  "ar": "أوضة النوم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bedroom.webp"
+  }
+ },
+ {
+  "text": "bathroom",
+  "ar": "حمّام",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bathroom.webp"
+  }
+ },
+ {
+  "text": "sofa",
+  "ar": "كنبة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sofa.webp"
+  }
+ },
+ {
+  "text": "house",
+  "ar": "بيت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/house.webp"
+  }
+ },
+ {
+  "text": "dining room",
+  "ar": "أوضة السفرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/dining-room.webp"
+  }
+ },
+ {
+  "text": "garden",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/garden.webp"
+  }
+ },
+ {
+  "text": "chair",
+  "ar": "كرسي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/chair.webp"
+  }
+ },
+ {
+  "text": "chin",
+  "ar": "دقن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "lunch",
+  "ar": "غداء",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/lunch.webp"
+  }
+ },
+ {
+  "text": "There is a kitchen in my house.",
+  "ar": "في مطبخ في بيتي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/kitchen.webp"
+  }
+ },
+ {
+  "text": "There is a bed in my room.",
+  "ar": "في سرير في أوضتي.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/bed.webp"
+  }
+ }
+],
  "g2u1l1": [
  {
   "text": "teacher",
