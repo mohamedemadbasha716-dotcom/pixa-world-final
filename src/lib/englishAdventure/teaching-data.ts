@@ -6631,71 +6631,71 @@ const data:Record<string,TeachingItem[]>={
   }
  ],
  "g3u3l1": [
-  {
-   "text": "house",
-   "ar": "بيت",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/house.webp"
-   }
-  },
-  {
-   "text": "park",
-   "ar": "جنينة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/park.webp"
-   }
-  },
-  {
-   "text": "library",
-   "ar": "مكتبة",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/library.webp"
-   }
-  },
-  {
-   "text": "supermarket",
-   "ar": "سوبر ماركت",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/shop.webp"
-   }
-  },
-  {
-   "text": "museum",
-   "ar": "متحف",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/museum.webp"
-   }
-  },
-  {
-   "text": "train station",
-   "ar": "محطة القطر",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/train.webp"
-   }
-  },
-  {
-   "text": "Let's go to the park.",
-   "ar": "يلا نروح الجنينة.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/park.webp"
-   }
-  },
-  {
-   "text": "The library is big.",
-   "ar": "المكتبة كبيرة.",
-   "kind": "sentence",
-   "art": {
-    "img": "illustrated/library.webp"
-   }
+ {
+  "text": "house",
+  "ar": "بيت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/house.webp"
   }
- ],
+ },
+ {
+  "text": "park",
+  "ar": "جنينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "library",
+  "ar": "مكتبة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/library.webp"
+  }
+ },
+ {
+  "text": "supermarket",
+  "ar": "سوبر ماركت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/supermarket-g3.webp"
+  }
+ },
+ {
+  "text": "museum",
+  "ar": "متحف",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/museum.webp"
+  }
+ },
+ {
+  "text": "train station",
+  "ar": "محطة القطر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/train-station-g3.webp"
+  }
+ },
+ {
+  "text": "Let's go to the park.",
+  "ar": "يلا نروح الجنينة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/park.webp"
+  }
+ },
+ {
+  "text": "The library is big.",
+  "ar": "المكتبة كبيرة.",
+  "kind": "sentence",
+  "art": {
+   "img": "illustrated/library.webp"
+  }
+ }
+],
  "g3u4l1": [
  {
   "text": "happy",
