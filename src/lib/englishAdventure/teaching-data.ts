@@ -135,6 +135,2894 @@ const data:Record<string,TeachingItem[]>={
   "art": {}
  }
 ],
+ "g6u12l1": [
+ {
+  "text": "library",
+  "ar": "مكتبة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/library.webp"
+  }
+ },
+ {
+  "text": "stacks",
+  "ar": "أكوام / رفوف متراكمة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/stacks.webp"
+  }
+ },
+ {
+  "text": "dust",
+  "ar": "تراب / غبار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "storage",
+  "ar": "مخزن",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/storage.webp"
+  }
+ },
+ {
+  "text": "rusty",
+  "ar": "مصدّي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/rusty.webp"
+  }
+ },
+ {
+  "text": "clinked",
+  "ar": "رنّ (صوت معدن بيخبط في معدن)",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "creak",
+  "ar": "صرير",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "cracks",
+  "ar": "شقوق",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cracks.webp"
+  }
+ },
+ {
+  "text": "handwritten",
+  "ar": "مكتوب بالإيد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "windmill",
+  "ar": "طاحونة هوا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/windmill.webp"
+  }
+ },
+ {
+  "text": "pipe",
+  "ar": "ماسورة / أنبوب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pipe.webp"
+  }
+ },
+ {
+  "text": "clogged",
+  "ar": "مسدود",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/clogged.webp"
+  }
+ },
+ {
+  "text": "plumber",
+  "ar": "سبّاك",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/plumber.webp"
+  }
+ },
+ {
+  "text": "fountain",
+  "ar": "نافورة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/fountain.webp"
+  }
+ },
+ {
+  "text": "treasure",
+  "ar": "كنز",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/treasure.webp"
+  }
+ },
+ {
+  "text": "volunteers",
+  "ar": "متطوعين",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/volunteers.webp"
+  }
+ },
+ {
+  "text": "town",
+  "ar": "بلدة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/town.webp"
+  }
+ },
+ {
+  "text": "In the heart of a small town known for its colorful markets and friendly people, there stood an old library with locked doors and shuttered windows.",
+  "ar": "في قلب بلدة صغيرة مشهورة بأسواقها الملونة وناسها الطيبين، كانت واقفة مكتبة قديمة بأبواب مقفولة وشبابيك مقفولة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Dust gathered on its steps, and most people had forgotten it was even there.",
+  "ar": "التراب اتجمع على سلالمها، ومعظم الناس نسوا إنها أصلاً موجودة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "One warm afternoon, Adam, Lara, Ziad, Hana, and Fady were helping their teacher clean the school's storage room.",
+  "ar": "في يوم بعد الضهر دافي، آدم ولارا وزياد وهنا وفادي كانوا بيساعدوا مدرسهم ينضفوا مخزن المدرسة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "As Ziad moved an old desk, a rusty object clinked onto the floor.",
+  "ar": "ولما زياد حرّك مكتب قديم، حاجة مصدّية رنّت على الأرض.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Look, there's something shiny in the back of the desk.",
+  "ar": "بصّوا، فيه حاجة لامعة في ضهر المكتب.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It's a key!\" Lara exclaimed, holding it up.",
+  "ar": "دي مفتاح!\" لارا قالت وهي شايلاه لفوق.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It was large and bronze, with a tag that read: Library.",
+  "ar": "كان كبير ومعدني بلون البرونز، وعليه لوحة مكتوب عليها: مكتبة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Do you think it could open the old library in the square?\" Hana whispered.",
+  "ar": "تفتكروا يفتح المكتبة القديمة اللي في الميدان؟\" هنا همست.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The friends exchanged excited looks.",
+  "ar": "الأصحاب بادّلوا نظرات متحمسة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "After school, they hurried to the library's heavy wooden doors.",
+  "ar": "بعد المدرسة، جروا على أبواب المكتبة الخشب الثقيلة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Fady slid the key into the lock.",
+  "ar": "فادي دخّل المفتاح في القفل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "With a deep creak, the door was open.",
+  "ar": "بصرير عميق، الباب اتفتح.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They stepped into a big room full of tall shelves.",
+  "ar": "دخلوا أوضة كبيرة مليانة رفوف عالية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Dusty books filled every space, and the air smelled of paper and history.",
+  "ar": "كتب مليانة تراب كانت ماليا كل حتة، والهوا فيه ريحة ورق وتاريخ.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Sunlight streamed through cracks in the shutters, lighting up stacks of forgotten knowledge.",
+  "ar": "نور الشمس دخل من شقوق الشبابيك، ونوّر أكوام معرفة منسية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Look at these maps!\" Ziad called, unrolling a sheet of paper showing rivers, mountains, and villages from long ago.",
+  "ar": "بصّوا على الخرايط دي!\" زياد نادى وهو بيفرد ورقة فيها أنهار وجبال وقرى من زمان.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Lara found a collection of handwritten letters tied with a ribbon.",
+  "ar": "لارا لقيت مجموعة جوابات مكتوبة بالإيد، مربوطة بشريطة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These are from travelers,\" she said, eyes wide.",
+  "ar": "دول من مسافرين،\" قالت وعينيها اتفتحت من الدهشة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They describe places I've never heard of.",
+  "ar": "بيوصفوا أماكن عمري ما سمعت عنها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Adam pulled a thick book from the shelf.",
+  "ar": "آدم سحب كتاب تخين من الرف.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Inside were diagrams for simple machines and science experiments.",
+  "ar": "جواه كانت فيه رسومات لماكينات بسيطة وتجارب علمية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We could actually make some of these,\" he said.",
+  "ar": "إحنا فعلاً نقدر نعمل بعض الحاجات دي،\" قال.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Over the next week, the friends met in the library every afternoon.",
+  "ar": "على مدى الأسبوع اللي بعده، الأصحاب اتقابلوا في المكتبة كل بعد ضهر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They read about plants that could clean water, built a small windmill from one of the diagrams, and learned about historical events that shaped their town.",
+  "ar": "قرأوا عن نباتات بتنضف المية، وعملوا طاحونة هوا صغيرة من واحدة من الرسومات، واتعلموا عن أحداث تاريخية شكّلت بلدهم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "One day, Hana noticed the fountain in the town square wasn't working.",
+  "ar": "في يوم، هنا لاحظت إن النافورة اللي في ميدان البلدة مش شغالة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Using a guide from the library, they figured out the problem was a clogged pipe.",
+  "ar": "باستخدام دليل من المكتبة، عرفوا إن المشكلة ماسورة مسدودة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "With the help of a local plumber, they fixed it.",
+  "ar": "بمساعدة سبّاك من البلد، صلّحوها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Soon, the fountain's water sparkled in the sunlight, and the townspeople cheered.",
+  "ar": "بعد شوية، مية النافورة لمعت في نور الشمس، وأهل البلدة هلّلوا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Word spread quickly about the children's discoveries.",
+  "ar": "الكلام انتشر بسرعة عن اكتشافات الأطفال.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The school principal visited the library, surprised to see it alive again.",
+  "ar": "ناظر المدرسة زار المكتبة، ومتفاجئ إنها رجعت للحياة تاني.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "This place is a treasure,\" he said.",
+  "ar": "المكان ده كنز،\" قال.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It should be open to everyone.",
+  "ar": "لازم يكون مفتوح للكل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Let's ask the townspeople to help; we can all work together to fix it,\" Adam said.",
+  "ar": "خلينا نطلب من أهل البلدة يساعدوا؛ كلنا نقدر نشتغل مع بعض نصلّحها،\" آدم قال.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "With the town's help, the library was cleaned, repaired, and reopened.",
+  "ar": "بمساعدة البلدة، المكتبة اتنضفت واتصلحت واتفتحت تاني.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The friends became its first official volunteers, helping others find books, maps, and ideas.",
+  "ar": "الأصحاب بقوا أول متطوعين رسميين فيها، بيساعدوا غيرهم يلاقوا كتب وخرايط وأفكار.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "As they stood together at the reopening ceremony, Fady smiled.",
+  "ar": "وهم واقفين مع بعض في حفل إعادة الافتتاح، فادي ابتسم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We thought the key only opened a door,\" he said, \"but it actually opened our minds.",
+  "ar": "إحنا كنا فاكرين إن المفتاح فتح باب بس،\" قال، \"بس هو فعلاً فتح عقولنا.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u11l1": [
+ {
+  "text": "monorail",
+  "ar": "مونوريل / قطار على قضيب واحد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/monorail.webp"
+  }
+ },
+ {
+  "text": "electric bus",
+  "ar": "أتوبيس كهربائي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/electric-bus.webp"
+  }
+ },
+ {
+  "text": "ticket machine",
+  "ar": "ماكينة تذاكر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/ticket-machine.webp"
+  }
+ },
+ {
+  "text": "elevator",
+  "ar": "أسانسير / مصعد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/elevator.webp"
+  }
+ },
+ {
+  "text": "escalator",
+  "ar": "سلم كهربائي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/escalator.webp"
+  }
+ },
+ {
+  "text": "digital screen",
+  "ar": "شاشة رقمية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/digital-screen.webp"
+  }
+ },
+ {
+  "text": "pay by card",
+  "ar": "يدفع بالكارت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pay-by-card.webp"
+  }
+ },
+ {
+  "text": "smart doors",
+  "ar": "أبواب ذكية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/smart-doors.webp"
+  }
+ },
+ {
+  "text": "announcement",
+  "ar": "إعلان / بلاغ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "passengers",
+  "ar": "ركاب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/passengers.webp"
+  }
+ },
+ {
+  "text": "eco-friendly",
+  "ar": "صديق للبيئة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pollution",
+  "ar": "تلوث",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pollute.webp"
+  }
+ },
+ {
+  "text": "self-driving",
+  "ar": "بيسوق نفسه / ذاتي القيادة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "renewable energy",
+  "ar": "طاقة متجددة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/renewable-energy.webp"
+  }
+ },
+ {
+  "text": "Egypt is changing the way people travel.",
+  "ar": "مصر بتغيّر طريقة سفر الناس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "If these new transportation systems continue to grow in Cairo and Giza, the cities will become faster, cleaner, and smarter.",
+  "ar": "لو أنظمة المواصلات الجديدة دي فضلت تكبر في القاهرة والجيزة، المدينتين هيبقوا أسرع وأنضف وأذكى.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "One exciting project is the monorail, a train that runs on a single track above the ground.",
+  "ar": "مشروع مثير هو المونوريل، قطار بيمشي على قضيب واحد فوق الأرض.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It will connect important places quickly.",
+  "ar": "هيربط الأماكن المهمة بسرعة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "At each station, passengers will find ticket machines, digital screens, and announcements.",
+  "ar": "في كل محطة، الركاب هيلاقوا ماكينات تذاكر وشاشات رقمية وإعلانات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Some stations also have elevators and escalators, so people will travel more easily.",
+  "ar": "بعض المحطات كمان فيها أسانسيرات وسلالم كهربائية، فالناس هتسافر بسهولة أكتر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Passengers must buy a ticket and listen to announcements.",
+  "ar": "الركاب لازم يشتروا تذكرة ويسمعوا الإعلانات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They mustn't block the smart doors.",
+  "ar": "ماينفعش يسدّوا الأبواب الذكية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The electric bus will help the environment because it runs on electricity and makes no smoke.",
+  "ar": "الأتوبيس الكهربائي هيساعد البيئة لأنه بيمشي بالكهربا ومايطلعش دُخان.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Passengers will be able to pay by card or phone.",
+  "ar": "الركاب هيقدروا يدفعوا بالكارت أو الموبايل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The bus has smart doors and bright LED lights.",
+  "ar": "الأتوبيس فيه أبواب ذكية وإضاءة LED قوية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "People will stay safe if they stand or sit properly, but they won't follow the rules if they eat or drink on the bus.",
+  "ar": "الناس هتفضل في أمان لو وقفوا أو قعدوا صح، بس مش هيتبعوا القواعد لو أكلوا أو شربوا في الأتوبيس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "With the monorail and electric buses, Egypt will move smartly into the future.",
+  "ar": "بالمونوريل والأتوبيسات الكهربائية، مصر هتتحرك بذكاء ناحية المستقبل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In the future, people will travel in smarter and cleaner ways.",
+  "ar": "في المستقبل، الناس هتسافر بطرق أذكى وأنضف.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Many new vehicles are becoming eco-friendly, which means they do not harm the environment.",
+  "ar": "عربيات جديدة كتير بقت صديقة للبيئة، ومعنى ده إنها مش بتضر البيئة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "For example, electric buses and trains use less fuel and make less noise.",
+  "ar": "مثلًا، الأتوبيسات والقطارات الكهربائية بتستخدم وقود أقل وبتعمل دوشة أقل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "This helps reduce pollution in cities and keeps the air fresh for everyone.",
+  "ar": "ده بيساعد إن التلوث يقل في المدن، وبيخلي الهوا نضيف للكل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Some cars today are even self-driving.",
+  "ar": "بعض العربيات النهاردة كمان بقت بتسوق نفسها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These cars use cameras and computers to move safely on the road without a driver.",
+  "ar": "العربيات دي بتستخدم كاميرات وكمبيوتر عشان تتحرك بأمان على الطريق من غير سواق.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They can stop at red lights, slow down for people on foot, and avoid accidents.",
+  "ar": "بتقدر تقف عند الإشارة الحمرا، وتهدي للناس اللي ماشية على رجليها، وتتجنب الحوادث.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In the future, self-driving cars may help people travel more safely and easily.",
+  "ar": "في المستقبل، العربيات اللي بتسوق نفسها ممكن تساعد الناس يسافروا بأمان وسهولة أكتر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Many countries are also using renewable energy to power their transportation.",
+  "ar": "بلاد كتير كمان بتستخدم طاقة متجددة عشان تشغّل مواصلاتها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Renewable energy comes from natural sources like the sun, wind, and water.",
+  "ar": "الطاقة المتجددة بتيجي من مصادر طبيعية زي الشمس والرياح والمية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It never runs out and is better for our planet than petrol or diesel.",
+  "ar": "عمرها ما بتخلص، وهي أحسن لكوكبنا من البنزين ولا الديزل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "If everyone chooses eco-friendly transportation and uses renewable energy, the world will become a cleaner and safer place.",
+  "ar": "لو كل واحد اختار مواصلات صديقة للبيئة واستخدم طاقة متجددة، العالم هيبقى مكان أنضف وأكثر أمانًا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Together, we can help reduce pollution and protect Earth for future generations.",
+  "ar": "مع بعض، نقدر نساعد إن التلوث يقل ونحمي الأرض للأجيال الجاية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I want to tell you about my idea for Egypt's future transportation.",
+  "ar": "عايز أحكيلك عن فكرتي لمواصلات مصر في المستقبل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In the future, I imagine Egypt will have faster, cleaner, and smarter ways to travel.",
+  "ar": "في المستقبل، بتخيل إن مصر هيبقى عندها طرق سفر أسرع وأنضف وأذكى.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "There will be underground electric trains that connect cities in just minutes and self-driving buses that carry passengers safely and comfortably.",
+  "ar": "هيبقى فيه قطارات كهربائية تحت الأرض بتربط المدن في دقايق، وأتوبيسات بتسوق نفسها بتنقل الركاب بأمان وراحة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These vehicles will use renewable energy, so the air will be cleaner and the streets quieter, with much less pollution.",
+  "ar": "العربيات دي هتستخدم طاقة متجددة، فالهوا هيبقى أنضف والشوارع أهدى، والتلوث أقل بكتير.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Technology will also make travel easier.",
+  "ar": "التكنولوجيا كمان هتخلي السفر أسهل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Passengers will pay for tickets using smart cards or mobile apps.",
+  "ar": "الركاب هيدفعوا التذاكر بكروت ذكية أو تطبيقات الموبايل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The stations will have digital signs in both English and Arabic to help travelers.",
+  "ar": "المحطات هيبقى فيها لوحات رقمية بالإنجليزي والعربي عشان تساعد المسافرين.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "People must wait in line, mustn't block the doors, and must wear seat belts in cars.",
+  "ar": "الناس لازم يستنوا في الطابور، وماينفعش يسدّوا الأبواب، ولازم يربطوا حزام الأمان في العربيات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "If Egypt builds more eco-friendly transportation, the streets will be less crowded and the environment will be better for everyone.",
+  "ar": "لو مصر بنت مواصلات صديقة للبيئة أكتر، الشوارع هتبقى أقل زحمة والبيئة هتبقى أحسن للكل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I'm really excited about this smart and green future!",
+  "ar": "أنا متحمس جدًا للمستقبل الذكي والأخضر ده!",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u10l1": [
+ {
+  "text": "innovation",
+  "ar": "ابتكار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "extend",
+  "ar": "يمدّ / يوسّع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "textile",
+  "ar": "منسوجات / قماش",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/textile.webp"
+  }
+ },
+ {
+  "text": "manufacture",
+  "ar": "يصنّع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/manufacture.webp"
+  }
+ },
+ {
+  "text": "steel industry",
+  "ar": "صناعة الحديد والصلب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/steel-industry.webp"
+  }
+ },
+ {
+  "text": "power source",
+  "ar": "مصدر طاقة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "industry",
+  "ar": "صناعة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/industry.webp"
+  }
+ },
+ {
+  "text": "self-reliant",
+  "ar": "معتمد على نفسه",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "highway",
+  "ar": "طريق سريع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/highway.webp"
+  }
+ },
+ {
+  "text": "infrastructure",
+  "ar": "بنية تحتية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "determination",
+  "ar": "عزيمة / إصرار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "goods",
+  "ar": "بضايع / سلع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/goods.webp"
+  }
+ },
+ {
+  "text": "industrial",
+  "ar": "صناعي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Egypt has started new infrastructure projects in recent years.",
+  "ar": "مصر بدأت مشروعات بنية تحتية جديدة في السنين الأخيرة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These are projects and services, such as transportation and power supplies, that the country uses in order to work effectively.",
+  "ar": "دي مشروعات وخدمات، زي المواصلات وإمدادات الكهربا، البلد بيستخدمها عشان يشتغل بكفاءة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In the past, roads were narrow, often crowded, and traveling between cities took a long time.",
+  "ar": "في الماضي، الطرق كانت ضيقة ومزدحمة كتير، والسفر بين المدن كان بياخد وقت طويل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "People had to be patient, and transporting goods was slow and difficult.",
+  "ar": "الناس كان لازم تصبر، ونقل البضايع كان بطيء وصعب.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Today, skilled engineers are building modern highways, bridges, and tunnels that connect all parts of the country.",
+  "ar": "النهاردة، مهندسين شاطرين بيبنوا طرق سريعة وكباري وأنفاق حديثة بتربط كل أجزاء البلد.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These projects show Egypt's determination to extend its road network and improve daily life.",
+  "ar": "المشروعات دي بتوضح عزيمة مصر إنها توسّع شبكة الطرق وتحسّن الحياة اليومية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The New Administrative Capital, along with the new bridges in Cairo, shows how the nation continues to grow and develop.",
+  "ar": "العاصمة الإدارية الجديدة، مع الكباري الجديدة في القاهرة، بتبيّن إزاي البلد لسه بيكبر ويتطور.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Modern transportation systems allow people to travel faster, transport goods, and reach work and school more easily.",
+  "ar": "أنظمة المواصلات الحديثة بتخلي الناس يسافروا أسرع، وينقلوا البضايع، ويوصلوا الشغل والمدرسة بسهولة أكتر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Every new project not only improves Egypt's economy but also brings the country closer together, making it more connected and prepared for the future.",
+  "ar": "كل مشروع جديد مش بس بيحسّن اقتصاد مصر، كمان بيقرّب أجزاء البلد من بعض، ويخليها أكتر ترابط واستعداد للمستقبل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Egypt's investment in infrastructure shows its efforts towards projects to progress and the well-being of its people.",
+  "ar": "استثمار مصر في البنية التحتية بيوضح مجهوداتها في مشروعات التقدم ورفاهية شعبها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Egypt is becoming one of the strongest industrial countries in Africa and the Middle East.",
+  "ar": "مصر بقت واحدة من أقوى الدول الصناعية في أفريقيا والشرق الأوسط.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In the past, life was very different.",
+  "ar": "في الماضي، الحياة كانت مختلفة خالص.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "People used to depend mainly on farming and small local jobs, and most villages didn't use to have factories or machines.",
+  "ar": "الناس زمان كانوا بيعتمدوا أساسًا على الزراعة والشغل المحلي الصغير، ومعظم القرى ماكانتش فيها مصانع ولا ماكينات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We used to get many products from other countries.",
+  "ar": "كنا بنجيب منتجات كتير من بلاد تانية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Transportation used to be slow, and there were fewer jobs in cities.",
+  "ar": "المواصلات كانت بطيئة، ووظايف المدن كانت أقل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Today, Egypt has changed greatly.",
+  "ar": "النهاردة، مصر اتغيرت كتير.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The textile industry in cities like Mahalla produces high-quality clothes and fabrics.",
+  "ar": "صناعة المنسوجات في مدن زي المحلة بتنتج هدوم وأقمشة عالية الجودة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These products are sold in Egypt and other countries.",
+  "ar": "المنتجات دي بتتباع في مصر وبلاد تانية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The food industry now manufactures many Egyptian products such as pasta, juice, and snacks.",
+  "ar": "صناعة الأكل بقت بتصنّع منتجات مصرية كتير زي المكرونة والعصير والسناكس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Egypt has also developed a strong steel industry, which helps build new roads, bridges, and houses.",
+  "ar": "مصر كمان طوّرت صناعة حديد وصلب قوية، ودي بتساعد في بناء طرق وكباري وبيوت جديدة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "New power sources such as natural gas, solar energy, and wind energy are being used to create clean power for homes and factories.",
+  "ar": "مصادر طاقة جديدة زي الغاز الطبيعي والطاقة الشمسية وطاقة الرياح بتستخدم عشان تولّد كهربا نضيفة للبيوت والمصانع.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These changes have made Egypt more modern and more self-reliant.",
+  "ar": "التغييرات دي خلت مصر أكتر حداثة وأكتر اعتمادًا على نفسها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "As the country builds new factories, more Egyptians find work and contribute to a growing economy.",
+  "ar": "وبناء البلد لمصانع جديدة، مصريين أكتر بيلاقوا شغل وبيساهموا في اقتصاد بيكبر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "People today are proud of their country and how it is developing every day.",
+  "ar": "الناس النهاردة فخورة ببلدها وبإزاي بتتطور كل يوم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Egypt's industries show how a nation can grow stronger when it believes in innovation, hard work, and teamwork.",
+  "ar": "صناعات مصر بتوضح إزاي البلد بيبقى أقوى لما يؤمن بالابتكار والشغل الجاد والعمل الجماعي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The factories that once didn't exist now light up the future for millions.",
+  "ar": "المصانع اللي ماكانتش موجودة زمان بقت النهاردة بتنوّر مستقبل ملايين.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "New Alamein City is one of Egypt's most modern coastal cities.",
+  "ar": "مدينة العلمين الجديدة واحدة من أحدث مدن مصر الساحلية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It lies on the beautiful northern coast, where the blue waters of the Mediterranean Sea meet golden sandy beaches.",
+  "ar": "موجودة على الساحل الشمالي الجميل، حيث مية البحر المتوسط الزرقة بتقابل رمال الشط الذهبية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The city is designed to be a smart place that combines history, beauty, and modern life.",
+  "ar": "المدينة مصممة تبقى مكان ذكي بيجمع بين التاريخ والجمال والحياة الحديثة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Wide roads, green parks, and tall glass buildings make it look like a city of the future.",
+  "ar": "طرق واسعة وجناين خضرا ومباني زجاج عالية بتخليها تبان زي مدينة من المستقبل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Visitors can enjoy peaceful beaches, luxury hotels, and beautiful walkways filled with palm trees.",
+  "ar": "الزوار يقدروا يستمتعوا بشطوط هادية وفنادق فخمة وممشى جميل مليان نخيل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The city also includes universities, shopping centers, and cultural areas that make it more than just a tourist spot; it's a new home for many Egyptians.",
+  "ar": "المدينة كمان فيها جامعات ومراكز تسوق ومناطق ثقافية بتخليها أكتر من مجرد مكان سياحي؛ دي بيت جديد لمصريين كتير.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "New Alamein reflects Egypt's vision for progress, showing how innovation and planning can turn the desert into a modern, lively city full of life.",
+  "ar": "العلمين الجديدة بتعكس رؤية مصر للتقدم، وبتوضح إزاي الابتكار والتخطيط يقدروا يحوّلوا الصحرا لمدينة حديثة مليانة حياة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Luxor Temple is a magnificent ancient complex in the city of Luxor.",
+  "ar": "معبد الأقصر مجمع قديم رائع في مدينة الأقصر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It was built to honor the god Amun and the great pharaohs of Egypt.",
+  "ar": "اتبنى لتكريم الإله آمون والفراعنة العظام بتوع مصر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The temple is known for its giant statues, tall stone columns, and beautiful hieroglyphics.",
+  "ar": "المعبد مشهور بتماثيله العملاقة وأعمدته الحجرية الطويلة والنقوش الهيروغليفية الجميلة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Visitors can walk through its grand gates and imagine life in ancient Egypt.",
+  "ar": "الزوار يقدروا يمشوا من بواباته الكبيرة ويتخيلوا الحياة في مصر القديمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It remains one of the country's most remarkable symbols of history and culture.",
+  "ar": "لسه واحد من أبرز رموز التاريخ والثقافة في البلد.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u9l1": [
+ {
+  "text": "burial",
+  "ar": "دفن",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "archaeologist",
+  "ar": "عالم آثار",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/archaeologist.webp"
+  }
+ },
+ {
+  "text": "mummy",
+  "ar": "مومياء",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mummy.webp"
+  }
+ },
+ {
+  "text": "discovery",
+  "ar": "اكتشاف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "chamber",
+  "ar": "حجرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/chamber.webp"
+  }
+ },
+ {
+  "text": "mystery",
+  "ar": "لغز / سر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "temple",
+  "ar": "معبد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "ruler",
+  "ar": "حاكم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/leader.webp"
+  }
+ },
+ {
+  "text": "monument",
+  "ar": "أثر / نصب تذكاري",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/monument.webp"
+  }
+ },
+ {
+  "text": "border",
+  "ar": "حدود",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "restore",
+  "ar": "يرمّم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/restore.webp"
+  }
+ },
+ {
+  "text": "tour guide",
+  "ar": "مرشد سياحي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/guide.webp"
+  }
+ },
+ {
+  "text": "craftsman",
+  "ar": "حرفي / صانع ماهر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/craftsman.webp"
+  }
+ },
+ {
+  "text": "design",
+  "ar": "تصميم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "discover",
+  "ar": "يكتشف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pattern",
+  "ar": "نقشة / نمط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pattern.webp"
+  }
+ },
+ {
+  "text": "fossil",
+  "ar": "حفرية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/fossil.webp"
+  }
+ },
+ {
+  "text": "skeleton",
+  "ar": "هيكل عظمي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/skeleton.webp"
+  }
+ },
+ {
+  "text": "symbol",
+  "ar": "رمز",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "appreciate",
+  "ar": "يقدّر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "heritage",
+  "ar": "تراث",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "trails",
+  "ar": "دروب / مسارات",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/trails.webp"
+  }
+ },
+ {
+  "text": "In the desert near Minya lies Tuna el-Gebel, a mysterious burial site that has amazed archaeologists for years.",
+  "ar": "في الصحرا قرب المنيا موجود تونة الجبل، مكان دفن غامض بيسحر علماء الآثار من سنين.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The area is famous for its underground chambers and long corridors filled with ancient art.",
+  "ar": "المنطقة مشهورة بحجراتها اللي تحت الأرض والممرات الطويلة المليانة فن قديم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Researchers made many exciting discoveries, including hundreds of mummies of animals, especially preserved birds.",
+  "ar": "الباحثين عملوا اكتشافات كتير مثيرة، منها مئات المومياوات لحيوانات، وخصوصًا طيور محنّطة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The mystery of how ancient Egyptians created such wonderful tombs and preserved animals continues to fascinate visitors.",
+  "ar": "لغز إزاي المصريين القدماء عملوا مقابر رائعة كده وحافظوا على الحيوانات لسه بيسحر الزوار.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Seeing these ancient burial chambers and mummies helps every Egyptian feel proud of their country's rich heritage.",
+  "ar": "شوف الحجرات والمومياوات القديمة دي بيساعد كل مصري يحس بالفخر بتراث بلده الغني.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Far from Egypt's busy cities, the Temple of Dakka has stood quietly for thousands of years in Nubia, near Egypt's southern border.",
+  "ar": "بعيد عن مدن مصر المزدحمة، معبد الدكة واقف بهدوء من آلاف السنين في النوبة، قرب حدود مصر الجنوبية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "This ancient monument has become a symbol of Egypt's long and proud history.",
+  "ar": "الأثر القديم ده بقى رمز لتاريخ مصر الطويل والمشرف.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Over time, Greek and Roman emperors have added new walls and carvings, showing how different cultures have respected Egypt's traditions.",
+  "ar": "مع الوقت، الأباطرة اليونانيين والرومان ضافوا حوائط ونقوش جديدة، وده بيوضّح إزاي ثقافات مختلفة احترمت تقاليد مصر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The temple once stood close to the River Nile, but when the High Dam raised the water level, Egyptian experts have worked carefully to restore it and move every stone to higher ground.",
+  "ar": "المعبد كان زمان قريب من النيل، بس لما السد العالي رفع منسوب المية، الخبراء المصريين اشتغلوا بحرص عشان يرمّموه وينقلوا كل حجر لمكان أعلى.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Welcome to Deir el-Medina, the ancient village where the craftsmen who built the royal tombs once lived.",
+  "ar": "أهلًا بيكم في دير المدينة، القرية القديمة اللي الحرفيين اللي بنوا المقابر الملكية عاشوا فيها زمان.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Skilled workers and artists have lived here with their families.",
+  "ar": "عمال وفنانين شاطرين عاشوا هنا مع عيالهم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They have painted and carved the tombs of the kings in the Valley of the Kings.",
+  "ar": "هم رسموا ونقشوا مقابر الملوك في وادي الملوك.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They've discovered drawings and notes on pieces of pottery.",
+  "ar": "اكتشفوا رسومات وملاحظات على قطع فخار.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Deep in the Western Desert, there is a magical place called Wadi El-Hitan, or the Valley of the Whales.",
+  "ar": "جوه الصحرا الغربية، فيه مكان ساحر اسمه وادي الحيتان.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Archaeologists have discovered hundreds of fossils of ancient whales that once swam here.",
+  "ar": "علماء الآثار اكتشفوا مئات الحفريات لحيتان قديمة كانت بتعوم هنا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "These fossils tell a remarkable story about how whales changed from land animals into the magnificent ocean creatures we know today.",
+  "ar": "الحفريات دي بتحكي قصة رائعة عن إزاي الحيتان اتغيّرت من حيوانات برية لكائنات المحيط الرائعة اللي نعرفها النهارده.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Visitors can walk along the desert trails and see the fossils lying exactly where they were found.",
+  "ar": "الزوار يقدروا يمشوا على دروب الصحرا ويشوفوا الحفريات في مكانها بالظبط.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Egypt has protected this area carefully to ensure the fossils remain safe for future generations.",
+  "ar": "مصر حمت المنطقة دي بحرص عشان الحفريات تفضل آمنة للأجيال الجاية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Wadi El-Hitan is not just a place of science, it is a symbol of Egypt's rich natural history, reminding young people to appreciate and feel proud of their country's treasures.",
+  "ar": "وادي الحيتان مش مكان علم بس، هو رمز لتاريخ مصر الطبيعي الغني، وبيفكّر الشباب يقدّروا كنوز بلدهم ويحسوا بالفخر بيها.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u8l1": [
+ {
+  "text": "invention",
+  "ar": "اختراع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "gadgets",
+  "ar": "أجهزة صغيرة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/gadgets.webp"
+  }
+ },
+ {
+  "text": "blueprint",
+  "ar": "مخطط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/blueprint.webp"
+  }
+ },
+ {
+  "text": "tools",
+  "ar": "أدوات",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/tools.webp"
+  }
+ },
+ {
+  "text": "assemble",
+  "ar": "يجمّع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/assemble.webp"
+  }
+ },
+ {
+  "text": "create",
+  "ar": "يعمل حاجة جديدة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "fabric",
+  "ar": "قماش",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/fabric.webp"
+  }
+ },
+ {
+  "text": "linen",
+  "ar": "كتان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/linen.webp"
+  }
+ },
+ {
+  "text": "wooden",
+  "ar": "خشبي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/wooden.webp"
+  }
+ },
+ {
+  "text": "threads",
+  "ar": "خيوط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/threads.webp"
+  }
+ },
+ {
+  "text": "measure",
+  "ar": "يقيس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/measure.webp"
+  }
+ },
+ {
+  "text": "time",
+  "ar": "وقت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "gear",
+  "ar": "ترس",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/gear.webp"
+  }
+ },
+ {
+  "text": "pendulum",
+  "ar": "بندول",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pendulum.webp"
+  }
+ },
+ {
+  "text": "design",
+  "ar": "تصميم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "accurate",
+  "ar": "دقيق",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "machine",
+  "ar": "ماكينة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/machine.webp"
+  }
+ },
+ {
+  "text": "build",
+  "ar": "يبني",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/build.webp"
+  }
+ },
+ {
+  "text": "fix",
+  "ar": "يصلّح",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/fix.webp"
+  }
+ },
+ {
+  "text": "model",
+  "ar": "موديل / نموذج",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/model.webp"
+  }
+ },
+ {
+  "text": "idea",
+  "ar": "فكرة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "innovate",
+  "ar": "يبتكر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Have an idea for what you want to create.",
+  "ar": "خلي عندك فكرة للحاجة اللي عايز تعملها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Assemble the small parts to build the model.",
+  "ar": "جمّع الأجزاء الصغيرة عشان تبني الموديل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Put the robot in the sun.",
+  "ar": "حط الروبوت في الشمس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Improve the robot if you need to fix it.",
+  "ar": "حسّن الروبوت لو محتاج تصلّحه.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Thousands of years ago, the ancient Egyptians created an amazing invention called the loom, which helped them make clothes, blankets, and beautiful fabrics from linen.",
+  "ar": "من آلاف السنين، المصريين القدماء عملوا اختراع رائع اسمه النول، ساعدهم يعملوا هدوم وبطاطين وأقمشة جميلة من الكتان.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Before building a loom, an engineer or skilled worker, who was trained in crafting tools, would draw a blueprint to show the size, shape, and parts needed.",
+  "ar": "قبل ما يتبني النول، مهندس أو صانع شاطر، اللي اتدرب على صناعة الأدوات، كان بيرسم مخطط يوضّح الحجم والشكل والأجزاء المطلوبة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Then, the workers would assemble the wooden pieces carefully so the loom, which needed to stand strong, could work well.",
+  "ar": "بعد كده، العمال كانوا بيجمّعوا القطع الخشبية بحرص عشان النول، اللي لازم يبقى قوي، يشتغل كويس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Once it was ready, people used the loom to build fabric by moving threads up and down, a process that needed a lot of skills.",
+  "ar": "لما بقى جاهز، الناس استخدموا النول عشان يعملوا قماش بتحريك الخيوط فوق وتحت، وده كان عملية محتاجة مهارات كتير.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The Egyptian loom made it possible to produce fine, colorful cloth which showed the creativity of ancient Egypt.",
+  "ar": "النول المصري خلّى من الممكن إنتاج قماش ناعم وملوّن بيوضّح إبداع مصر القديمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Today, this ancient invention still inspires modern machines that make our clothes.",
+  "ar": "النهارده، الاختراع القديم ده لسه بيلهم الماكينات الحديثة اللي بتعمل هدومنا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The solar robot which has wheels is a cool gadget.",
+  "ar": "الروبوت الشمسي اللي عنده عجلات جهاز صغير جميل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The student whose invention won was happy.",
+  "ar": "الطالب اللي اختراعه كسب كان مبسوط.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Long ago, people used the sun and sand to tell the time.",
+  "ar": "من زمان، الناس كانوا بيستخدموا الشمس والرمل عشان يعرفوا الوقت.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Later, clever inventors built the first clock that used gears and a pendulum.",
+  "ar": "بعد كده، مخترعين أذكياء عملوا أول ساعة استخدمت تروس وبندول.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The pendulum, which moved slowly from side to side, helped the clock keep time more accurately.",
+  "ar": "البندول، اللي كان بيتحرك ببطء من جنب لجنب، ساعد الساعة تحافظ على الوقت بدقة أكتر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "One engineer, who studied how things move, designed a clock that could measure every second.",
+  "ar": "مهندس واحد، درس إزاي الحاجات بتتحرك، صمّم ساعة تقدر تقيس كل ثانية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The workshop where he worked was full of tools and small gears.",
+  "ar": "الورشة اللي كان بيشتغل فيها كانت مليانة أدوات وتروس صغيرة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The clock, whose design was new and exciting, became famous all over Europe.",
+  "ar": "الساعة، اللي تصميمها كان جديد ومثير، بقت مشهورة في كل أوروبا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It was one of the fascinating inventions that changed how people lived and worked every day.",
+  "ar": "كانت واحدة من الاختراعات الرائعة اللي غيّرت طريقة عيش الناس وشغلهم كل يوم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The Aswan Dam is a huge structure in southern Egypt that helps people every day.",
+  "ar": "السد العالي بناء ضخم في جنوب مصر بيساعد الناس كل يوم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It was built by engineers who wanted to stop the Nile from flooding and to generate powerful energy for homes and factories.",
+  "ar": "مهندسين بنوه عشان يوقفوا فيضان النيل ويولّدوا طاقة قوية للبيوت والمصانع.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The dam, which is made of stone and concrete, also keeps water that farmers use to grow crops all year.",
+  "ar": "السد، اللي معمول من الحجر والخرسانة، كمان بيحفظ المية اللي الفلاحين بيستخدموها لزراعة المحاصيل طول السنة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It helps protect villages that are near the river and gives Egypt a clean supply of electricity.",
+  "ar": "بيساعد يحمي القرى اللي جنب النهر ويدّي مصر مصدر نضيف للكهربا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The people who live around the dam benefit from its energy and water.",
+  "ar": "الناس اللي عايشين حوالين السد بيستفيدوا من طاقته وميته.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The Aswan Dam is one of the great modern buildings that changed Egypt's future.",
+  "ar": "السد العالي واحد من المباني الحديثة العظيمة اللي غيّرت مستقبل مصر.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u7l1": [
+ {
+  "text": "palette",
+  "ar": "لوحة ألوان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/palette.webp"
+  }
+ },
+ {
+  "text": "carve",
+  "ar": "ينحت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/carve.webp"
+  }
+ },
+ {
+  "text": "sculpture",
+  "ar": "تمثال / نحت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sculpture.webp"
+  }
+ },
+ {
+  "text": "masterpiece",
+  "ar": "تحفة فنية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "incredible",
+  "ar": "مذهل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "art gallery",
+  "ar": "معرض فني",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/art-gallery.webp"
+  }
+ },
+ {
+  "text": "mural",
+  "ar": "جدارية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mural.webp"
+  }
+ },
+ {
+  "text": "sculptor",
+  "ar": "نحّات",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sculptor.webp"
+  }
+ },
+ {
+  "text": "talented",
+  "ar": "موهوب",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "renaissance",
+  "ar": "عصر النهضة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "sketch",
+  "ar": "رسم سريع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/sketch.webp"
+  }
+ },
+ {
+  "text": "The artist used a palette to mix red, blue, and yellow colors.",
+  "ar": "الفنان استخدم لوحة ألوان عشان يخلط الأحمر والأزرق والأصفر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The teacher asked the students to paint on a large canvas.",
+  "ar": "المدرّس طلب من الطلبة يرسموا على كانفس كبير.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The little girl whispered a secret to her best friend during art class.",
+  "ar": "البنت الصغيرة وشوشت سر لصاحبتها في حصة الرسم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The museum displayed a beautiful stone sculpture of an ancient king.",
+  "ar": "المتحف عرض تمثال حجري جميل لملك قديم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The artist's final painting was a true masterpiece that everyone admired.",
+  "ar": "لوحة الفنان الأخيرة كانت تحفة فنية حقيقية الكل اتعجب بيها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Every frame tells a story.",
+  "ar": "كل برواز بيحكي حكاية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Artists use their paintbrush and palette to mix colors and create beautiful images on a canvas.",
+  "ar": "الفنانين بيستخدموا الفرشاة ولوحة الألوان عشان يخلطوا ألوان ويعملوا صور جميلة على الكانفس.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Some artists prefer sculpture, while others enjoy painting, but both types of art show talent and creativity.",
+  "ar": "فنانين بيفضلوا النحت وغيرهم بيحبوا الرسم، بس النوعين بيورّوا موهبة وإبداع.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Great artists can carve wood or stone to make strong shapes that seem alive!",
+  "ar": "الفنانين الكبار بيقدروا ينحتوا خشب أو حجر ويعملوا أشكال قوية كأنها حية!",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Art is everywhere; it's neither boring nor difficult.",
+  "ar": "الفن في كل مكان؛ لا هو ممل ولا صعب.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u6l1": [
+ {
+  "text": "drip",
+  "ar": "ينقّط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/drip.webp"
+  }
+ },
+ {
+  "text": "overflow",
+  "ar": "يفيض",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/overflow.webp"
+  }
+ },
+ {
+  "text": "puddles",
+  "ar": "بِرَك مياه",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/puddles.webp"
+  }
+ },
+ {
+  "text": "leak",
+  "ar": "تسريب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/leak.webp"
+  }
+ },
+ {
+  "text": "hallway",
+  "ar": "طرقة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hallway.webp"
+  }
+ },
+ {
+  "text": "hose",
+  "ar": "خرطوم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hose.webp"
+  }
+ },
+ {
+  "text": "tap",
+  "ar": "صنبور",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/tap.webp"
+  }
+ },
+ {
+  "text": "pipe",
+  "ar": "ماسورة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pipe.webp"
+  }
+ },
+ {
+  "text": "A tap in the school bathroom kept dripping, even when no one used it.",
+  "ar": "صنبور في حمام المدرسة فضل ينقّط حتى لما محدش استخدمه.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In the garden, water overflowed from a broken pipe and formed little puddles near the walkway.",
+  "ar": "في الجنينة، الميه فاضت من ماسورة مكسورة وعملت بِرَك صغيرة جنب الممشى.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We waste too much water.",
+  "ar": "إحنا بندهدر ميه كتير جدًا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We need to take better care of our resources.",
+  "ar": "لازم نهتم أكتر بمواردنا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We can show everyone that small actions matter.",
+  "ar": "نقدر نورّي كل الناس إن الأفعال الصغيرة ليها قيمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We want to do a project to help our school use water wisely.",
+  "ar": "إحنا عايزين نعمل مشروع يساعد مدرستنا تستخدم الميه بحكمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Turn off the tap while brushing!",
+  "ar": "اقفل الصنبور وإنت بتغسل سنانك!",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Noor wrote down everything she noticed: leaky taps, students leaving water running while washing their hands, and hoses left on too long in the garden.",
+  "ar": "نور كتبت كل حاجة لاحظتها: صنابير بتسرّب، طلبة بيسيبوا الميه شغالة وهما بيغسلوا إيديهم، وخراطيم سايبينها مفتوحة كتير في الجنينة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Every drop counts. Fix leaks fast!",
+  "ar": "كل نقطة بتفرق. صلّح التسريب بسرعة!",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "He explained how a small drip could waste liters of water each day.",
+  "ar": "شرح إزاي نقّطة صغيرة تقدر تهدر لترات ميه كل يوم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Because water is life. We all need it, and we all need to protect it.",
+  "ar": "لأن الميه حياة. كلنا محتاجينها، وكلنا لازم نحميها.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u5l1": [
+ {
+  "text": "passport",
+  "ar": "جواز سفر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/passport.webp"
+  }
+ },
+ {
+  "text": "luggage",
+  "ar": "أمتعة / شنط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/luggage.webp"
+  }
+ },
+ {
+  "text": "souvenir",
+  "ar": "تذكار",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/souvenir.webp"
+  }
+ },
+ {
+  "text": "brochure",
+  "ar": "كتيّب / بروشور",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/brochure.webp"
+  }
+ },
+ {
+  "text": "travel plan",
+  "ar": "خطة رحلة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "exhibition",
+  "ar": "معرض",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/exhibition.webp"
+  }
+ },
+ {
+  "text": "guided tour",
+  "ar": "جولة بمرشد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/guided-tour.webp"
+  }
+ },
+ {
+  "text": "information desk",
+  "ar": "مكتب استعلامات",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "pack",
+  "ar": "يحزم",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pack.webp"
+  }
+ },
+ {
+  "text": "board",
+  "ar": "يركب (الطيارة)",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/board-a-plane.webp"
+  }
+ },
+ {
+  "text": "mummy",
+  "ar": "مومياء",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mummy.webp"
+  }
+ },
+ {
+  "text": "entrance",
+  "ar": "مدخل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/entrance.webp"
+  }
+ },
+ {
+  "text": "active displays",
+  "ar": "شاشات تفاعلية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/active-displays.webp"
+  }
+ },
+ {
+  "text": "cable car",
+  "ar": "تلفريك",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/cable-car.webp"
+  }
+ },
+ {
+  "text": "wisdom",
+  "ar": "حكمة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "unite",
+  "ar": "يتّحد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "strength",
+  "ar": "قوة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bundle",
+  "ar": "حُزمة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bundle.webp"
+  }
+ },
+ {
+  "text": "argued",
+  "ar": "اتخانق / اختلف في الكلام",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/argued.webp"
+  }
+ },
+ {
+  "text": "sustainable",
+  "ar": "مستدام",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "Hello! I'd like to book a hotel room, please.",
+  "ar": "أهلاً! عايز أحجز أوضة في فندق، لو سمحت.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "They will fly to Aswan next year.",
+  "ar": "هما هيسافروا أسوان بالطيارة السنة الجاية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Do you have the ticket to board the plane?",
+  "ar": "معاك التذكرة عشان تركب الطيارة؟",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Let's pack our clothes in these suitcases.",
+  "ar": "تعالى نحزم هدومنا في الشنط دي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "You must have a passport to enter a different country.",
+  "ar": "لازم يكون معاك جواز سفر عشان تدخل بلد تانية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "A brochure tells you about the museum.",
+  "ar": "الكتيّب بيقولك معلومات عن المتحف.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "An exhibition shows old and special items.",
+  "ar": "المعرض بيعرض حاجات قديمة ومميزة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I bought a small pyramid as a souvenir from the gift shop.",
+  "ar": "اشتريت هرم صغير تذكار من محل الهدايا.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We saw a mummy in the new exhibition at the museum.",
+  "ar": "شفنا مومياء في المعرض الجديد في المتحف.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Our teacher gave us a travel plan with times and places for the trip.",
+  "ar": "مدرّسنا إدالنا خطة رحلة فيها المواعيد والأماكن.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I went to the information desk when I didn't know where to go.",
+  "ar": "رحت مكتب الاستعلامات لما ماكنتش عارف أروح فين.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "I really want to visit the Grand Egyptian Museum to see the Solar Boat.",
+  "ar": "أنا عايز جدًا أزور المتحف المصري الكبير عشان أشوف مركب الشمس.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u4l1": [
+ {
+  "text": "material",
+  "ar": "مادة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "survive",
+  "ar": "يعيش / يستمر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "ancient",
+  "ar": "قديم جدًا",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/ancient.webp"
+  }
+ },
+ {
+  "text": "decorate",
+  "ar": "يزيّن",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/decorate.webp"
+  }
+ },
+ {
+  "text": "wrapped",
+  "ar": "ملفوف",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/wrapped.webp"
+  }
+ },
+ {
+  "text": "modern",
+  "ar": "حديث",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "solar panels",
+  "ar": "ألواح طاقة شمسية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/solar-panels.webp"
+  }
+ },
+ {
+  "text": "pollute",
+  "ar": "يلوّث",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pollute.webp"
+  }
+ },
+ {
+  "text": "careful",
+  "ar": "حذر / منتبه",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "harm",
+  "ar": "يضر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "waste",
+  "ar": "يهدر / يضيع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "climate",
+  "ar": "مناخ",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "protect",
+  "ar": "يحمي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "papyrus",
+  "ar": "بردية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/papyrus.webp"
+  }
+ },
+ {
+  "text": "bricks",
+  "ar": "طوب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/bricks.webp"
+  }
+ },
+ {
+  "text": "gold",
+  "ar": "ذهب",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/gold.webp"
+  }
+ },
+ {
+  "text": "granite",
+  "ar": "جرانيت",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/granite.webp"
+  }
+ },
+ {
+  "text": "clay",
+  "ar": "طين / صلصال",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/clay.webp"
+  }
+ },
+ {
+  "text": "colored stones",
+  "ar": "أحجار ملوّنة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/colored-stones.webp"
+  }
+ },
+ {
+  "text": "amulet",
+  "ar": "تميمة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "temple",
+  "ar": "معبد",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "linen",
+  "ar": "كتان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/linen.webp"
+  }
+ },
+ {
+  "text": "habitats",
+  "ar": "بيئات طبيعية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "beak",
+  "ar": "منقار",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/beak.webp"
+  }
+ },
+ {
+  "text": "beach",
+  "ar": "شاطئ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/beach.webp"
+  }
+ },
+ {
+  "text": "Ancient Egyptians used linen to wrap mummies.",
+  "ar": "المصريين القدماء استخدموا الكتان في لف المومياوات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We use colored stones to make beautiful jewelry.",
+  "ar": "إحنا بنستخدم أحجار ملوّنة عشان نعمل حُلي جميلة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Ancient Egyptians carved huge statues from granite.",
+  "ar": "المصريين القدماء نحتوا تماثيل ضخمة من الجرانيت.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In Egypt, we have many temples that we can visit.",
+  "ar": "في مصر عندنا معابد كتير نقدر نزورها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The Ancient Egyptians used papyrus to write on.",
+  "ar": "المصريين القدماء استخدموا البردي عشان يكتبوا عليه.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Energy is something we all need every day.",
+  "ar": "الطاقة حاجة كلنا محتاجينها كل يوم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In Egypt, we use electricity, gas, and solar power.",
+  "ar": "في مصر بنستخدم الكهربا والغاز والطاقة الشمسية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "But energy is not endless, so we must use it wisely.",
+  "ar": "بس الطاقة مش بلا نهاية، فلازم نستخدمها بحكمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Wasting energy causes climate change, which affects animals and their homes.",
+  "ar": "إهدار الطاقة بيسبب تغيّر المناخ، وده بيأثر على الحيوانات وبيوتها.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Small daily actions can make a big difference.",
+  "ar": "أفعال صغيرة كل يوم بتقدر تعمل فرق كبير.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u3l1": [
+ {
+  "text": "paramedic",
+  "ar": "مسعف",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/paramedic.webp"
+  }
+ },
+ {
+  "text": "architect",
+  "ar": "مهندس معماري",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/architect.webp"
+  }
+ },
+ {
+  "text": "water engineer",
+  "ar": "مهندس مياه",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/water-engineer.webp"
+  }
+ },
+ {
+  "text": "mechanic",
+  "ar": "ميكانيكي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/mechanic.webp"
+  }
+ },
+ {
+  "text": "tailor",
+  "ar": "خياط",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/tailor.webp"
+  }
+ },
+ {
+  "text": "delivery worker",
+  "ar": "عامل توصيل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/delivery-worker.webp"
+  }
+ },
+ {
+  "text": "street cleaner",
+  "ar": "عامل نظافة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/street-cleaner.webp"
+  }
+ },
+ {
+  "text": "traffic officer",
+  "ar": "ضابط مرور",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/traffic-officer.webp"
+  }
+ },
+ {
+  "text": "community",
+  "ar": "مجتمع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/community.webp"
+  }
+ },
+ {
+  "text": "research",
+  "ar": "بحث",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "vehicle",
+  "ar": "مركبة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/vehicle.webp"
+  }
+ },
+ {
+  "text": "emergency",
+  "ar": "طارئ / حالة طارئة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "brave",
+  "ar": "شجاع",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "control",
+  "ar": "يتحكم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "creature",
+  "ar": "كائن",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/creature.webp"
+  }
+ },
+ {
+  "text": "unpleasant",
+  "ar": "غير سار",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "refreshed",
+  "ar": "منتعش",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "bright",
+  "ar": "مشرق / ذكي",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "embarrassed",
+  "ar": "محرج (مكسوف)",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "A delivery person brings food, or packages to places.",
+  "ar": "عامل التوصيل بيجيب الأكل أو الشنط للأماكن.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Water resources engineers make sure people get clean water.",
+  "ar": "مهندسين الموارد المائية بيتأكدوا إن الناس بتوصل لمياه نضيفة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Mechanics fix vehicles.",
+  "ar": "الميكانيكية بيصلحوا المركبات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The traffic officer helps people cross the road.",
+  "ar": "ظابط المرور بيساعد الناس يعدّوا الشارع.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The tailor fixed my old dress.",
+  "ar": "الخياط صلّح فستاني القديم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Adam is doing research for school.",
+  "ar": "آدم بيعمل بحث للمدرسة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Yesterday, I saw a paramedic helping people in an emergency.",
+  "ar": "امبارح شفت مسعف بيساعد ناس في حالة طارئة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Street cleaners help keep the city beautiful.",
+  "ar": "عمال النظافة بيساعدوا يخلوا المدينة جميلة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Every job is important and matters.",
+  "ar": "كل شغلانة مهمة وليها قيمة.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u2l1": [
+ {
+  "text": "natural fertilizer",
+  "ar": "سماد طبيعي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/natural-fertilizer.webp"
+  }
+ },
+ {
+  "text": "weeds",
+  "ar": "حشائش ضارة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/weeds.webp"
+  }
+ },
+ {
+  "text": "hibiscus",
+  "ar": "كركديه",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/hibiscus.webp"
+  }
+ },
+ {
+  "text": "basil",
+  "ar": "ريحان",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/basil.webp"
+  }
+ },
+ {
+  "text": "pull out",
+  "ar": "يقلع",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/pull-out.webp"
+  }
+ },
+ {
+  "text": "water",
+  "ar": "يسقي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/watering.webp"
+  }
+ },
+ {
+  "text": "care for",
+  "ar": "يعتني بـ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/care-for.webp"
+  }
+ },
+ {
+  "text": "grow",
+  "ar": "يزرع / ينمو",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/grow.webp"
+  }
+ },
+ {
+  "text": "flavor",
+  "ar": "طعم",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "relax",
+  "ar": "يرتاح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "habitat",
+  "ar": "بيئة طبيعية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "environment",
+  "ar": "البيئة",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "survive",
+  "ar": "يعيش / يستمر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "shore",
+  "ar": "شاطئ",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/shore.webp"
+  }
+ },
+ {
+  "text": "lay",
+  "ar": "تضع (بيض)",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/lay.webp"
+  }
+ },
+ {
+  "text": "guide",
+  "ar": "يرشد",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/guide.webp"
+  }
+ },
+ {
+  "text": "rare",
+  "ar": "نادر",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "I pull out the weeds from the garden every morning.",
+  "ar": "أنا بقلع الحشائش من الجنينة كل صباح.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We help my grandpa care for the plants in his garden.",
+  "ar": "إحنا بنساعد جدي يعتني بالنباتات في جنيته.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Every morning, I check for insects on the plants.",
+  "ar": "كل صباح، أنا أتأكد من الحشرات اللي على النباتات.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Since ancient times, people used olives to make oil.",
+  "ar": "من زمان جدًا، الناس استخدموا الزيتون عشان يعملوا زيت.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "My brother and I have a plant. We water it every day.",
+  "ar": "أنا وأخويا عندنا نبتة. بنسقيها كل يوم.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "In Egypt, people use herbs like basil in cooking.",
+  "ar": "في مصر، الناس بتستخدم أعشاب زي الريحان في الطبخ.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Farmers grow fruits like guavas and figs.",
+  "ar": "الفلاحين بيزرعوا فواكه زي الجوافة والتين.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g6u1l1": [
+ {
+  "text": "buy souvenirs",
+  "ar": "يشتري تذكارات",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/buy-souvenirs.webp"
+  }
+ },
+ {
+  "text": "make furniture",
+  "ar": "يصنع أثاث",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/make-furniture.webp"
+  }
+ },
+ {
+  "text": "play music",
+  "ar": "يعزف موسيقى",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/play-music.webp"
+  }
+ },
+ {
+  "text": "walk to a small museum",
+  "ar": "يمشي لمتحف صغير",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/walk-to-a-small-museum.webp"
+  }
+ },
+ {
+  "text": "visit ancient sites",
+  "ar": "يزور أماكن قديمة",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/visit-ancient-sites.webp"
+  }
+ },
+ {
+  "text": "take photos",
+  "ar": "ياخد صور",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/take-photos.webp"
+  }
+ },
+ {
+  "text": "coral reefs",
+  "ar": "الشعاب المرجانية",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/coral-reefs.webp"
+  }
+ },
+ {
+  "text": "snorkel",
+  "ar": "يغطس بالسنوركل",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/snorkel.webp"
+  }
+ },
+ {
+  "text": "landscape",
+  "ar": "منظر طبيعي",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/landscape.webp"
+  }
+ },
+ {
+  "text": "marine life",
+  "ar": "الكائنات البحرية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "We buy souvenirs from Khan El Khalili.",
+  "ar": "إحنا بنشتري تذكارات من خان الخليلي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Tourists come to Egypt to visit the ancient sites.",
+  "ar": "السواح بييجوا مصر عشان يزوروا الأماكن القديمة.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Carpenters make furniture in Damietta.",
+  "ar": "النجارين بيصنعوا أثاث في دمياط.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It is known for its beautiful coral reefs, colorful fish, and clear blue sea.",
+  "ar": "مشهور بشعابه المرجانية الجميلة وسمكه الملوّن وبحره الأزرق الصافي.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "People from all over the world visit Ras Mohamed to swim, snorkel, and dive.",
+  "ar": "ناس من كل الدنيا بيزوروا رأس محمد عشان يعوموا ويغطسوا بالسنوركل.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
+ "g4u12l1": [
+ {
+  "text": "river",
+  "ar": "نهر",
+  "kind": "word",
+  "art": {
+   "img": "illustrated/river.webp"
+  }
+ },
+ {
+  "text": "sunny",
+  "ar": "مشمس",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "village",
+  "ar": "قرية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "kite",
+  "ar": "طيارة ورقية",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "dates",
+  "ar": "بلح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "field",
+  "ar": "حقل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "palm trees",
+  "ar": "نخيل",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "wind",
+  "ar": "رياح",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "house",
+  "ar": "بيت",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "kindness",
+  "ar": "لطف",
+  "kind": "word",
+  "art": {}
+ },
+ {
+  "text": "The kite flew over the river.",
+  "ar": "الطيارة الورقية طارت فوق النهر.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "It was a sunny day in the village.",
+  "ar": "كان يوم مشمس في القرية.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "We ate dates under the palm trees.",
+  "ar": "إحنا أكلنا بلح تحت النخيل.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "The wind took the kite far away.",
+  "ar": "الرياح خدت الطيارة بعيد.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "He ran across the field to the house.",
+  "ar": "هو جري في الحقل لحد البيت.",
+  "kind": "sentence",
+  "art": {}
+ },
+ {
+  "text": "Her kindness brought the kite back.",
+  "ar": "لطفها رجّع الطيارة الورقية.",
+  "kind": "sentence",
+  "art": {}
+ }
+],
  "g5u12l1": [
   {
    "text": "tablet",

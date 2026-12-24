@@ -186,3 +186,26 @@ but they are recorded here as defensive measures and nothing observed has been p
 
 **Everything that was red before this correction is unknown, not fixed.** The first run that means
 anything is the one after the origin fix.
+
+## The curriculum check (23 Dec, after Grade 6 went missing)
+
+Commit c138d06 rebuilt `teaching-data.ts` from a stale list and deleted 2,943 lines: all twelve Grade 6
+item blocks and Grade 4 unit 12. Nothing failed. Those lessons still had their game stages, so
+`lesson-data-check.mts` passed, the build passed, and the loss surfaced hours later as a wrong answer to
+the owner instead of a red build.
+
+`scripts/curriculum-check.mts` now runs in `npm run build`, before `next build`. It takes three sources -
+the declared lesson list, the lessons the curriculum defines (parsed out of `curriculum.server.js`, which
+is server-only and cannot be imported), and every id in `qa/curriculum-lock.json` - and requires each to
+return items from the app's own `teachingItemsFor`. A unit that returns none fails, and so does a unit
+that returns fewer items, words or pictures than the lock records. Run against the deleted tree it fails
+with the thirteen unit ids; against the restored tree it passes.
+
+Adding items passes. Removing one needs the lock updated on purpose:
+
+    npx tsx scripts/curriculum-check.mts --write-lock
+
+so the removal is named in the commit that makes it, and cannot arrive as a silent edit.
+
+State after the restore: 72 graded units, 97 lessons, 1,477 items, 1,010 words, 598 pictures, twelve of
+twelve units teaching in every grade.

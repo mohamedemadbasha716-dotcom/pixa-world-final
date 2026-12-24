@@ -1,0 +1,487 @@
+{
+ "body": {
+  "items": 11,
+  "words": 10,
+  "pictures": 11
+ },
+ "classroom-mission": {
+  "items": 7,
+  "words": 3,
+  "pictures": 7
+ },
+ "colours": {
+  "items": 9,
+  "words": 8,
+  "pictures": 0
+ },
+ "family": {
+  "items": 9,
+  "words": 8,
+  "pictures": 9
+ },
+ "festival-birthday": {
+  "items": 12,
+  "words": 11,
+  "pictures": 4
+ },
+ "festival-days": {
+  "items": 8,
+  "words": 7,
+  "pictures": 0
+ },
+ "festival-feelings": {
+  "items": 7,
+  "words": 5,
+  "pictures": 7
+ },
+ "festival-hobbies": {
+  "items": 7,
+  "words": 5,
+  "pictures": 7
+ },
+ "festival-routine": {
+  "items": 7,
+  "words": 6,
+  "pictures": 7
+ },
+ "g1u10l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 8
+ },
+ "g1u11l1": {
+  "items": 9,
+  "words": 7,
+  "pictures": 8
+ },
+ "g1u12l1": {
+  "items": 9,
+  "words": 7,
+  "pictures": 9
+ },
+ "g1u1l1": {
+  "items": 17,
+  "words": 13,
+  "pictures": 13
+ },
+ "g1u2l1": {
+  "items": 11,
+  "words": 8,
+  "pictures": 1
+ },
+ "g1u3l1": {
+  "items": 10,
+  "words": 7,
+  "pictures": 10
+ },
+ "g1u4l1": {
+  "items": 11,
+  "words": 8,
+  "pictures": 11
+ },
+ "g1u5l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 7
+ },
+ "g1u6l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 8
+ },
+ "g1u7l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 2
+ },
+ "g1u8l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 8
+ },
+ "g1u9l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 6
+ },
+ "g2u10l1": {
+  "items": 9,
+  "words": 7,
+  "pictures": 9
+ },
+ "g2u11l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 7
+ },
+ "g2u12l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 8
+ },
+ "g2u1l1": {
+  "items": 15,
+  "words": 11,
+  "pictures": 13
+ },
+ "g2u2l1": {
+  "items": 30,
+  "words": 27,
+  "pictures": 21
+ },
+ "g2u3l1": {
+  "items": 11,
+  "words": 8,
+  "pictures": 11
+ },
+ "g2u4l1": {
+  "items": 21,
+  "words": 18,
+  "pictures": 21
+ },
+ "g2u5l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 5
+ },
+ "g2u6l1": {
+  "items": 13,
+  "words": 11,
+  "pictures": 12
+ },
+ "g2u7l1": {
+  "items": 11,
+  "words": 8,
+  "pictures": 9
+ },
+ "g2u8l1": {
+  "items": 9,
+  "words": 7,
+  "pictures": 9
+ },
+ "g2u9l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 8
+ },
+ "g3u10l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 1
+ },
+ "g3u11l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 6
+ },
+ "g3u12l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 1
+ },
+ "g3u1l1": {
+  "items": 8,
+  "words": 2,
+  "pictures": 4
+ },
+ "g3u2l1": {
+  "items": 16,
+  "words": 14,
+  "pictures": 16
+ },
+ "g3u3l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 7
+ },
+ "g3u4l1": {
+  "items": 9,
+  "words": 7,
+  "pictures": 4
+ },
+ "g3u5l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 1
+ },
+ "g3u6l1": {
+  "items": 8,
+  "words": 6,
+  "pictures": 0
+ },
+ "g3u7l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 1
+ },
+ "g3u8l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 5
+ },
+ "g3u9l1": {
+  "items": 10,
+  "words": 8,
+  "pictures": 4
+ },
+ "g4u10l1": {
+  "items": 19,
+  "words": 15,
+  "pictures": 2
+ },
+ "g4u11l1": {
+  "items": 21,
+  "words": 17,
+  "pictures": 0
+ },
+ "g4u12l1": {
+  "items": 16,
+  "words": 10,
+  "pictures": 1
+ },
+ "g4u1l1": {
+  "items": 16,
+  "words": 13,
+  "pictures": 16
+ },
+ "g4u2l1": {
+  "items": 24,
+  "words": 20,
+  "pictures": 2
+ },
+ "g4u3l1": {
+  "items": 24,
+  "words": 20,
+  "pictures": 9
+ },
+ "g4u4l1": {
+  "items": 16,
+  "words": 12,
+  "pictures": 1
+ },
+ "g4u5l1": {
+  "items": 13,
+  "words": 9,
+  "pictures": 2
+ },
+ "g4u6l1": {
+  "items": 16,
+  "words": 12,
+  "pictures": 1
+ },
+ "g4u7l1": {
+  "items": 25,
+  "words": 21,
+  "pictures": 4
+ },
+ "g4u8l1": {
+  "items": 18,
+  "words": 14,
+  "pictures": 1
+ },
+ "g4u9l1": {
+  "items": 23,
+  "words": 19,
+  "pictures": 1
+ },
+ "g5u10l1": {
+  "items": 37,
+  "words": 30,
+  "pictures": 3
+ },
+ "g5u11l1": {
+  "items": 36,
+  "words": 30,
+  "pictures": 0
+ },
+ "g5u12l1": {
+  "items": 20,
+  "words": 14,
+  "pictures": 0
+ },
+ "g5u1l1": {
+  "items": 16,
+  "words": 12,
+  "pictures": 1
+ },
+ "g5u2l1": {
+  "items": 17,
+  "words": 12,
+  "pictures": 0
+ },
+ "g5u3l1": {
+  "items": 17,
+  "words": 11,
+  "pictures": 0
+ },
+ "g5u4l1": {
+  "items": 14,
+  "words": 8,
+  "pictures": 0
+ },
+ "g5u5l1": {
+  "items": 16,
+  "words": 10,
+  "pictures": 0
+ },
+ "g5u6l1": {
+  "items": 16,
+  "words": 10,
+  "pictures": 0
+ },
+ "g5u7l1": {
+  "items": 23,
+  "words": 17,
+  "pictures": 0
+ },
+ "g5u8l1": {
+  "items": 27,
+  "words": 21,
+  "pictures": 0
+ },
+ "g5u9l1": {
+  "items": 24,
+  "words": 18,
+  "pictures": 6
+ },
+ "g6u10l1": {
+  "items": 51,
+  "words": 13,
+  "pictures": 6
+ },
+ "g6u11l1": {
+  "items": 50,
+  "words": 14,
+  "pictures": 11
+ },
+ "g6u12l1": {
+  "items": 54,
+  "words": 17,
+  "pictures": 13
+ },
+ "g6u1l1": {
+  "items": 15,
+  "words": 10,
+  "pictures": 9
+ },
+ "g6u2l1": {
+  "items": 24,
+  "words": 17,
+  "pictures": 11
+ },
+ "g6u3l1": {
+  "items": 28,
+  "words": 19,
+  "pictures": 11
+ },
+ "g6u4l1": {
+  "items": 35,
+  "words": 25,
+  "pictures": 14
+ },
+ "g6u5l1": {
+  "items": 32,
+  "words": 20,
+  "pictures": 14
+ },
+ "g6u6l1": {
+  "items": 19,
+  "words": 8,
+  "pictures": 8
+ },
+ "g6u7l1": {
+  "items": 21,
+  "words": 11,
+  "pictures": 7
+ },
+ "g6u8l1": {
+  "items": 47,
+  "words": 22,
+  "pictures": 15
+ },
+ "g6u9l1": {
+  "items": 41,
+  "words": 22,
+  "pictures": 12
+ },
+ "garden-actions": {
+  "items": 9,
+  "words": 5,
+  "pictures": 9
+ },
+ "garden-cafe": {
+  "items": 6,
+  "words": 3,
+  "pictures": 6
+ },
+ "garden-pets": {
+  "items": 7,
+  "words": 6,
+  "pictures": 6
+ },
+ "garden-picnic": {
+  "items": 10,
+  "words": 6,
+  "pictures": 10
+ },
+ "garden-wildlife": {
+  "items": 7,
+  "words": 7,
+  "pictures": 7
+ },
+ "hello": {
+  "items": 0,
+  "words": 0,
+  "pictures": 0
+ },
+ "home-furniture": {
+  "items": 7,
+  "words": 6,
+  "pictures": 6
+ },
+ "home-rooms": {
+  "items": 6,
+  "words": 5,
+  "pictures": 6
+ },
+ "numbers": {
+  "items": 0,
+  "words": 0,
+  "pictures": 0
+ },
+ "positions": {
+  "items": 7,
+  "words": 5,
+  "pictures": 3
+ },
+ "school-tools": {
+  "items": 9,
+  "words": 6,
+  "pictures": 8
+ },
+ "town-clock": {
+  "items": 7,
+  "words": 2,
+  "pictures": 5
+ },
+ "town-clothes": {
+  "items": 6,
+  "words": 5,
+  "pictures": 6
+ },
+ "town-places": {
+  "items": 6,
+  "words": 5,
+  "pictures": 6
+ },
+ "town-transport": {
+  "items": 6,
+  "words": 5,
+  "pictures": 6
+ },
+ "town-weather": {
+  "items": 7,
+  "words": 6,
+  "pictures": 7
+ }
+}

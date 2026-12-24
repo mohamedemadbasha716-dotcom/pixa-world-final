@@ -4,12 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "tsx scripts/stage-parity.mts && tsx scripts/lesson-data-check.mts && next build",
+    "build": "tsx scripts/stage-parity.mts && tsx scripts/lesson-data-check.mts && tsx scripts/curriculum-check.mts && next build",
     "start": "next start",
     "lint": "eslint",
     "qa": "node scripts/qa.mjs",
     "shots": "node scripts/qa.mjs --shots",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:curriculum": "tsx scripts/curriculum-check.mts"
   },
   "dependencies": {
     "@supabase/postgrest-js": "2.119.2",
