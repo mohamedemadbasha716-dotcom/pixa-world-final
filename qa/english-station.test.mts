@@ -8,6 +8,16 @@
 // Every assertion fails if the control it uses disappears. Proven by breaking it once.
 import {chromium} from 'playwright';
 
+// Needs a confirmed member account. With no session the app stops at «سجّل الدخول بحسابك الأول»,
+// so anything that waits for a map or a hero gate cannot get past it - the same wall as
+// lesson-full, not a rendering bug. Skipped with the reason rather than left red, and the
+// re-enable condition is one test account that can sign in (QA_EMAIL and QA_PASSWORD in CI).
+if (!process.env.QA_EMAIL || !process.env.QA_PASSWORD) {
+  console.log('SKIP needs a confirmed member account: the app has no guest path into a world, and this script waits for one.');
+  process.exit(2);
+}
+
+
 
 
 const base = process.env.QA_BASE || 'https://pixa-world.vercel.app';
