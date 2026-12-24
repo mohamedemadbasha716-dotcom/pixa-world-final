@@ -12,6 +12,11 @@ import {supabase} from '@/lib/supabase';
 */
 export default function EnglishEntry(){
  const [message,setMessage]=useState('بنفتح رحلتك...'),[state,setState]=useState<'checking'|'guest'|'login'|'member'|'error'>('checking');
+ // Measured 23 Dec: with a backend that never answers this page stayed on «بنفتح رحلتك...» at
+ // 3, 6, 9 and 12 seconds. The 3.5s race around getSession was not enough, so after eight
+ // seconds the page now uses the error panel it already has - same wording, same retry.
+ useEffect(()=>{const t=setTimeout(()=>setState(s=>s==='checking'?'error':s),8000);return()=>clearTimeout(t)},[]);
+ useEffect(()=>{if(state==='error')setMessage(m=>m==='بنفتح رحلتك...'?'الاتصال أخد وقت أطول من المعتاد. اضغط إعادة المحاولة، ولو المشكلة كمّلت استنى شوية وجرّب تاني.':m)},[state]);
  useEffect(()=>{let active=true;
   const run=async()=>{try{
     const {data,error}=await Promise.race([supabase.auth.getSession(),new Promise((res)=>setTimeout(()=>res({data:{session:null},error:null}),3500))]) as {data:{session:any},error:any};
