@@ -6667,7 +6667,9 @@ const data:Record<string,TeachingItem[]>={
    "text": "museum",
    "ar": "متحف",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/museum.webp"
+   }
   },
   {
    "text": "train station",
@@ -6771,13 +6773,17 @@ const data:Record<string,TeachingItem[]>={
    "text": "share",
    "ar": "يشارك",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/share-g3.webp"
+   }
   },
   {
    "text": "care",
    "ar": "يهتم",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/care.webp"
+   }
   },
   {
    "text": "help",
@@ -6791,19 +6797,25 @@ const data:Record<string,TeachingItem[]>={
    "text": "cheer",
    "ar": "يشجّع",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/cheer.webp"
+   }
   },
   {
    "text": "plant",
    "ar": "يزرع",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/plant.webp"
+   }
   },
   {
    "text": "tidy up",
    "ar": "يرتّب",
    "kind": "word",
-   "art": {}
+   "art": {
+    "img": "illustrated/tidy-up.webp"
+   }
   },
   {
    "text": "Let's tidy up together.",
