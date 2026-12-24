@@ -217,7 +217,10 @@ for (const script of scripts) {
   const known = knownFailures[script];
   let status = skipped ? 'SKIP' : failed ? 'FAIL' : 'PASS';
   if (failed && known) status = 'KNOWN-FAIL';
-  if (!failed && known) status = 'FIXED';
+  // A recorded failure that now SKIPS has not been fixed - it has stopped running. Calling that
+  // "FIXED" would tell the next person to delete the ledger entry for the one script that proves
+  // a lesson completes, which is the opposite of what happened.
+  if (!failed && known && !skipped) status = 'FIXED';
   if (signal === 'SIGKILL') console.log(`TIMEOUT after ${perScriptTimeoutMs / 1000}s`);
   results.push({
     script, kind: audit ? 'audit' : 'test', exitCode: code, signal, seconds,
