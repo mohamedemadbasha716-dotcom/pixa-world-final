@@ -32,6 +32,11 @@ export async function start(f:Fake,port=0){
   if(p==='audio')return send('export const audioFiles={};export const audioPhrases='+JSON.stringify(audioPhrases)+';','text/javascript');
   const mods:any={'device-audio':mapTwoModules.deviceAudio,journey:mapOneModules.journey,mechanics:mapTwoModules.source,garden:mapTwoModules.garden,scenes:mapTwoModules.scenes,speech:mapTwoModules.speech};
   if(mods[p])return send(mods[p],'text/javascript');
+  // identity-art: the member app's own background and mascot art. The product serves these from
+  // /api/english-adventure/identity-art/<name> (src/app/api/english-adventure/identity-art/[name]/
+  // route.ts, public list of names); the harness used to answer 404 for them, so every QA
+  // screenshot of a lesson carried a broken-image icon in the header and beside the lesson pill.
+  if(p.startsWith('identity-art/')){const name=p.slice('identity-art/'.length);try{const b=await import('../src/lib/readArt.ts').then(m=>m.readArt('identity/'+name));rsp.writeHead(200,{'Content-Type':'image/webp'});return rsp.end(Buffer.from(await b.arrayBuffer()))}catch{return send('','image/webp',404)}}
   if(p.startsWith('assets/')){const key=decodeURIComponent(p.slice(7));const b=ART[key];if(!b)return send('','image/webp',404);rsp.writeHead(200,{'Content-Type':key.endsWith('.mp3')?'audio/mpeg':'image/webp'});return rsp.end(Buffer.from(b,'base64'))}
   if(p==='bootstrap'){const a=allowed(f);return send({userId:'u',admin:false,saving:true,allowed:a,completed:[...f.completed],best:0,maps:['1','2','3','4','5'].map(m=>({id:m,open:mapLessons(m as any).some((l:any)=>a.includes(l.id))}))})}
   if(p.startsWith('lesson')){const id=url.searchParams.get('id')!;if(!allowed(f).includes(id))return send({error:'x'},'application/json',403);let lesson:any;for(const m of ['1','2','3','4','5'])lesson=lesson||mapLessons(m as any).find((x:any)=>x.id===id);return send(publicLesson(lesson))}
