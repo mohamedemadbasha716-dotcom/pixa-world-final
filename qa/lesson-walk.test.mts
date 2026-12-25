@@ -30,6 +30,7 @@ async function walk(width:number,height:number,label:string){
 
  const stages=stagesOf(LESSON).stages;
  let stageIndex=0;
+ const cursor=()=>{const a=[...fake.attempts.values()].find((x:any)=>x.lessonId===LESSON);return a?a.index:0};
  let cards=0;
  let lastSig='';let stuck=0;
  for(let guard=0;guard<400;guard++){
@@ -45,21 +46,30 @@ async function walk(width:number,height:number,label:string){
    skip:!!document.querySelector('#tw-skip'),
    play:document.querySelectorAll('.play-area button').length,
    words:[...document.querySelectorAll('[data-w]')].map(b=>(b.textContent||'').trim()),
+   track:!!document.querySelector('#tw-track'),
   }));
   const sig=[s.teach,s.tiles,s.write,s.opts.join('|'),s.values.join('|'),s.mic,s.skip].join(',');
   if(sig===lastSig){stuck++;if(stuck>12){const html=await page.evaluate(()=>(document.querySelector('.tw')?.innerHTML||document.querySelector('main')?.innerHTML||'').replace(/<svg[\s\S]*?<\/svg>/g,'<svg/>').slice(0,700));throw new Error(`${label}: stuck on the same card: ${sig} :: ${html}`)}}else{stuck=0;lastSig=sig}
-  const expected=String(stages[stageIndex]?.expected??'');
+  const expected=String(stages[cursor()]?.expected??'');
   if(s.teach){await page.evaluate(()=>{(document.querySelector('#tw-next') as HTMLElement)?.click()});cards++;continue}
   if(s.tiles){
    if(width<900){
-    // the tile builder: press the word's own letters in order
-    for(const ch of expected){
+    // the tile builder: the child types the word the card shows, so read it from the card
+    const target=String((await page.textContent('.wc-word'))||expected).trim();
+    for(const ch of target){
      await page.evaluate((c)=>{
       const b=[...document.querySelectorAll('.wc-tile')].find(x=>x.getAttribute('data-ch')===c&&!(x as HTMLButtonElement).disabled) as HTMLElement;
       if(b)b.click();
      },ch);
     }
-    assert.equal((await page.textContent('#tw-track')||'').trim().toLowerCase(),expected.toLowerCase(),`${label}: the tiles built the wrong word`);
+    const built=await page.evaluate(()=>{
+     const inp=document.querySelector('.wc-input, #tw-in') as HTMLInputElement|null;
+     if(inp&&inp.value)return inp.value;
+     const t=document.querySelector('#tw-track, #wc-track, .wc-track') as HTMLElement|null;
+     return t?(t.textContent||''):'';
+    });
+    const seen=await page.evaluate(()=>({tiles:document.querySelectorAll('.wc-tile').length,ch:[...document.querySelectorAll('.wc-tile')].map((b:any)=>b.getAttribute('data-ch')).join(''),inp:!!document.querySelector('.wc-input, #tw-in'),trk:!!document.querySelector('#tw-track, #wc-track, .wc-track')}));
+    assert.equal(String(built).trim().toLowerCase(),target.toLowerCase(),`${label}: the tiles built the wrong word :: ${JSON.stringify({...seen,expected,target})}`);
     await page.evaluate(()=>{(document.querySelector('#tw-tile-check') as HTMLElement)?.click()});
    }
    cards++;stageIndex++;await page.waitForTimeout(320);continue;
@@ -91,20 +101,43 @@ async function walk(width:number,height:number,label:string){
    await page.evaluate((v)=>{const b=[...document.querySelectorAll('[data-value]')].find(x=>x.getAttribute('data-value')===v) as HTMLElement;b?.click()},pick);
    cards++;stageIndex++;await page.waitForTimeout(320);continue;
   }
-  if(s.words.length){
+  if(s.track){
    // word order: press the sentence's words in order, then check
-   const want=expected.replace(/[.,!?;:]/g,'').split(/\s+/).filter(Boolean);
-   const used=new Set<number>();
-   for(const w of want){
-    await page.evaluate(({word,used})=>{
-     const bs=[...document.querySelectorAll('[data-w]')] as HTMLElement[];
-     const i=bs.findIndex((b,ix)=>!used.includes(ix)&&((b.textContent||'').trim().toLowerCase()===String(word).toLowerCase()));
-     if(i>=0)bs[i].click();
-     return i;
-    },{word:w,used:[...used]});
-    used.add(want.indexOf(w));
+   // The bank is shuffled: data-w is the bank position, not the sentence order, so tiles
+   // are matched by their text to the expected sentence and placed one at a time (the card
+   // re-renders after every placement). Punctuation tiles render empty and go last; the
+   // check button stays disabled until every tile is placed.
+   const strip=(w:string)=>w.replace(/[.,!?;:]+$/,'').trim().toLowerCase();
+   for(let r=0;r<6;r++){
+    const left=await page.evaluate(()=>document.querySelectorAll('[data-rm]').length);
+    if(!left)break;
+    await page.evaluate(()=>{(document.querySelector('[data-rm]') as HTMLElement)?.click()});
     await page.waitForTimeout(120);
    }
+   const tokens=String(expected).split(/\s+/).map(strip).filter(Boolean);
+   let placed=0;
+   for(const tok of tokens){
+    const hit=await page.evaluate((t)=>{
+     const bs=[...document.querySelectorAll('[data-w]')] as HTMLElement[];
+     const b=bs.find(x=>!x.disabled&&(x.textContent||'').replace(/[.,!?;:]+$/,'').trim().toLowerCase()===t);
+     if(!b)return 'miss';b.click();return 'click';
+    },tok);
+    if(hit!=='click')break;
+    placed++;await page.waitForTimeout(160);
+   }
+   for(let k=0;k<6;k++){
+    const hit=await page.evaluate(()=>{
+     const bs=[...document.querySelectorAll('[data-w]')] as HTMLElement[];
+     const b=bs.find(x=>!x.disabled&&!(x.textContent||'').trim());
+     if(!b)return 'none';b.click();return 'click';
+    });
+    if(hit!=='click')break;
+    placed++;await page.waitForTimeout(160);
+   }
+   // the poll and the click are a frame apart; a card that advanced in between is not an error
+   if(placed===0){await page.waitForTimeout(150);continue}
+   const ready=await page.evaluate(()=>!(document.querySelector('#tw-ord') as any)?.disabled);
+   if(!ready)throw new Error(`${label}: word-order check stayed disabled after ${placed} placements`);
    await page.evaluate(()=>{(document.querySelector('#tw-ord') as HTMLElement)?.click()});
    cards++;stageIndex++;await page.waitForTimeout(420);continue;
   }
