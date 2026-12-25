@@ -4,8 +4,11 @@
 // owns the database.
 import {writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import catalog from '../src/lib/adventure/catalog.json' with {type:'json'};
-import bookPlans from '../src/lib/adventure/plans-book.json' with {type:'json'};
+import {readFileSync} from 'node:fs';
+// Read, not imported: an import attribute is a syntax older Node builds reject outright, and this
+// script is run by hand on whatever Node is around.
+const catalog=JSON.parse(readFileSync(new URL('../src/lib/adventure/catalog.json',import.meta.url),'utf8'));
+const bookPlans=JSON.parse(readFileSync(new URL('../src/lib/adventure/plans-book.json',import.meta.url),'utf8'));
 
 const version=catalog.version+':'+bookPlans.version;
 const plans=(bookPlans.plans as any[]).filter(p=>p.language==='en');

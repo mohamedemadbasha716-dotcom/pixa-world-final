@@ -36,6 +36,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # A data check belongs in CI, not inside a production build: here a missing plan fails the
+      # pull request, and a deploy is never blocked by content the deploy itself cannot fix.
+      - run: npx tsx scripts/plan-coverage.mts
       - run: npm run build
 
   qa:
