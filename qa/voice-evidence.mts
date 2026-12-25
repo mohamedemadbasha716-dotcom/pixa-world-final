@@ -11,7 +11,7 @@ await page.addInitScript(()=>{
  if(sp){const sk=sp.speak.bind(sp);(sp as any).speak=(u:any)=>{W.__tts.push({text:u.text,lang:u.lang,badge:(document.querySelector('.tw-badge')||{}).textContent||''});return sk(u)}}
 });
 page.on('response',r=>{if(/\.mp3|\.wav/.test(r.url()))console.log('URL',r.status(),r.url().split('/').slice(-2).join('/'))});
-page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,180))});
+page.on('console',m=>{if(m.type()==='error'&&!/Failed to load resource/.test(m.text()))console.log('CONSOLE',m.text().slice(0,140))});
 const state=()=>page.evaluate(()=>{
  const W=window as any;
  return {
@@ -37,13 +37,13 @@ for(let i=0;i<90;i++){
  else if(s.opt)await page.evaluate((k:number)=>{const b=document.querySelectorAll('.tw-opt:not([disabled])');if(b.length)(b[k%b.length] as HTMLElement).click()},i);
  else if(s.skip)await page.evaluate(()=>{(document.querySelector('#tw-skip') as HTMLElement).click()});
  else if(s.mic)await page.evaluate(()=>{(document.querySelector('.tw-mic') as HTMLElement).click()});
- await page.waitForTimeout(320);
+ await page.waitForTimeout(1200);
 }
 await page.waitForTimeout(3000);
-console.log('REACHED_WRITE '+reached+' '+JSON.stringify(await state()));
+{const st:any=await state();console.log('REACHED_WRITE '+reached+' SEQ '+st.audio.map((a:any)=>a.src+(a.ended?'-end':(a.err?'-ERR':''))).join(' > ')+' TTS '+st.tts.map((x:any)=>x.text+'/'+x.lang).join(' > '))}
 if(reached){
  await page.evaluate(()=>{(document.querySelector('#tw-leo-snd') as HTMLElement)?.click()});
  await page.waitForTimeout(3000);
- console.log('AFTER_BAR_TAP '+JSON.stringify(await state()));
+ {const st:any=await state();console.log('AFTER_BAR_TAP SEQ '+st.audio.map((a:any)=>a.src+(a.ended?'-end':'')).join(' > ')+' TTS '+st.tts.map((x:any)=>x.text+'/'+x.lang).join(' > ')+' BARBTN '+await page.evaluate(()=>!!document.querySelector('#tw-leo-snd')))}
 }
 server.close();await browser.close();
