@@ -18,7 +18,8 @@
 import {writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 
-const {mapLessons}=await import('../src/lib/englishAdventure/member.server.ts');
+// .tsx/.ts extension imports are not allowed here, so the module is resolved by path without one.
+const {mapLessons}=await import('../src/lib/englishAdventure/member.server');
 
 type Stage={id:string;kind:string;expected:string;caseLocale?:string;technicalSkip?:boolean;review?:boolean;listening?:boolean;english?:boolean};
 type Plan={language:string;lessonId:string;order:number;map:number;lesson:number;stages:Stage[]};

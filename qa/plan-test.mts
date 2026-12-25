@@ -1,7 +1,12 @@
 import {plans,initialState,acceptStage,catalogVersion} from '../src/lib/adventure/plan';
 import assert from 'node:assert/strict';
 let count=0;function test(name:string,f:()=>void){f();count++;console.log('PASS',name)}
-test('175 plans, seven languages, 25 each',()=>{assert.equal(plans.length,175);for(const l of ['en','fr','it','ru','zh','ja','tr'])assert.equal(plans.filter(p=>p.language===l).length,25)});
+// The count pin used to be the whole check: 175 plans, twenty-five per language. That is the shape
+// that did NOT change when the maps started serving the ministry books' units, so it could not see
+// seventy-three lessons arriving without plans. The per-language catalog counts stay; English is
+// asserted by coverage (scripts/plan-coverage.mts), not by a number.
+test('the five other languages still carry their twenty-five catalog plans',()=>{for(const l of ['fr','it','ru','zh','ja','tr'])assert.equal(plans.filter(p=>p.language===l).length,25)});
+test('every English lesson id has exactly one plan',()=>{const ids=plans.filter(p=>p.language==='en').map(p=>p.lessonId);assert.equal(new Set(ids).size,ids.length);assert.ok(ids.length>=25,'the catalog English plans disappeared: '+ids.length)});
 for(const p of plans){test(p.language+':'+p.lessonId+' all stages server graded',()=>{let s=initialState(p);for(const t of p.stages){const a=acceptStage(p,s,{taskId:t.id,answer:t.expected});assert.equal(a.correct,true);s=a.state}assert.equal(s.index,p.stages.length)})}
 const p=plans.find(p=>p.language==='fr')!;test('wrong answer retries without advancing',()=>{const a=acceptStage(p,initialState(p),{taskId:p.stages[0].id,answer:'wrong'});assert.equal(a.state.index,0);assert.equal(a.state.retries,1)});
 test('task skip/out of sequence denied',()=>assert.throws(()=>acceptStage(p,initialState(p),{taskId:p.stages[1].id,answer:p.stages[1].expected}),/out_of_sequence/));

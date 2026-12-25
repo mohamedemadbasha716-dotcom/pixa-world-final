@@ -1,7 +1,14 @@
 import catalog from './catalog.json';
+import bookPlans from './plans-book.json';
 import {teachingItemsFor} from '@/lib/englishAdventure/teaching-data';
 import englishSpecialized from '@/lib/englishAdventure/specialized-manifest.json';
 import {activitiesFor,isCorrect} from '../languageAdventure/engine.mjs';
+// The version names everything the server grades against, so it has to move when the catalog does.
+// The book's plans are a second, generated file (scripts/gen-book-plans.mts); the label carries both
+// halves so a catalog row can never be activated for one without the other.
+// The bump to catalog.version+':'+bookPlans.version is staged in migrations/book-plans.sql: it is
+// only true once the active-catalog row names the same label, and until then a bump would make
+// every save fail with catalog_stale. See that file's header.
 export const catalogVersion=catalog.version;
 export const semanticHash=catalog.semanticHash;
 export type Stage={id:string;kind:string;expected:string;caseLocale?:string;technicalSkip?:boolean;review?:boolean;listening?:boolean;english?:boolean};
@@ -19,7 +26,7 @@ function alphaStages(lang:string,rows:any[]):Stage[]{
  return result;
 }
 function numbersStages(rows:any[],locale:string):Stage[]{const a:Stage[]=[];for(let g=0;g<2;g++){for(const n of rows.slice(g*5,g*5+5)){a.push({id:`number:${n.num}:listen`,kind:'number-listen',expected:String(n.num)},{id:`number:${n.num}:write`,kind:'number-write',expected:n.en,caseLocale:locale},{id:`number:${n.num}:speech`,kind:'speech',expected:n.en,technicalSkip:true},...(locale==='fr-FR'||locale==='it-IT'?[{id:`number:${n.num}:use`,kind:'number-use',expected:n.en,caseLocale:locale}]:[]))}for(const n of rows.slice(g*5,g*5+5))a.push({id:`number:${n.num}:search`,kind:'number-search',expected:String(n.num)})}return a}
-export const plans:LessonPlan[]=languages.flatMap(language=>{
+const catalogPlans:LessonPlan[]=languages.flatMap(language=>{
  const data=(catalog.data as any)[language];const maps=language==='en'?data.maps:data.course.maps.map((m:any)=>m.lessons);
  return maps.flatMap((lessons:any[],mi:number)=>lessons.map((l:any,li:number)=>{
   const stages:Stage[]=[];
@@ -33,6 +40,20 @@ export const plans:LessonPlan[]=languages.flatMap(language=>{
   return {language,lessonId:l.id,order:mi*5+li+1,map:mi+1,lesson:li+1,stages};
  }));
 });
+
+/**
+ * Every lesson a map serves needs a plan, and catalog.json's English side is the five-maps-by-five
+ * -lessons draft: hello, numbers, family, colours, body and the other twenty. The maps a child
+ * opens are the ministry books' units (u1l1, g1u2l1 ...), and not one of those ids is in that
+ * catalog. With persistence on, bootstrapFor's allowed list holds plan ids only, so every station
+ * on every grade map would be locked and an attempt would not begin.
+ *
+ * plans-book.json is generated from the curriculum by scripts/gen-book-plans.mts and committed, so
+ * the shipped plans stay a static file - the same kind of artifact catalog.json is - and nothing at
+ * runtime starts importing the server-only curriculum. It is not optional: a plan missing here is a
+ * locked door, so scripts/plan-coverage.mts fails the build when a lesson the lock names has none.
+ */
+export const plans:LessonPlan[]=[...catalogPlans,...(bookPlans.plans as LessonPlan[])];
 export function planFor(language:unknown,id:unknown){const p=plans.find(p=>p.language===language&&p.lessonId===id);if(!p)throw Error('unknown_lesson');return p}
 export type AttemptState={version:string;language:string;lessonId:string;index:number;correct:number;technicalSkips:number;retries:number;reviewCorrect:number;terminal?:boolean};
 export function initialState(p:LessonPlan):AttemptState{return {version:catalogVersion,language:p.language,lessonId:p.lessonId,index:0,correct:0,technicalSkips:0,retries:0,reviewCorrect:0}}
