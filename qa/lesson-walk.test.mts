@@ -55,7 +55,10 @@ async function walk(width:number,height:number,label:string){
   if(s.tiles){
    if(width<900){
     // the tile builder: the child types the word the card shows, so read it from the card
-    const target=String((await page.textContent('.wc-word'))||expected).trim();
+    const target=String((await page.evaluate(()=>{
+     const t=document.querySelector('#tw-tiles') as any;
+     return (t&&t.getAttribute('data-word'))||(document.querySelector('.wc-word')?.textContent||'');
+    }))||expected).trim();
     for(const ch of target){
      await page.evaluate((c)=>{
       const b=[...document.querySelectorAll('.wc-tile')].find(x=>x.getAttribute('data-ch')===c&&!(x as HTMLButtonElement).disabled) as HTMLElement;
