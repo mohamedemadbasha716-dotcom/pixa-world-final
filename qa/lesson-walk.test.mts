@@ -23,6 +23,40 @@ async function walk(width:number,height:number,label:string){
   if(md)md.getUserMedia=()=>Promise.reject(new Error('no microphone'));
  });
  const failed:any[]=[];page.on('response',r=>{if(r.status()>=400)failed.push(r.status()+' '+r.url().slice(-50))});
+ // QA_AUDIO=1: record every play() the lesson makes, with the card it was made on, so the voice
+ // can be proven from what the browser did rather than from what the markup says it should do.
+ if(process.env.QA_AUDIO){
+  await page.addInitScript(()=>{
+   (window as any).__audio=[];
+   const rec=(o:any)=>{(window as any).__audio.push(o)};
+   const origPlay=HTMLMediaElement.prototype.play;
+   HTMLMediaElement.prototype.play=function(this:HTMLMediaElement){
+    const badge=document.querySelector('.tw-badge');const bar=document.querySelector('.tw-leo-bar');
+    const o:any={src:(this.currentSrc||this.src||'').split('/').slice(-2).join('/'),at:Date.now(),
+     badge:badge?badge.textContent:'',bar:bar?bar.textContent:'',dur:this.duration,ended:false};
+    rec(o);
+    this.addEventListener('ended',()=>{o.ended=true;o.dur=this.duration},{once:true});
+    this.addEventListener('error',()=>{o.err=this.error?this.error.code:'?'},{once:true});
+    const p=origPlay.apply(this,arguments as any);
+    if(p&&p.catch)p.catch((e:any)=>{o.rejected=String(e&&e.name||e)});
+    return p;
+   } as any;
+   // An element can also start on its own (autoplay attribute, or a source swap), which never
+   // calls play(). Listen on the document so every media start is recorded however it began.
+   document.addEventListener('play',(e:any)=>{
+    const el=e.target;if(!el||!el.tagName||!/AUDIO|VIDEO/.test(el.tagName))return;
+    if((window as any).__audio.some((o:any)=>o.el===el))return;
+    const badge=document.querySelector('.tw-badge');const bar=document.querySelector('.tw-leo-bar');
+    const o:any={src:(el.currentSrc||el.src||'').split('/').slice(-2).join('/'),at:Date.now(),
+     badge:badge?badge.textContent:'',bar:bar?bar.textContent:'',dur:el.duration,ended:false,el};
+    (window as any).__audio.push(o);
+    el.addEventListener('ended',()=>{o.ended=true;o.dur=el.duration},{once:true});
+    el.addEventListener('error',()=>{o.err=el.error?el.error.code:'?'},{once:true});
+   },true);
+  });
+  page.on('response',async r=>{if(/\.mp3|\.wav/.test(r.url()))console.log('AUDIO-URL',r.status(),r.url().split('/').slice(-2).join('/'),r.headers()['content-length']||'')});
+  page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,160))});
+ }
  await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1`);
  await page.waitForSelector('[data-unit]');
  await page.click('[data-unit="1"]');
@@ -160,6 +194,12 @@ async function walk(width:number,height:number,label:string){
  ok(`${label}: the server marked the lesson complete`);
  await page.screenshot({path:`/downloads/u1l1-${label}-end.png`});
  assert.deepEqual(failed,[],`${label}: failed responses ${JSON.stringify(failed)}`);
+  if(process.env.QA_AUDIO){
+  const log:any[]=[];
+  for(const f of page.frames()){try{const l=await f.evaluate(()=>(window as any).__audio||[]);log.push(...l)}catch{}}
+  log.sort((a,b)=>a.at-b.at);
+  console.log('AUDIO-LOG '+JSON.stringify(log.map((o:any)=>[o.src,o.badge,o.bar.slice(0,24),Math.round((o.dur||0)*10)/10,o.ended?'ended':(o.err?'err'+o.err:(o.rejected||'n/a'))])));
+ }
  server.close();await browser.close();
 }
 
