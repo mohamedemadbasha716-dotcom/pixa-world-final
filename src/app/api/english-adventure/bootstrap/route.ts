@@ -16,7 +16,7 @@ async function bootstrap(request:Request,setCookie:boolean){
   const state=await bootstrapFor(actor.id,owner,'en');
   const progress=(state.progress||[]) as {lesson_id:string;completed:boolean;best_score?:number}[];
   const allowed=new Set<string>(state.allowed);
-  payload={userId:actor.id,admin:owner,saving:!owner,preview:owner,version:state.version,allowed:state.allowed,
+  payload={userId:actor.id,admin:false,saving:!owner,preview:owner,version:state.version,allowed:state.allowed,
    completed:progress.filter(p=>p.completed).map(p=>p.lesson_id),best:Math.max(0,...progress.map(p=>p.best_score||0)),
    maps:mapSummary().map(m=>({id:m.id,open:m.lessons.some(id=>allowed.has(id))}))};
  }
