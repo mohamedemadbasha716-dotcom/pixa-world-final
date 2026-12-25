@@ -83,6 +83,34 @@ export type WritePairText = {
  */
 export const WRITE_PAIR_JS = `
 var WC_PEN='${PEN_SVG}',WC_CHECK='${CHECK_SVG}',WC_SPK='${SPEAKER_SVG}';
+// The phone's write stage: shuffled letter buttons the child presses to build the word, because a
+// keyboard on a phone hides the card and a ghost text under a keyboard is not something a six year
+// old can aim at. The letters are the word's own letters plus two decoys, shuffled once per render.
+function tileBank(word){
+  var letters=String(word||'').replace(/\s/g,'').split('');
+  var pool=letters.slice();
+  var decoys='etaoinsrhldcumfpgwybvkxjqz'.split('');
+  while(pool.length<letters.length+2){var d=decoys[Math.floor(Math.random()*decoys.length)];pool.push(d)}
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t}
+  return pool.map(function(ch,i){return '<button type="button" class="wc-tile" data-tile="'+i+'" data-ch="'+ch+'">'+ch+'</button>'}).join('');
+}
+function wireTiles(root,onSubmit){
+  var wrap=root.querySelector('#tw-tiles');if(!wrap)return;
+  var track=wrap.querySelector('#tw-track');var check=wrap.querySelector('#tw-tile-check');
+  var word=wrap.getAttribute('data-word')||'';
+  var built='';
+  var paint=function(){track.textContent=built;check.disabled=!built.length};
+  wrap.querySelectorAll('.wc-tile').forEach(function(b){b.onclick=function(){
+    if(b.disabled)return;b.disabled=true;built+=b.getAttribute('data-ch');paint();
+  }});
+  var undo=document.createElement('button');undo.type='button';undo.className='wc-tile wc-undo';undo.textContent='⌫';
+  undo.onclick=function(){if(!built)return;var last=built.slice(-1);built=built.slice(0,-1);paint();
+    var back=[].slice.call(wrap.querySelectorAll('.wc-tile[data-ch="'+last+'"]')).filter(function(b){return b.disabled});
+    if(back.length)back[back.length-1].disabled=false};
+  wrap.querySelector('#tw-bank').append(undo);
+  check.onclick=function(){if(!built)return;onSubmit(built)};
+  paint();
+}
 function writePairHtml(o){
   var pill=o.pill||'اسمع الكلمة واكتبها';
   var label=o.label||(/\\s/.test(String(o.word))?'Type the sentence':'Type the Word');
@@ -93,6 +121,11 @@ function writePairHtml(o){
    +'<section class="wc-card wc-write">'
    +'<div class="wc-label">'+WC_PEN+'<span>'+label+'</span></div>'
    +'<input id="tw-in" class="wc-input'+(o.locked?' ok':'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" placeholder="'+hint+'"'+(o.locked?' disabled':'')+'>'
+   +'<div class="wc-tiles" id="tw-tiles" data-word="'+String(o.word||'').replace(/"/g,'&quot;')+'" aria-label="ابني الكلمة من الحروف">'
+   +'<div class="wc-track" id="tw-track" aria-live="polite"></div>'
+   +'<div class="wc-bank" id="tw-bank">'+tileBank(String(o.word||''))+'</div>'
+   +'<button class="wc-go" id="tw-tile-check" disabled>تحقق '+WC_CHECK+'</button>'
+   +'</div>'
    +'<button class="wc-go" id="tw-check" disabled>تحقق '+WC_CHECK+'</button>'
    +(o.feedback||'')
    +'</section>'

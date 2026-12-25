@@ -108,6 +108,15 @@ export const CARD_CSS = `
 @media(max-width:899px){
  .tw-game{place-items:start center!important;padding-top:calc(env(safe-area-inset-top,0px) + 74px)!important;padding-bottom:96px!important}
 }
+.wc-tiles{display:none;flex-direction:column;gap:10px;width:100%;max-width:360px;margin:0 auto}
+.wc-track{min-height:52px;border-bottom:3px dashed rgba(255,255,255,.35);border-radius:10px;
+ display:flex;align-items:center;justify-content:center;font:900 26px/1.2 Arial;color:#fff;letter-spacing:.14em;direction:ltr}
+.wc-bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.wc-tile{min-width:46px;min-height:46px;border-radius:12px;border:2px solid #fff;border-bottom:4px solid #c4b5fd;
+ background:#fff;color:#1e1b4b;font:900 22px Arial;cursor:pointer}
+.wc-tile:disabled{opacity:.25}
+.wc-undo{background:#334155;color:#fff;border-color:#475569;border-bottom-color:#1e293b}
+@media(max-width:899px){.wc-tiles{display:flex}.wc-write #tw-in,.wc-write #tw-check{display:none}}
 /* The write card's ghost: the whole word, faint, under the child's typing. */
 #tw-in::placeholder{color:rgba(255,255,255,.30)!important;font-weight:800!important;letter-spacing:.08em!important}
 .tw-art .sw{display:block;width:100%;height:100%;border-radius:${CARD.artRadius-10}px!important;box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)!important}
