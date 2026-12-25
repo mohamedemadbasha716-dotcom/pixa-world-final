@@ -120,6 +120,7 @@ function writePairHtml(o){
   return '<div class="wc-row">'
    +'<section class="wc-card wc-write">'
    +'<div class="wc-label">'+WC_PEN+'<span>'+label+'</span></div>'
+   +(o.leo?'<p class="tw-leo">'+o.leo+'</p>':'')
    +'<input id="tw-in" class="wc-input'+(o.locked?' ok':'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" placeholder="'+hint+'"'+(o.locked?' disabled':'')+'>'
    +'<div class="wc-tiles" id="tw-tiles" data-word="'+String(o.word||'').replace(/"/g,'&quot;')+'" aria-label="ابني الكلمة من الحروف">'
    +'<div class="wc-track" id="tw-track" aria-live="polite"></div>'
