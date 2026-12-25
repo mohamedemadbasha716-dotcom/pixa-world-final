@@ -20,13 +20,14 @@ export type LeoLine = {
 export const LEO_INTRO: LeoLine = {
   id: 'intro',
   ar: 'مرحبا بيك، أنا ليو، هكون مساعدك الشخصي في رحلتك في تعلم الإنجليزية',
+  audio: '/guide/en/leo/intro.mp3',
 };
 
 /** One line per stage, saying what the child is doing in it. */
 export const LEO_STAGE: Record<string, LeoLine> = {
-  'word-teach': {id: 'teach', ar: 'اسمع الكلمة دي'},
-  'word-use': {id: 'use', ar: 'شوف الكلمة واختارها'},
-  'word-speech': {id: 'speak', ar: 'دورك تقول الكلمة بصوتك'},
-  'word-write': {id: 'write', ar: 'أنت كده سمعت الكلمة وفهمت معناها، يلا نكتبها'},
-  'word-order': {id: 'order', ar: 'رتّب الكلمات عشان تطلع الجملة صح'},
+  'word-teach': {id: 'teach', ar: 'اسمع الكلمة دي', audio: '/guide/en/leo/teach.mp3'},
+  'word-use': {id: 'use', ar: 'شوف الكلمة واختارها', audio: '/guide/en/leo/use.mp3'},
+  'word-speech': {id: 'speak', ar: 'دورك تقول الكلمة بصوتك', audio: '/guide/en/leo/speak.mp3'},
+  'word-write': {id: 'write', ar: 'أنت كده سمعت الكلمة وفهمت معناها، يلا نكتبها', audio: '/guide/en/leo/write.mp3'},
+  'word-order': {id: 'order', ar: 'رتّب الكلمات عشان تطلع الجملة صح', audio: '/guide/en/leo/order.mp3'},
 };

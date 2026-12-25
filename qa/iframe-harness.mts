@@ -57,6 +57,8 @@ export async function start(f:Fake,port=0){
   // /api/english-adventure/identity-art/<name> (src/app/api/english-adventure/identity-art/[name]/
   // route.ts, public list of names); the harness used to answer 404 for them, so every QA
   // screenshot of a lesson carried a broken-image icon in the header and beside the lesson pill.
+  // public/ files the app loads by URL: the guide's audio, including Leo's lines.
+  if(p.replace(/^\/+/,'').startsWith('guide/')){const name=p.replace(/^\/+/,'').slice('guide/'.length);try{const {readFileSync}=await import('node:fs');const b=readFileSync(new URL('../public/guide/'+name,import.meta.url));rsp.writeHead(200,{'Content-Type':name.endsWith('.mp3')?'audio/mpeg':'application/octet-stream'});return rsp.end(b)}catch{return send('','text/plain',404)}}
   if(p.startsWith('identity-art/')){const name=p.slice('identity-art/'.length);try{const b=await import('../src/lib/readArt.ts').then(m=>m.readArt('identity/'+name));rsp.writeHead(200,{'Content-Type':'image/webp'});return rsp.end(Buffer.from(await b.arrayBuffer()))}catch{return send('','image/webp',404)}}
   if(p.startsWith('assets/')){const key=decodeURIComponent(p.slice(7));const b=ART[key];if(!b)return send('','image/webp',404);rsp.writeHead(200,{'Content-Type':key.endsWith('.mp3')?'audio/mpeg':'image/webp'});return rsp.end(Buffer.from(b,'base64'))}
   if(p==='bootstrap'){const a=allowed(f);return send({userId:'u',admin:false,saving:true,allowed:a,completed:[...f.completed],best:0,maps:['1','2','3','4','5'].map(m=>({id:m,open:mapLessons(m as any).some((l:any)=>a.includes(l.id))}))})}
