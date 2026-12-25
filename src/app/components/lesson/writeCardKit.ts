@@ -87,7 +87,7 @@ var WC_PEN='${PEN_SVG}',WC_CHECK='${CHECK_SVG}',WC_SPK='${SPEAKER_SVG}';
 // keyboard on a phone hides the card and a ghost text under a keyboard is not something a six year
 // old can aim at. The letters are the word's own letters plus two decoys, shuffled once per render.
 function tileBank(word){
-  var letters=String(word||'').replace(/\s/g,'').split('');
+  var letters=String(word||'').replace(/\\s/g,'').split('');
   var pool=letters.slice();
   var decoys='etaoinsrhldcumfpgwybvkxjqz'.split('');
   while(pool.length<letters.length+2){var d=decoys[Math.floor(Math.random()*decoys.length)];pool.push(d)}
