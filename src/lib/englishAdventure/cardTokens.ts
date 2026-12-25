@@ -68,7 +68,8 @@ export const CARD_CSS = `
    with bars either side. Now the game is centred in the viewport, and on a desktop the card puts
    the picture beside the word instead of stacking everything in one narrow column. */
 .tw-game{display:grid!important;place-items:center!important;min-height:100dvh!important;padding:96px 24px 118px!important;box-sizing:border-box!important}
-.tw{width:100%!important;max-width:980px!important;margin:0 auto!important;justify-self:center!important;align-self:start!important}
+.tw{width:100%!important;max-width:980px!important;margin:0 auto!important;justify-self:center!important;align-self:stretch!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important}
 .tw-row.one{display:flex!important;justify-content:center!important;width:100%!important}
 .tw-row.one .tw-card{width:100%!important;max-width:560px!important;margin:0 auto!important}
 @media(min-width:900px){
@@ -135,7 +136,8 @@ export const CARD_CSS = `
 @media(min-width:760px){.tw-row.two{grid-template-columns:1fr 1fr;align-items:stretch;max-width:700px;margin:0 auto}}
 .tw-card .tw-label{font-weight:900;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;justify-content:center}
 @media(max-width:600px){.tw-card{border-radius:${CARD.radiusMobile}px!important}.tw-row.two{gap:12px}}
-.tw-game{padding-top:calc(env(safe-area-inset-top,0px) + 84px)!important;padding-bottom:64px!important;align-content:start!important}
+.tw-game{padding-top:calc(env(safe-area-inset-top,0px) + 84px)!important;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 84px)!important;
+ grid-template-rows:auto 1fr!important;align-content:stretch!important}
 @media(min-width:768px){.tw-game{padding-top:calc(env(safe-area-inset-top,0px) + 84px)!important}}
 /* The band under the bar was a 150px page padding plus a -258px margin dragging the card up out of
    its own container, so the gap changed with the card's height. The top block is the fixed HUD; the
@@ -146,6 +148,13 @@ export const CARD_CSS = `
 ${WRITE_CARD_CSS}
 .tw-prompt{max-width:560px;margin:0 auto 10px;text-align:center;font-weight:900;font-size:19px;line-height:1.35;color:#fff0cf;direction:ltr;unicode-bidi:isolate}
 @media(max-width:700px){.tw-prompt{font-size:17px;margin-bottom:8px}}
+/* One rule at both widths, and it is the last word in this sheet on purpose: the guide bar takes its
+   own height, the card container takes what is left of the screen and centres the card in it. Auto
+   centring, not a number: on a phone there is little to give away, on a wide screen the empty floor
+   splits between the two sides instead of all falling below the card. */
+.tw-game{grid-template-rows:auto 1fr!important;align-content:stretch!important}
+.tw{display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important}
+
 `;
 
 /**
