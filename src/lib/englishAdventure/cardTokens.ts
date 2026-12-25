@@ -61,6 +61,42 @@ export const CARD_CSS = `
 .tw-card{background:${CARD.surface}!important;border:${CARD.border}!important;border-radius:${CARD.radius}px!important;box-shadow:${CARD.shadow}!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .tw-badge{background:${CARD.pillBg}!important;color:${CARD.pillColor}!important;border:0!important;border-radius:${CARD.pillRadius}px!important;padding:${CARD.pillPadding}!important;font-size:${CARD.pillFont}px!important;font-weight:900!important;box-shadow:0 4px 14px rgba(0,0,0,.25)!important}
 .tw-art{background:${CARD.artBg}!important;border:${CARD.artBorder}!important;border-radius:${CARD.artRadius}px!important;box-shadow:${CARD.artShadow}!important;width:${CARD.artSize}px!important;height:${CARD.artSize}px!important}
+
+/* ---- The lesson shell ---------------------------------------------------
+   One centred grid, built for both widths. Before this the game sat 150px down the page and every
+   card was a 560px column floating in the dark, which on a large screen reads as a narrow strip
+   with bars either side. Now the game is centred in the viewport, and on a desktop the card puts
+   the picture beside the word instead of stacking everything in one narrow column. */
+.tw-game{display:grid!important;place-items:center!important;min-height:100dvh!important;padding:96px 24px 118px!important;box-sizing:border-box!important}
+.tw{width:100%!important;max-width:980px!important;margin:0 auto!important;justify-self:center!important;align-self:center!important}
+.tw-row.one{display:flex!important;justify-content:center!important;width:100%!important}
+.tw-row.one .tw-card{width:100%!important;max-width:560px!important;margin:0 auto!important}
+@media(min-width:900px){
+ .tw-row.one .tw-card{display:grid!important;grid-template-columns:200px 1fr!important;
+  grid-template-areas:"badge badge" "art word" "art ar" "art snd" "status status" "go go"!important;
+  column-gap:28px!important;row-gap:6px!important;align-items:center!important;
+  max-width:840px!important;padding:26px 30px!important}
+ .tw-row.one .tw-card>.tw-badge{grid-area:badge;justify-self:center}
+ .tw-row.one .tw-card>.tw-art{grid-area:art;justify-self:center;width:190px!important;height:190px!important}
+ .tw-row.one .tw-card>.tw-word{grid-area:word;text-align:center}
+ .tw-row.one .tw-card>.tw-ar{grid-area:ar;text-align:center}
+ .tw-row.one .tw-card>.tw-snd{grid-area:snd;justify-self:center;margin:4px auto 0!important}
+ .tw-row.one .tw-card>#tw-status{grid-area:status}
+ .tw-row.one .tw-card>.tw-go{grid-area:go;justify-self:center;max-width:360px!important}
+}
+@media(max-width:600px){.tw-game{padding:88px 12px 108px!important}}
+/* On a phone the card must take the width it is given. As a flex child it was shrinking to its
+   own content, which made a 390px screen draw a 155px strip with the text spilling out of it. */
+.tw-row.one>.tw-card{flex:1 1 auto!important;min-width:0!important;max-width:100%!important}
+.tw-row.one>.tw-card>.tw-word,.tw-row.one>.tw-card>.tw-ar,.tw-row.one>.tw-card>#tw-status{max-width:100%!important;overflow-wrap:anywhere!important}
+@media(max-width:899px){.tw{max-width:100%!important}.tw-game{padding-left:12px!important;padding-right:12px!important}}
+@media(max-width:899px){
+ .tw,.tw-row,.tw-row.one{width:100%!important;max-width:100%!important;display:block!important}
+ .tw-row>.tw-card,.tw-row.one>.tw-card{width:100%!important;max-width:100%!important;margin:0 auto!important;box-sizing:border-box!important}
+}
+/* The write card's ghost: the whole word, faint, under the child's typing. */
+#tw-in::placeholder{color:rgba(255,255,255,.30)!important;font-weight:800!important;letter-spacing:.08em!important}
+.tw-art .sw{display:block;width:100%;height:100%;border-radius:${CARD.artRadius-10}px!important;box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)!important}
 .tw-art-blank{background:none!important;border:0!important;box-shadow:none!important;margin:${CARD.borderWidth}px!important}.tw-glyph{font-size:64px;line-height:1;display:block}
 .tw-word{font-size:${CARD.wordFont}px!important}
 .tw-ar{font-size:${CARD.glossFont}px!important;color:${CARD.glossColor}!important}

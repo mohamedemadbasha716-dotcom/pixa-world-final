@@ -86,9 +86,9 @@ var WC_PEN='${PEN_SVG}',WC_CHECK='${CHECK_SVG}',WC_SPK='${SPEAKER_SVG}';
 function writePairHtml(o){
   var pill=o.pill||'اسمع الكلمة واكتبها';
   var label=o.label||(/\\s/.test(String(o.word))?'Type the sentence':'Type the Word');
-  // A shape hint, never the word itself: first letter, then one dot per remaining
-  // letter, so the child has to know the word rather than copy it out of the box.
-  var hint=(function(w){var t=String(w||'');var first=t.replace(/[^A-Za-z]/g,'').charAt(0)||'';var rest=t.replace(/\\s/g,'').length-1;return first+(rest>0?new Array(rest+1).join('·'):'')})(o.word);
+  // The whole word, faint, under the child's typing: he types over it. It used to be the first
+  // letter and a dot per remaining letter, which made the child guess rather than read.
+  var hint=String(o.word||'');
   return '<div class="wc-row">'
    +'<section class="wc-card wc-write">'
    +'<div class="wc-label">'+WC_PEN+'<span>'+label+'</span></div>'
