@@ -152,7 +152,10 @@ insert into public.adventure_catalog(catalog_version,language,lesson_id,ord,map_
 ${cat}
 on conflict (catalog_version,language,lesson_id) do nothing;
 
-update public.adventure_catalog_active set catalog_version=${q(version)};
+-- The active row is NOT moved here. Moving it changes what a real child sees on the live
+-- site, and the app can name the version it grades against instead (PIXA_CATALOG_VERSION),
+-- so a preview runs this label while production keeps its own. Move it only on the owner's word:
+-- update public.adventure_catalog_active set catalog_version=${q(version)};
 
 commit;
 `;
