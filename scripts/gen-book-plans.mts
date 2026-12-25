@@ -25,7 +25,7 @@ type Stage={id:string;kind:string;expected:string;caseLocale?:string;technicalSk
 type Plan={language:string;lessonId:string;order:number;map:number;lesson:number;stages:Stage[]};
 
 const maps=['1','2','3','4','5','6'];
-const plans:Plan[]=[];
+const plans:Plan[]=[];let ord=0;
 const seen=new Set<string>();
 
 for(const mapId of maps){
@@ -52,11 +52,15 @@ for(const mapId of maps){
    if(ids.has(s.id))throw new Error(`${l.id}: duplicate stage id ${s.id}`);
    ids.add(s.id);
   }
-  plans.push({language:'en',lessonId:String(l.id),order:index+1,map:Number(mapId),lesson:index+1,stages});
+  plans.push({language:'en',lessonId:String(l.id),order:++ord,map:Number(mapId),lesson:index+1,stages});
  });
 }
 
+// ord must be unique inside a catalog version, so the sequence is global across maps, not
+// per map: the first version of this file restarted at 1 on every map and the insert was refused
+// by adventure_catalog_catalog_version_language_ord_key.
 plans.sort((a,b)=>a.lessonId.localeCompare(b.lessonId));
+plans.forEach((p,i)=>{p.order=i+1});
 // Stages are stored as one JSON string per lesson, not as nested objects. TypeScript infers the
 // shape of an imported .json file at build time, and 5,574 stage objects became a literal type big
 // enough to kill the Vercel builder's TypeScript step (CI survived it on a larger runner). A string
