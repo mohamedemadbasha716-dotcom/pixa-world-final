@@ -113,7 +113,7 @@ function wireTiles(root,onSubmit){
 }
 function writePairHtml(o){
   var pill=o.pill||'اسمع الكلمة واكتبها';
-  var label=o.label||(/\\s/.test(String(o.word))?'Type the sentence':'Type the Word');
+  var label=o.label||(/\\s/.test(String(o.word))?'اكتب الجملة':'اكتب الكلمة');
   // The whole word, faint, under the child's typing: he types over it. It used to be the first
   // letter and a dot per remaining letter, which made the child guess rather than read.
   var hint=String(o.word||'');
