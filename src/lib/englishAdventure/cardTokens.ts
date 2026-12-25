@@ -71,24 +71,14 @@ export const CARD_CSS = `
 .tw{width:100%!important;max-width:980px!important;margin:0 auto!important;justify-self:center!important;align-self:stretch!important;
  display:flex!important;flex-direction:column!important;justify-content:center!important}
 .tw-row.one{display:flex!important;justify-content:center!important;width:100%!important}
-.tw-row.one .tw-card{width:100%!important;max-width:560px!important;margin:0 auto!important}
-@media(min-width:900px){
- .tw-row.one .tw-card{display:grid!important;grid-template-columns:200px 1fr!important;
-  grid-template-areas:"badge badge" "art word" "art ar" "art snd" "status status" "go go"!important;
-  column-gap:28px!important;row-gap:6px!important;align-items:center!important;
-  max-width:840px!important;padding:26px 30px!important}
- .tw-row.one .tw-card>.tw-badge{grid-area:badge;justify-self:center}
- .tw-row.one .tw-card>.tw-art{grid-area:art;justify-self:center;width:190px!important;height:190px!important}
- .tw-row.one .tw-card>.tw-word{grid-area:word;text-align:center}
- .tw-row.one .tw-card>.tw-ar{grid-area:ar;text-align:center}
- .tw-row.one .tw-card>.tw-snd{grid-area:snd;justify-self:center;margin:4px auto 0!important}
- .tw-row.one .tw-card>#tw-status{grid-area:status}
- .tw-row.one .tw-card>.tw-go{grid-area:go;justify-self:center;max-width:360px!important}
-}
+.tw-row.one .tw-card{width:100%!important;max-width:448px!important;margin:0 auto!important}
+/* No wide-card variant: the reference lesson's own card is max-w-md (448px) at every width and
+   its inside is one centred column, badge then listen row then word then meaning then speaker then
+   the button. A 900px-wide card spread the listen row to the far edge. */
 @media(max-width:600px){.tw-game{padding:88px 12px 108px!important}}
 /* On a phone the card must take the width it is given. As a flex child it was shrinking to its
    own content, which made a 390px screen draw a 155px strip with the text spilling out of it. */
-.tw-row.one>.tw-card{flex:1 1 auto!important;min-width:0!important;max-width:100%!important}
+.tw-row.one>.tw-card{flex:1 1 auto!important;min-width:0!important;max-width:448px!important}
 .tw-row.one>.tw-card>.tw-word,.tw-row.one>.tw-card>.tw-ar,.tw-row.one>.tw-card>#tw-status{max-width:100%!important;overflow-wrap:anywhere!important}
 @media(max-width:899px){.tw{max-width:100%!important}.tw-game{padding-left:12px!important;padding-right:12px!important}}
 @media(max-width:899px){
