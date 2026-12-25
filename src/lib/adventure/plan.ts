@@ -13,8 +13,11 @@ import {activitiesFor,isCorrect} from '../languageAdventure/engine.mjs';
 // database actually has. Production keeps the label its own rows name. A preview build runs
 // the book's label, which the generated rows carry: both versions exist side by side, and
 // nothing a real child opens is affected. PIXA_CATALOG_VERSION still overrides either.
-const bookLabel=catalog.version+':'+bookPlans.version;
-export const catalogVersion=process.env.PIXA_CATALOG_VERSION||(process.env.VERCEL_ENV==='preview'?bookLabel:catalog.version);
+// The database's begin_attempt refuses any label that is not the active one, so a preview must
+// grade against the active label too. The lesson's content does not depend on the label: the
+// plan and the curriculum are code. PIXA_CATALOG_VERSION stays as an explicit override for a
+// database whose active row names the book's label.
+export const catalogVersion=process.env.PIXA_CATALOG_VERSION||catalog.version;
 export const semanticHash=catalog.semanticHash;
 export type Stage={id:string;kind:string;expected:string;caseLocale?:string;technicalSkip?:boolean;review?:boolean;listening?:boolean;english?:boolean};
 export type LessonPlan={language:string;lessonId:string;order:number;map:number;lesson:number;stages:Stage[]};

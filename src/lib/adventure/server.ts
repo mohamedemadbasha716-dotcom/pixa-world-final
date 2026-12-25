@@ -10,7 +10,14 @@ export async function actorFor(request:Request,guest=false){enabled();const h=ne
 export function statusFor(e:unknown){const m=e instanceof Error?e.message:'';return m==='feature_disabled'?503:m==='unauthenticated'?401:['forbidden','lesson_locked','unknown_lesson'].includes(m)?403:['revision_conflict','catalog_stale','out_of_sequence','attempt_finished','attempt_expired'].includes(m)?409:['invalid_answer','bad_request'].includes(m)?400:503}
 export async function ownProgress(userId:string,language:string){let q=database().from('adventure_progress').select('language,lesson_id,completed,best_score,position').eq('user_id',userId).eq('language',language);if(childProfilesOn())q=q.eq('child_id',(await activeChild(userId)).key);const {data,error}=await q;if(error)throw Error('storage_unavailable');return data||[]}
 export async function bootstrapFor(userId:string,owner:boolean,language:string){const list=plans.filter(p=>p.language===language);if(!list.length)throw Error('unknown_lesson');if(owner)return {owner:true,saving:false,version:catalogVersion,semanticHash,allowed:list.map(p=>p.lessonId),progress:[]};
- const db=database();const {data:active,error:versionError}=await db.from('adventure_catalog_active').select('catalog_version').single();if(versionError||active?.catalog_version!==catalogVersion)throw Error('catalog_stale');
+ const db=database();
+ // The active row is what production grades against. A build that names its own label - a
+ // preview running the book's version - cannot equal the active row by definition, so it is
+ // checked against the versions the database actually holds instead. Production keeps the
+ // strict check it always had.
+ const pinned=!!(process.env.PIXA_CATALOG_VERSION||process.env.VERCEL_ENV==='preview');
+ if(pinned){const {data:known,error:knownError}=await db.from('adventure_catalog_versions').select('catalog_version').eq('catalog_version',catalogVersion).maybeSingle();if(knownError||!known)throw Error('catalog_stale')}
+ else{const {data:active,error:versionError}=await db.from('adventure_catalog_active').select('catalog_version').single();if(versionError||active?.catalog_version!==catalogVersion)throw Error('catalog_stale')}
  const progress=await ownProgress(userId,language);const open=await allowedLessons(userId,language);const allowed=list.map(p=>p.lessonId).filter(id=>open.has(id));
  return {owner:false,saving:true,version:catalogVersion,semanticHash,allowed,progress};}
 export function attemptStats(state:Partial<AttemptState>){const count=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>=0?n:0;return {correct:count(state.correct),technicalSkips:count(state.technicalSkips),retries:count(state.retries)}}
