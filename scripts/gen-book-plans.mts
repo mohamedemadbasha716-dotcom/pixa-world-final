@@ -57,9 +57,14 @@ for(const mapId of maps){
 }
 
 plans.sort((a,b)=>a.lessonId.localeCompare(b.lessonId));
-const body=JSON.stringify({plans},null,1);
+// Stages are stored as one JSON string per lesson, not as nested objects. TypeScript infers the
+// shape of an imported .json file at build time, and 5,574 stage objects became a literal type big
+// enough to kill the Vercel builder's TypeScript step (CI survived it on a larger runner). A string
+// costs nothing to infer and nothing to parse. The plans themselves are unchanged.
+const encoded=plans.map(p=>({...p,stages:JSON.stringify(p.stages)}));
+const body=JSON.stringify({plans:encoded},null,1);
 const hash=createHash('sha256').update(body).digest('hex').slice(0,12);
-const out={version:'adventure-book-'+hash,generatedFrom:'mapLessons(1..6)',plans};
+const out={version:'adventure-book-'+hash,generatedFrom:'mapLessons(1..6)',plans:encoded};
 writeFileSync('src/lib/adventure/plans-book.json',JSON.stringify(out,null,1)+'\n');
 const stages=plans.reduce((n,p)=>n+p.stages.length,0);
 console.log(`${plans.length} lesson plans, ${stages} stages, version adventure-book-${hash}`);

@@ -53,7 +53,10 @@ const catalogPlans:LessonPlan[]=languages.flatMap(language=>{
  * runtime starts importing the server-only curriculum. It is not optional: a plan missing here is a
  * locked door, so scripts/plan-coverage.mts fails the build when a lesson the lock names has none.
  */
-export const plans:LessonPlan[]=[...catalogPlans,...(bookPlans.plans as LessonPlan[])];
+// Each book plan carries its stages as one JSON string: a nested literal that size is what killed
+// the Vercel builder's TypeScript step. Parsed once here, at module load.
+const bookPlanRows:LessonPlan[]=(bookPlans.plans as any[]).map(p=>({...p,stages:JSON.parse(p.stages)}));
+export const plans:LessonPlan[]=[...catalogPlans,...bookPlanRows];
 export function planFor(language:unknown,id:unknown){const p=plans.find(p=>p.language===language&&p.lessonId===id);if(!p)throw Error('unknown_lesson');return p}
 export type AttemptState={version:string;language:string;lessonId:string;index:number;correct:number;technicalSkips:number;retries:number;reviewCorrect:number;terminal?:boolean};
 export function initialState(p:LessonPlan):AttemptState{return {version:catalogVersion,language:p.language,lessonId:p.lessonId,index:0,correct:0,technicalSkips:0,retries:0,reviewCorrect:0}}
