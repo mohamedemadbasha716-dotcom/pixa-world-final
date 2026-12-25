@@ -68,7 +68,7 @@ export const CARD_CSS = `
    with bars either side. Now the game is centred in the viewport, and on a desktop the card puts
    the picture beside the word instead of stacking everything in one narrow column. */
 .tw-game{display:grid!important;place-items:center!important;min-height:100dvh!important;padding:96px 24px 118px!important;box-sizing:border-box!important}
-.tw{width:100%!important;max-width:980px!important;margin:0 auto!important;justify-self:center!important;align-self:center!important}
+.tw{width:100%!important;max-width:980px!important;margin:0 auto!important;justify-self:center!important;align-self:start!important}
 .tw-row.one{display:flex!important;justify-content:center!important;width:100%!important}
 .tw-row.one .tw-card{width:100%!important;max-width:560px!important;margin:0 auto!important}
 @media(min-width:900px){
@@ -135,8 +135,11 @@ export const CARD_CSS = `
 @media(min-width:760px){.tw-row.two{grid-template-columns:1fr 1fr;align-items:stretch;max-width:700px;margin:0 auto}}
 .tw-card .tw-label{font-weight:900;font-size:18px;color:#fff;display:flex;align-items:center;gap:8px;justify-content:center}
 @media(max-width:600px){.tw-card{border-radius:${CARD.radiusMobile}px!important}.tw-row.two{gap:12px}}
-.tw-game{padding-top:150px!important;padding-bottom:156px!important}
-@media(min-width:768px){.tw-game{padding-top:130px!important}}
+.tw-game{padding-top:calc(env(safe-area-inset-top,0px) + 84px)!important;padding-bottom:64px!important;align-content:start!important}
+@media(min-width:768px){.tw-game{padding-top:calc(env(safe-area-inset-top,0px) + 84px)!important}}
+/* The band under the bar was a 150px page padding plus a -258px margin dragging the card up out of
+   its own container, so the gap changed with the card's height. The top block is the fixed HUD; the
+   card container is its sibling in normal flow, and the only spacing is the bar's own margin. */
 .tw-hud-mid{background:transparent!important;border:0!important;box-shadow:none!important}
 .tw-lesson{flex:0 0 auto!important;max-width:max-content!important;width:auto!important;display:inline-block!important;background:rgba(11,18,32,.92)!important;border:1px solid rgba(253,230,138,.4)!important;border-radius:999px!important;padding:5px 12px!important;font-size:13px!important}
 .tw-hud .tw-logo{width:34px!important;height:34px!important}
