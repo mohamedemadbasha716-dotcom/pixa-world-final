@@ -9,9 +9,12 @@ import {activitiesFor,isCorrect} from '../languageAdventure/engine.mjs';
 // The bump to catalog.version+':'+bookPlans.version is staged in migrations/book-plans.sql: it is
 // only true once the active-catalog row names the same label, and until then a bump would make
 // every save fail with catalog_stale. See that file's header.
-// A deployment may name the version it grades against, so a preview can run the book's
-// new label while the live site keeps the one its own rows name. Unset, it is the catalog's.
-export const catalogVersion=process.env.PIXA_CATALOG_VERSION||catalog.version;
+// The label names everything the server grades against, so it has to match the rows the
+// database actually has. Production keeps the label its own rows name. A preview build runs
+// the book's label, which the generated rows carry: both versions exist side by side, and
+// nothing a real child opens is affected. PIXA_CATALOG_VERSION still overrides either.
+const bookLabel=catalog.version+':'+bookPlans.version;
+export const catalogVersion=process.env.PIXA_CATALOG_VERSION||(process.env.VERCEL_ENV==='preview'?bookLabel:catalog.version);
 export const semanticHash=catalog.semanticHash;
 export type Stage={id:string;kind:string;expected:string;caseLocale?:string;technicalSkip?:boolean;review?:boolean;listening?:boolean;english?:boolean};
 export type LessonPlan={language:string;lessonId:string;order:number;map:number;lesson:number;stages:Stage[]};
