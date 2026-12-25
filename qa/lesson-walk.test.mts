@@ -64,7 +64,12 @@ async function walk(width:number,height:number,label:string){
       const b=[...document.querySelectorAll('.wc-tile')].find(x=>x.getAttribute('data-ch')===c&&!(x as HTMLButtonElement).disabled) as HTMLElement;
       if(b)b.click();
      },ch);
+     await page.waitForTimeout(150);
     }
+    await page.waitForTimeout(150);
+    // the card may submit and advance as soon as the word is complete
+    const still=await page.evaluate(()=>document.querySelectorAll('.wc-tile[data-ch]').length);
+    if(!still){cards++;stageIndex++;await page.waitForTimeout(320);continue}
     const built=await page.evaluate(()=>{
      const inp=document.querySelector('.wc-input, #tw-in') as HTMLInputElement|null;
      if(inp&&inp.value)return inp.value;
