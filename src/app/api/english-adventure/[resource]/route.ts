@@ -31,7 +31,8 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  const lesson=lessonFor(id,mapId)||legacyLesson(id);if(!lesson)throw new Error('unknown_lesson');
  if(practice)return Response.json(lesson,{headers:privateHeaders});
  // Learners: content only for lessons the server has opened for this account; answers never leave the server.
- if(actor.isAdmin)throw new Error('forbidden');
+ // The owner reads the lesson as a preview: content only, no answers, nothing saved.
+ if(actor.isAdmin)return Response.json(publicLesson(lesson),{headers:privateHeaders});
  const state=await bootstrapFor(actor.id,false,'en');if(!state.allowed.includes(id))throw new Error('lesson_locked');
  return Response.json(publicLesson(lesson),{headers:privateHeaders});
  }
