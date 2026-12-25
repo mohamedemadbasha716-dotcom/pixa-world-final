@@ -72,7 +72,7 @@ export async function start(f:Fake,port=0){
    }
    const a=f.attempts.get(b.attemptId);if(!a||a.revision!==b.revision)return send({error:'x'},'application/json',409);
    if(a.index>=a.stages.length)return send({error:'attempt_finished'},'application/json',409);
-   const stage=a.stages[a.index];if(stage.id!==b.taskId)return send({error:'out_of_sequence'},'application/json',409);
+   const stage=a.stages[a.index];(f as any).submits=((f as any).submits||[]);(f as any).submits.push({sent:b.taskId,gradedAs:stage?a.stages[a.index].id:null,index:a.index,answer:b.answer,outcome:b.outcome});if(stage.id!==b.taskId)return send({error:'out_of_sequence'},'application/json',409);
    const skip=b.outcome==='technical-skip';
    if(skip&&!stage.technicalSkip)return send({error:'forbidden'},'application/json',403);
    const correct=!skip&&skeleton(b.answer)===skeleton(stage.expected);
