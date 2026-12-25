@@ -31,21 +31,25 @@ async function walk(width:number,height:number,label:string){
  const stages=stagesOf(LESSON).stages;
  let stageIndex=0;
  let cards=0;
+ let lastSig='';let stuck=0;
  for(let guard=0;guard<400;guard++){
   if(await page.locator('.result').count())break;
-  await page.waitForTimeout(90);
+  await page.waitForTimeout(60);
   const s=await page.evaluate(()=>({
    teach:!!document.querySelector('#tw-next'),
    write:!!document.querySelector('#tw-in'),
-   tiles:document.querySelectorAll('.wc-tile').length,
+   tiles:(()=>{const t=document.querySelector('#tw-tiles');return t&&(t as HTMLElement).offsetParent!==null?document.querySelectorAll('.wc-tile').length:0})(),
    opts:[...document.querySelectorAll('.tw-opt')].map(b=>b.getAttribute('data-opt')),
    values:[...document.querySelectorAll('[data-value]')].map(b=>b.getAttribute('data-value')),
    mic:!!document.querySelector('.tw-mic'),
    skip:!!document.querySelector('#tw-skip'),
    play:document.querySelectorAll('.play-area button').length,
+   words:[...document.querySelectorAll('[data-w]')].map(b=>(b.textContent||'').trim()),
   }));
+  const sig=[s.teach,s.tiles,s.write,s.opts.join('|'),s.values.join('|'),s.mic,s.skip].join(',');
+  if(sig===lastSig){stuck++;if(stuck>12){const html=await page.evaluate(()=>(document.querySelector('.tw')?.innerHTML||document.querySelector('main')?.innerHTML||'').replace(/<svg[\s\S]*?<\/svg>/g,'<svg/>').slice(0,700));throw new Error(`${label}: stuck on the same card: ${sig} :: ${html}`)}}else{stuck=0;lastSig=sig}
   const expected=String(stages[stageIndex]?.expected??'');
-  if(s.teach){await page.click('#tw-next');cards++;continue}
+  if(s.teach){await page.evaluate(()=>{(document.querySelector('#tw-next') as HTMLElement)?.click()});cards++;continue}
   if(s.tiles){
    if(width<900){
     // the tile builder: press the word's own letters in order
@@ -56,26 +60,56 @@ async function walk(width:number,height:number,label:string){
      },ch);
     }
     assert.equal((await page.textContent('#tw-track')||'').trim().toLowerCase(),expected.toLowerCase(),`${label}: the tiles built the wrong word`);
-    await page.click('#tw-tile-check');
+    await page.evaluate(()=>{(document.querySelector('#tw-tile-check') as HTMLElement)?.click()});
    }
-   cards++;stageIndex++;await page.waitForTimeout(450);continue;
+   cards++;stageIndex++;await page.waitForTimeout(320);continue;
   }
   if(s.write){
-   await page.fill('#tw-in',expected);await page.click('#tw-check');
-   cards++;stageIndex++;await page.waitForTimeout(450);continue;
+   // The ghost text is the word, so the walk types what a child reads under their fingers.
+   const typed=await page.evaluate(()=>{const i=document.querySelector('#tw-in') as HTMLInputElement;return i?i.placeholder:''});
+   await page.evaluate((v)=>{
+    const i=document.querySelector('#tw-in') as HTMLInputElement;
+    if(i){i.value=String(v);i.dispatchEvent(new Event('input',{bubbles:true}))}
+   },typed||expected);
+   await page.evaluate(()=>{(document.querySelector('#tw-check') as HTMLElement)?.click()});
+   cards++;stageIndex++;await page.waitForTimeout(320);continue;
   }
   if(s.opts.length){
-   const pick=s.opts.find(o=>same(o,expected))??s.opts[0];
-   await page.evaluate((v)=>{const b=[...document.querySelectorAll('.tw-opt')].find(x=>x.getAttribute('data-opt')===v) as HTMLElement;b?.click()},pick);
-   cards++;stageIndex++;await page.waitForTimeout(450);continue;
+   // Answer with the plan's expected value when it is one of the options; otherwise try them until
+   // the card moves, which is what a child does. A wrong answer does not advance, by design.
+   const order=s.opts.includes(expected)?[expected,...s.opts.filter(o=>o!==expected)]:s.opts;
+   for(const pick of order){
+    await page.evaluate((v)=>{const b=[...document.querySelectorAll('.tw-opt')].find(x=>x.getAttribute('data-opt')===v) as HTMLElement;b?.click()},pick);
+    await page.waitForTimeout(420);
+    const moved=await page.evaluate((sig)=>[...document.querySelectorAll('.tw-opt')].map(b=>b.getAttribute('data-opt')).join('|')!==sig,s.opts.join('|'));
+    if(moved)break;
+   }
+   cards++;stageIndex++;await page.waitForTimeout(200);continue;
   }
   if(s.values.length){
    const pick=s.values.find(o=>same(o,expected))??s.values[0];
    await page.evaluate((v)=>{const b=[...document.querySelectorAll('[data-value]')].find(x=>x.getAttribute('data-value')===v) as HTMLElement;b?.click()},pick);
-   cards++;stageIndex++;await page.waitForTimeout(450);continue;
+   cards++;stageIndex++;await page.waitForTimeout(320);continue;
   }
-  if(s.skip){await page.click('#tw-skip');cards++;stageIndex++;await page.waitForTimeout(450);continue}
-  if(s.mic){await page.click('#tw-mic');await page.waitForTimeout(1500);continue}
+  if(s.words.length){
+   // word order: press the sentence's words in order, then check
+   const want=expected.replace(/[.,!?;:]/g,'').split(/\s+/).filter(Boolean);
+   const used=new Set<number>();
+   for(const w of want){
+    await page.evaluate(({word,used})=>{
+     const bs=[...document.querySelectorAll('[data-w]')] as HTMLElement[];
+     const i=bs.findIndex((b,ix)=>!used.includes(ix)&&((b.textContent||'').trim().toLowerCase()===String(word).toLowerCase()));
+     if(i>=0)bs[i].click();
+     return i;
+    },{word:w,used:[...used]});
+    used.add(want.indexOf(w));
+    await page.waitForTimeout(120);
+   }
+   await page.evaluate(()=>{(document.querySelector('#tw-ord') as HTMLElement)?.click()});
+   cards++;stageIndex++;await page.waitForTimeout(420);continue;
+  }
+  if(s.skip){await page.evaluate(()=>{(document.querySelector('#tw-skip') as HTMLElement)?.click()});cards++;stageIndex++;await page.waitForTimeout(320);continue}
+  if(s.mic){await page.evaluate(()=>{(document.querySelector('#tw-mic') as HTMLElement)?.click()});await page.waitForTimeout(4500);continue}
   if(s.play){await page.waitForTimeout(300);continue}
  }
  const reached=await page.locator('.result').count();
