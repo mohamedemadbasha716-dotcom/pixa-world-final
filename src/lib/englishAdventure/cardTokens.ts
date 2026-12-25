@@ -94,6 +94,20 @@ export const CARD_CSS = `
  .tw,.tw-row,.tw-row.one{width:100%!important;max-width:100%!important;display:block!important}
  .tw-row>.tw-card,.tw-row.one>.tw-card{width:100%!important;max-width:100%!important;margin:0 auto!important;box-sizing:border-box!important}
 }
+/* The lesson bar spans the page. It used to sit inside the centred column, so the lesson pill and
+   the way back to the map floated in the middle of the page above the card. */
+.tw-hud{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:20!important;
+ margin:0!important;border-radius:0!important;padding:10px max(16px,calc((100vw - 1500px)/2 + 16px))!important;
+ background:linear-gradient(180deg,rgba(9,6,30,.92),rgba(9,6,30,.55))!important;
+ border:0!important;border-bottom:1px solid rgba(253,230,138,.25)!important;
+ backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important;
+ padding-top:calc(env(safe-area-inset-top,0px) + 10px)!important}
+.tw-hud-mid{flex:1 1 auto!important;min-width:0!important;display:flex!important;align-items:center!important;gap:10px!important;justify-content:flex-start!important}
+/* On a phone the card sits right under that bar, optically centred in what is left of the screen,
+   instead of a third of the way down with an empty band above it. */
+@media(max-width:899px){
+ .tw-game{place-items:start center!important;padding-top:calc(env(safe-area-inset-top,0px) + 74px)!important;padding-bottom:96px!important}
+}
 /* The write card's ghost: the whole word, faint, under the child's typing. */
 #tw-in::placeholder{color:rgba(255,255,255,.30)!important;font-weight:800!important;letter-spacing:.08em!important}
 .tw-art .sw{display:block;width:100%;height:100%;border-radius:${CARD.artRadius-10}px!important;box-shadow:inset 0 0 0 6px rgba(255,255,255,.55)!important}
