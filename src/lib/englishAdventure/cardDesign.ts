@@ -19,9 +19,11 @@
 
 export const CARD4 = {
   // the panel: sampled from the middle of his card, away from the art
-  fillTop: '#2C1C4E',
-  fillMid: '#1E1340',
-  fillBottom: '#160F33',
+  // A frosted panel over the classroom, warm rather than violet: the room's gold and wood show
+  // through it, and the glow stops being the loudest thing on the screen.
+  fillTop: 'rgba(62,42,28,.52)',
+  fillMid: 'rgba(40,27,20,.60)',
+  fillBottom: 'rgba(28,19,15,.66)',
   gold: '#D2A863',
   goldBright: '#F2CE86',
   hairline: 'rgba(210,168,99,.55)',
@@ -68,8 +70,9 @@ export const CARD4_CSS = `
     still loading, a frame without dvh), the card carries its own bound. */
  --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
  background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
+ -webkit-backdrop-filter:blur(16px) saturate(1.08);backdrop-filter:blur(16px) saturate(1.08);
  border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
- box-shadow:0 26px 60px rgba(6,3,20,.62),0 0 0 1px rgba(0,0,0,.25) inset,0 1px 0 rgba(255,255,255,.10) inset;
+ box-shadow:0 22px 52px rgba(10,6,4,.5),0 0 30px rgba(210,168,99,.18),0 0 0 1px rgba(0,0,0,.22) inset,0 1px 0 rgba(255,255,255,.12) inset;
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
  padding:0;overflow:hidden;color:${CARD4.wordColor}}
 /* The hairline frame inset from the gold border, and the filigree in its four corners. */
@@ -122,14 +125,21 @@ export const CARD4_CSS = `
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 /* He moves even when the system asks for less motion: slower, never still. */
 @media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
+/* He stands on a patch of grass, and the patch has a shadow: it cannot float. */
+.c4-fig:after{content:'';position:absolute;left:50%;bottom:-4%;width:82%;height:13%;transform:translateX(-50%);
+ border-radius:50%;z-index:0;
+ background:radial-gradient(ellipse at 50% 35%,#7aa854,#4d7a38 62%,#31532288 100%);
+ box-shadow:0 7px 14px rgba(0,0,0,.42),inset 0 -3px 6px rgba(0,0,0,.3)}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
-.c4-boy img.f1{animation:c4Blink 3.2s steps(1,end) infinite;animation-delay:calc(var(--c4phase,0s) - .6s)}
-.c4-boy img.f2{animation:c4Wave 3.6s steps(1,end) infinite;animation-delay:var(--c4phase,0s)}
+.c4-boy img.f1{animation:c4Blink 4.6s ease-in-out infinite;animation-delay:calc(var(--c4phase,0s) - 1.1s)}
+.c4-boy img.f2{animation:c4Wave 2.6s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
 /* The wave starts almost as soon as the card does, and comes round every 3.6s: a boy who
    moves once every six seconds reads as a photograph. Each card is given its own phase, so
    two cards in a row are never in the same frame. */
-@keyframes c4Blink{0%,76%{opacity:0}77%,84%{opacity:1}85%,100%{opacity:0}}
-@keyframes c4Wave{0%,3%{opacity:0}4%,36%{opacity:1}37%,100%{opacity:0}}
+/* Cross-faded, not stepped: the hand is moving the whole time, up and back, and the loop
+   starts and ends on the same frame so it never jumps. */
+@keyframes c4Blink{0%,86%{opacity:0}90%,94%{opacity:1}98%,100%{opacity:0}}
+@keyframes c4Wave{0%,100%{opacity:0}30%,70%{opacity:1}}
 
 .c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
