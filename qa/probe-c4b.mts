@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';
+import {makeFake,start} from './iframe-harness.mts';
+const fake=makeFake(true);const {server,port}=await start(fake);
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:900}});
+await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1`);
+await page.waitForSelector('[data-unit]');await page.click('[data-unit="1"]');
+await page.waitForSelector('.tw');await page.waitForTimeout(1200);
+await page.screenshot({path:'/downloads/c4-1440x900-1-word.png'});
+console.log("shot done");
+await browser.close();server.close();
