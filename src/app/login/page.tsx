@@ -38,7 +38,7 @@ function LoginContent() {
     // An internal path with a query (a map pin the child tapped) is a safe place to
     // return to; anything with a scheme or a double slash is not.
     const internal = !!next && next.startsWith('/') && !next.startsWith('//') && !next.includes('://');
-    const destination = internal ? next : next === 'english-entry' ? '/english-entry'
+    const destination = internal ? next : next === 'english-entry' ? '/english-grades'
       : next === 'english-preview' ? '/english-adventure?practice=1&map=1'
       : '/';
     router.replace(destination);

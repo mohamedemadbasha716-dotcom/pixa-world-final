@@ -21,8 +21,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/adults-world/:path*", destination: "/", permanent: false },
       // التصاميم الإنجليزية القديمة مرفوضة: كل مساراتها ترجع لمدخل الإنجليزي المعتمد
-      { source: "/english-character-and-map", destination: "/english-entry", permanent: false },
-      { source: "/english-phonics-lesson", destination: "/english-entry", permanent: false },
+      { source: "/english-character-and-map", destination: "/english-grades", permanent: false },
+      { source: "/english-phonics-lesson", destination: "/english-grades", permanent: false },
       { source: "/english-numbers-lesson", destination: "/english-entry", permanent: false },
       { source: "/english-identity", destination: "/english-entry", permanent: false },
       { source: "/levels/:path*", destination: "/english-entry", permanent: false },

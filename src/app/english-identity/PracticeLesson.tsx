@@ -45,7 +45,10 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
  // Mobile browsers drop any sound played before the first tap, so the lesson does
  // not mount until the child starts it. The tap unlocks the guide, and the
  // arrival line is the first thing that plays after it.
- const [started,setStarted]=useState(false);
+ // No start screen: the lesson opens on its first card. The button that used to be here was a
+ // tap to unlock audio; the page now unlocks on the child's first touch anywhere instead, and the
+ // first card's line is replayed once that happens if the browser refused it.
+ const [started]=useState(true);
  const [stats,setStats]=useState({points:0,streak:0,gems:0,level:1,energy:5,hints:3,levelProgress:0});
  const [guideText,setGuideText]=useState<string|null>(null);
  const [guideSpeaking,setGuideSpeaking]=useState(false);
@@ -303,14 +306,6 @@ export default function PracticeLesson({map,lesson,onExit,onCharacter,member=fal
   )}
   <p dir="ltr" lang="en" style={{unicodeBidi: 'isolate', textAlign: 'left', top: 'max(78px, calc(env(safe-area-inset-top) + 56px))', maxWidth: 'calc(100vw - 16px)', whiteSpace: 'normal'}} className="fixed left-2 z-40 rounded-xl bg-slate-950/90 text-amber-200 text-[10px] p-1">{lesson.name}</p>
   <nav hidden={member} className="fixed top-[102px] md:top-[78px] inset-x-3 z-40 flex items-center justify-center gap-2"><button aria-label="المرحلة السابقة" disabled={!stage.index} onClick={()=>send(-1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">→</button><span dir="ltr" className="bg-slate-950/95 text-xs rounded-xl p-1">{Math.min(stage.index+1,stage.total)} / {stage.total}</span><button aria-label="المرحلة التالية" disabled={stage.index>=stage.furthest} onClick={()=>send(1)} className="w-8 h-8 grid place-items-center text-white font-black text-lg bg-slate-950 rounded-full border-2 border-amber-200 disabled:opacity-60">←</button></nav>
-  {!started && (
-   <div style={{position:'fixed',inset:0,zIndex:70,display:'grid',placeItems:'center',background:'rgba(2,6,23,.55)'}}>
-    <button onClick={()=>{unlockGuideAudio();setStarted(true)}} style={{display:'flex',flexDirection:'column',alignItems:'center',gap:10,background:'linear-gradient(#fde68a,#f59e0b)',color:'#020617',border:'3px solid #fffbeb',borderRadius:24,padding:'18px 34px',fontWeight:900,fontSize:20,boxShadow:'0 18px 40px rgba(0,0,0,.5)'}}>
-     <span style={{fontSize:34}}>▶</span>
-     يلا نبدأ
-    </button>
-   </div>
-  )}
   <div className="absolute inset-0">{started && <iframe ref={frame} title={lesson.name} src={frameBase+'?'+(member?'':'practice=1&')+'map='+map+'&identity=1&lesson='+encodeURIComponent(lesson.id)+(()=>{try{const q=new URLSearchParams(location.search).get('qaSay');return q?'&qaSay='+encodeURIComponent(q):''}catch{return ''}})()} className="w-full h-full border-0 bg-transparent"/>}</div>
   <BottomHUD savedNote={member} stats={stats} treasureState="closed" onMap={onExit} onHint={()=>alert(member?'تعليمات النشاط والتلميح متاحين داخل الكارت.':'تعليمات النشاط والتلميح متاحين داخل الكارت. هذه مراجعة بلا حفظ.')} isMobile={mobile}/>
  </main>;

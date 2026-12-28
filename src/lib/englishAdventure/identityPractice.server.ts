@@ -122,7 +122,10 @@ addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent|
  if(e.data?.type==='pixa-say-go'){const f=window.__pixaSayGo;if(typeof f==='function'){window.__pixaSayGo=null;try{f()}catch(err){}}}
  if(e.data?.type==='pixa-stage-go'){const ix=state.index+e.data.delta,s=identityStages.get(ix);if(!s||ix<0||ix>identityFurthest)return;stopAudio();state=structuredClone(s.state);attempt=structuredClone(s.attempt);serverResult=structuredClone(s.result);practiceAttempts.set(attempt.attemptId,structuredClone(s.record));renderTask();heading()}
 });
-queueMicrotask(()=>overview(${JSON.stringify(lesson)}));
+/* The lesson opens on its first card. overview() draws the lesson's own intro with its start
+   button; the child has already chosen the lesson, so the button is pressed for him and no screen
+   stands between the map and the card. */
+queueMicrotask(()=>{overview(${JSON.stringify(lesson)});var _s=document.querySelector('#start');if(_s)_s.click()});
 `;
  let wired=code;
  // the picture sits inside the choice card, before the number
@@ -198,7 +201,10 @@ const identityTell=function(){
 setInterval(()=>{try{identityTell()}catch(err){}},250);
 let identityReady=false;renderMap=function(){if(identityReady)window.parent.postMessage({type:'pixa-exit'},location.origin)};
 setTimeout(()=>{identityReady=true},4000);
-queueMicrotask(()=>overview(${JSON.stringify(lesson)}));
+/* The lesson opens on its first card. overview() draws the lesson's own intro with its start
+   button; the child has already chosen the lesson, so the button is pressed for him and no screen
+   stands between the map and the card. */
+queueMicrotask(()=>{overview(${JSON.stringify(lesson)});var _s=document.querySelector('#start');if(_s)_s.click()});
 `;
  return source.replace("$('#settings').onclick",code+"\n$('#settings').onclick");
 }
