@@ -190,7 +190,10 @@ const identityTell=function(){
  identitySaid=key;
  try{window.parent.postMessage({type:'pixa-stage',index:state.index,total:state.lesson.tasks.length,furthest:state.index,kind:task.type||''},location.origin)}catch(err){}
  const words=[(task.answer??task.text),...(Array.isArray(task.words)?task.words:[]),task.prompt].filter(x=>x!==null&&x!==undefined&&x!=='').map(x=>String(x));
- try{window.parent.postMessage({type:'pixa-wants-audio',index:state.index,kind:task.type||'',words,prompt:String(task.prompt||'')},location.origin)}catch(err){}
+ /* The card speaks for itself now: the teaching client inside this frame runs Leo's line, then the
+    word, then its Arabic meaning, one at a time. Asking the page to announce the stage as well put
+    two voices on the same card - which is what he heard. The stage itself is still posted, so the
+    page keeps its counter. */
 };
 setInterval(()=>{try{identityTell()}catch(err){}},250);
 let identityReady=false;renderMap=function(){if(identityReady)window.parent.postMessage({type:'pixa-exit'},location.origin)};

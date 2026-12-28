@@ -3,6 +3,7 @@
 // No Supabase, no network beyond loopback.
 import http from 'node:http';
 import res from '../1-english-adventure-resources.json' with {type:'json'};
+const {identityMemberApp}=await import('../src/lib/englishAdventure/identityPractice.server.ts');
 const {memberApp,memberStyles,mapLessons,publicLesson}=await import('../src/lib/englishAdventure/member.server.ts');
 const {bundledAudio,audioPhrases}=await import('../src/lib/englishAdventure/audio.server.ts');
 const {mapOneModules}=await import('../src/lib/englishAdventure/mapOne.server.ts');
@@ -48,7 +49,11 @@ export async function start(f:Fake,port=0){
   // the harness booted a map 1 learner straight onto the station screen, while a child lands on
   // the unit map and taps a unit first - a flow the suite was not testing.
   if(p==='style'){let t=res.ui.style.replaceAll('assets/','/api/english-adventure/assets/')+memberStyles(map as any)+unitMapStyles;return send(t,'text/css')}
-  if(p==='app')return send(unitMapApp(memberApp(res.ui.app,map as any),mapName(map)),'text/javascript');
+  if(p==='app'){const code=unitMapApp(memberApp(res.ui.app,map as any),mapName(map));
+   /* The owner's page builds the identity member variant, not the practice one. Serving it here on
+      ?identity=1 is the only way to walk the code he actually runs. */
+   const ident=url.searchParams.get('identity')==='1';
+   return send(ident?identityMemberApp(code,url.searchParams.get('lesson')||'u1l1'):code,'text/javascript')}
   if(p==='curriculum'){const ls=mapLessons(map as any).map(({tasks,...l}:any)=>({...l,tasks:[]}));return send('export const lessons='+JSON.stringify(ls)+';export const allLessons=lessons;export const palette='+JSON.stringify(palette)+';','text/javascript')}
   if(p==='audio')return send('export const audioFiles={};export const audioPhrases='+JSON.stringify(audioPhrases)+';','text/javascript');
   const mods:any={'device-audio':mapTwoModules.deviceAudio,journey:mapOneModules.journey,mechanics:mapTwoModules.source,garden:mapTwoModules.garden,scenes:mapTwoModules.scenes,speech:mapTwoModules.speech};
