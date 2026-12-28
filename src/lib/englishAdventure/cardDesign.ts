@@ -66,6 +66,13 @@ export const CARD4 = {
   boyBookB: '/characters/boy-book-b.webp',
   boyPenA: '/characters/boy-pen-a.webp',
   boyPenB: '/characters/boy-pen-b.webp',
+  // Eight poses of the same arm, low to high: the wave is a stepped sequence, not two
+  // pictures fading into each other.
+  wave: ['/characters/boy-wave-2.webp','/characters/boy-wave-1.webp','/characters/boy-wave-3.webp',
+    '/characters/boy-wave-4.webp','/characters/boy-wave-5.webp','/characters/boy-wave-6.webp',
+    '/characters/boy-wave-7.webp','/characters/boy-wave-8.webp'],
+  // The closed eyes, cut to the eye band only, so a blink can happen without touching the arm.
+  blinkEyes: '/characters/boy-blink-eyes.webp',
 } as const;
 
 /** The four corner filigrees, as one SVG drawn once and placed in each corner. */
@@ -142,8 +149,21 @@ export const CARD4_CSS = `
  z-index:0;background-repeat:no-repeat;background-position:50% 100%;background-size:100% 100%;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 74'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23BEDC8C'/><stop offset='.45' stop-color='%237DAA56'/><stop offset='1' stop-color='%23446536'/></linearGradient><filter id='s' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='3.2'/></filter><filter id='e' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='1.15'/></filter></defs><ellipse cx='100' cy='62' rx='84' ry='9' fill='%23000000' opacity='.42' filter='url(%23s)'/><g filter='url(%23e)'><path d='M14 56C30 46 44 51 58 44 72 37 84 46 100 40 116 34 128 44 144 42 160 40 180 48 190 55 186 62 160 66 120 66 74 66 34 63 14 56Z' fill='url(%23g)'/><path d='M52 44c2-8 5-12 7-15-1 6-1 10 0 14z' fill='%2387B45C'/><path d='M86 41c1-9 4-14 6-17-1 7 0 12 1 16z' fill='%2392BF66'/><path d='M122 40c2-7 5-11 8-14-2 6-2 10-1 14z' fill='%2387B45C'/><path d='M158 42c2-6 5-9 7-11-1 5-1 8 0 11z' fill='%2392BF66'/></g></svg>")}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
-.c4-boy img.f1{animation:c4Blink 4.6s ease-in-out infinite;animation-delay:calc(var(--c4phase,0s) - 1.1s)}
-.c4-boy img.f2{animation:c4Wave 2.6s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
+/* The poses are stepped, never dissolved: one pose at a time, twelve a second. */
+.c4-boy img.w{opacity:0;animation-timing-function:linear;animation-iteration-count:infinite;
+ animation-delay:calc(var(--c4phase,0s) + var(--d,0s));z-index:1}
+.c4-boy img.w2{animation-name:c4S2;animation-duration:1s}
+.c4-boy img.w4{animation-name:c4S4;animation-duration:.68s}
+.c4-boy img.w8{animation-name:c4S8;animation-duration:.68s}
+.c4-boy img.w14{animation-name:c4S14;animation-duration:1.19s}
+@keyframes c4S2{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes c4S4{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
+@keyframes c4S8{0%{opacity:1}12.5%{opacity:0}100%{opacity:0}}
+@keyframes c4S14{0%{opacity:1}7.15%{opacity:0}100%{opacity:0}}
+/* The blink is its own layer over the eyes, on its own cycle: it never stops the arm. */
+.c4-boy img.bk{opacity:0;z-index:2;animation:c4Blink3 3.7s linear infinite;
+ animation-delay:calc(var(--c4phase,0s) + .6s)}
+@keyframes c4Blink3{0%,91%{opacity:0}93.5%,96.5%{opacity:1}100%{opacity:0}}
 /* The wave starts almost as soon as the card does, and comes round every 3.6s: a boy who
    moves once every six seconds reads as a photograph. Each card is given its own phase, so
    two cards in a row are never in the same frame. */
@@ -156,6 +176,7 @@ export const CARD4_CSS = `
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
  text-shadow:0 0 20px rgba(46,30,18,.72),0 0 34px rgba(46,30,18,.5),0 2px 3px rgba(0,0,0,.42);margin-top:1.5%}
 .c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.35;margin-top:2.8%;padding-bottom:.5%;
+ flex:0 0 auto;min-height:calc(var(--c4h) * .062);display:flex;align-items:center;justify-content:center;
  text-shadow:0 0 16px rgba(46,30,18,.66),0 0 28px rgba(46,30,18,.44),0 1px 2px rgba(0,0,0,.38)}
 .c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
  margin-top:calc(var(--c4h) * .022);margin-bottom:calc(var(--c4h) * .035)}
@@ -218,6 +239,7 @@ export const CARD4_CSS = `
    and the buttons sit closer to the word. */
 .c4-say .c4-boy{height:38%}
 .c4-write .c4-check{margin-bottom:calc(var(--c4h) * .02)}
+.c4-gloss-w{margin-top:1.5%;min-height:calc(var(--c4h) * .05);font-size:calc(var(--c4h) * .050)}
 .c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
 .c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
 .c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
@@ -281,7 +303,8 @@ var C4_BOY='${CARD4.boy}',C4_BOY_B='${CARD4.boyBlink}',C4_BOY_C='${CARD4.boyWave
 /* The movement is the word. Hello is a wave, book is holding the book out, pen is writing:
    each word gets its own frames, generated from the same figure and cut to the same height
    and baseline, so swapping the word swaps the gesture without moving him a pixel. */
-var C4_GEST={hello:[C4_BOY,C4_BOY_B,C4_BOY_C],book:['${CARD4.boyBookA}','${CARD4.boyBookB}'],pen:['${CARD4.boyPenA}','${CARD4.boyPenB}']};
+var C4_WAVE=${JSON.stringify(CARD4.wave)},C4_BLINK='${CARD4.blinkEyes}';
+var C4_GEST={hello:C4_WAVE,book:['${CARD4.boyBookA}','${CARD4.boyBookB}'],pen:['${CARD4.boyPenA}','${CARD4.boyPenB}']};
 /* How many tries a child has had on each writing card. Module scope, because the card is
    rebuilt on every render and anything kept on the render's own state is lost with it. */
 var C4_TRIES={};
@@ -352,7 +375,18 @@ function c4Fit(){
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
 /* The boy's frames come after the card: show the card's shape, then fill it in. */
 function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
-function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';var fr=frames&&frames.length?frames:[C4_BOY,C4_BOY_B,C4_BOY_C];if(!fr[0])return '<div class="c4-boy" data-empty="1"'+st+'></div>';var alt=fr[1]||fr[0];var gest=fr[2]||fr[1]||fr[0];return '<div class="c4-boy"'+st+'><span class="c4-fig"><img src="'+fr[0]+'" alt="" draggable="false">'+'<img class="f f1" src="'+alt+'" alt="" draggable="false">'+'<img class="f f2" src="'+gest+'" alt="" draggable="false"></span></div>'}
+function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';
+ var fr=frames&&frames.length?frames:[C4_BOY,C4_BOY_B,C4_BOY_C];
+ if(!fr[0])return '<div class="c4-boy" data-empty="1"'+st+'></div>';
+ /* The poses run up and back down, so the last pose meets the first and the loop has no
+    jump in it. Each pose is on screen for one step and then swaps: at twelve frames a
+    second the hand is moving the whole time, and nothing is ever fading. */
+ var seq=fr.length>2?fr.concat(fr.slice(1,fr.length-1).reverse()):fr.slice(0,2);
+ var n=seq.length;var cls=n>=12?'w14':(n>=6?'w8':(n>=3?'w4':'w2'));
+ var dur=Math.max(.5,n*.085).toFixed(3);
+ var step=(dur/n).toFixed(4);
+ var imgs='';for(var k=0;k<n;k++){imgs+='<img class="w '+cls+'" style="--d:'+(k*step)+'s" src="'+seq[k]+'" alt="" draggable="false">'}
+ return '<div class="c4-boy"'+st+'><span class="c4-fig">'+imgs+'<img class="bk" src="'+C4_BLINK+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
@@ -362,7 +396,9 @@ function c4WordCard(o){
   var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
   var ph=(o.phase==null?-((String(o.word||'').charCodeAt(0)||0)%9)*0.4:o.phase);
   var word=o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'';
-  var gloss=o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'';
+  /* The meaning is its own element on every card, with its own box: it is never dropped and
+     never squeezed, because it is the one thing on the card a child can always read. */
+  var gloss='<div class="c4-gloss" dir="rtl">'+(o.gloss||'')+'</div>';
   var actsRow='<div class="c4-actions">'+acts+'</div>';
   /* On the choosing card the speaker comes first, above the meaning, then the pills: listen,
      then choose. That is the order he drew, and without it the child cannot hear the word. */
@@ -378,6 +414,7 @@ function c4WriteCard(o){
    +'<div class="c4-chip">اكتب الكلمة</div>'
    +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true" dir="ltr">'+(o.word||'')+'</span>'
    +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
+   +'<div class="c4-gloss c4-gloss-w" dir="rtl">'+(o.gloss||'')+'</div>'
    +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
    +'<div class="c4-foot">'+(o.feedback||'')+'<button class="c4-skip" id="tw-wskip" hidden>تخطّي التدريب، من غير نقاط</button></div>'
    +'</div>';
@@ -385,7 +422,7 @@ function c4WriteCard(o){
 function c4Pair(o){
   o=o||{};
   setTimeout(c4Fit,0);setTimeout(c4Fit,260);setTimeout(c4Fit,900);setTimeout(c4Skeleton,0);
-  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
+  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,gloss:o.gloss,locked:o.locked,feedback:o.feedback})+'</div>';
 }
 function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Fit,260);setTimeout(c4Fit,900);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;
