@@ -196,9 +196,9 @@ export const CARD4_CSS = `
 
 /* The choosing card: his three buttons along the bottom, gold hairline, no fill
    loud enough to pull the eye off the word. */
-.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3%;width:88%;margin-top:auto;margin-bottom:6%}
+.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3.5%;width:86%;margin-top:auto;margin-bottom:6%}
 .c4-opt{border:1.5px solid ${CARD4.optionBorder};background:${CARD4.optionFill};color:${CARD4.optionColor};
- font-weight:900;border-radius:999px;padding:.7em 1.1em;cursor:pointer;white-space:nowrap;flex:1 1 0;
+ font-weight:900;border-radius:999px;padding:.6em .45em;cursor:pointer;white-space:nowrap;flex:1 1 0;min-width:0;
  display:flex;align-items:center;justify-content:center;
  box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 18px rgba(0,0,0,.22)}
 .c4-opt:active{transform:translateY(1px)}
@@ -257,7 +257,7 @@ export const CARD4_SIZE_CSS = `
 .c4-field{font-size:calc(var(--c4h) * .062)}
 .c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
 .c4-check{font-size:calc(var(--c4h) * .034);min-height:calc(var(--c4h) * .085)}
-.c4-opt{font-size:calc(var(--c4h) * .040);min-height:calc(var(--c4h) * .085)}
+.c4-opt{font-size:calc(var(--c4h) * .034);min-height:calc(var(--c4h) * .082)}
 .c4-foot .c4-status{font-size:calc(var(--c4h) * .028)}
 .c4-note{font-size:calc(var(--c4h) * .019)}
 .c4-skip{font-size:calc(var(--c4h) * .026)}
