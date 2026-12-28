@@ -15,11 +15,18 @@ import {unitMapApp,unitMapStyles} from '@/lib/englishAdventure/unitMap.server';
 import {enabled,bootstrapFor,statusFor} from '@/lib/adventure/server';
 export const runtime='nodejs';
 export async function GET(request:Request,{params}:{params:Promise<{resource:string}>}){
- try{const {resource}=await params;const q=new URL(request.url).searchParams;/* QA only: a build that sets PIXA_QA_UNLOCK and is called with the matching cookie may open a locked lesson in practice mode, so a change to it can be looked at. Absent the flag this is always false. */const qaSecret=process.env.PIXA_QA_UNLOCK==='1'?(process.env.PIXA_QA_UNLOCK_TOKEN||''):'';const qaOk=!!qaSecret&&(request.headers.get('cookie')||'').split(/;\s*/).some(c=>c==='pixa-qa='+qaSecret);let actor:any=null;let guest=false;try{({actor}=await identity(request))}catch(e){if(qaOk){/* no session needed for a QA read */}else if(q.get('guest')==='1'&&e instanceof Error&&e.message==='unauthenticated')guest=true;else throw e}const practice=q.get('practice')==='1'||guest;if(!guest&&practice&&!qaOk&&!actor?.isAdmin)throw new Error('forbidden');
+ try{const {resource}=await params;const q=new URL(request.url).searchParams;/* QA only: a build that sets PIXA_QA_UNLOCK and is called with the matching cookie may open a locked lesson in practice mode, so a change to it can be looked at. Absent the flag this is always false. */const qaSecret=process.env.PIXA_QA_UNLOCK==='1'?(process.env.PIXA_QA_UNLOCK_TOKEN||''):'';const qaOk=!!qaSecret&&(request.headers.get('cookie')||'').split(/;\s*/).some(c=>c==='pixa-qa='+qaSecret);let actor:any=null;let guest=false;const staticOnly=['app','style','play','curriculum','audio','journey','mechanics','garden','scenes','speech','device-audio'].includes(resource);
+ try{({actor}=await identity(request))}catch(e){const anon=e instanceof Error&&e.message==='unauthenticated';
+  if(qaOk){/* no session needed for a QA read */}
+  /* Code is not data: the player's own modules load for anyone, so a page that was allowed to open
+     can finish loading. Lesson content, the bootstrap and the attempt still need the guest flag. */
+  else if(anon&&staticOnly&&resource!=='play')guest=false;
+  else if(anon&&(q.get('guest')==='1'||q.get('practice')==='1')&&process.env.VERCEL_ENV!=='production')guest=true;
+  else throw e}const practice=q.get('practice')==='1'||guest;if(!guest&&practice&&!qaOk&&!actor?.isAdmin&&!staticOnly)throw new Error('forbidden');
  /* RETIRED MAPS 2-5: the five-unit drafts that are not the ministry's books are out of what a visitor
     can reach. The code and the art stay in the repo; the map id is pinned to the one ministry-matched
     map, so a bookmarked or hand-edited ?map=3 opens map 1 instead of a lesson the school does not teach. */
- const requestedMap=q.get('map')||'1';const mapId=(isMapId(requestedMap)?requestedMap:'1');if(!isMapId(mapId))throw new Error('unknown_lesson');if(guest&&(mapId!=='1'||(resource==='lesson'&&(q.get('id')||'')!=='hello')||(q.get('lesson')&&q.get('lesson')!=='hello')))throw new Error('forbidden');const member=!practice;if(member)enabled();const advanced=Object.hasOwn(advancedMaps,mapId)?advancedMaps[mapId as keyof typeof advancedMaps]:null;const second:boolean=false; /* retired maps 2-5: the discovery-world draft never serves */const selectedLessons:any[]=mapLessons(mapId);
+ const requestedMap=q.get('map')||'1';const mapId=(isMapId(requestedMap)?requestedMap:'1');if(!isMapId(mapId))throw new Error('unknown_lesson');if(guest&&mapId!=='1')throw new Error('forbidden');const member=!practice;if(member)enabled();const advanced=Object.hasOwn(advancedMaps,mapId)?advancedMaps[mapId as keyof typeof advancedMaps]:null;const second:boolean=false; /* retired maps 2-5: the discovery-world draft never serves */const selectedLessons:any[]=mapLessons(mapId);
  if(['journey','mechanics','speech','garden','scenes','device-audio'].includes(resource)){let code=resource==='device-audio'?mapTwoModules.deviceAudio:resource==='journey'?mapOneModules.journey:resource==='mechanics'?mapTwoModules.source:resource==='garden'?mapTwoModules.garden:resource==='scenes'?mapTwoModules.scenes:mapTwoModules.speech;
  // Modules are served identically in both modes, so a hard-coded practice flag inside one of them
  // is only ever a way to break the member import graph (a learner gets 403 on it).
@@ -46,7 +53,8 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(practice&&resource==='app')text=(advanced?advancedApp(text,mapId as keyof typeof advancedMaps):second?mapTwoApp(text):mapOneApp(text)).replace("'./audio'","'./audio?practice=1'").replace("'./curriculum'","'./curriculum?practice=1'");
  /* A visitor with no session plays the same lesson: its calls carry guest=1 so the bootstrap and the
     attempt answer from the repository instead of the database. Nothing is saved. */
-  if(practice&&guest&&resource==='app')text=text.replace("'/api/english-adventure/'+path","'/api/english-adventure/'+path+(path.indexOf('?')<0?'?':'&')+'guest=1'");
+  if(practice&&guest&&resource==='app')text=text.replaceAll("?practice=1'","?practice=1&guest=1'");
+ if(practice&&guest&&resource==='app')text=text.replace("'/api/english-adventure/'+path","'/api/english-adventure/'+path+(path.indexOf('?')<0?'?':'&')+'guest=1'");
  if(practice&&advanced&&resource==='style')text+=advancedStyles+illustratedMapStyles(mapId);else if(practice&&second&&resource==='style')text+=mapTwoStyles;else if(practice&&resource==='style')text+=mapTwoStyles+mapOneStyles+illustratedMapStyles('1');
  if(practice&&resource==='style')text+='\n.practice-map-nav{display:block!important;direction:rtl;padding:18px 24px;background:#15353d}.practice-map-nav p{display:block;width:100%;margin:0 0 12px;color:#e9d4a5}.practice-map-nav>div{display:flex;width:100%;flex-wrap:wrap;gap:10px}.practice-map-nav a{display:block;text-decoration:none;color:#fff0c9;border:1px solid #92b9b6;padding:12px 15px;min-height:44px;border-radius:12px;font:bold 14px Arial;background:#224854}.practice-map-nav a[aria-current=page]{background:#edc779;color:#173b43;border-color:#ffe3a1}.sentence-track .word:disabled{visibility:visible;opacity:1}.game-world.solved .play-area button:disabled{opacity:1}';
  if(practice&&resource==='app')text=practiceNavigation(text);
@@ -79,7 +87,10 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(identityMode&&practice&&resource==='play')text=text.replaceAll('practice=1&map='+mapId,'practice=1&map='+mapId+'&identity=1&lesson='+encodeURIComponent(identityLesson));
  /* The guest page asks for its own script and stylesheet as a guest; without the flag those two
     requests answer 401 and the lesson never starts. */
- if(guest&&resource==='play')text=text.replace('?practice=1&map=','?practice=1&guest=1&map=');
+ if(guest&&resource==='play')text=text.replaceAll('?practice=1&map=','?practice=1&guest=1&map=')
+  /* The page's other modules are plain script tags; without the flag each of them answers 401 and
+     the lesson cannot build its map. */
+  .replace(/src="(curriculum|audio|journey|mechanics|garden|scenes|speech|device-audio)"/g,'src="$1?guest=1"');
  return new Response(text,{headers:{...privateHeaders,'Content-Type':resource==='play'?'text/html; charset=utf-8':resource==='style'?'text/css; charset=utf-8':'text/javascript; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"}});
  }catch(error){const message=error instanceof Error?error.message:'';return NextResponse.json({error:'sign_in_required'},{status:message==='lesson_locked'||message==='feature_disabled'?statusFor(error):errorStatus(error),headers:privateHeaders})}
 }
