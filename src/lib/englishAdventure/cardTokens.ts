@@ -163,7 +163,11 @@ ${WRITE_CARD_CSS}
 .tw-card{align-items:center!important;justify-content:center!important;text-align:center!important;gap:14px!important;min-height:420px!important;box-sizing:border-box!important}
 .tw-card>.tw-badge,.tw-card>.tw-art,.tw-card>.tw-word,.tw-card>.tw-ar,.tw-card>.tw-snd,.tw-card>.tw-go,.tw-card>.tw-status{margin-left:auto!important;margin-right:auto!important}
 .tw-word,.tw-ar{text-align:center!important;width:100%!important;max-width:320px!important}
-.tw-badge{width:100%!important;max-width:320px!important;text-align:center!important}
+.tw-badge{width:auto!important;max-width:none!important;display:inline-block!important;text-align:center!important;
+ background:rgba(157,78,221,.26)!important;color:#e6d8ff!important;border:1px solid rgba(157,78,221,.45)!important;
+ box-shadow:none!important;font-weight:800!important;font-size:13px!important;padding:5px 14px!important}
+/* The label is a caption above the picture, not a bar: on a dark card a white pill was the
+   loudest thing on the screen, so the eye landed on «اسمع الكلمة» before it landed on the word. */
 .tw-go{width:100%!important;max-width:320px!important;margin-left:auto!important;margin-right:auto!important}
 .tw-card .wc-row.wc-solo,.tw-card .wc-row.wc-solo .wc-card{max-width:320px!important}
 @media(min-width:1100px){
