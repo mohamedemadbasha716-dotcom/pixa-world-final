@@ -150,14 +150,27 @@ export const CARD4_CSS = `
 
 /* The choosing card: his three buttons along the bottom, gold hairline, no fill
    loud enough to pull the eye off the word. */
-.c4-opts{display:flex;justify-content:center;gap:3.5%;width:88%;margin-top:5%;margin-bottom:6%}
+.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3%;width:88%;margin-top:auto;margin-bottom:6%}
 .c4-opt{border:1.5px solid ${CARD4.optionBorder};background:${CARD4.optionFill};color:${CARD4.optionColor};
- font-weight:900;border-radius:14px;padding:.5em .9em;cursor:pointer;white-space:nowrap}
+ font-weight:900;border-radius:999px;padding:.7em 1.1em;cursor:pointer;white-space:nowrap;flex:1 1 0;
+ display:flex;align-items:center;justify-content:center;
+ box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 18px rgba(0,0,0,.22)}
 .c4-opt:active{transform:translateY(1px)}
 .c4-opt.ok{border-color:${CARD4.checkBg};background:rgba(63,191,68,.22)}
 .c4-opt.no{border-color:#ef4444;background:rgba(239,68,68,.18)}
 
 .c4-status{margin:.6em 0 0;text-align:center;line-height:1.4;color:#EADFC8;min-height:0}
+/* The foot of the card: the line that tells him what to do, the disclosure and
+   the way out. Inside the gold frame, under the buttons, small and quiet. */
+.c4-foot{margin-top:auto;width:100%;padding:0 7% 6%;box-sizing:border-box;display:flex;flex-direction:column;
+ align-items:center;gap:2px;text-align:center;z-index:4}
+.c4-foot .c4-status{margin:0;max-width:100%}
+.c4-note{font-size:calc(var(--c4h) * .019);color:rgba(255,255,255,.5);line-height:1.45;margin:0;max-width:100%}
+.c4-skip{background:none;border:0;color:rgba(248,231,194,.8);font:inherit;font-weight:800;
+ text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.3em .5em;margin-top:.1em}
+.c4-skip:hover,.c4-skip:focus-visible{color:#F8E7C2}
+/* The saying card carries four lines under the buttons, so the figure gives them room. */
+.c4-say .c4-boy{height:52%}
 @media(max-width:759px){
  .c4-pair{flex-direction:column;gap:12px;align-items:center}
  .c4{border-radius:22px}
@@ -183,7 +196,10 @@ export const CARD4_SIZE_CSS = `
 .c4-field{font-size:calc(var(--c4h) * .062)}
 .c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
 .c4-check{font-size:calc(var(--c4h) * .034);min-height:calc(var(--c4h) * .085)}
-.c4-opt{font-size:calc(var(--c4h) * .031)}
+.c4-opt{font-size:calc(var(--c4h) * .040);min-height:calc(var(--c4h) * .085)}
+.c4-foot .c4-status{font-size:calc(var(--c4h) * .028)}
+.c4-note{font-size:calc(var(--c4h) * .019)}
+.c4-skip{font-size:calc(var(--c4h) * .026)}
 .c4-status{font-size:calc(var(--c4h) * .026);max-width:88%}
 .c4-snd,.c4-mic{width:calc(var(--c4h) * .169)}
 @media(max-width:759px){
@@ -202,6 +218,10 @@ var C4_BOY='${CARD4.boy}',C4_BOY_B='${CARD4.boyBlink}',C4_BOY_C='${CARD4.boyWave
 var C4_SPK=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_MIC=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_CHECK=${JSON.stringify('<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')};
+/* The way out of the writing card. A child who cannot type the word is not left
+   on a card with no door: after three wrong tries the skip appears, quiet, under
+   the button. It costs the points, which is the line he drew. */
+function c4CountWrong(r){try{var t=state.lesson&&state.lesson.tasks&&state.lesson.tasks[state.index];if(!t||t.type!=='word-write')return;if(!state.c4Wrong)state.c4Wrong={};if(r&&r.correct===true){state.c4Wrong[t.id]=0;return}state.c4Wrong[t.id]=(state.c4Wrong[t.id]||0)+1}catch(e){}}
 function c4Boy(){if(!C4_BOY)return '<div class="c4-boy" data-empty="1"></div>';return '<div class="c4-boy"><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
@@ -210,7 +230,7 @@ function c4WordCard(o){
   var opts='';
   if(o.options&&o.options.length)opts='<div class="c4-opts">'+o.options.map(function(x){return '<button class="c4-opt" data-opt="'+x+'" lang="en">'+x+'</button>'}).join('')+'</div>';
   var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
-  return '<div class="c4" data-card="'+kind+'">'+c4Boy()
+  return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy()
    +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
    +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
    +(opts||('<div class="c4-actions">'+acts+'</div>'))
@@ -224,6 +244,7 @@ function c4WriteCard(o){
    +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true" dir="ltr">'+(o.word||'')+'</span>'
    +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
    +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
+   +'<button class="c4-skip" id="tw-wskip" hidden>تخطّي التدريب، من غير نقاط</button>'
    +'</div>';
 }
 function c4Pair(o){

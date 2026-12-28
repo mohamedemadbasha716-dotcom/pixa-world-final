@@ -55,3 +55,21 @@ test('the letters lesson grades English the same way, lowercase included', () =>
   assert.equal(isCorrect({answer: 'Hello!'} as any, 'Hello!'), true);
   assert.equal(isCorrect({answer: 'Hello!'} as any, 'hallo'), false);
 });
+
+test('the writing card can be skipped, and only the cards that offer it', () => {
+  const p: any = planFor('en', 'u1l1');
+  const st: any = initialState(p);
+  const write = p.stages[0];
+  const skip: any = acceptStage(p, st, {taskId: write.id, answer: '', outcome: 'technical-skip'});
+  assert.equal(skip.correct, false, 'a skip is not a correct answer');
+  assert.equal(skip.advanced, true, 'a skip moves him on');
+  assert.equal(skip.state.technicalSkips, 1, 'it is counted as a technical skip');
+  const choose = p.stages.find((s: any) => s.kind === 'word-use');
+  assert.ok(choose, 'the choosing card is in the served lesson');
+  const atChoose = {...st, index: p.stages.indexOf(choose)};
+  assert.throws(
+    () => acceptStage(p, atChoose, {taskId: choose.id, answer: '', outcome: 'technical-skip'}),
+    /forbidden/,
+    'the choosing card has no skip: it can be answered',
+  );
+});

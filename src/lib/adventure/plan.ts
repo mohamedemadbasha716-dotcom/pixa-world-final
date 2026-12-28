@@ -74,7 +74,7 @@ export function acceptStage(p:LessonPlan,state:AttemptState,input:{taskId:string
  if(!Number.isInteger(state.index)||state.index<0||state.index>=p.stages.length)throw Error('attempt_finished');
  const stage=p.stages[state.index];if(input.taskId!==stage.id)throw Error('out_of_sequence');
  const skip=input.outcome==='technical-skip';
- if(skip&&(!stage.technicalSkip||stage.kind!=='speech'))throw Error('forbidden');
+ if(skip&&!stage.technicalSkip)throw Error('forbidden');
  if(!skip&&typeof input.answer!=='string'&&typeof input.answer!=='number')throw Error('invalid_answer');
  if(typeof input.answer==='string'&&input.answer.length>1024)throw Error('invalid_answer');
  // One rule for every graded answer, shared with the practice preview and the letters lesson.

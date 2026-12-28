@@ -61,7 +61,7 @@ for (const mapId of maps) {
         // An English write card is graded on its letters, not its punctuation: the first word's
         // card shows "Hello!" and a child who writes hello has written the word. The English branch
         // of acceptStage already compares answers this way for order cards.
-        ...(kind === 'word-write' ? {english: true} : {}),
+        ...(kind === 'word-write' ? {english: true, technicalSkip: true} : {}),
         ...(t.type === 'word-speech' ? {technicalSkip: true} : {}),
       });
     }

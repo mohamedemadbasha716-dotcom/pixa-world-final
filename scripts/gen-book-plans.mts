@@ -40,7 +40,7 @@ for(const mapId of maps){
   for(const t of teach){
    const kind=t.type==='word-write'?'word-write':t.type==='word-speech'?'speech':t.type;
    stages.push({id:String(t.id),kind,expected:String(t.answer??t.text??''),...(kind==='word-write'||kind==='word-use'||kind==='word-order'?{caseLocale:'en'}:{}),
-        ...(kind==='word-write'?{english:true}:{}),...(t.type==='word-speech'?{technicalSkip:true}:{})});
+        ...(kind==='word-write'?{english:true,technicalSkip:true}:{}),...(t.type==='word-speech'?{technicalSkip:true}:{})});
   }
   // The lesson's own activities, which the player draws after the teaching block.
   for(const t of (l.tasks||[])){
