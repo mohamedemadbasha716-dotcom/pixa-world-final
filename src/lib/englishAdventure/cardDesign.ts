@@ -50,9 +50,12 @@ export const CARD4 = {
   optionFill: 'rgba(255,255,255,.055)',
   optionColor: '#FFFFFF',
   // the boy
-  // Empty until his own boy arrives. The app's only boy render is the adventurer with the
-  // sword, and a blade on the welcome card is the wrong picture, not a placeholder.
-  boy: '',
+  // His boy, generated from his own two mocks: one full figure, and two frames of the same
+  // figure that hold the pose - a blink and the waving hand a little higher. The three are
+  // the same size and sit on the same baseline, so swapping them cannot make him jump.
+  boy: '/characters/boy-hello-a.webp',
+  boyBlink: '/characters/boy-hello-b.webp',
+  boyWave: '/characters/boy-hello-c.webp',
 } as const;
 
 /** The four corner filigrees, as one SVG drawn once and placed in each corner. */
@@ -80,12 +83,16 @@ export const CARD4_CSS = `
 /* The boy: large in the upper half, and never still. One flat render is all the
    app has of him, so the life comes from the whole figure - a slow breath, a
    sway, and a bob timed against it - plus the light behind him. */
-.c4-boy{position:relative;width:72%;flex:0 0 auto;margin-top:3.5%;display:flex;align-items:flex-end;justify-content:center;
- height:44%;min-height:0}
+.c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:1%;display:flex;align-items:flex-end;justify-content:center;
+ height:56%;min-height:0;animation:c4Idle 5.6s ease-in-out infinite}
 .c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
  border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
  animation:c4Halo 5.2s ease-in-out infinite}
-.c4-boy img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 2%;/* His card is a bust - head and shoulders, cropped at the chest - not a full figure with feet. */
+/* One figure, three frames, stacked on the same baseline: the whole body breathes together, and
+   the blink and the wave swap in place. The stack is sized by the first frame, so the three
+   cannot drift apart. */
+.c4-fig{position:relative;height:100%;display:block;line-height:0}
+.c4-boy img{position:absolute;inset:0;height:100%;width:auto;max-width:none;z-index:1;
  filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
  transform-origin:50% 92%;
  animation:c4Idle 5.2s ease-in-out infinite}
@@ -96,7 +103,12 @@ export const CARD4_CSS = `
  70%{transform:translateY(-2.6%) rotate(-.2deg) scale(1.014)}
  100%{transform:translateY(0) rotate(-.6deg) scale(1)}}
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
-@media(prefers-reduced-motion:reduce){.c4-boy img,.c4-boy:before{animation:none}}
+@media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img.f{animation:none}}
+.c4-boy img:first-child{position:relative;inset:auto;display:block}
+.c4-boy img.f1{animation:c4Blink 6.4s steps(1,end) infinite}
+.c4-boy img.f2{animation:c4Wave 6.4s steps(1,end) infinite}
+@keyframes c4Blink{0%,88%{opacity:0}89%,92%{opacity:1}93%,100%{opacity:0}}
+@keyframes c4Wave{0%,42%{opacity:0}43%,58%{opacity:1}59%,100%{opacity:0}}
 
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
  text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
@@ -183,11 +195,11 @@ export const CARD4_SIZE_CSS = `
    and one pair builder that puts card 1 and the writing card side by side, so
    the left card of the pair cannot drift away from card 1. */
 export const CARD4_JS = `
-var C4_BOY='${CARD4.boy}';
+var C4_BOY='${CARD4.boy}',C4_BOY_B='${CARD4.boyBlink}',C4_BOY_C='${CARD4.boyWave}';
 var C4_SPK=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_MIC=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_CHECK=${JSON.stringify('<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')};
-function c4Boy(){return '<div class="c4-boy"'+(C4_BOY?'':' data-empty="1"')+'>'+(C4_BOY?'<img src="'+C4_BOY+'" alt="" draggable="false">':'')+'</div>'}
+function c4Boy(){if(!C4_BOY)return '<div class="c4-boy" data-empty="1"></div>';return '<div class="c4-boy"><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';

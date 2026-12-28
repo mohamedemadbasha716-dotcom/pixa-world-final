@@ -1,0 +1,11 @@
+import {chromium} from 'playwright';
+import {makeFake,start} from './iframe-harness.mts';
+const fake=makeFake(true);const {server,port}=await start(fake);
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:900}});
+await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1`);
+await page.waitForSelector('[data-unit]');await page.click('[data-unit="1"]');
+await page.waitForSelector('.c4-boy');await page.waitForTimeout(900);
+const r=await page.evaluate(()=>{const q=(s:string)=>{const e=document.querySelector(s) as HTMLElement|null;if(!e)return null;const b=e.getBoundingClientRect();const c=getComputedStyle(e);return {l:Math.round(b.left),t:Math.round(b.top),w:Math.round(b.width),h:Math.round(b.height),pos:c.position,left:c.left,tf:c.transform}};
+ return {card:q('.c4'),boy:q('.c4-boy'),img:q('.c4-boy img')}});
+console.log(JSON.stringify(r));
+await browser.close();server.close();
