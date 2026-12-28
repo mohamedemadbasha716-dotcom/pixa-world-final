@@ -158,7 +158,7 @@ export const CARD4_CSS = `
    number, so the two cards of a word are the same size on every screen and
    their bottoms land on one line. */
 export const CARD4_SIZE_CSS = `
-.c4-row{--c4h:min(520px,calc(100dvh - 208px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%}
+.c4-row{--c4h:min(520px,calc(100dvh - 208px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr}
 .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
 .c4-word{font-size:calc(var(--c4h) * .092)}
 .c4-gloss{font-size:calc(var(--c4h) * .056)}
@@ -203,7 +203,7 @@ function c4WriteCard(o){
   o=o||{};
   return '<div class="c4 c4-write" data-card="write">'
    +'<div class="c4-chip">اكتب الكلمة</div>'
-   +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true">'+(o.word||'')+'</span>'
+   +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true" dir="ltr">'+(o.word||'')+'</span>'
    +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
    +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
    +'</div>';
