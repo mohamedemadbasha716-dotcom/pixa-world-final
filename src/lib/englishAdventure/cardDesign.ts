@@ -196,7 +196,7 @@ export const CARD4_CSS = `
 
 /* The choosing card: his three buttons along the bottom, gold hairline, no fill
    loud enough to pull the eye off the word. */
-.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3.5%;width:86%;margin-top:auto;margin-bottom:6%}
+.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3.5%;width:82%;margin-top:auto;margin-bottom:8%}
 .c4-opt{border:1.5px solid ${CARD4.optionBorder};background:${CARD4.optionFill};color:${CARD4.optionColor};
  font-weight:900;border-radius:999px;padding:.6em .45em;cursor:pointer;white-space:nowrap;flex:1 1 0;min-width:0;
  display:flex;align-items:center;justify-content:center;
@@ -321,7 +321,14 @@ function c4Fit(){
   var rr=row.getBoundingClientRect();
   row.dataset.c4dy=String(Math.round(top+margin+(avail-h)/2-rr.top));
   c4Sheet();
-  if(!window.__c4fitOn){window.__c4fitOn=1;window.addEventListener('resize',function(){c4Fit()});window.addEventListener('orientationchange',function(){setTimeout(c4Fit,120)})}
+  if(!window.__c4fitOn){window.__c4fitOn=1;window.addEventListener('resize',function(){c4Fit()});window.addEventListener('orientationchange',function(){setTimeout(c4Fit,120)});
+   /* The lesson bar and the bottom bar lay out after the card does, and the play area is
+      whatever they leave: watch them, and measure again the moment either changes height.
+      Only the bars are watched, never the row, so a fit cannot trigger another fit. */
+   try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){clearTimeout(window.__c4rt);window.__c4rt=setTimeout(c4Fit,70)});
+    ro.observe(host);[].forEach.call(host.children,function(ch){if(ch!==row)ro.observe(ch)});
+    [].forEach.call(row.children,function(ch){ro.observe(ch)})}}catch(e){}
+   setTimeout(c4Fit,1500);setTimeout(c4Fit,2600)}
  }catch(e){}
 }
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
