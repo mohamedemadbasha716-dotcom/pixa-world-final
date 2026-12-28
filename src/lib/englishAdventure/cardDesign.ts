@@ -333,9 +333,11 @@ function c4Fit(){
    /* The lesson bar and the bottom bar lay out after the card does, and the play area is
       whatever they leave: watch them, and measure again the moment either changes height.
       Only the bars are watched, never the row, so a fit cannot trigger another fit. */
+   /* Watch the bars only. Watching the host or the card makes the fit chase its own result:
+      a shorter card shortens the container, which measures a shorter play area again. */
    try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){clearTimeout(window.__c4rt);window.__c4rt=setTimeout(c4Fit,70)});
-    ro.observe(host);[].forEach.call(host.children,function(ch){if(ch!==row)ro.observe(ch)});
-    [].forEach.call(row.children,function(ch){ro.observe(ch)})}}catch(e){}
+    var b1=document.querySelector('.tw-steps');if(b1)ro.observe(b1);
+    var b2=document.querySelector('.tw-nav,nav.tw-nav');if(b2)ro.observe(b2)}}catch(e){}
    setTimeout(c4Fit,1500);setTimeout(c4Fit,2600)}
  }catch(e){}
 }
