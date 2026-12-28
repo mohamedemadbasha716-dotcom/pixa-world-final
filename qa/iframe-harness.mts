@@ -5,6 +5,7 @@ import http from 'node:http';
 import res from '../1-english-adventure-resources.json' with {type:'json'};
 const {identityMemberApp}=await import('../src/lib/englishAdventure/identityPractice.server.ts');
 const {memberApp,memberStyles,mapLessons,publicLesson}=await import('../src/lib/englishAdventure/member.server.ts');
+const {applyWordOrder}=await import('../src/lib/englishAdventure/lessonOrder.ts');
 const {bundledAudio,audioPhrases}=await import('../src/lib/englishAdventure/audio.server.ts');
 const {mapOneModules}=await import('../src/lib/englishAdventure/mapOne.server.ts');
 const {mapTwoModules}=await import('../src/lib/englishAdventure/mapTwo.server.ts');
@@ -23,7 +24,10 @@ export function allowed(f:Fake){return order.filter((id,i)=>i===0||order.slice(0
 export function stagesOf(lessonId:string){
  let lesson:any;for(const m of ['1','2','3','4','5'])lesson=lesson||mapLessons(m as any).find((x:any)=>x.id===lessonId);
  if(!lesson)throw new Error('unknown_lesson');
- const stages=lesson.tasks.filter((t:any)=>t.type!=='word-teach').map((t:any)=>({id:String(t.id),expected:String(t.answer??''),technicalSkip:t.type==='word-speech'||t.technicalSkip===true,review:t.review===true}));
+ // The player applies the word order to the lesson before it draws it; the plan that grades the
+ // walk must be the same order, or every card after the first reordering is out of sequence.
+ const ordered=(applyWordOrder as any)({tasks:lesson.tasks}).tasks;
+ const stages=ordered.filter((t:any)=>t.type!=='word-teach').map((t:any)=>({id:String(t.id),expected:String(t.answer??''),technicalSkip:t.type==='word-speech'||t.technicalSkip===true,review:t.review===true}));
  return {lesson,stages};
 }
 function stagesFor(f:Fake,lessonId:string){

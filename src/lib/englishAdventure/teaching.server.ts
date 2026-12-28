@@ -194,7 +194,10 @@ const GAME="const gameStyle=document.createElement('style');gameStyle.textConten
 export function teachingApp(app:string):string{
  if(app.includes('teachRender('))return app;
  const must=(from:string,to:string)=>{if(!app.includes(from))throw new Error('teaching_ui_version_mismatch:'+from.slice(0,40));app=app.replace(from,()=>to)};
- must('function renderTask(){','function renderTask(){if(teachRender(state.lesson,state.lesson?.tasks?.[state.index]))return;');
+ // One card's graded state must not follow the child into the next card: a submit that is
+ // still pending, or an answer already marked right, made the next card's own submit return
+ // silently. Cleared on the change of card, not by loosening the grading.
+ must('function renderTask(){','function renderTask(){try{const _tk=state.lesson&&state.lesson.tasks?state.lesson.tasks[state.index]:null;const _id=_tk?_tk.id:"";if(_id!==state.lastTaskId){state.lastTaskId=_id;state.feedback=null;state.pending=false;state.teachOutcome=null}}catch(e){}if(teachRender(state.lesson,state.lesson?.tasks?.[state.index]))return;');
  must('readingAlternative:state.assisted}','readingAlternative:state.assisted,outcome:state.teachOutcome||undefined}');
  must('state.feedback={correct:serverResult.correct};','state.feedback=teachFeedbackOf(serverResult);');
  must("$('#settings').onclick",CLIENT+CARD_STYLE_SCRIPT+"\n"+GAME+"\n$('#settings').onclick");
