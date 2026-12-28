@@ -40,8 +40,13 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(member&&resource==='play'&&new URL(request.url).searchParams.get('identity')!=='1')return new Response('Not found',{status:404,headers:privateHeaders});
  if(!['app','style','play'].includes(resource))return new Response('Not found',{status:404,headers:privateHeaders});
  let text=englishResources.ui[resource as 'app'|'style'|'play'];
+ /* A guest page must ask for its own module and stylesheet as a guest, or the app script answers 401 before it can run. */
+
  if(member&&resource==='app')text=memberApp(text,mapId);
  if(practice&&resource==='app')text=(advanced?advancedApp(text,mapId as keyof typeof advancedMaps):second?mapTwoApp(text):mapOneApp(text)).replace("'./audio'","'./audio?practice=1'").replace("'./curriculum'","'./curriculum?practice=1'");
+ /* A visitor with no session plays the same lesson: its calls carry guest=1 so the bootstrap and the
+    attempt answer from the repository instead of the database. Nothing is saved. */
+  if(practice&&guest&&resource==='app')text=text.replace("'/api/english-adventure/'+path","'/api/english-adventure/'+path+(path.indexOf('?')<0?'?':'&')+'guest=1'");
  if(practice&&advanced&&resource==='style')text+=advancedStyles+illustratedMapStyles(mapId);else if(practice&&second&&resource==='style')text+=mapTwoStyles;else if(practice&&resource==='style')text+=mapTwoStyles+mapOneStyles+illustratedMapStyles('1');
  if(practice&&resource==='style')text+='\n.practice-map-nav{display:block!important;direction:rtl;padding:18px 24px;background:#15353d}.practice-map-nav p{display:block;width:100%;margin:0 0 12px;color:#e9d4a5}.practice-map-nav>div{display:flex;width:100%;flex-wrap:wrap;gap:10px}.practice-map-nav a{display:block;text-decoration:none;color:#fff0c9;border:1px solid #92b9b6;padding:12px 15px;min-height:44px;border-radius:12px;font:bold 14px Arial;background:#224854}.practice-map-nav a[aria-current=page]{background:#edc779;color:#173b43;border-color:#ffe3a1}.sentence-track .word:disabled{visibility:visible;opacity:1}.game-world.solved .play-area button:disabled{opacity:1}';
  if(practice&&resource==='app')text=practiceNavigation(text);
@@ -72,6 +77,9 @@ export async function GET(request:Request,{params}:{params:Promise<{resource:str
  if(practice&&resource==='play')text=text.replaceAll('الخريطة ١','الخريطة '+mapId);
  if(practice&&resource==='play')text=text.replace('src="app"','src="app?practice=1&map='+mapId+'"');
  if(identityMode&&practice&&resource==='play')text=text.replaceAll('practice=1&map='+mapId,'practice=1&map='+mapId+'&identity=1&lesson='+encodeURIComponent(identityLesson));
+ /* The guest page asks for its own script and stylesheet as a guest; without the flag those two
+    requests answer 401 and the lesson never starts. */
+ if(guest&&resource==='play')text=text.replace('?practice=1&map=','?practice=1&guest=1&map=');
  return new Response(text,{headers:{...privateHeaders,'Content-Type':resource==='play'?'text/html; charset=utf-8':resource==='style'?'text/css; charset=utf-8':'text/javascript; charset=utf-8','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-ancestors 'self'; base-uri 'none'; form-action 'none'"}});
  }catch(error){const message=error instanceof Error?error.message:'';return NextResponse.json({error:'sign_in_required'},{status:message==='lesson_locked'||message==='feature_disabled'?statusFor(error):errorStatus(error),headers:privateHeaders})}
 }

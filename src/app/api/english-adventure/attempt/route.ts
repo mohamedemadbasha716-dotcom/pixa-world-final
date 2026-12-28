@@ -7,7 +7,7 @@ export const runtime='nodejs';
 export async function POST(request:Request){
  try{
   enabled();safeMutation(request);
-  const {actor}=await identity(request);
+  let actor:any=null;const guestAsk=new URL(request.url).searchParams.get('guest')==='1';try{({actor}=await identity(request))}catch(e){if(!guestAsk||!(e instanceof Error)||e.message!=='unauthenticated')throw e;actor={id:'guest',isAdmin:false}}
   if(new URL(request.url).searchParams.get('practice')==='1')throw new Error('forbidden');
   const text=await request.text();if(text.length>4096)throw new Error('invalid_answer');
   let body:any;try{body=JSON.parse(text)}catch{throw new Error('invalid_answer')}
