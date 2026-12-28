@@ -21,9 +21,9 @@ export const CARD4 = {
   // the panel: sampled from the middle of his card, away from the art
   // A frosted panel over the classroom, warm rather than violet: the room's gold and wood show
   // through it, and the glow stops being the loudest thing on the screen.
-  fillTop: 'rgba(104,84,88,.30)',
-  fillMid: 'rgba(74,56,64,.42)',
-  fillBottom: 'rgba(44,32,40,.56)',
+  fillTop: 'rgba(96,84,96,.20)',
+  fillMid: 'rgba(68,56,68,.30)',
+  fillBottom: 'rgba(40,31,40,.48)',
   gold: '#D2A863',
   goldBright: '#F2CE86',
   hairline: 'rgba(210,168,99,.55)',
@@ -74,8 +74,8 @@ export const CARD4_CSS = `
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
     still loading, a frame without dvh), the card carries its own bound. */
  --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
- background:radial-gradient(130% 58% at 50% -8%,rgba(255,240,212,.26),rgba(255,240,212,0) 64%),linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
- -webkit-backdrop-filter:blur(26px) brightness(1.12) saturate(1.14);backdrop-filter:blur(26px) brightness(1.12) saturate(1.14);
+ background:radial-gradient(126% 66% at 50% -6%,rgba(255,248,236,.34),rgba(255,248,236,0) 68%),linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
+ -webkit-backdrop-filter:blur(30px) brightness(1.30) saturate(1.16);backdrop-filter:blur(30px) brightness(1.30) saturate(1.16);
  border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
  box-shadow:0 26px 60px rgba(10,6,4,.46),0 0 0 1px rgba(242,206,134,.35),0 0 44px 4px rgba(242,206,134,.26),0 0 96px 22px rgba(242,206,134,.13),0 0 0 1px rgba(0,0,0,.18) inset,0 1px 0 rgba(255,247,228,.22) inset;
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
@@ -134,9 +134,9 @@ export const CARD4_CSS = `
 /* He stands on a patch of grass, and the patch has a shadow under it: it cannot float. The
    patch is drawn, not an ellipse: an uneven mound with tufts on top, its edge softened so it
    sits in the panel instead of being pasted on it, and the shadow falls under the mound. */
-.c4-fig:after{content:'';position:absolute;left:50%;bottom:-1.5%;width:104%;height:13%;transform:translateX(-50%);
+.c4-fig:after{content:'';position:absolute;left:50%;bottom:-2.5%;width:118%;height:15%;transform:translateX(-50%);
  z-index:0;background-repeat:no-repeat;background-position:50% 100%;background-size:100% 100%;
- background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 74'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23AACD74'/><stop offset='.45' stop-color='%236C9A4A'/><stop offset='1' stop-color='%233A5730'/></linearGradient><filter id='s' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='3.2'/></filter><filter id='e' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='1.15'/></filter></defs><ellipse cx='100' cy='62' rx='84' ry='9' fill='%23000000' opacity='.42' filter='url(%23s)'/><g filter='url(%23e)'><path d='M14 56C30 46 44 51 58 44 72 37 84 46 100 40 116 34 128 44 144 42 160 40 180 48 190 55 186 62 160 66 120 66 74 66 34 63 14 56Z' fill='url(%23g)'/><path d='M52 44c2-8 5-12 7-15-1 6-1 10 0 14z' fill='%2387B45C'/><path d='M86 41c1-9 4-14 6-17-1 7 0 12 1 16z' fill='%2392BF66'/><path d='M122 40c2-7 5-11 8-14-2 6-2 10-1 14z' fill='%2387B45C'/><path d='M158 42c2-6 5-9 7-11-1 5-1 8 0 11z' fill='%2392BF66'/></g></svg>")}
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 74'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23BEDC8C'/><stop offset='.45' stop-color='%237DAA56'/><stop offset='1' stop-color='%23446536'/></linearGradient><filter id='s' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='3.2'/></filter><filter id='e' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='1.15'/></filter></defs><ellipse cx='100' cy='62' rx='84' ry='9' fill='%23000000' opacity='.42' filter='url(%23s)'/><g filter='url(%23e)'><path d='M14 56C30 46 44 51 58 44 72 37 84 46 100 40 116 34 128 44 144 42 160 40 180 48 190 55 186 62 160 66 120 66 74 66 34 63 14 56Z' fill='url(%23g)'/><path d='M52 44c2-8 5-12 7-15-1 6-1 10 0 14z' fill='%2387B45C'/><path d='M86 41c1-9 4-14 6-17-1 7 0 12 1 16z' fill='%2392BF66'/><path d='M122 40c2-7 5-11 8-14-2 6-2 10-1 14z' fill='%2387B45C'/><path d='M158 42c2-6 5-9 7-11-1 5-1 8 0 11z' fill='%2392BF66'/></g></svg>")}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
 .c4-boy img.f1{animation:c4Blink 4.6s ease-in-out infinite;animation-delay:calc(var(--c4phase,0s) - 1.1s)}
 .c4-boy img.f2{animation:c4Wave 2.6s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
