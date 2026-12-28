@@ -1009,20 +1009,22 @@ function LearnLetterDesktop({ letterData, input, status, onChange, onCheck, inpu
   return (
     <div className="flex items-stretch justify-center gap-5 w-full max-w-4xl mx-auto">
       <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
-        <div className="flex flex-col items-center gap-3 h-full justify-center">
-          <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="px-5 py-2 rounded-2xl"
-            style={{ background: 'linear-gradient(135deg, rgba(255,255,255,0.95), rgba(245,245,255,0.9))', border: `2px solid ${letterData.color}66`, boxShadow: `0 4px 15px ${letterData.color}44` }}>
-            <span className="font-black text-sm text-gray-800">اكتب الحرف اللي بتسمعه</span>
-          </motion.div>
-          <LetterBox letterData={letterData} size={140} />
+        <div className="flex flex-col items-center gap-3 h-full justify-center" style={{minHeight:300}}>
+          <div className="px-3.5 py-1.5 rounded-full" style={{ background: 'rgba(157,78,221,0.26)', border: '1px solid rgba(157,78,221,0.45)' }}>
+            <span className="font-extrabold" style={{fontSize:13, color:'#e6d8ff'}}>اسمع الحرف</span>
+          </div>
+          {/* The letter is the answer to the card beside this one: it appears when he has written
+              it, not before. Showing it while he typed gave the answer away on every letter. */}
+          {status === 'correct'
+            ? <LetterBox letterData={letterData} size={140} />
+            : <div className="rounded-2xl grid place-items-center" style={{width:140,height:140,background:'rgba(255,255,255,0.06)',border:'2px dashed rgba(255,255,255,0.28)',color:'rgba(255,255,255,0.45)',fontSize:44,fontWeight:900}} aria-hidden="true">؟</div>}
           <CircularSoundButton onClick={() => { onListen?.(); speakLetter(letterData.letter); }} color={letterData.color} size={48} />
         </div>
       </GlassCard>
       <GlassCard className="flex-1 max-w-sm p-5" accentColor={letterData.color} isMobile={false}>
-        <div className="flex flex-col items-center gap-4 h-full justify-center">
-          <div className="flex items-center gap-2">
-            <span className="font-black text-white text-lg">Type the Letter</span>
-            <span className="text-xl">✏️</span>
+        <div className="flex flex-col items-center gap-4 h-full justify-center" style={{minHeight:300}}>
+          <div className="px-3.5 py-1.5 rounded-full" style={{ background: 'rgba(157,78,221,0.26)', border: '1px solid rgba(157,78,221,0.45)' }}>
+            <span className="font-extrabold" style={{fontSize:13, color:'#e6d8ff'}}>اكتب الحرف اللي بتسمعه</span>
           </div>
           <div className="w-full max-w-[280px] space-y-2">
             <GhostInput ref={inputRef} value={input} onChange={v => onChange(v)} onEnter={onCheck}
