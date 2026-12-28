@@ -21,9 +21,9 @@ export const CARD4 = {
   // the panel: sampled from the middle of his card, away from the art
   // A frosted panel over the classroom, warm rather than violet: the room's gold and wood show
   // through it, and the glow stops being the loudest thing on the screen.
-  fillTop: 'rgba(62,42,28,.52)',
-  fillMid: 'rgba(40,27,20,.60)',
-  fillBottom: 'rgba(28,19,15,.66)',
+  fillTop: 'rgba(76,54,32,.42)',
+  fillMid: 'rgba(48,32,22,.50)',
+  fillBottom: 'rgba(30,20,15,.58)',
   gold: '#D2A863',
   goldBright: '#F2CE86',
   hairline: 'rgba(210,168,99,.55)',
@@ -125,11 +125,11 @@ export const CARD4_CSS = `
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 /* He moves even when the system asks for less motion: slower, never still. */
 @media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
-/* He stands on a patch of grass, and the patch has a shadow: it cannot float. */
-.c4-fig:after{content:'';position:absolute;left:50%;bottom:-4%;width:82%;height:13%;transform:translateX(-50%);
+/* He stands on a patch of grass, and the patch has a shadow under it: it cannot float. */
+.c4-fig:after{content:'';position:absolute;left:50%;bottom:-1%;width:96%;height:9%;transform:translateX(-50%);
  border-radius:50%;z-index:0;
- background:radial-gradient(ellipse at 50% 35%,#7aa854,#4d7a38 62%,#31532288 100%);
- box-shadow:0 7px 14px rgba(0,0,0,.42),inset 0 -3px 6px rgba(0,0,0,.3)}
+ background:radial-gradient(ellipse at 50% 30%,#8cb45e,#5d8a41 55%,#3d5f2c 85%,#2f4a2399 100%);
+ box-shadow:0 9px 16px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.35),inset 0 -2px 4px rgba(0,0,0,.25)}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
 .c4-boy img.f1{animation:c4Blink 4.6s ease-in-out infinite;animation-delay:calc(var(--c4phase,0s) - 1.1s)}
 .c4-boy img.f2{animation:c4Wave 2.6s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
@@ -338,8 +338,8 @@ function c4WriteCard(o){
 }
 function c4Pair(o){
   o=o||{};
-  setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);
+  setTimeout(c4Fit,0);setTimeout(c4Fit,260);setTimeout(c4Fit,900);setTimeout(c4Skeleton,0);
   return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
-function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
+function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Fit,260);setTimeout(c4Fit,900);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;
