@@ -25,8 +25,8 @@ export const CARD4 = {
   // gold gloss keep their contrast. Two veils rather than one gradient, so the pale top does
   // not slide into a grey band across the middle.
   fillTop: 'rgba(255,251,244,.46)',
-  fillMid: 'rgba(255,249,240,.14)',
-  fillBottom: 'rgba(28,20,24,.56)',
+  fillMid: 'rgba(255,249,240,.30)',
+  fillBottom: 'rgba(255,249,240,.34)',
   gold: '#D2A863',
   goldBright: '#F2CE86',
   hairline: 'rgba(210,168,99,.55)',
@@ -78,8 +78,7 @@ export const CARD4_CSS = `
     still loading, a frame without dvh), the card carries its own bound. */
  --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
  background:radial-gradient(120% 52% at 50% -10%,rgba(255,252,246,.30),rgba(255,252,246,0) 70%),
- linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 52%,rgba(255,249,240,0) 74%),
- linear-gradient(180deg,rgba(28,20,24,0) 44%,rgba(28,20,24,.30) 74%,${CARD4.fillBottom} 100%);
+ linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 58%,${CARD4.fillBottom} 100%);
  -webkit-backdrop-filter:blur(28px) brightness(1.16) saturate(1.12);backdrop-filter:blur(28px) brightness(1.16) saturate(1.12);
  border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
  box-shadow:0 26px 60px rgba(10,6,4,.46),0 0 0 1px rgba(242,206,134,.35),0 0 44px 4px rgba(242,206,134,.26),0 0 96px 22px rgba(242,206,134,.13),0 0 0 1px rgba(0,0,0,.18) inset,0 1px 0 rgba(255,247,228,.22) inset;
@@ -155,9 +154,9 @@ export const CARD4_CSS = `
 
 .c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
- text-shadow:0 2px 12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.45);margin-top:1.5%}
+ text-shadow:0 0 20px rgba(46,30,18,.72),0 0 34px rgba(46,30,18,.5),0 2px 3px rgba(0,0,0,.42);margin-top:1.5%}
 .c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.35;margin-top:2.8%;padding-bottom:.5%;
- text-shadow:0 2px 8px rgba(0,0,0,.45)}
+ text-shadow:0 0 16px rgba(46,30,18,.66),0 0 28px rgba(46,30,18,.44),0 1px 2px rgba(0,0,0,.38)}
 .c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
  margin-top:calc(var(--c4h) * .022);margin-bottom:calc(var(--c4h) * .035)}
 
@@ -359,10 +358,14 @@ function c4WordCard(o){
   if(o.options&&o.options.length)opts='<div class="c4-opts">'+o.options.map(function(x){return '<button class="c4-opt" data-opt="'+x+'" lang="en">'+x+'</button>'}).join('')+'</div>';
   var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
   var ph=(o.phase==null?-((String(o.word||'').charCodeAt(0)||0)%9)*0.4:o.phase);
+  var word=o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'';
+  var gloss=o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'';
+  var actsRow='<div class="c4-actions">'+acts+'</div>';
+  /* On the choosing card the speaker comes first, above the meaning, then the pills: listen,
+     then choose. That is the order he drew, and without it the child cannot hear the word. */
+  var body=opts?(actsRow+gloss+opts):(word+gloss+actsRow);
   return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy(ph,C4_GEST[String(o.word||'').toLowerCase().replace(/[^a-z]/g,'')])
-   +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
-   +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
-   +(opts||('<div class="c4-actions">'+acts+'</div>'))
+   +body
    +(o.extra||'')
    +'</div>';
 }
