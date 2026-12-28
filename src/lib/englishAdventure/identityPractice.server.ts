@@ -169,7 +169,9 @@ const identityStages=new Map();let identityAttempt=null,identityFurthest=0;
 // activity plays anyway: a stuck button is worse than a line out of order.
 const identityRender=renderTask;
 renderTask=function(){
- identityHold=true;
+ /* No hold here: identityHold and the speak wrapper exist only in the practice variant, and this
+    line referenced them in the member build, where they are never declared - a ReferenceError on
+    the first render, which is what stopped the owner's journey with "identityHold is not defined". */
  if(identityAttempt!==attempt?.attemptId){identityAttempt=attempt?.attemptId;identityStages.clear();identityFurthest=0;}
  identityFurthest=Math.max(identityFurthest,state.index);
  if(!identityStages.has(state.index))identityStages.set(state.index,{state:structuredClone(state),attempt:structuredClone(attempt),result:structuredClone(serverResult)});
