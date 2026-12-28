@@ -111,7 +111,11 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  // child never wrote and never said. The card carries no picture - the hand that used to be here
  // was the greeting picture, wrong on every unit that is not about greetings.
  for(const card of openers){
-  const text=String(card.text||card.answer||''),ar=String(card.ar||'');
+  const text=String(card.text||card.answer||'');
+  /* A situation card's Arabic field is the question the situation asks - «إنت داخل فصل لأول مرة.
+     تقول إيه؟» - not a translation of the word. Printed in the meaning slot it read as a note to
+     the teacher, in the wrong place. A card with no real translation shows no meaning at all. */
+  const rawAr=String(card.ar||''),ar=/[؟?]\s*$/.test(rawAr)?'':rawAr;
   const base={teach:true,kind:'word',text,gloss:ar,ar,answer:text,art:greetingOpener(text)?{svg:HELLO_ART}:card.art,i:0,n:items.length+1};
   tasks.push({...base,id:'open:teach',type:'word-teach',prompt:'Listen.'});
   tasks.push({...base,id:'open:write',type:'word-write',prompt:'Type the word.'});

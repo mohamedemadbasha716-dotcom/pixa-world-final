@@ -85,24 +85,6 @@ export const CARD_CSS = `
  .tw,.tw-row,.tw-row.one{width:100%!important;max-width:100%!important;display:block!important}
  .tw-row>.tw-card,.tw-row.one>.tw-card{width:100%!important;max-width:100%!important;margin:0 auto!important;box-sizing:border-box!important}
 }
-/* The scene is the page, not a picture in it: behind everything, covering the viewport, cropped
-   rather than letterboxed. A portrait phone gets the portrait art and a wide screen gets the wide
-   art (the caller picks the file), and in both cases the art covers the screen edge to edge with
-   no page colour showing around it. */
-.tw-bg{position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important}
-.tw-bg img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important}
-/* One alignment inside the card: badge, picture, word, meaning, speaker and button on the same
-   centre line, with the same gap on every card so the three do not jump between them. */
-.tw-card{align-items:center!important;justify-content:center!important;text-align:center!important;gap:14px!important}
-.tw-card>.tw-badge,.tw-card>.tw-art,.tw-card>.tw-word,.tw-card>.tw-ar,.tw-card>.tw-snd,.tw-card>.tw-go,.tw-card>.tw-status{margin-left:auto!important;margin-right:auto!important}
-.tw-word,.tw-ar{text-align:center!important}
-/* The card sits in the middle of what is left between the two bars, never against the footer.
-   The guide bar above it is pinned like the top bar, so it cannot push the card down: with both
-   bars out of the flow the card is the only thing being centred, and it lands on the same line at
-   every width instead of drifting a hundred pixels low on a tall screen. */
-.tw-game{padding-top:0!important;padding-bottom:0!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;box-sizing:border-box!important}
-.tw-leo-bar{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 58px)!important;left:50%!important;transform:translateX(-50%)!important;z-index:5!important;width:auto!important;max-width:min(640px,calc(100vw - 24px))!important}
-.tw{justify-content:center!important;align-self:center!important;margin:0 auto!important}
 /* The lesson bar spans the page. It used to sit inside the centred column, so the lesson pill and
    the way back to the map floated in the middle of the page above the card. */
 .tw-hud{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:20!important;
@@ -162,6 +144,35 @@ ${WRITE_CARD_CSS}
    splits between the two sides instead of all falling below the card. */
 .tw-game{grid-template-rows:auto 1fr!important;align-content:stretch!important}
 .tw{display:flex!important;flex-direction:column!important;justify-content:center!important;align-self:stretch!important}
+
+/* ---- FINAL LAYOUT, last in the sheet on purpose -------------------------------
+   Everything above this line was written over several days and several of its rules carry
+   !important; a rule appended after them is the only way to win without editing them all.
+   The scene is the page: it covers the viewport, cropped, and nothing paints a bar over it.
+   The two bars are pinned, so the card is the only thing in the flow and it centres on both
+   axes. One card width on a wide screen, one card height for all three cards of a word, and
+   the badge, the word and the button share one width so the stack reads as one column. */
+.tw-bg{position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important}
+.tw-bg img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+/* Fixed to the viewport, not laid out after the app's own top bar: that bar is outside this
+   section and took 92px off the top, which put the card 92px below the centre line at every size. */
+.tw-game{position:fixed!important;inset:0!important;max-width:none!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;height:100dvh!important;width:100vw!important;padding:0!important;margin:0!important;box-sizing:border-box!important;grid-template-rows:none!important;align-content:center!important;place-items:center!important;overflow:auto!important}
+.tw-hud{position:fixed!important;top:0!important;left:0!important;right:0!important}
+.tw-leo-bar{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 58px)!important;left:50%!important;transform:translateX(-50%)!important;z-index:5!important;width:auto!important;max-width:min(640px,calc(100vw - 24px))!important;margin:0!important}
+.tw{width:100%!important;max-width:100%!important;margin:0 auto!important;justify-content:center!important;align-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important}
+.tw-card{align-items:center!important;justify-content:center!important;text-align:center!important;gap:14px!important;min-height:420px!important;box-sizing:border-box!important}
+.tw-card>.tw-badge,.tw-card>.tw-art,.tw-card>.tw-word,.tw-card>.tw-ar,.tw-card>.tw-snd,.tw-card>.tw-go,.tw-card>.tw-status{margin-left:auto!important;margin-right:auto!important}
+.tw-word,.tw-ar{text-align:center!important;width:100%!important;max-width:320px!important}
+.tw-badge{width:100%!important;max-width:320px!important;text-align:center!important}
+.tw-go{width:100%!important;max-width:320px!important;margin-left:auto!important;margin-right:auto!important}
+.tw-card .wc-row.wc-solo,.tw-card .wc-row.wc-solo .wc-card{max-width:320px!important}
+@media(min-width:1100px){
+ .tw-row.one .tw-card{max-width:680px!important}
+ .tw-card{min-height:460px!important}
+ .tw-word,.tw-ar,.tw-badge,.tw-go{max-width:360px!important}
+ .tw-card .wc-row.wc-solo,.tw-card .wc-row.wc-solo .wc-card{max-width:520px!important}
+}
+@media(max-width:759px){.tw-card{min-height:0!important}}
 
 `;
 
