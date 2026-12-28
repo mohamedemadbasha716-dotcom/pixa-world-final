@@ -223,7 +223,7 @@ export const CARD4_SIZE_CSS = `
    border is the safe area. */
 .c4-row{--c4h:min(520px,calc(100vh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr;
  padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box;
- transform:translateY(calc(var(--c4lift,0px) * -1));transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
+ transform:translateY(var(--c4shift,0px));transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
 /* dvh where it exists, vh everywhere else: with neither, the height fell back to the content and
    the card grew past the frame, which is how the saying card ended up cut off at the top. */
 @supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}}
@@ -269,7 +269,35 @@ function c4Buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms==null?12:ms)}c
 function c4Pulse(el){if(!el)return;try{el.classList.add('c4-hit');setTimeout(function(){el.classList.remove('c4-hit')},240)}catch(e){}}
 /* The write card is a sheet: when the keyboard comes up, the field, the check and the skip lift
    above it together instead of hiding underneath. */
-function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}document.documentElement.style.setProperty('--c4lift',Math.round(lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
+/* The play area is not the viewport. It is the space the lesson actually has inside its own
+   container: below the lesson bar, above whatever sits under the card. Both bars are measured
+   here rather than assumed, because their heights change with the window. */
+function c4Fit(){
+ try{
+  var card=document.querySelector('.c4');if(!card)return;
+  var row=card.parentElement;if(!row||row.className.indexOf('c4-row')<0)return;
+  var host=row.parentElement;if(!host)return;
+  var hr=host.getBoundingClientRect();var cs=getComputedStyle(host);
+  var top=hr.top+(parseFloat(cs.paddingTop)||0),bottom=hr.bottom-(parseFloat(cs.paddingBottom)||0);
+  var rr0=row.getBoundingClientRect();
+  [].forEach.call(host.children,function(ch){
+   if(ch===row)return;var r=ch.getBoundingClientRect();if(!r.height)return;
+   if(r.bottom<=rr0.top+1&&r.bottom>top)top=r.bottom;
+   if(r.top>=rr0.bottom-1&&r.top<bottom)bottom=r.top;
+  });
+  if(bottom-top<120)return;
+  var margin=Math.max(6,Math.round((bottom-top)*.02));
+  var avail=bottom-top-margin*2;
+  var h=Math.min(520,avail);
+  row.style.setProperty('--c4h',h+'px');
+  [].forEach.call(row.querySelectorAll('.c4'),function(c){c.style.setProperty('--c4h',h+'px')});
+  var rr=row.getBoundingClientRect();
+  row.dataset.c4dy=String(Math.round(top+margin+(avail-h)/2-rr.top));
+  c4Sheet();
+  if(!window.__c4fitOn){window.__c4fitOn=1;window.addEventListener('resize',function(){c4Fit()});window.addEventListener('orientationchange',function(){setTimeout(c4Fit,120)})}
+ }catch(e){}
+}
+function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
 /* The boy's frames come after the card: show the card's shape, then fill it in. */
 function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
 function c4Boy(phase){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';if(!C4_BOY)return '<div class="c4-boy" data-empty="1"'+st+'></div>';return '<div class="c4-boy"'+st+'><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
@@ -300,8 +328,8 @@ function c4WriteCard(o){
 }
 function c4Pair(o){
   o=o||{};
-  setTimeout(c4Sheet,0);setTimeout(c4Skeleton,0);
+  setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);
   return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
-function c4Single(o){setTimeout(c4Sheet,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
+function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;
