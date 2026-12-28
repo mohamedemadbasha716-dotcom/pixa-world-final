@@ -42,7 +42,7 @@ export const CARD4 = {
   chipColor: '#6B4A18',
   fieldBorder: 'rgba(210,168,99,.75)',
   fieldFill: 'rgba(255,255,255,.055)',
-  ghost: 'rgba(255,255,255,.22)',
+  ghost: 'rgba(255,255,255,.09)',
   checkBg: '#3FBF44',
   checkEdge: '#2E9A33',
   // the choosing card
@@ -50,7 +50,9 @@ export const CARD4 = {
   optionFill: 'rgba(255,255,255,.055)',
   optionColor: '#FFFFFF',
   // the boy
-  boy: '/characters/boy-3d.webp',
+  // Empty until his own boy arrives. The app's only boy render is the adventurer with the
+  // sword, and a blade on the welcome card is the wrong picture, not a placeholder.
+  boy: '',
 } as const;
 
 /** The four corner filigrees, as one SVG drawn once and placed in each corner. */
@@ -78,12 +80,12 @@ export const CARD4_CSS = `
 /* The boy: large in the upper half, and never still. One flat render is all the
    app has of him, so the life comes from the whole figure - a slow breath, a
    sway, and a bob timed against it - plus the light behind him. */
-.c4-boy{position:relative;width:56%;flex:0 0 auto;margin-top:4.5%;display:flex;align-items:flex-end;justify-content:center;
- height:46%;min-height:0}
+.c4-boy{position:relative;width:72%;flex:0 0 auto;margin-top:3.5%;display:flex;align-items:flex-end;justify-content:center;
+ height:44%;min-height:0}
 .c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
  border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
  animation:c4Halo 5.2s ease-in-out infinite}
-.c4-boy img{position:relative;z-index:1;max-height:100%;max-width:100%;object-fit:contain;
+.c4-boy img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:50% 2%;/* His card is a bust - head and shoulders, cropped at the chest - not a full figure with feet. */
  filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
  transform-origin:50% 92%;
  animation:c4Idle 5.2s ease-in-out infinite}
@@ -120,7 +122,7 @@ export const CARD4_CSS = `
 .c4-write{justify-content:flex-start}
 .c4-chip{margin-top:8%;background:${CARD4.chipBg};color:${CARD4.chipColor};font-weight:900;
  border-radius:999px;padding:.55em 1.1em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.c4-field{width:76%;margin-top:14%;min-height:26%;border:2px dashed ${CARD4.fieldBorder};
+.c4-field{width:76%;margin-top:auto;margin-bottom:auto;min-height:26%;border:2px dashed ${CARD4.fieldBorder};
  border-radius:16px;background:${CARD4.fieldFill};display:flex;align-items:center;justify-content:center;position:relative}
 .c4-field input{width:100%;height:100%;background:none;border:0;outline:none;text-align:center;
  font-weight:900;color:#fff;letter-spacing:.06em;padding:0 .2em;box-sizing:border-box;position:relative;z-index:2}
@@ -185,7 +187,7 @@ var C4_BOY='${CARD4.boy}';
 var C4_SPK=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_MIC=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_CHECK=${JSON.stringify('<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')};
-function c4Boy(){return '<div class="c4-boy"><img src="'+C4_BOY+'" alt="" draggable="false"></div>'}
+function c4Boy(){return '<div class="c4-boy"'+(C4_BOY?'':' data-empty="1"')+'>'+(C4_BOY?'<img src="'+C4_BOY+'" alt="" draggable="false">':'')+'</div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
