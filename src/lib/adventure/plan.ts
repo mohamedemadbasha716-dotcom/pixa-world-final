@@ -1,4 +1,5 @@
 import catalog from './catalog.json';
+import {answersMatch} from './answerRule.mjs';
 import bookPlans from './plans-book.json';
 import {teachingItemsFor} from '@/lib/englishAdventure/teaching-data';
 import englishSpecialized from '@/lib/englishAdventure/specialized-manifest.json';
@@ -76,16 +77,8 @@ export function acceptStage(p:LessonPlan,state:AttemptState,input:{taskId:string
  if(skip&&(!stage.technicalSkip||stage.kind!=='speech'))throw Error('forbidden');
  if(!skip&&typeof input.answer!=='string'&&typeof input.answer!=='number')throw Error('invalid_answer');
  if(typeof input.answer==='string'&&input.answer.length>1024)throw Error('invalid_answer');
- const normalize=(x:string)=>{const v=x.normalize('NFC').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();return stage.caseLocale?v.toLocaleLowerCase(stage.caseLocale):v};
- const englishYoYo=p.language==='en'&&stage.expected.toLocaleLowerCase('en')==='yo-yo';
- // English answers are compared on their words, not their punctuation. An order card
- // builds its sentence from tiles and the word bank carries no full stop, so an exact
- // comparison could never match a sentence that ends in one: 51 cards across the built
- // units were unanswerable because of it. Case, spacing and punctuation are ignored;
- // the words and their order are not.
- const englishSkeleton=(x:string)=>x.normalize('NFC').replace(/[’‘]/g,"'").toLocaleLowerCase('en').replace(/[.,!?;:،؛؟"'()\[\]…-]/g,' ').replace(/\s+/g,' ').trim();
- const englishStage=stage.english||p.language==='en';
- const correct=!skip&&(englishYoYo?/^yo(?:-| )?yo$/i.test(String(input.answer).normalize('NFC').trim()):englishStage?englishSkeleton(String(input.answer))===englishSkeleton(stage.expected):normalize(String(input.answer))===normalize(stage.expected));
+ // One rule for every graded answer, shared with the practice preview and the letters lesson.
+ const correct=!skip&&answersMatch({language:p.language,expected:stage.expected,answer:input.answer,english:stage.english,caseLocale:stage.caseLocale});
  // Existing adventure practice requires correction by retry. Speech technical skip is not scored as correct.
  const advanced=correct||skip||Boolean(stage.english&&stage.review);const index=state.index+(advanced?1:0);
  const next={...state,index,reviewCorrect:state.reviewCorrect+(stage.review&&correct&&!(stage.listening&&input.readingAlternative===true)?1:0),correct:state.correct+(correct&&!(stage.listening&&input.readingAlternative===true)?1:0),technicalSkips:state.technicalSkips+(skip?1:0),retries:state.retries+(advanced?0:1)};

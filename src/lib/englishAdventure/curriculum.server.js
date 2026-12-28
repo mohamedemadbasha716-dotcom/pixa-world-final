@@ -1,3 +1,4 @@
+import {answersMatch} from '../adventure/answerRule.mjs';
 import 'server-only';
 // Original Pixa activities. Topic coverage informed by Cambridge Pre-A1 wordlists.
 // No Cambridge illustrations, exam questions or source prose are reproduced.
@@ -1947,4 +1948,4 @@ export const demoLessons=[{
 lessons.push(...demoLessons);
 export const allLessons=lessons;
 export const palette={red:'#e74f58',blue:'#3887dc',green:'#35945d',yellow:'#f4ca47',white:'#f7f6ed',black:'#242f45',orange:'#ee913d',pink:'#ed98b7'};
-export function isCorrect(task,value){return String(value).trim()===String(task.answer).trim()}
+export function isCorrect(task,value){return answersMatch({language:task.language||(/[A-Za-z]/.test(String(task.answer))?'en':undefined),english:task.english,caseLocale:task.caseLocale,expected:task.answer,answer:value})}

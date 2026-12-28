@@ -1,15 +1,18 @@
+import {ANSWER_RULE_JS} from '@/lib/adventure/answerRule.mjs';
 import 'server-only';
 /** Owner-only UI review. No progress, attempts, rewards or account writes. */
 export function ownerPracticeApp(source:string,member=false){
  const original="async function api(path,body){const response=";
  if(!source.includes(original))throw new Error('practice_ui_version_mismatch');
- const replacement=`const practiceAttempts=new Map();let practiceSequence=0;
+ const replacement=`var answersMatch=${ANSWER_RULE_JS};
+const lessonLanguage=()=>String((state.lesson&&state.lesson.language)||'en');
+const practiceAttempts=new Map();let practiceSequence=0;
 async function api(path,body){
  if(path==='attempt'){
   if(body.action==='begin'){const id='practice-'+(++practiceSequence);practiceAttempts.set(id,{lessonId:body.lessonId,index:0,revision:0,score:0});return {attemptId:id,index:0,revision:0}}
   const a=practiceAttempts.get(body.attemptId);if(!a||a.lessonId!==body.lessonId||a.revision!==body.revision)throw new Error('جلسة المعاينة اتغيّرت. ارجع وابدأ المحطة تاني.');
   const at=state.lesson.tasks.findIndex(t=>t.id===body.taskId);if(at<0)throw new Error('ترتيب المعاينة غير صحيح.');const task=state.lesson.tasks[at];a.index=at;
-  const correct=String(task.answer).trim()===String(body.answer).trim();
+  const correct=answersMatch({language:lessonLanguage(),expected:task.answer,answer:body.answer,english:task.english,caseLocale:task.caseLocale});
   if(correct||task.review){a.index++;if(task.review&&correct&&!(task.listening&&body.readingAlternative))a.score++}a.revision++;
   const reviewCount=state.lesson.tasks.filter(t=>t.review).length;return {correct,index:a.index,revision:a.revision,score:a.score,finished:a.index===state.lesson.tasks.length,complete:a.index===state.lesson.tasks.length&&(!reviewCount||a.score>=Math.ceil(reviewCount*.8))};
  }
