@@ -53,6 +53,7 @@ export const WRITE_CARD_CSS = `
 .wc-snd{width:${WRITE_CARD.snd}px;height:${WRITE_CARD.snd}px;border-radius:50%;border:2px solid #ffd9a0;background:radial-gradient(circle at 35% 30%,#ffc247,#f59e0b 60%,#b45309);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px rgba(245,158,11,.45);color:#3b2f00;padding:0}
 .wc-snd svg{width:24px;height:24px}
 .wc-status{min-height:0;margin:0;font-size:13px;line-height:1.7;color:#e6edf8;text-align:center}
+.wc-row.wc-solo,.wc-row.wc-solo .wc-card{max-width:448px}
 @media(max-width:759px){
  .wc-row{flex-direction:column;gap:12px;max-width:none}
  .wc-write{order:2}.wc-wordcard{order:1}
@@ -117,8 +118,10 @@ function writePairHtml(o){
   // The whole word, faint, under the child's typing: he types over it. It used to be the first
   // letter and a dot per remaining letter, which made the child guess rather than read.
   var hint=String(o.word||'');
-  return '<div class="wc-row">'
-   +'<section class="wc-card wc-write">'
+  // solo: the writing on its own. A card that has already introduced the word does not show the
+  // word panel again - the picture, the word and its meaning belong to the card that taught them,
+  // and repeating them here is what made one word read as two cards.
+  var panel='<section class="wc-card wc-write">'
    +'<div class="wc-label">'+WC_PEN+'<span>'+label+'</span></div>'
    +(o.leo?'<p class="tw-leo">'+o.leo+'</p>':'')
    +'<input id="tw-in" class="wc-input'+(o.locked?' ok':'')+'" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" placeholder="'+hint+'"'+(o.locked?' disabled':'')+'>'
@@ -129,7 +132,9 @@ function writePairHtml(o){
    +'</div>'
    +'<button class="wc-go" id="tw-check" disabled>تحقق '+WC_CHECK+'</button>'
    +(o.feedback||'')
-   +'</section>'
+   +'</section>';
+  if(o.solo)return '<div class="wc-row wc-solo">'+panel+'</div>';
+  return '<div class="wc-row">'+panel
    +'<section class="wc-card wc-wordcard">'
    +'<div class="wc-pill">'+pill+'</div>'
    +(o.art?'<div class="wc-art">'+o.art+'</div>':'<div class="wc-art wc-art-blank" aria-hidden="true"></div>')

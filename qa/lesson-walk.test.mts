@@ -71,6 +71,10 @@ async function walk(width:number,height:number,label:string){
   await page.click('[data-unit="1"]');
  }
  await page.waitForSelector('.tw');
+ // What the page itself says it is showing, stage by stage: the identity build posts
+ // {type:'pixa-stage', index, total, kind} on every render. This is the rendered sequence,
+ // not the plan.
+ await page.evaluate(()=>{const w=window as any;w.__stages=[];addEventListener('message',e=>{const d=e&&e.data;if(d&&d.type==='pixa-stage')w.__stages.push({index:d.index,total:d.total,kind:d.kind})})});
 
  const stages=stagesOf(LESSON).stages;
  let stageIndex=0;
@@ -211,6 +215,7 @@ async function walk(width:number,height:number,label:string){
  ok(`${label}: the walk reached the end of the lesson (${cards} cards, ${stageIndex} graded stages)`);
  console.log('CARDS '+JSON.stringify(seq.slice(0,8)));
  console.log('SUBMITS '+JSON.stringify(((fake as any).submits||[]).map((x:any)=>x.sent)));
+ try{const st=await page.evaluate(()=>{const w=window as any;const seen:string[]=[];for(const x of (w.__stages||[])){const k=x.index+'/'+x.total+':'+x.kind;if(seen[seen.length-1]!==k)seen.push(k)}return seen});console.log('RENDERED '+JSON.stringify(st))}catch(e){console.log('RENDERED []')}
  console.log('PLAN_STAGES '+stages.length+' '+JSON.stringify(stages.map((s:any)=>s.id)));
  assert.ok(fake.completed.has(LESSON),`${label}: the server never marked the lesson complete`);
  ok(`${label}: the server marked the lesson complete`);
