@@ -89,7 +89,7 @@ export const CARD4_CSS = `
 /* The card keeps air above the head and below the button at every size: a twentieth of the card's
    height each, so a short screen shrinks the figure rather than pressing it against the gold. */
 .c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:calc(var(--c4h) * .05);display:flex;align-items:flex-end;justify-content:center;
- height:54%;min-height:0;animation:c4Idle 5.6s ease-in-out infinite}
+ height:52%;min-height:0;animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
 .c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
  border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
  animation:c4Halo 5.2s ease-in-out infinite}
@@ -100,7 +100,7 @@ export const CARD4_CSS = `
 .c4-boy img{position:absolute;inset:0;height:100%;width:auto;max-width:none;z-index:1;
  filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
  transform-origin:50% 92%;
- animation:c4Idle 5.2s ease-in-out infinite}
+ animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
 @keyframes c4Idle{
  0%{transform:translateY(0) rotate(-.6deg) scale(1)}
  22%{transform:translateY(-2.2%) rotate(.4deg) scale(1.012)}
@@ -108,18 +108,23 @@ export const CARD4_CSS = `
  70%{transform:translateY(-2.6%) rotate(-.2deg) scale(1.014)}
  100%{transform:translateY(0) rotate(-.6deg) scale(1)}}
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
-@media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img.f{animation:none}}
+/* He moves even when the system asks for less motion: slower, never still. */
+@media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
-.c4-boy img.f1{animation:c4Blink 6.4s steps(1,end) infinite}
-.c4-boy img.f2{animation:c4Wave 6.4s steps(1,end) infinite}
-@keyframes c4Blink{0%,88%{opacity:0}89%,92%{opacity:1}93%,100%{opacity:0}}
-@keyframes c4Wave{0%,42%{opacity:0}43%,58%{opacity:1}59%,100%{opacity:0}}
+.c4-boy img.f1{animation:c4Blink 3.2s steps(1,end) infinite;animation-delay:calc(var(--c4phase,0s) - .6s)}
+.c4-boy img.f2{animation:c4Wave 3.6s steps(1,end) infinite;animation-delay:var(--c4phase,0s)}
+/* The wave starts almost as soon as the card does, and comes round every 3.6s: a boy who
+   moves once every six seconds reads as a photograph. Each card is given its own phase, so
+   two cards in a row are never in the same frame. */
+@keyframes c4Blink{0%,76%{opacity:0}77%,84%{opacity:1}85%,100%{opacity:0}}
+@keyframes c4Wave{0%,3%{opacity:0}4%,36%{opacity:1}37%,100%{opacity:0}}
 
+.c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
  text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
 .c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
 .c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
- margin-top:calc(var(--c4h) * .02);margin-bottom:calc(var(--c4h) * .05)}
+ margin-top:calc(var(--c4h) * .015);margin-bottom:calc(var(--c4h) * .05)}
 
 /* The round buttons: his orange speaker and his green mic, each with its own
    light ring and its own glow. */
@@ -241,7 +246,7 @@ var C4_CHECK=${JSON.stringify('<svg viewBox="0 0 24 24" width="1em" height="1em"
    on a card with no door: after three wrong tries the skip appears, quiet, under
    the button. It costs the points, which is the line he drew. */
 function c4CountWrong(r){try{var t=state.lesson&&state.lesson.tasks&&state.lesson.tasks[state.index];if(!t||t.type!=='word-write')return;if(!state.c4Wrong)state.c4Wrong={};if(r&&r.correct===true){state.c4Wrong[t.id]=0;return}state.c4Wrong[t.id]=(state.c4Wrong[t.id]||0)+1}catch(e){}}
-function c4Boy(){if(!C4_BOY)return '<div class="c4-boy" data-empty="1"></div>';return '<div class="c4-boy"><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
+function c4Boy(phase){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';if(!C4_BOY)return '<div class="c4-boy" data-empty="1"'+st+'></div>';return '<div class="c4-boy"'+st+'><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
@@ -249,7 +254,8 @@ function c4WordCard(o){
   var opts='';
   if(o.options&&o.options.length)opts='<div class="c4-opts">'+o.options.map(function(x){return '<button class="c4-opt" data-opt="'+x+'" lang="en">'+x+'</button>'}).join('')+'</div>';
   var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
-  return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy()
+  var ph=(o.phase==null?-((String(o.word||'').charCodeAt(0)||0)%9)*0.4:o.phase);
+  return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy(ph)
    +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
    +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
    +(opts||('<div class="c4-actions">'+acts+'</div>'))
