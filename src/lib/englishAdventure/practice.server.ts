@@ -46,7 +46,7 @@ const deviceAudio=createEnglishDeviceAudio({synthesis:window.speechSynthesis,Utt
  app=app.replaceAll('التقدّم محفوظ على حسابك بعد اكتمال كل محطة.','المعاينة دي مش بتحفظ تقدّم، ومش بتضيف نقاط أو مكافآت.');
  app=app.replaceAll('التقدّم مرتبط بحسابك. الإجابات بتتبعت للتحقق والحفظ،','المعاينة مش مرتبطة بتقدّم الحساب. الإجابات بتتراجع مؤقتًا في الصفحة،');
  app=app.replaceAll('تقدم المحطة مش محفوظ لسه','خروج من المعاينة المؤقتة').replaceAll('المحطة بتتحفظ لما تكمّلها. تقدر تكمّل دلوقتي أو ترجع للخريطة من الزر اللي تحت.','المعاينة مش بتتحفظ. تقدر تكمّل دلوقتي أو ترجع للخريطة من الزر اللي تحت.');
- app=app.replace("$('.brand').onclick", "const banner=document.createElement('aside');banner.id='practice-banner';banner.setAttribute('role','status');banner.style.cssText='position:relative;flex:none;background:#f0c678;color:#11192f;padding:12px 16px;text-align:center;font:bold 14px/1.7 Arial';banner.textContent='معاينة خاصة للأدمن: الألعاب والشكل والصوت فقط. مفيش حفظ أو نقاط أو مكافآت. إعادة تحميل الصفحة بتبدأ جلسة جديدة.';document.body.prepend(banner);\n$('.brand').onclick");
+ app=app.replace("$('.brand').onclick", "/* The admin-preview banner is gone: he knows nothing saves, and a strip of text above the lesson is not what he wants to look at. */\n$('.brand').onclick");
  app=app.replaceAll('النجاح من ٨ إجابات مستقلة من ١٠ في التحدّي.','النتيجة للتجربة فقط، ومش بتتحسب في الحساب.');
   }
  return app;
