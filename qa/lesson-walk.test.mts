@@ -86,12 +86,12 @@ async function walk(width:number,height:number,label:string){
   if(await page.locator('.result').count())break;
   await page.waitForTimeout(60);
   const s=await page.evaluate(()=>({
-   teach:!!document.querySelector('#tw-next'),
+   teach:!!document.querySelector('[data-card="word"]'),
    write:!!document.querySelector('#tw-in'),
    tiles:(()=>{const t=document.querySelector('#tw-tiles');return t&&(t as HTMLElement).offsetParent!==null?document.querySelectorAll('.wc-tile').length:0})(),
-   opts:[...document.querySelectorAll('.tw-opt')].map(b=>b.getAttribute('data-opt')),
+   opts:[...document.querySelectorAll('.tw-opt,.c4-opt')].map(b=>b.getAttribute('data-opt')),
    values:[...document.querySelectorAll('[data-value]')].map(b=>b.getAttribute('data-value')),
-   mic:!!document.querySelector('.tw-mic'),
+   mic:!!document.querySelector('.tw-mic,.c4-mic'),
    skip:!!document.querySelector('#tw-skip'),
    play:document.querySelectorAll('.play-area button').length,
    words:[...document.querySelectorAll('[data-w]')].map(b=>(b.textContent||'').trim()),
@@ -101,14 +101,17 @@ async function walk(width:number,height:number,label:string){
   if(sig===lastSig){stuck++;if(stuck>12){const html=await page.evaluate(()=>(document.querySelector('.tw')?.innerHTML||document.querySelector('main')?.innerHTML||'').replace(/<svg[\s\S]*?<\/svg>/g,'<svg/>').slice(0,700));throw new Error(`${label}: stuck on the same card: ${sig} :: ${html}`)}}else{stuck=0;lastSig=sig}
   const expected=String(stages[cursor()]?.expected??'');
   const look=await page.evaluate(()=>{
-   const pick=[...document.querySelectorAll('.tw-badge, .tw-word, .wc-word, .tw-ar, .wc-gloss')].map(e=>(e.textContent||'').trim());
+   const pick=[...document.querySelectorAll('.tw-badge, .tw-word, .wc-word, .tw-ar, .wc-gloss, .c4-word, .c4-gloss')].map(e=>(e.textContent||'').trim());
    const inp=document.querySelector('#tw-in') as HTMLInputElement|null;
-   return {text:pick.join(' | '),ghost:inp?inp.placeholder:'',mic:!!document.querySelector('.tw-mic'),next:!!document.querySelector('#tw-next'),ord:!!document.querySelector('#tw-ord'),tiles:!!document.querySelector('#tw-tiles')};
+   return {text:pick.join(' | '),ghost:inp?inp.placeholder:'',mic:!!document.querySelector('.tw-mic,.c4-mic'),next:!!document.querySelector('#tw-next'),ord:!!document.querySelector('#tw-ord'),tiles:!!document.querySelector('#tw-tiles')};
   });
   const sig2=JSON.stringify(look);
   if(sig2!==(globalThis as any).__lastLook){(globalThis as any).__lastLook=sig2;seq.push(look);
    if(seq.length<=6)await page.screenshot({path:`/downloads/u1l1-${label}-card${seq.length}.png`})}
-  if(s.teach){await page.evaluate(()=>{(document.querySelector('#tw-next') as HTMLElement)?.click()});cards++;continue}
+  /* The word card's only button is its speaker: pressing it is what moves the child on, so that
+     is what the walk presses. A card with neither the speaker nor a next button fails here. */
+  if(s.teach){const advanced=await page.evaluate(()=>{const b=document.querySelector('[data-card="word"] #tw-snd') as HTMLElement|null;if(b){b.click();return true}const n=document.querySelector('#tw-next') as HTMLElement|null;if(n){n.click();return true}return false});
+   assert.equal(advanced,true,`${label}: the word card had nothing to press`);cards++;continue}
   if(s.tiles){
    if(width<900){
     // the tile builder: the child types the word the card shows, so read it from the card

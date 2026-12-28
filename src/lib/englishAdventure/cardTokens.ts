@@ -1,4 +1,5 @@
 import {WRITE_CARD_CSS} from '@/app/components/lesson/writeCardKit';
+import {CARD4_CSS, CARD4_SIZE_CSS} from './cardDesign';
 
 /**
  * The card, in one place.
@@ -184,9 +185,11 @@ ${WRITE_CARD_CSS}
  * The same CSS as a script the player can append, kept last in the head so it
  * wins over the player's own theme however late that theme is injected.
  */
+const CARD4_ALL = CARD4_CSS + CARD4_SIZE_CSS;
+
 export const CARD_STYLE_SCRIPT = `
 const pixaCardStyle=document.createElement('style');pixaCardStyle.id='pixa-card-tokens';
-pixaCardStyle.textContent=${JSON.stringify(CARD_CSS)};
+pixaCardStyle.textContent=${JSON.stringify(CARD_CSS + CARD4_ALL)};
 document.head.append(pixaCardStyle);
 setInterval(()=>{try{document.head.append(pixaCardStyle)}catch(e){}},400);
 `;

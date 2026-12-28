@@ -1,0 +1,216 @@
+/**
+ * The card family the owner drew, in one place.
+ *
+ * Four cards, one frame: the word card, the writing card, the choosing card and
+ * the saying card. He drew them for «Hello» and sent them stage by stage, so the
+ * values below are read off his four images rather than chosen here: the deep
+ * indigo fill and its gradient, the thin gold border, the hairline frame inset
+ * from it, the small gold filigree in each corner, the cream chip, the gold
+ * dashed field, the orange speaker, the green check and the green mic.
+ *
+ * Nothing else belongs on these cards. No badge across the top, no extra button,
+ * no second frame: he has been handed his own design back with additions before,
+ * and the additions are what he objected to.
+ *
+ * Sizes are given against a card 360px wide and 520px tall - the proportion he
+ * drew, 293x424 inside a 1280 frame - and scale with the card's own width so the
+ * frame keeps its shape at every screen size.
+ */
+
+export const CARD4 = {
+  // the panel: sampled from the middle of his card, away from the art
+  fillTop: '#2C1C4E',
+  fillMid: '#1E1340',
+  fillBottom: '#160F33',
+  gold: '#D2A863',
+  goldBright: '#F2CE86',
+  hairline: 'rgba(210,168,99,.55)',
+  radius: 28,
+  border: 2,
+  inset: 10,
+  ornament: 18,
+  // type
+  wordColor: '#FFFDF8',
+  glossColor: '#E8C88A',
+  // the speaker and the mic
+  speaker: '#F89E04',
+  speakerRing: '#FFD98A',
+  mic: '#22AD75',
+  micRing: '#9FE8C8',
+  // the writing card
+  chipBg: '#F8E7C2',
+  chipColor: '#6B4A18',
+  fieldBorder: 'rgba(210,168,99,.75)',
+  fieldFill: 'rgba(255,255,255,.055)',
+  ghost: 'rgba(255,255,255,.22)',
+  checkBg: '#3FBF44',
+  checkEdge: '#2E9A33',
+  // the choosing card
+  optionBorder: 'rgba(210,168,99,.55)',
+  optionFill: 'rgba(255,255,255,.055)',
+  optionColor: '#FFFFFF',
+  // the boy
+  boy: '/characters/boy-3d.webp',
+} as const;
+
+/** The four corner filigrees, as one SVG drawn once and placed in each corner. */
+const CORNER =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M0 0h9a9 9 0 0 1-9 9z' fill='%23F2CE86'/></svg>\")";
+
+export const CARD4_CSS = `
+.c4{position:relative;box-sizing:border-box;width:100%;height:100%;
+ background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
+ border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
+ box-shadow:0 26px 60px rgba(6,3,20,.62),0 0 0 1px rgba(0,0,0,.25) inset,0 1px 0 rgba(255,255,255,.10) inset;
+ display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ padding:0;overflow:hidden;color:${CARD4.wordColor}}
+/* The hairline frame inset from the gold border, and the filigree in its four corners. */
+.c4:before{content:'';position:absolute;inset:${CARD4.inset}px;border:1px solid ${CARD4.hairline};
+ border-radius:${CARD4.radius - 10}px;pointer-events:none;z-index:1}
+.c4:after{content:'';position:absolute;inset:${CARD4.inset}px;pointer-events:none;z-index:2;
+ background-image:${CORNER},${CORNER},${CORNER},${CORNER};
+ background-repeat:no-repeat;
+ background-size:${CARD4.ornament}px ${CARD4.ornament}px;
+ background-position:0 0,100% 0,0 100%,100% 100%}
+.c4-corner-r{transform:scaleX(-1)}
+.c4>*{position:relative;z-index:3}
+
+/* The boy: large in the upper half, and never still. One flat render is all the
+   app has of him, so the life comes from the whole figure - a slow breath, a
+   sway, and a bob timed against it - plus the light behind him. */
+.c4-boy{position:relative;width:56%;flex:0 0 auto;margin-top:4.5%;display:flex;align-items:flex-end;justify-content:center;
+ height:42%;min-height:0}
+.c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
+ border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
+ animation:c4Halo 5.2s ease-in-out infinite}
+.c4-boy img{position:relative;z-index:1;max-height:100%;max-width:100%;object-fit:contain;
+ filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
+ transform-origin:50% 92%;
+ animation:c4Idle 5.2s ease-in-out infinite}
+@keyframes c4Idle{
+ 0%{transform:translateY(0) rotate(-.6deg) scale(1)}
+ 22%{transform:translateY(-2.2%) rotate(.4deg) scale(1.012)}
+ 48%{transform:translateY(-.6%) rotate(1deg) scale(1.004)}
+ 70%{transform:translateY(-2.6%) rotate(-.2deg) scale(1.014)}
+ 100%{transform:translateY(0) rotate(-.6deg) scale(1)}}
+@keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.c4-boy img,.c4-boy:before{animation:none}}
+
+.c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
+ text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
+.c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
+.c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;margin-top:auto;margin-bottom:8%}
+
+/* The round buttons: his orange speaker and his green mic, each with its own
+   light ring and its own glow. */
+.c4-snd,.c4-mic{border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;
+ width:17%;aspect-ratio:1;flex:0 0 auto;position:relative}
+.c4-snd{background:radial-gradient(circle at 34% 26%,#FFC24A,${CARD4.speaker} 62%,#E08A00 100%);
+ box-shadow:0 0 0 2px ${CARD4.speakerRing},0 10px 26px rgba(248,158,4,.45),0 0 34px rgba(248,158,4,.35)}
+.c4-mic{background:radial-gradient(circle at 34% 26%,#4FD9A0,${CARD4.mic} 62%,#159463 100%);
+ box-shadow:0 0 0 2px ${CARD4.micRing},0 10px 26px rgba(34,173,117,.45),0 0 34px rgba(34,173,117,.32)}
+.c4-snd svg,.c4-mic svg{width:52%;height:52%;color:#fff}
+.c4-snd:active,.c4-mic:active{transform:translateY(1px) scale(.97)}
+.c4-mic.on{animation:c4Mic 1.1s ease-in-out infinite}
+@keyframes c4Mic{0%,100%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 0 rgba(34,173,117,.55)}50%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 14px rgba(34,173,117,0)}}
+
+/* The pair: one card height, one card width, the two bottoms on one line. */
+.c4-pair{display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%}
+.c4-pair>.c4{flex:0 0 auto}
+.c4-write{justify-content:flex-start}
+.c4-chip{margin-top:8%;background:${CARD4.chipBg};color:${CARD4.chipColor};font-weight:900;
+ border-radius:999px;padding:.55em 1.1em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.c4-field{width:76%;margin-top:14%;min-height:26%;border:2px dashed ${CARD4.fieldBorder};
+ border-radius:16px;background:${CARD4.fieldFill};display:flex;align-items:center;justify-content:center;position:relative}
+.c4-field input{width:100%;height:100%;background:none;border:0;outline:none;text-align:center;
+ font-weight:900;color:#fff;letter-spacing:.06em;padding:0 .2em;box-sizing:border-box;position:relative;z-index:2}
+.c4-field .c4-ghost{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+ font-weight:900;color:${CARD4.ghost};letter-spacing:.06em;pointer-events:none;z-index:1}
+.c4-field.ok{border-color:${CARD4.checkBg}}
+.c4-field.wrong{border-color:#ef4444}
+.c4-check{margin-top:auto;margin-bottom:8%;border:0;border-radius:999px;background:${CARD4.checkBg};
+ color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:.4em;
+ box-shadow:0 6px 0 ${CARD4.checkEdge},0 10px 22px rgba(63,191,68,.35);cursor:pointer;padding:.55em 1.4em}
+.c4-check:disabled{opacity:.45;box-shadow:none;cursor:default}
+.c4-check:active:not(:disabled){transform:translateY(2px);box-shadow:0 3px 0 ${CARD4.checkEdge}}
+
+/* The choosing card: his three buttons along the bottom, gold hairline, no fill
+   loud enough to pull the eye off the word. */
+.c4-opts{display:flex;justify-content:center;gap:3.5%;width:88%;margin-top:auto;margin-bottom:8%}
+.c4-opt{border:1.5px solid ${CARD4.optionBorder};background:${CARD4.optionFill};color:${CARD4.optionColor};
+ font-weight:900;border-radius:14px;padding:.5em .9em;cursor:pointer;white-space:nowrap}
+.c4-opt:active{transform:translateY(1px)}
+.c4-opt.ok{border-color:${CARD4.checkBg};background:rgba(63,191,68,.22)}
+.c4-opt.no{border-color:#ef4444;background:rgba(239,68,68,.18)}
+
+.c4-status{margin:.6em 0 0;text-align:center;line-height:1.4;color:#EADFC8;min-height:0}
+@media(max-width:759px){
+ .c4-pair{flex-direction:column;gap:12px;align-items:center}
+ .c4{border-radius:22px}
+ .c4:before{inset:8px;border-radius:16px}
+ .c4-boy{height:38%}
+}
+`;
+
+/* ---- The card's own size, and the type inside it -------------------------
+   One card size, set by height: 520px where there is room, less on a short
+   screen, never scaled with the width of the window. The pair uses the same
+   number, so the two cards of a word are the same size on every screen and
+   their bottoms land on one line. */
+export const CARD4_SIZE_CSS = `
+.c4-row{--c4h:min(520px,calc(100dvh - 208px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%}
+.c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
+.c4-word{font-size:calc(var(--c4h) * .092)}
+.c4-gloss{font-size:calc(var(--c4h) * .056)}
+.c4-chip{font-size:calc(var(--c4h) * .030)}
+.c4-field{font-size:calc(var(--c4h) * .062)}
+.c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
+.c4-check{font-size:calc(var(--c4h) * .034);min-height:calc(var(--c4h) * .085)}
+.c4-opt{font-size:calc(var(--c4h) * .031)}
+.c4-status{font-size:calc(var(--c4h) * .026);max-width:88%}
+.c4-snd,.c4-mic{width:calc(var(--c4h) * .169)}
+@media(max-width:759px){
+ .c4-row{--c4h:min(460px,calc(100dvh - 190px));flex-direction:column;align-items:center;gap:12px}
+ .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
+}
+`;
+
+/* ---- The builders --------------------------------------------------------
+   The player builds its screens as strings inside the iframe, so the card
+   travels as source, the way the write pair already does. One builder per card,
+   and one pair builder that puts card 1 and the writing card side by side, so
+   the left card of the pair cannot drift away from card 1. */
+export const CARD4_JS = `
+var C4_BOY='${CARD4.boy}';
+var C4_SPK=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
+var C4_MIC=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
+var C4_CHECK=${JSON.stringify('<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')};
+function c4Boy(){return '<div class="c4-boy"><img src="'+C4_BOY+'" alt="" draggable="false"></div>'}
+function c4WordCard(o){
+  o=o||{};
+  var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
+  if(o.mic)acts+='<button class="c4-mic" id="tw-mic" aria-label="ابدأ المايك">'+C4_MIC+'</button>';
+  var opts='';
+  if(o.options&&o.options.length)opts='<div class="c4-opts">'+o.options.map(function(x){return '<button class="c4-opt" data-opt="'+x+'" lang="en">'+x+'</button>'}).join('')+'</div>';
+  var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
+  return '<div class="c4" data-card="'+kind+'">'+c4Boy()
+   +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
+   +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
+   +(opts||('<div class="c4-actions">'+acts+'</div>'))
+   +'</div>';
+}
+function c4WriteCard(o){
+  o=o||{};
+  return '<div class="c4 c4-write" data-card="write">'
+   +'<div class="c4-chip">اكتب الكلمة</div>'
+   +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true">'+(o.word||'')+'</span>'
+   +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
+   +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
+   +'</div>';
+}
+function c4Pair(o){
+  o=o||{};
+  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked})+'</div>';
+}
+function c4Single(o){return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
+`;
