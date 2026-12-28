@@ -221,8 +221,11 @@ export const CARD4_CSS = `
 .c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
 .c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
 .c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
-/* The choosing card has no word to show, so the figure fills the band the buttons leave. */
-.c4-choose .c4-boy{height:60%}
+/* The choosing card carries the speaker, the meaning and the pills, so the figure gives them
+   room: listen, then choose. */
+.c4-choose .c4-boy{height:50%}
+.c4-choose .c4-actions{margin-top:1.5%;margin-bottom:1%}
+.c4-choose .c4-snd{width:calc(var(--c4h) * .132)}
 @supports (height:100dvh){
  .c4{--c4h:min(520px,calc(100dvh - 140px))}
 }
