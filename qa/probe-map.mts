@@ -1,0 +1,10 @@
+import {chromium} from 'playwright';
+import {makeFake,start} from './iframe-harness.mts';
+const fake=makeFake(true);const {server,port}=await start(fake);
+const browser=await chromium.launch();const page=await browser.newPage({viewport:{width:1440,height:900}});
+page.on('pageerror',e=>console.log('PAGEERROR',String(e).slice(0,400)));
+page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,300))});
+await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1`);
+await page.waitForTimeout(2500);
+console.log('units',await page.evaluate(()=>document.querySelectorAll('[data-unit]').length));
+await browser.close();server.close();
