@@ -316,6 +316,10 @@ function c4Fit(){
    if(r.bottom<=rr0.top+1&&r.bottom>top)top=r.bottom;
    if(r.top>=rr0.bottom-1&&r.top<bottom)bottom=r.top;
   });
+  /* The lesson bar is not a sibling of the row - it sits in the header above the whole play
+     container - so the row's own siblings never reveal it. Take its bottom edge directly. */
+  var bar=document.querySelector('.tw-steps');
+  if(bar){var br=bar.getBoundingClientRect();if(br.height&&br.bottom<=rr0.top+80&&br.bottom>top)top=br.bottom}
   if(bottom-top<120)return;
   var margin=Math.max(6,Math.round((bottom-top)*.02));
   var avail=bottom-top-margin*2;
