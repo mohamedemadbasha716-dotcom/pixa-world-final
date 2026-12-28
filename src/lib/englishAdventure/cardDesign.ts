@@ -162,8 +162,8 @@ export const CARD4_CSS = `
 .c4-status{margin:.6em 0 0;text-align:center;line-height:1.4;color:#EADFC8;min-height:0}
 /* The foot of the card: the line that tells him what to do, the disclosure and
    the way out. Inside the gold frame, under the buttons, small and quiet. */
-.c4-foot{margin-top:auto;width:100%;padding:0 7% 6%;box-sizing:border-box;display:flex;flex-direction:column;
- align-items:center;gap:2px;text-align:center;z-index:4}
+.c4-foot{margin-top:auto;width:100%;padding:0 6% 4%;box-sizing:border-box;display:flex;flex-direction:column;
+ align-items:center;gap:0;text-align:center;z-index:4}
 .c4-foot .c4-status{margin:0;max-width:100%}
 .c4-note{font-size:calc(var(--c4h) * .019);color:rgba(255,255,255,.5);line-height:1.45;margin:0;max-width:100%}
 .c4-skip{background:none;border:0;color:rgba(248,231,194,.8);font:inherit;font-weight:800;
@@ -171,8 +171,9 @@ export const CARD4_CSS = `
 .c4-skip:hover,.c4-skip:focus-visible{color:#F8E7C2}
 /* The saying card carries four lines under the buttons, so the figure gives them room,
    and the buttons sit closer to the word. */
-.c4-say .c4-boy{height:46%}
-.c4-say .c4-actions{margin-top:2%;margin-bottom:2%}
+.c4-say .c4-boy{height:38%}
+.c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
+.c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
 /* The choosing card has no word to show, so the figure fills the band the buttons leave. */
 .c4-choose .c4-boy{height:72%}
 @media(max-width:759px){
