@@ -86,8 +86,10 @@ export const CARD4_CSS = `
 /* The boy: large in the upper half, and never still. One flat render is all the
    app has of him, so the life comes from the whole figure - a slow breath, a
    sway, and a bob timed against it - plus the light behind him. */
-.c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:1%;display:flex;align-items:flex-end;justify-content:center;
- height:64%;min-height:0;animation:c4Idle 5.6s ease-in-out infinite}
+/* The card keeps air above the head and below the button at every size: a twentieth of the card's
+   height each, so a short screen shrinks the figure rather than pressing it against the gold. */
+.c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:calc(var(--c4h) * .05);display:flex;align-items:flex-end;justify-content:center;
+ height:54%;min-height:0;animation:c4Idle 5.6s ease-in-out infinite}
 .c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
  border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
  animation:c4Halo 5.2s ease-in-out infinite}
@@ -116,7 +118,8 @@ export const CARD4_CSS = `
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
  text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
 .c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
-.c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;margin-top:4%;margin-bottom:6%}
+.c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
+ margin-top:calc(var(--c4h) * .02);margin-bottom:calc(var(--c4h) * .05)}
 
 /* The round buttons: his orange speaker and his green mic, each with its own
    light ring and its own glow. */
@@ -137,7 +140,7 @@ export const CARD4_CSS = `
 .c4-write{justify-content:flex-start}
 .c4-chip{margin-top:8%;background:${CARD4.chipBg};color:${CARD4.chipColor};font-weight:900;
  border-radius:999px;padding:.55em 1.1em;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.c4-field{width:76%;margin-top:auto;margin-bottom:auto;min-height:26%;border:2px dashed ${CARD4.fieldBorder};
+.c4-field{width:76%;flex:1 1 auto;margin-top:calc(var(--c4h) * .04);margin-bottom:calc(var(--c4h) * .03);min-height:22%;border:2px dashed ${CARD4.fieldBorder};
  border-radius:16px;background:${CARD4.fieldFill};display:flex;align-items:center;justify-content:center;position:relative}
 .c4-field input{width:100%;height:100%;background:none;border:0;outline:none;text-align:center;
  font-weight:900;color:#fff;letter-spacing:.06em;padding:0 .2em;box-sizing:border-box;position:relative;z-index:2}
@@ -145,7 +148,7 @@ export const CARD4_CSS = `
  font-weight:900;color:${CARD4.ghost};letter-spacing:.06em;pointer-events:none;z-index:1}
 .c4-field.ok{border-color:${CARD4.checkBg}}
 .c4-field.wrong{border-color:#ef4444}
-.c4-check{margin-top:auto;margin-bottom:8%;border:0;border-radius:999px;background:${CARD4.checkBg};
+.c4-check{margin-top:0;margin-bottom:calc(var(--c4h) * .04);border:0;border-radius:999px;background:${CARD4.checkBg};
  color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;gap:.4em;
  box-shadow:0 6px 0 ${CARD4.checkEdge},0 10px 22px rgba(63,191,68,.35);cursor:pointer;padding:.55em 1.4em}
 .c4-check:disabled{opacity:.45;box-shadow:none;cursor:default}
@@ -175,12 +178,12 @@ export const CARD4_CSS = `
 /* The saying card carries four lines under the buttons, so the figure gives them room,
    and the buttons sit closer to the word. */
 .c4-say .c4-boy{height:38%}
-.c4-write .c4-check{margin-bottom:2%}
+.c4-write .c4-check{margin-bottom:calc(var(--c4h) * .02)}
 .c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
 .c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
 .c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
 /* The choosing card has no word to show, so the figure fills the band the buttons leave. */
-.c4-choose .c4-boy{height:72%}
+.c4-choose .c4-boy{height:60%}
 @supports (height:100dvh){
  .c4{--c4h:min(520px,calc(100dvh - 208px))}
 }
