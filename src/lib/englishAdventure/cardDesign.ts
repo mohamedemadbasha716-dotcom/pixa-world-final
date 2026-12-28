@@ -64,6 +64,9 @@ const CORNER =
 
 export const CARD4_CSS = `
 .c4{position:relative;box-sizing:border-box;width:100%;height:100%;
+ /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
+    still loading, a frame without dvh), the card carries its own bound. */
+ --c4h:min(520px,calc(100vh - 208px));max-height:var(--c4h);
  background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
  border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
  box-shadow:0 26px 60px rgba(6,3,20,.62),0 0 0 1px rgba(0,0,0,.25) inset,0 1px 0 rgba(255,255,255,.10) inset;
@@ -172,10 +175,15 @@ export const CARD4_CSS = `
 /* The saying card carries four lines under the buttons, so the figure gives them room,
    and the buttons sit closer to the word. */
 .c4-say .c4-boy{height:38%}
+.c4-write .c4-check{margin-bottom:2%}
+.c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
 .c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
 .c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
 /* The choosing card has no word to show, so the figure fills the band the buttons leave. */
 .c4-choose .c4-boy{height:72%}
+@supports (height:100dvh){
+ .c4{--c4h:min(520px,calc(100dvh - 208px))}
+}
 @media(max-width:759px){
  .c4-pair{flex-direction:column;gap:12px;align-items:center}
  .c4{border-radius:22px}
@@ -220,6 +228,9 @@ export const CARD4_SIZE_CSS = `
    the left card of the pair cannot drift away from card 1. */
 export const CARD4_JS = `
 var C4_BOY='${CARD4.boy}',C4_BOY_B='${CARD4.boyBlink}',C4_BOY_C='${CARD4.boyWave}';
+/* How many tries a child has had on each writing card. Module scope, because the card is
+   rebuilt on every render and anything kept on the render's own state is lost with it. */
+var C4_TRIES={};
 var C4_SPK=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 9.2a4 4 0 0 1 0 5.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18.2 6.6a7.6 7.6 0 0 1 0 10.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_MIC=${JSON.stringify('<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 17v4M9 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')};
 var C4_CHECK=${JSON.stringify('<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')};
@@ -249,12 +260,12 @@ function c4WriteCard(o){
    +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true" dir="ltr">'+(o.word||'')+'</span>'
    +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
    +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
-   +'<button class="c4-skip" id="tw-wskip" hidden>تخطّي التدريب، من غير نقاط</button>'
+   +'<div class="c4-foot">'+(o.feedback||'')+'<button class="c4-skip" id="tw-wskip" hidden>تخطّي التدريب، من غير نقاط</button></div>'
    +'</div>';
 }
 function c4Pair(o){
   o=o||{};
-  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked})+'</div>';
+  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
 function c4Single(o){return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;
