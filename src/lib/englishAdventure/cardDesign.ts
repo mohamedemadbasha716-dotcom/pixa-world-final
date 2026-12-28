@@ -316,10 +316,16 @@ function c4Fit(){
    if(r.bottom<=rr0.top+1&&r.bottom>top)top=r.bottom;
    if(r.top>=rr0.bottom-1&&r.top<bottom)bottom=r.top;
   });
-  /* The lesson bar is not a sibling of the row - it sits in the header above the whole play
-     container - so the row's own siblings never reveal it. Take its bottom edge directly. */
-  var bar=document.querySelector('.tw-steps');
-  if(bar){var br=bar.getBoundingClientRect();if(br.height&&br.bottom<=rr0.top+80&&br.bottom>top)top=br.bottom}
+  /* The play area is the region between the lesson bar and the bottom bar, and neither is a
+     sibling of the row: the bar is up in the header, the nav is outside the play container.
+     The container itself is sized by the card, so measuring it chases the card's own height.
+     Take the two chrome edges directly, and fall back to the container only if they are gone. */
+  var steps=document.querySelector('.tw-steps');
+  if(steps){var sr=steps.getBoundingClientRect();if(sr.height&&sr.bottom>0)top=sr.bottom}
+  var navTop=null,navs=document.querySelectorAll('nav,footer,[class*="nav"],[class*="bar"]');
+  [].forEach.call(navs,function(nv){var r=nv.getBoundingClientRect();
+   if(r.height>30&&r.top>innerHeight*.55&&(navTop===null||r.top<navTop))navTop=r.top});
+  if(navTop!==null&&navTop-top>120)bottom=navTop;
   if(bottom-top<120)return;
   var margin=Math.max(6,Math.round((bottom-top)*.02));
   var avail=bottom-top-margin*2;
