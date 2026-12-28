@@ -88,7 +88,7 @@ export const CARD4_CSS = `
    sway, and a bob timed against it - plus the light behind him. */
 /* The card keeps air above the head and below the button at every size: a twentieth of the card's
    height each, so a short screen shrinks the figure rather than pressing it against the gold. */
-.c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:calc(var(--c4h) * .05);display:flex;align-items:flex-end;justify-content:center;
+.c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:calc(var(--c4h) * .055);display:flex;align-items:flex-end;justify-content:center;
  height:52%;min-height:0;animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
 .c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
  border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
@@ -124,7 +124,7 @@ export const CARD4_CSS = `
  text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
 .c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
 .c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
- margin-top:calc(var(--c4h) * .015);margin-bottom:calc(var(--c4h) * .05)}
+ margin-top:calc(var(--c4h) * .015);margin-bottom:calc(var(--c4h) * .04)}
 
 /* The round buttons: his orange speaker and his green mic, each with its own
    light ring and its own glow. */
