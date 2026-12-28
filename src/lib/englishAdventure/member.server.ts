@@ -148,5 +148,17 @@ export function memberApp(source:string,mapId:MapId){
  app=must(app,"main.querySelectorAll('[data-lesson]').forEach","{const mapNav=document.createElement('nav');mapNav.className='practice-map-nav';mapNav.setAttribute('aria-label','خرائط الإنجليزية الست');const open=new Set((initial.maps||[]).filter(m=>m.open).map(m=>m.id));mapNav.innerHTML='<p>اختار عالم الاستكشاف</p><div>'+"+names+".map((name,i)=>{const id=String(i+1);return open.has(id)?'<a href=\"/api/english-adventure/play?map='+id+'\" target=\"_self\" aria-current=\"'+(id===MAP_ID?'page':'false')+'\">'+name+'</a>':'<span class=\"map-locked\" role=\"link\" aria-disabled=\"true\">'+name+' · مقفولة</span>'}).join('')+'</div>';main.querySelector('.map-intro').before(mapNav)}main.querySelectorAll('[data-lesson]').forEach");
  // Wording: progress is saved for learners.
  app=app.replaceAll('دي معاينة خاصة للأدمن من غير حفظ أو مكافآت.','التقدّم بيتحفظ على حسابك بعد اكتمال كل محطة.').replaceAll('دي معاينة خاصة للخريطة الثانية، مش تسليم المنهج كله.','').replaceAll('باقي خرائط الإنجليزية والفرنسية والإيطالية مش موجودة في الإصدار ده.','');
+ // A session that has expired must not be a dead end. The app's own notice told the person to
+ // "go back and sign in without closing the background" and offered a single «تمام» button, so
+ // there was no way to follow its advice: the one control dismissed the message. Both paths now
+ // carry a real link to the sign-in page, and the words say what to press.
+ // The app showed one sentence for every failed call - «حسابك أو الحفظ غير متاح، سجّل الدخول
+ // تاني» - so a 403 "this account may not save" and a 409 "the lesson moved on" both read as a
+ // dead session, and the person signed in again for nothing. Each status now says what it means,
+ // and anything unrecognised says its own code rather than inventing a cause.
+ app=must(app,"if(!response.ok)throw new Error('حسابك أو الحفظ غير متاح. ارجع وسجّل الدخول تاني، من غير ما تقفل الخطوة دي.');",
+  "if(!response.ok){let code='';try{const b=await response.json();code=(b&&b.error)||''}catch(e){}const say={unauthenticated:'جلستك انتهت. اضغط <a class=\\\"primary\\\" href=\\\"/login\\\" style=\\\"display:block;margin-top:14px;text-align:center\\\">تسجيل الدخول</a>',forbidden:'الحساب ده مش مسموح له بالخطوة دي: الدرس مش مفتوح على الحساب، أو الوضع ده مش بيسمح بالحفظ.',lesson_locked:'المحطة دي مقفولة على حسابك. ارجع للخريطة وكمّل اللي قبلها.',feature_disabled:'الحفظ مش متاح على النسخة دي دلوقتي.',catalog_stale:'المنهج اتحدّث بعد ما فتحت الدرس. اعمل تحديث للصفحة وارجع لنفس الدرس.',revision_conflict:'حصل تعارض في الحفظ. ارجع للخريطة وافتح المحطة تاني.',attempt_expired:'الجلسة دي خلص وقتها. ارجع للخريطة وافتح المحطة تاني.'};throw new Error(say[code]||('الخطوة دي متحفظتش ('+(code||('HTTP '+response.status))+').'))}");
+ app=must(app,"document.querySelector('#main').textContent='الدخول أو الحفظ مش متاح. ارجع للمنصة وسجّل الدخول تاني.'",
+  "document.querySelector('#main').innerHTML='<p>الدخول أو الحفظ مش متاح. <a href=\"/login\" style=\"display:inline-block;margin-top:10px\">سجّل الدخول</a> وارجع لنفس الرابط.</p>'");
  return app;
 }
