@@ -21,9 +21,12 @@ export const CARD4 = {
   // the panel: sampled from the middle of his card, away from the art
   // A frosted panel over the classroom, warm rather than violet: the room's gold and wood show
   // through it, and the glow stops being the loudest thing on the screen.
-  fillTop: 'rgba(96,84,96,.20)',
-  fillMid: 'rgba(68,56,68,.30)',
-  fillBottom: 'rgba(40,31,40,.48)',
+  // A pale veil over the room at the top, deepening at the bottom so the white word and the
+  // gold gloss keep their contrast. Two veils rather than one gradient, so the pale top does
+  // not slide into a grey band across the middle.
+  fillTop: 'rgba(255,251,244,.46)',
+  fillMid: 'rgba(255,249,240,.14)',
+  fillBottom: 'rgba(28,20,24,.56)',
   gold: '#D2A863',
   goldBright: '#F2CE86',
   hairline: 'rgba(210,168,99,.55)',
@@ -74,8 +77,10 @@ export const CARD4_CSS = `
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
     still loading, a frame without dvh), the card carries its own bound. */
  --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
- background:radial-gradient(126% 66% at 50% -6%,rgba(255,248,236,.34),rgba(255,248,236,0) 68%),linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
- -webkit-backdrop-filter:blur(30px) brightness(1.30) saturate(1.16);backdrop-filter:blur(30px) brightness(1.30) saturate(1.16);
+ background:radial-gradient(120% 52% at 50% -10%,rgba(255,252,246,.30),rgba(255,252,246,0) 70%),
+ linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 52%,rgba(255,249,240,0) 74%),
+ linear-gradient(180deg,rgba(28,20,24,0) 44%,rgba(28,20,24,.30) 74%,${CARD4.fillBottom} 100%);
+ -webkit-backdrop-filter:blur(28px) brightness(1.16) saturate(1.12);backdrop-filter:blur(28px) brightness(1.16) saturate(1.12);
  border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
  box-shadow:0 26px 60px rgba(10,6,4,.46),0 0 0 1px rgba(242,206,134,.35),0 0 44px 4px rgba(242,206,134,.26),0 0 96px 22px rgba(242,206,134,.13),0 0 0 1px rgba(0,0,0,.18) inset,0 1px 0 rgba(255,247,228,.22) inset;
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
