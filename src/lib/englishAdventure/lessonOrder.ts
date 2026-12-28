@@ -40,14 +40,10 @@ export function applyWordOrder<T extends {tasks: any[]}>(lesson: T): T {
       if (teachAt > mine) continue;
     }
     out.push(t);
-    if (isTeach(t)) {
-      const k = key(t);
-      for (const early of kept.filter(
-        (x: any) => isChoose(x) && key(x) === k && kept.indexOf(x) < kept.indexOf(t),
-      )) {
-        out.push(early);
-      }
-    }
+    // No hoisting: a choose card keeps the place the lesson gives it. The generated order is
+    // now word, writing, choosing, saying - his four cards - and pulling the choose up to the
+    // word card would put it before the writing card he drew second. A choose that appears
+    // before its word is still dropped above, which is the case this pass existed for.
   }
   return {...lesson, tasks: out};
 }

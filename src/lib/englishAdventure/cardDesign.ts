@@ -84,7 +84,7 @@ export const CARD4_CSS = `
    app has of him, so the life comes from the whole figure - a slow breath, a
    sway, and a bob timed against it - plus the light behind him. */
 .c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:1%;display:flex;align-items:flex-end;justify-content:center;
- height:56%;min-height:0;animation:c4Idle 5.6s ease-in-out infinite}
+ height:64%;min-height:0;animation:c4Idle 5.6s ease-in-out infinite}
 .c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
  border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
  animation:c4Halo 5.2s ease-in-out infinite}
@@ -113,7 +113,7 @@ export const CARD4_CSS = `
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
  text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
 .c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
-.c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;margin-top:5%;margin-bottom:7%}
+.c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;margin-top:4%;margin-bottom:6%}
 
 /* The round buttons: his orange speaker and his green mic, each with its own
    light ring and its own glow. */
@@ -150,7 +150,7 @@ export const CARD4_CSS = `
 
 /* The choosing card: his three buttons along the bottom, gold hairline, no fill
    loud enough to pull the eye off the word. */
-.c4-opts{display:flex;justify-content:center;gap:3.5%;width:88%;margin-top:6%;margin-bottom:7%}
+.c4-opts{display:flex;justify-content:center;gap:3.5%;width:88%;margin-top:5%;margin-bottom:6%}
 .c4-opt{border:1.5px solid ${CARD4.optionBorder};background:${CARD4.optionFill};color:${CARD4.optionColor};
  font-weight:900;border-radius:14px;padding:.5em .9em;cursor:pointer;white-space:nowrap}
 .c4-opt:active{transform:translateY(1px)}

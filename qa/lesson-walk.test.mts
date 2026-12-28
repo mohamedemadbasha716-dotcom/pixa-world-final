@@ -18,7 +18,13 @@ async function walk(width:number,height:number,label:string){
  const browser=await chromium.launch();
  const page=await browser.newPage({viewport:{width,height}});
  // A browser with no microphone at all.
+ // The cards advance when a take ends, so the walk must not wait for audio it cannot hear:
+ // every audio element reports its end almost at once. The walk times the flow; the real
+ // timing comes from the recording, which the browser plays for a child.
  await page.addInitScript(()=>{
+  const proto=(window as any).HTMLMediaElement.prototype;const realPlay=proto.play;
+  proto.play=function(this:any){const el=this;let fired=false;const fire=()=>{if(fired)return;fired=true;try{el.dispatchEvent(new Event('ended'))}catch{}};setTimeout(fire,60);return Promise.resolve()};
+  proto.pause=function(){};
   const md=(navigator as any).mediaDevices;
   if(md)md.getUserMedia=()=>Promise.reject(new Error('no microphone'));
  });
@@ -86,7 +92,7 @@ async function walk(width:number,height:number,label:string){
   if(await page.locator('.result').count())break;
   await page.waitForTimeout(60);
   const s=await page.evaluate(()=>({
-   teach:!!document.querySelector('[data-card="word"]'),
+   teach:!!document.querySelector('[data-card="word"]')&&!document.querySelector('[data-card="write"]')&&!document.querySelector('[data-card="choose"]')&&!document.querySelector('[data-card="say"]'),
    write:!!document.querySelector('#tw-in'),
    tiles:(()=>{const t=document.querySelector('#tw-tiles');return t&&(t as HTMLElement).offsetParent!==null?document.querySelectorAll('.wc-tile').length:0})(),
    opts:[...document.querySelectorAll('.tw-opt,.c4-opt')].map(b=>b.getAttribute('data-opt')),
