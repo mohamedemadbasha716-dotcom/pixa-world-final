@@ -19,9 +19,19 @@ export function applyWordOrder<T extends {tasks: any[]}>(lesson: T): T {
   const tasks: any[] = [...(lesson.tasks || [])];
   if (!tasks.length) return lesson;
 
-  // One choose per word: the first one the lesson lists.
-  const chosen = new Set<string>();
+  // A choose card that appears before its word waits for that word: it is dropped here, and
+  // because it was dropped it must not also claim the word's one choose slot. The dedupe and
+  // this rule used to run in that order, so a choose for the opening word - which the lesson
+  // lists before its own word card - was dropped twice over and the word lost its card.
   const kept = tasks.filter((t: any) => {
+    if (!isChoose(t)) return true;
+    const k = key(t);
+    if (!k) return true;
+    const teachAt = tasks.findIndex((x: any) => isTeach(x) && key(x) === k);
+    return teachAt < 0 || teachAt < tasks.indexOf(t);
+  });
+  const chosen = new Set<string>();
+  const one = kept.filter((t: any) => {
     if (!isChoose(t)) return true;
     const k = key(t);
     if (!k) return true;
@@ -31,11 +41,11 @@ export function applyWordOrder<T extends {tasks: any[]}>(lesson: T): T {
   });
 
   const out: any[] = [];
-  for (const t of kept) {
+  for (const t of one) {
     if (isChoose(t)) {
       const k = key(t);
-      const mine = kept.indexOf(t);
-      const teachAt = kept.findIndex((x: any) => isTeach(x) && key(x) === k);
+      const mine = one.indexOf(t);
+      const teachAt = one.findIndex((x: any) => isTeach(x) && key(x) === k);
       // The word is introduced later in the lesson: this card waits for that card.
       if (teachAt > mine) continue;
     }

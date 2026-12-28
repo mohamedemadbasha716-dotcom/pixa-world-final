@@ -172,7 +172,10 @@ export const CARD4_CSS = `
    number, so the two cards of a word are the same size on every screen and
    their bottoms land on one line. */
 export const CARD4_SIZE_CSS = `
-.c4-row{--c4h:min(520px,calc(100dvh - 208px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr}
+.c4-row{--c4h:min(520px,calc(100vh - 208px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr}
+/* dvh where it exists, vh everywhere else: with neither, the height fell back to the content and
+   the card grew past the frame, which is how the saying card ended up cut off at the top. */
+@supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 208px))}}
 .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
 .c4-word{font-size:calc(var(--c4h) * .092)}
 .c4-gloss{font-size:calc(var(--c4h) * .056)}
@@ -211,6 +214,7 @@ function c4WordCard(o){
    +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
    +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
    +(opts||('<div class="c4-actions">'+acts+'</div>'))
+   +(o.extra||'')
    +'</div>';
 }
 function c4WriteCard(o){

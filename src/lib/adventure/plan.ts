@@ -84,7 +84,8 @@ export function acceptStage(p:LessonPlan,state:AttemptState,input:{taskId:string
  // units were unanswerable because of it. Case, spacing and punctuation are ignored;
  // the words and their order are not.
  const englishSkeleton=(x:string)=>x.normalize('NFC').replace(/[’‘]/g,"'").toLocaleLowerCase('en').replace(/[.,!?;:،؛؟"'()\[\]…-]/g,' ').replace(/\s+/g,' ').trim();
- const correct=!skip&&(englishYoYo?/^yo(?:-| )?yo$/i.test(String(input.answer).normalize('NFC').trim()):stage.english?englishSkeleton(String(input.answer))===englishSkeleton(stage.expected):normalize(String(input.answer))===normalize(stage.expected));
+ const englishStage=stage.english||p.language==='en';
+ const correct=!skip&&(englishYoYo?/^yo(?:-| )?yo$/i.test(String(input.answer).normalize('NFC').trim()):englishStage?englishSkeleton(String(input.answer))===englishSkeleton(stage.expected):normalize(String(input.answer))===normalize(stage.expected));
  // Existing adventure practice requires correction by retry. Speech technical skip is not scored as correct.
  const advanced=correct||skip||Boolean(stage.english&&stage.review);const index=state.index+(advanced?1:0);
  const next={...state,index,reviewCorrect:state.reviewCorrect+(stage.review&&correct&&!(stage.listening&&input.readingAlternative===true)?1:0),correct:state.correct+(correct&&!(stage.listening&&input.readingAlternative===true)?1:0),technicalSkips:state.technicalSkips+(skip?1:0),retries:state.retries+(advanced?0:1)};
