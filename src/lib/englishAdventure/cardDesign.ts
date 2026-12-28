@@ -196,7 +196,7 @@ export const CARD4_CSS = `
 
 /* The choosing card: his three buttons along the bottom, gold hairline, no fill
    loud enough to pull the eye off the word. */
-.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3.5%;width:82%;margin-top:auto;margin-bottom:8%}
+.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3.5%;width:80%;margin-top:auto;margin-bottom:11%}
 .c4-opt{border:1.5px solid ${CARD4.optionBorder};background:${CARD4.optionFill};color:${CARD4.optionColor};
  font-weight:900;border-radius:999px;padding:.6em .45em;cursor:pointer;white-space:nowrap;flex:1 1 0;min-width:0;
  display:flex;align-items:center;justify-content:center;
@@ -306,7 +306,11 @@ function c4Fit(){
   var host=row.parentElement;if(!host)return;
   var hr=host.getBoundingClientRect();var cs=getComputedStyle(host);
   var top=hr.top+(parseFloat(cs.paddingTop)||0),bottom=hr.bottom-(parseFloat(cs.paddingBottom)||0);
-  var rr0=row.getBoundingClientRect();
+  /* Measure the row where it would sit untransformed: after a first fit the row has been
+     moved up, and a row that has already moved past a bar cannot tell that bar is above it. */
+  var sh0=row.style.getPropertyValue('--c4shift');row.style.setProperty('transition','none');
+  row.style.setProperty('--c4shift','0px');var rr0=row.getBoundingClientRect();
+  row.style.setProperty('--c4shift',sh0||'0px');void row.offsetHeight;row.style.removeProperty('transition');
   [].forEach.call(host.children,function(ch){
    if(ch===row)return;var r=ch.getBoundingClientRect();if(!r.height)return;
    if(r.bottom<=rr0.top+1&&r.bottom>top)top=r.bottom;
