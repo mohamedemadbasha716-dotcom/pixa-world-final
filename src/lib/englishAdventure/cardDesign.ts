@@ -82,6 +82,18 @@ export const CARD4_CSS = `
  background-position:0 0,100% 0,0 100%,100% 100%}
 .c4-corner-r{transform:scaleX(-1)}
 .c4>*{position:relative;z-index:3}
+/* The card arrives on a spring: it overshoots a little and settles, rather than sliding for a
+   fixed time. */
+.c4{animation:c4In .52s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes c4In{0%{transform:scale(.94);opacity:0}62%{transform:scale(1.015);opacity:1}100%{transform:scale(1)}}
+.c4-check,.c4-opt,.c4-snd,.c4-mic{transition:transform .16s cubic-bezier(.34,1.56,.64,1),filter .16s ease}
+.c4-hit{transform:scale(.93);filter:brightness(1.18)}
+/* While the three frames are still coming, the card shows its shape instead of an empty hole. */
+.c4-boy.c4-wait .c4-fig{opacity:0}
+.c4-boy.c4-wait:after{content:'';position:absolute;left:50%;top:50%;width:44%;height:58%;transform:translate(-50%,-50%);
+ border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+ animation:c4Shimmer 1.4s ease-in-out infinite}
+@keyframes c4Shimmer{0%,100%{opacity:.45}50%{opacity:.9}}
 
 /* The boy: large in the upper half, and never still. One flat render is all the
    app has of him, so the life comes from the whole figure - a slow breath, a
@@ -206,10 +218,15 @@ export const CARD4_CSS = `
    number, so the two cards of a word are the same size on every screen and
    their bottoms land on one line. */
 export const CARD4_SIZE_CSS = `
-.c4-row{--c4h:min(520px,calc(100vh - 140px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr}
+/* The card's own safe area is the device's: on an installed Android app the camera and the
+   home bar take real space, and the card is sized from what is left. Inside the card the gold
+   border is the safe area. */
+.c4-row{--c4h:min(520px,calc(100vh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr;
+ padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);box-sizing:border-box;
+ transform:translateY(calc(var(--c4lift,0px) * -1));transition:transform .28s cubic-bezier(.34,1.56,.64,1)}
 /* dvh where it exists, vh everywhere else: with neither, the height fell back to the content and
    the card grew past the frame, which is how the saying card ended up cut off at the top. */
-@supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 140px))}}
+@supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}}
 .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
 .c4-word{font-size:calc(var(--c4h) * .092)}
 .c4-gloss{font-size:calc(var(--c4h) * .062)}
@@ -245,7 +262,16 @@ var C4_CHECK=${JSON.stringify('<svg viewBox="0 0 24 24" width="1em" height="1em"
 /* The way out of the writing card. A child who cannot type the word is not left
    on a card with no door: after three wrong tries the skip appears, quiet, under
    the button. It costs the points, which is the line he drew. */
-function c4CountWrong(r){try{var t=state.lesson&&state.lesson.tasks&&state.lesson.tasks[state.index];if(!t||t.type!=='word-write')return;if(!state.c4Wrong)state.c4Wrong={};if(r&&r.correct===true){state.c4Wrong[t.id]=0;return}state.c4Wrong[t.id]=(state.c4Wrong[t.id]||0)+1}catch(e){}}
+function c4CountWrong(r){try{var t=state.lesson&&state.lesson.tasks&&state.lesson.tasks[state.index];if(!t||t.type!=='word-write')return;if(!state.c4Wrong)state.c4Wrong={};if(r&&r.correct===true){state.c4Wrong[t.id]=0;c4Buzz([10,40,18]);return}state.c4Wrong[t.id]=(state.c4Wrong[t.id]||0)+1}catch(e){}}
+/* Haptics: the app installs as a PWA and Android is first, so a real short vibration is
+   available there; iOS Safari ignores the call, which is why the button also pulses. */
+function c4Buzz(ms){try{if(navigator.vibrate)navigator.vibrate(ms==null?12:ms)}catch(e){}}
+function c4Pulse(el){if(!el)return;try{el.classList.add('c4-hit');setTimeout(function(){el.classList.remove('c4-hit')},240)}catch(e){}}
+/* The write card is a sheet: when the keyboard comes up, the field, the check and the skip lift
+   above it together instead of hiding underneath. */
+function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}document.documentElement.style.setProperty('--c4lift',Math.round(lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
+/* The boy's frames come after the card: show the card's shape, then fill it in. */
+function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
 function c4Boy(phase){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';if(!C4_BOY)return '<div class="c4-boy" data-empty="1"'+st+'></div>';return '<div class="c4-boy"'+st+'><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
@@ -274,7 +300,8 @@ function c4WriteCard(o){
 }
 function c4Pair(o){
   o=o||{};
+  setTimeout(c4Sheet,0);setTimeout(c4Skeleton,0);
   return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
-function c4Single(o){return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
+function c4Single(o){setTimeout(c4Sheet,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;
