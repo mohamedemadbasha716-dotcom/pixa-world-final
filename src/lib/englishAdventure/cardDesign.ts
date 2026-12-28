@@ -66,7 +66,7 @@ export const CARD4_CSS = `
 .c4{position:relative;box-sizing:border-box;width:100%;height:100%;
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
     still loading, a frame without dvh), the card carries its own bound. */
- --c4h:min(520px,calc(100vh - 208px));max-height:var(--c4h);
+ --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
  background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
  border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
  box-shadow:0 26px 60px rgba(6,3,20,.62),0 0 0 1px rgba(0,0,0,.25) inset,0 1px 0 rgba(255,255,255,.10) inset;
@@ -190,7 +190,7 @@ export const CARD4_CSS = `
 /* The choosing card has no word to show, so the figure fills the band the buttons leave. */
 .c4-choose .c4-boy{height:60%}
 @supports (height:100dvh){
- .c4{--c4h:min(520px,calc(100dvh - 208px))}
+ .c4{--c4h:min(520px,calc(100dvh - 140px))}
 }
 @media(max-width:759px){
  .c4-pair{flex-direction:column;gap:12px;align-items:center}
@@ -206,13 +206,13 @@ export const CARD4_CSS = `
    number, so the two cards of a word are the same size on every screen and
    their bottoms land on one line. */
 export const CARD4_SIZE_CSS = `
-.c4-row{--c4h:min(520px,calc(100vh - 208px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr}
+.c4-row{--c4h:min(520px,calc(100vh - 140px));display:flex;align-items:stretch;justify-content:center;gap:22px;width:100%;direction:ltr}
 /* dvh where it exists, vh everywhere else: with neither, the height fell back to the content and
    the card grew past the frame, which is how the saying card ended up cut off at the top. */
-@supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 208px))}}
+@supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 140px))}}
 .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
 .c4-word{font-size:calc(var(--c4h) * .092)}
-.c4-gloss{font-size:calc(var(--c4h) * .056)}
+.c4-gloss{font-size:calc(var(--c4h) * .062)}
 .c4-chip{font-size:calc(var(--c4h) * .030)}
 .c4-field{font-size:calc(var(--c4h) * .062)}
 .c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
