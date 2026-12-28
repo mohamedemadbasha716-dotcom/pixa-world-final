@@ -204,6 +204,25 @@ export function wordTakes(words: string[]): TeachingTake[] {
   return plan;
 }
 
+/**
+ * Every word the take library can say, as one table: the English word the card shows,
+ * to the take that pronounces it with its Arabic meaning. The lesson player asks this
+ * table per card instead of asking the device voice.
+ */
+export function allWordTakes(): Record<string, TeachingTake> {
+  const out: Record<string, TeachingTake> = {};
+  for (const key of [
+    ...Object.keys(WORD_SLUGS),
+    ...Object.keys(SENTENCE_SLUGS),
+    ...Object.keys(FUNCTION_SLUGS),
+  ]) {
+    if (out[key]) continue;
+    const found = wordTakes([key])[0];
+    if (found) out[key] = found;
+  }
+  return out;
+}
+
 /** Every card word with no teaching take, so nothing ships silent. */
 export function missingTakes(words: string[]): string[] {
   const missing: string[] = [];
