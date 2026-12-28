@@ -57,15 +57,26 @@ async function walk(width:number,height:number,label:string){
   page.on('response',async r=>{if(/\.mp3|\.wav/.test(r.url()))console.log('AUDIO-URL',r.status(),r.url().split('/').slice(-2).join('/'),r.headers()['content-length']||'')});
   page.on('console',m=>{if(m.type()==='error')console.log('CONSOLE',m.text().slice(0,160))});
  }
- await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1`);
- await page.waitForSelector('[data-unit]');
- await page.click('[data-unit="1"]');
+ // QA_IDENTITY=1 walks the member variant the owner runs (the route serves it on ?identity=1 with
+ // the lesson id, and the page opens that lesson itself), instead of the practice variant.
+ const identity=process.env.QA_IDENTITY==='1';
+ if(identity){
+  await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1&identity=1&lesson=${LESSON}`);
+  // The member variant opens the lesson on its own intro screen; the child taps the one button.
+  await page.waitForSelector('#start, .tw');
+  if(await page.locator('#start').count())await page.click('#start');
+ }else{
+  await page.goto(`http://127.0.0.1:${port}/api/english-adventure/play?map=1`);
+  await page.waitForSelector('[data-unit]');
+  await page.click('[data-unit="1"]');
+ }
  await page.waitForSelector('.tw');
 
  const stages=stagesOf(LESSON).stages;
  let stageIndex=0;
  const cursor=()=>{const a=[...fake.attempts.values()].find((x:any)=>x.lessonId===LESSON);return a?a.index:0};
  let cards=0;
+ const seq:any[]=[];
  let lastSig='';let stuck=0;
  for(let guard=0;guard<400;guard++){
   if(await page.locator('.result').count())break;
@@ -85,6 +96,14 @@ async function walk(width:number,height:number,label:string){
   const sig=[s.teach,s.tiles,s.write,s.opts.join('|'),s.values.join('|'),s.mic,s.skip].join(',');
   if(sig===lastSig){stuck++;if(stuck>12){const html=await page.evaluate(()=>(document.querySelector('.tw')?.innerHTML||document.querySelector('main')?.innerHTML||'').replace(/<svg[\s\S]*?<\/svg>/g,'<svg/>').slice(0,700));throw new Error(`${label}: stuck on the same card: ${sig} :: ${html}`)}}else{stuck=0;lastSig=sig}
   const expected=String(stages[cursor()]?.expected??'');
+  const look=await page.evaluate(()=>{
+   const pick=[...document.querySelectorAll('.tw-badge, .tw-word, .wc-word, .tw-ar, .wc-gloss')].map(e=>(e.textContent||'').trim());
+   const inp=document.querySelector('#tw-in') as HTMLInputElement|null;
+   return {text:pick.join(' | '),ghost:inp?inp.placeholder:'',mic:!!document.querySelector('.tw-mic'),next:!!document.querySelector('#tw-next'),ord:!!document.querySelector('#tw-ord'),tiles:!!document.querySelector('#tw-tiles')};
+  });
+  const sig2=JSON.stringify(look);
+  if(sig2!==(globalThis as any).__lastLook){(globalThis as any).__lastLook=sig2;seq.push(look);
+   if(seq.length<=6)await page.screenshot({path:`/downloads/u1l1-${label}-card${seq.length}.png`})}
   if(s.teach){await page.evaluate(()=>{(document.querySelector('#tw-next') as HTMLElement)?.click()});cards++;continue}
   if(s.tiles){
    if(width<900){
@@ -190,6 +209,9 @@ async function walk(width:number,height:number,label:string){
  const reached=await page.locator('.result').count();
  assert.equal(reached,1,`${label}: the lesson did not reach its result screen`);
  ok(`${label}: the walk reached the end of the lesson (${cards} cards, ${stageIndex} graded stages)`);
+ console.log('CARDS '+JSON.stringify(seq.slice(0,8)));
+ console.log('SUBMITS '+JSON.stringify(((fake as any).submits||[]).map((x:any)=>x.sent)));
+ console.log('PLAN_STAGES '+stages.length+' '+JSON.stringify(stages.map((s:any)=>s.id)));
  assert.ok(fake.completed.has(LESSON),`${label}: the server never marked the lesson complete`);
  ok(`${label}: the server marked the lesson complete`);
  await page.screenshot({path:`/downloads/u1l1-${label}-end.png`});

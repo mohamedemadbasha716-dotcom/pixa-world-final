@@ -58,6 +58,10 @@ for (const mapId of maps) {
         kind,
         expected: String(t.answer ?? t.text ?? ''),
         ...(kind === 'word-write' || kind === 'word-use' || kind === 'word-order' ? {caseLocale: 'en'} : {}),
+        // An English write card is graded on its letters, not its punctuation: the first word's
+        // card shows "Hello!" and a child who writes hello has written the word. The English branch
+        // of acceptStage already compares answers this way for order cards.
+        ...(kind === 'word-write' ? {english: true} : {}),
         ...(t.type === 'word-speech' ? {technicalSkip: true} : {}),
       });
     }

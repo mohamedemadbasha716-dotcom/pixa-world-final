@@ -43,7 +43,13 @@ export async function start(f:Fake,port=0){
   const url=new URL(req.url!,'http://x');const p=url.pathname.replace('/api/english-adventure/','');const map=url.searchParams.get('map')||'1';
   const send=(body:any,type='application/json',status=200)=>{rsp.writeHead(status,{'Content-Type':type});rsp.end(typeof body==='string'?body:JSON.stringify(body))};
   let body='';for await(const c of req)body+=c;
-  if(p==='play'){let t=res.ui.play.replace('href="styles.css"','href="style"').replace('src="app.js"','src="app"');t=t.replace('href="style"','href="style?map='+map+'"').replace('src="app"','src="app?map='+map+'"');return send(t,'text/html')}
+  if(p==='play'){let t=res.ui.play.replace('href="styles.css"','href="style"').replace('src="app.js"','src="app"');
+   /* The route hands the member variant to the page itself: on ?identity=1 it appends identity and
+      the lesson to the page's own style and app URLs (route.ts:83). Without that here the page asked
+      for the plain member app, so a walk that said identity=1 was still walking the other variant. */
+   const identPlay=url.searchParams.get('identity')==='1';
+   const extraPlay=identPlay?'&identity=1&lesson='+encodeURIComponent(url.searchParams.get('lesson')||'u1l1'):'';
+   t=t.replace('href="style"','href="style?map='+map+extraPlay+'"').replace('src="app"','src="app?map='+map+extraPlay+'"');return send(t,'text/html')}
   // The same order the route builds a learner page in (src/app/api/english-adventure/[resource]/
   // route.ts): memberApp first, then unitMapApp, and the styles the same way. Without unitMapApp
   // the harness booted a map 1 learner straight onto the station screen, while a child lands on
