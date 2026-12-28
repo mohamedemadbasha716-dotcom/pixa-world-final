@@ -169,8 +169,12 @@ export const CARD4_CSS = `
 .c4-skip{background:none;border:0;color:rgba(248,231,194,.8);font:inherit;font-weight:800;
  text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:.3em .5em;margin-top:.1em}
 .c4-skip:hover,.c4-skip:focus-visible{color:#F8E7C2}
-/* The saying card carries four lines under the buttons, so the figure gives them room. */
-.c4-say .c4-boy{height:52%}
+/* The saying card carries four lines under the buttons, so the figure gives them room,
+   and the buttons sit closer to the word. */
+.c4-say .c4-boy{height:46%}
+.c4-say .c4-actions{margin-top:2%;margin-bottom:2%}
+/* The choosing card has no word to show, so the figure fills the band the buttons leave. */
+.c4-choose .c4-boy{height:72%}
 @media(max-width:759px){
  .c4-pair{flex-direction:column;gap:12px;align-items:center}
  .c4{border-radius:22px}
