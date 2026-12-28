@@ -21,16 +21,16 @@ export const CARD4 = {
   // the panel: sampled from the middle of his card, away from the art
   // A frosted panel over the classroom, warm rather than violet: the room's gold and wood show
   // through it, and the glow stops being the loudest thing on the screen.
-  fillTop: 'rgba(76,54,32,.42)',
-  fillMid: 'rgba(48,32,22,.50)',
-  fillBottom: 'rgba(30,20,15,.58)',
+  fillTop: 'rgba(104,84,88,.30)',
+  fillMid: 'rgba(74,56,64,.42)',
+  fillBottom: 'rgba(44,32,40,.56)',
   gold: '#D2A863',
   goldBright: '#F2CE86',
   hairline: 'rgba(210,168,99,.55)',
   radius: 28,
-  border: 2,
-  inset: 10,
-  ornament: 18,
+  border: 3,
+  inset: 11,
+  ornament: 26,
   // type
   wordColor: '#FFFDF8',
   glossColor: '#E8C88A',
@@ -58,26 +58,32 @@ export const CARD4 = {
   boy: '/characters/boy-hello-a.webp',
   boyBlink: '/characters/boy-hello-b.webp',
   boyWave: '/characters/boy-hello-c.webp',
+  // The same figure, holding a book out, and writing: the gesture is the word.
+  boyBookA: '/characters/boy-book-a.webp',
+  boyBookB: '/characters/boy-book-b.webp',
+  boyPenA: '/characters/boy-pen-a.webp',
+  boyPenB: '/characters/boy-pen-b.webp',
 } as const;
 
 /** The four corner filigrees, as one SVG drawn once and placed in each corner. */
 const CORNER =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M0 0h9a9 9 0 0 1-9 9z' fill='%23F2CE86'/></svg>\")";
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1.6 22.4V9.2A7.6 7.6 0 0 1 9.2 1.6H22.4' fill='none' stroke='%23F2CE86' stroke-width='2.1' stroke-linecap='round'/><circle cx='6.4' cy='6.4' r='2.5' fill='%23F2CE86'/></svg>\")";
 
 export const CARD4_CSS = `
 .c4{position:relative;box-sizing:border-box;width:100%;height:100%;
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
     still loading, a frame without dvh), the card carries its own bound. */
  --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
- background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
- -webkit-backdrop-filter:blur(16px) saturate(1.08);backdrop-filter:blur(16px) saturate(1.08);
+ background:radial-gradient(130% 58% at 50% -8%,rgba(255,240,212,.26),rgba(255,240,212,0) 64%),linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
+ -webkit-backdrop-filter:blur(26px) brightness(1.12) saturate(1.14);backdrop-filter:blur(26px) brightness(1.12) saturate(1.14);
  border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
- box-shadow:0 22px 52px rgba(10,6,4,.5),0 0 30px rgba(210,168,99,.18),0 0 0 1px rgba(0,0,0,.22) inset,0 1px 0 rgba(255,255,255,.12) inset;
+ box-shadow:0 26px 60px rgba(10,6,4,.46),0 0 0 1px rgba(242,206,134,.35),0 0 44px 4px rgba(242,206,134,.26),0 0 96px 22px rgba(242,206,134,.13),0 0 0 1px rgba(0,0,0,.18) inset,0 1px 0 rgba(255,247,228,.22) inset;
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
  padding:0;overflow:hidden;color:${CARD4.wordColor}}
 /* The hairline frame inset from the gold border, and the filigree in its four corners. */
 .c4:before{content:'';position:absolute;inset:${CARD4.inset}px;border:1px solid ${CARD4.hairline};
- border-radius:${CARD4.radius - 10}px;pointer-events:none;z-index:1}
+ border-radius:${CARD4.radius - 10}px;pointer-events:none;z-index:1;
+ box-shadow:0 0 18px rgba(242,206,134,.10) inset,0 0 12px rgba(242,206,134,.10)}
 .c4:after{content:'';position:absolute;inset:${CARD4.inset}px;pointer-events:none;z-index:2;
  background-image:${CORNER},${CORNER},${CORNER},${CORNER};
  background-repeat:no-repeat;
@@ -125,11 +131,12 @@ export const CARD4_CSS = `
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 /* He moves even when the system asks for less motion: slower, never still. */
 @media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
-/* He stands on a patch of grass, and the patch has a shadow under it: it cannot float. */
-.c4-fig:after{content:'';position:absolute;left:50%;bottom:-1%;width:96%;height:9%;transform:translateX(-50%);
- border-radius:50%;z-index:0;
- background:radial-gradient(ellipse at 50% 30%,#8cb45e,#5d8a41 55%,#3d5f2c 85%,#2f4a2399 100%);
- box-shadow:0 9px 16px rgba(0,0,0,.45),0 2px 4px rgba(0,0,0,.35),inset 0 -2px 4px rgba(0,0,0,.25)}
+/* He stands on a patch of grass, and the patch has a shadow under it: it cannot float. The
+   patch is drawn, not an ellipse: an uneven mound with tufts on top, its edge softened so it
+   sits in the panel instead of being pasted on it, and the shadow falls under the mound. */
+.c4-fig:after{content:'';position:absolute;left:50%;bottom:-1.5%;width:104%;height:13%;transform:translateX(-50%);
+ z-index:0;background-repeat:no-repeat;background-position:50% 100%;background-size:100% 100%;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 74'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23AACD74'/><stop offset='.45' stop-color='%236C9A4A'/><stop offset='1' stop-color='%233A5730'/></linearGradient><filter id='s' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='3.2'/></filter><filter id='e' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='1.15'/></filter></defs><ellipse cx='100' cy='62' rx='84' ry='9' fill='%23000000' opacity='.42' filter='url(%23s)'/><g filter='url(%23e)'><path d='M14 56C30 46 44 51 58 44 72 37 84 46 100 40 116 34 128 44 144 42 160 40 180 48 190 55 186 62 160 66 120 66 74 66 34 63 14 56Z' fill='url(%23g)'/><path d='M52 44c2-8 5-12 7-15-1 6-1 10 0 14z' fill='%2387B45C'/><path d='M86 41c1-9 4-14 6-17-1 7 0 12 1 16z' fill='%2392BF66'/><path d='M122 40c2-7 5-11 8-14-2 6-2 10-1 14z' fill='%2387B45C'/><path d='M158 42c2-6 5-9 7-11-1 5-1 8 0 11z' fill='%2392BF66'/></g></svg>")}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
 .c4-boy img.f1{animation:c4Blink 4.6s ease-in-out infinite;animation-delay:calc(var(--c4phase,0s) - 1.1s)}
 .c4-boy img.f2{animation:c4Wave 2.6s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
@@ -143,10 +150,11 @@ export const CARD4_CSS = `
 
 .c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
- text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
-.c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
+ text-shadow:0 2px 12px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.45);margin-top:1.5%}
+.c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.35;margin-top:2.8%;padding-bottom:.5%;
+ text-shadow:0 2px 8px rgba(0,0,0,.45)}
 .c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
- margin-top:calc(var(--c4h) * .015);margin-bottom:calc(var(--c4h) * .04)}
+ margin-top:calc(var(--c4h) * .022);margin-bottom:calc(var(--c4h) * .035)}
 
 /* The round buttons: his orange speaker and his green mic, each with its own
    light ring and its own glow. */
@@ -237,9 +245,9 @@ export const CARD4_SIZE_CSS = `
 /* dvh where it exists, vh everywhere else: with neither, the height fell back to the content and
    the card grew past the frame, which is how the saying card ended up cut off at the top. */
 @supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}}
-.c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
+.c4-row>.c4{width:calc(var(--c4h) / 1.5);height:var(--c4h)}
 .c4-word{font-size:calc(var(--c4h) * .092)}
-.c4-gloss{font-size:calc(var(--c4h) * .062)}
+.c4-gloss{font-size:calc(var(--c4h) * .072)}
 .c4-chip{font-size:calc(var(--c4h) * .030)}
 .c4-field{font-size:calc(var(--c4h) * .062)}
 .c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
@@ -252,7 +260,7 @@ export const CARD4_SIZE_CSS = `
 .c4-snd,.c4-mic{width:calc(var(--c4h) * .169)}
 @media(max-width:759px){
  .c4-row{--c4h:min(460px,calc(100dvh - 190px));flex-direction:column;align-items:center;gap:12px}
- .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
+ .c4-row>.c4{width:calc(var(--c4h) / 1.5);height:var(--c4h)}
 }
 `;
 
@@ -263,6 +271,10 @@ export const CARD4_SIZE_CSS = `
    the left card of the pair cannot drift away from card 1. */
 export const CARD4_JS = `
 var C4_BOY='${CARD4.boy}',C4_BOY_B='${CARD4.boyBlink}',C4_BOY_C='${CARD4.boyWave}';
+/* The movement is the word. Hello is a wave, book is holding the book out, pen is writing:
+   each word gets its own frames, generated from the same figure and cut to the same height
+   and baseline, so swapping the word swaps the gesture without moving him a pixel. */
+var C4_GEST={hello:[C4_BOY,C4_BOY_B,C4_BOY_C],book:['${CARD4.boyBookA}','${CARD4.boyBookB}'],pen:['${CARD4.boyPenA}','${CARD4.boyPenB}']};
 /* How many tries a child has had on each writing card. Module scope, because the card is
    rebuilt on every render and anything kept on the render's own state is lost with it. */
 var C4_TRIES={};
@@ -310,7 +322,7 @@ function c4Fit(){
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
 /* The boy's frames come after the card: show the card's shape, then fill it in. */
 function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
-function c4Boy(phase){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';if(!C4_BOY)return '<div class="c4-boy" data-empty="1"'+st+'></div>';return '<div class="c4-boy"'+st+'><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
+function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';var fr=frames&&frames.length?frames:[C4_BOY,C4_BOY_B,C4_BOY_C];if(!fr[0])return '<div class="c4-boy" data-empty="1"'+st+'></div>';var alt=fr[1]||fr[0];var gest=fr[2]||fr[1]||fr[0];return '<div class="c4-boy"'+st+'><span class="c4-fig"><img src="'+fr[0]+'" alt="" draggable="false">'+'<img class="f f1" src="'+alt+'" alt="" draggable="false">'+'<img class="f f2" src="'+gest+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
@@ -319,7 +331,7 @@ function c4WordCard(o){
   if(o.options&&o.options.length)opts='<div class="c4-opts">'+o.options.map(function(x){return '<button class="c4-opt" data-opt="'+x+'" lang="en">'+x+'</button>'}).join('')+'</div>';
   var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
   var ph=(o.phase==null?-((String(o.word||'').charCodeAt(0)||0)%9)*0.4:o.phase);
-  return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy(ph)
+  return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy(ph,C4_GEST[String(o.word||'').toLowerCase().replace(/[^a-z]/g,'')])
    +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
    +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
    +(opts||('<div class="c4-actions">'+acts+'</div>'))
