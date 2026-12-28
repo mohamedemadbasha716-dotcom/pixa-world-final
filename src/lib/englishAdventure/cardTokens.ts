@@ -85,6 +85,24 @@ export const CARD_CSS = `
  .tw,.tw-row,.tw-row.one{width:100%!important;max-width:100%!important;display:block!important}
  .tw-row>.tw-card,.tw-row.one>.tw-card{width:100%!important;max-width:100%!important;margin:0 auto!important;box-sizing:border-box!important}
 }
+/* The scene is the page, not a picture in it: behind everything, covering the viewport, cropped
+   rather than letterboxed. A portrait phone gets the portrait art and a wide screen gets the wide
+   art (the caller picks the file), and in both cases the art covers the screen edge to edge with
+   no page colour showing around it. */
+.tw-bg{position:fixed!important;inset:0!important;z-index:0!important;pointer-events:none!important}
+.tw-bg img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important}
+/* One alignment inside the card: badge, picture, word, meaning, speaker and button on the same
+   centre line, with the same gap on every card so the three do not jump between them. */
+.tw-card{align-items:center!important;justify-content:center!important;text-align:center!important;gap:14px!important}
+.tw-card>.tw-badge,.tw-card>.tw-art,.tw-card>.tw-word,.tw-card>.tw-ar,.tw-card>.tw-snd,.tw-card>.tw-go,.tw-card>.tw-status{margin-left:auto!important;margin-right:auto!important}
+.tw-word,.tw-ar{text-align:center!important}
+/* The card sits in the middle of what is left between the two bars, never against the footer.
+   The guide bar above it is pinned like the top bar, so it cannot push the card down: with both
+   bars out of the flow the card is the only thing being centred, and it lands on the same line at
+   every width instead of drifting a hundred pixels low on a tall screen. */
+.tw-game{padding-top:0!important;padding-bottom:0!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;box-sizing:border-box!important}
+.tw-leo-bar{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 58px)!important;left:50%!important;transform:translateX(-50%)!important;z-index:5!important;width:auto!important;max-width:min(640px,calc(100vw - 24px))!important}
+.tw{justify-content:center!important;align-self:center!important;margin:0 auto!important}
 /* The lesson bar spans the page. It used to sit inside the centred column, so the lesson pill and
    the way back to the map floated in the middle of the page above the card. */
 .tw-hud{position:fixed!important;top:0!important;left:0!important;right:0!important;z-index:20!important;

@@ -4,7 +4,11 @@ import {settingUrl} from '@/app/english-identity/settings';
 /** Presentation-only adapter for private owner review. Curriculum and grading stay unchanged. */
 export function identityPracticeApp(source:string,lesson:string){
  const code=`
-const fitIdentity=()=>{const h=main.offsetHeight;main.style.transform='scale('+Math.min(1,(innerHeight-8)/Math.max(h,1))+')';main.style.transformOrigin='top center';document.body.style.overflow='hidden'};new ResizeObserver(fitIdentity).observe(main);addEventListener('resize',fitIdentity);
+/* No scaling of the page. A transform on an ancestor makes every position:fixed child - the
+   lesson's scene, the bars - lay itself out inside the transformed box instead of the viewport,
+   which is what put the scene in a letterbox on a wide screen and left the page colour down both
+   sides. The lesson lays itself out at every width on its own, so the scale is not needed. */
+const fitIdentity=()=>{main.style.transform='none';main.style.transformOrigin='top center';document.body.style.overflow='hidden'};new ResizeObserver(fitIdentity).observe(main);addEventListener('resize',fitIdentity);
 const identityStages=new Map();let identityAttempt=null,identityFurthest=0;
 
 // The activity's own sound waits for Leo's line, so the child hears what to do
@@ -164,7 +168,11 @@ const wordArt=w=>{const k=String(w==null?'':w).toLowerCase().replace(/\s+/g,' ')
 }
 export function identityMemberApp(source:string,lesson:string){
  const code=`
-const fitIdentity=()=>{const h=main.offsetHeight;main.style.transform='scale('+Math.min(1,(innerHeight-8)/Math.max(h,1))+')';main.style.transformOrigin='top center';document.body.style.overflow='hidden'};new ResizeObserver(fitIdentity).observe(main);addEventListener('resize',fitIdentity);
+/* No scaling of the page. A transform on an ancestor makes every position:fixed child - the
+   lesson's scene, the bars - lay itself out inside the transformed box instead of the viewport,
+   which is what put the scene in a letterbox on a wide screen and left the page colour down both
+   sides. The lesson lays itself out at every width on its own, so the scale is not needed. */
+const fitIdentity=()=>{main.style.transform='none';main.style.transformOrigin='top center';document.body.style.overflow='hidden'};new ResizeObserver(fitIdentity).observe(main);addEventListener('resize',fitIdentity);
 const identityStages=new Map();let identityAttempt=null,identityFurthest=0;
 
 // The activity's own sound waits for Leo's line, so the child hears what to do
