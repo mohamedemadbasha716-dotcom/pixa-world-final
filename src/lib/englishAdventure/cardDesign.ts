@@ -135,13 +135,13 @@ export const CARD4_CSS = `
  animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
 @keyframes c4Idle{
  0%{transform:translateY(0) rotate(-.6deg) scale(1)}
- 22%{transform:translateY(-2.2%) rotate(.4deg) scale(1.012)}
- 48%{transform:translateY(-.6%) rotate(1deg) scale(1.004)}
- 70%{transform:translateY(-2.6%) rotate(-.2deg) scale(1.014)}
+ 22%{transform:translateY(-.9%) rotate(.4deg) scale(1.004)}
+ 48%{transform:translateY(-.3%) rotate(1deg) scale(1.001)}
+ 70%{transform:translateY(-1.1%) rotate(-.2deg) scale(1.005)}
  100%{transform:translateY(0) rotate(-.6deg) scale(1)}}
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 /* He moves even when the system asks for less motion: slower, never still. */
-@media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
+@media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img{animation-duration:6s}}
 /* He stands on a patch of grass, and the patch has a shadow under it: it cannot float. The
    patch is drawn, not an ellipse: an uneven mound with tufts on top, its edge softened so it
    sits in the panel instead of being pasted on it, and the shadow falls under the mound. */
@@ -150,7 +150,7 @@ export const CARD4_CSS = `
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 74'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23BEDC8C'/><stop offset='.45' stop-color='%237DAA56'/><stop offset='1' stop-color='%23446536'/></linearGradient><filter id='s' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='3.2'/></filter><filter id='e' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='1.15'/></filter></defs><ellipse cx='100' cy='62' rx='84' ry='9' fill='%23000000' opacity='.42' filter='url(%23s)'/><g filter='url(%23e)'><path d='M14 56C30 46 44 51 58 44 72 37 84 46 100 40 116 34 128 44 144 42 160 40 180 48 190 55 186 62 160 66 120 66 74 66 34 63 14 56Z' fill='url(%23g)'/><path d='M52 44c2-8 5-12 7-15-1 6-1 10 0 14z' fill='%2387B45C'/><path d='M86 41c1-9 4-14 6-17-1 7 0 12 1 16z' fill='%2392BF66'/><path d='M122 40c2-7 5-11 8-14-2 6-2 10-1 14z' fill='%2387B45C'/><path d='M158 42c2-6 5-9 7-11-1 5-1 8 0 11z' fill='%2392BF66'/></g></svg>")}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
 /* The poses are stepped, never dissolved: one pose at a time, twelve a second. */
-.c4-boy img.w{opacity:0;animation-timing-function:linear;animation-iteration-count:infinite;
+.c4-boy img.w{opacity:0;animation-timing-function:steps(1,end);animation-iteration-count:infinite;
  animation-delay:calc(var(--c4phase,0s) + var(--d,0s));z-index:1}
 .c4-boy img.w2{animation-name:c4S2;animation-duration:1s}
 .c4-boy img.w4{animation-name:c4S4;animation-duration:.68s}
@@ -164,13 +164,9 @@ export const CARD4_CSS = `
 .c4-boy img.bk{opacity:0;z-index:2;animation:c4Blink3 3.7s linear infinite;
  animation-delay:calc(var(--c4phase,0s) + .6s)}
 @keyframes c4Blink3{0%,91%{opacity:0}93.5%,96.5%{opacity:1}100%{opacity:0}}
-/* The wave starts almost as soon as the card does, and comes round every 3.6s: a boy who
-   moves once every six seconds reads as a photograph. Each card is given its own phase, so
-   two cards in a row are never in the same frame. */
-/* Cross-faded, not stepped: the hand is moving the whole time, up and back, and the loop
-   starts and ends on the same frame so it never jumps. */
-@keyframes c4Blink{0%,86%{opacity:0}90%,94%{opacity:1}98%,100%{opacity:0}}
-@keyframes c4Wave{0%,100%{opacity:0}30%,70%{opacity:1}}
+/* Each card gets its own phase, so two cards in a row are never in the same frame. The
+   steps() timing above is what makes a step a cut: with a linear curve every pose faded out
+   over its own eighty-five milliseconds and the boy strobed. */
 
 .c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
