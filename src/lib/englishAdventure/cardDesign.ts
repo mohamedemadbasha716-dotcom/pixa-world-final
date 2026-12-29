@@ -130,11 +130,12 @@ export const CARD4_CSS = `
    the frame's own alpha, so nothing is drawn over him at all. */
 .c4-boy{position:relative;width:150%;flex:0 0 auto;margin-top:0;margin-left:-25%;margin-right:-25%;display:block;
  height:57%;min-height:0;overflow:visible;pointer-events:none}
-/* The figure scales with the card: 57.333% of the wide box is 86% of the card's inner width, and
-   the baked frames are 480x482 - the box's own shape - so fill is a one-to-one match with no crop
-   and no letterbox at any size. The chest is already faded inside the file's alpha: there is no
-   mask, no overlay, no clip and no filter here. */
-.c4-fig{position:absolute;left:50%;top:0;transform:translateX(-50%);width:57.333%;height:100%;display:block;line-height:0}
+/* The figure keeps the baked frame's own 480x482 shape at every size and is never stretched or
+   cropped: it fills the box's height and takes its width from the frame's ratio, which is 210x211
+   on the 251px card at 1280x570. The chest is already faded inside the file's alpha, so there is
+   no mask, no overlay, no clip and no filter here. */
+.c4-fig{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;width:auto;
+ aspect-ratio:480/482;display:block;line-height:0}
 .c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;object-position:center;
  max-width:none;z-index:1;transform-origin:50% 40%}
 /* One image, always visible. The gesture swaps that single element's src, so nothing here hides
