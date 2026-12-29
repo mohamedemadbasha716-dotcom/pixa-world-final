@@ -19,31 +19,24 @@
 
 export const CARD4 = {
   // the panel: sampled from the middle of his card, away from the art
-  // A frosted panel over the classroom, warm rather than violet: the room's gold and wood show
-  // through it, and the glow stops being the loudest thing on the screen.
-  // A pale veil over the room at the top, deepening at the bottom so the white word and the
-  // gold gloss keep their contrast. Two veils rather than one gradient, so the pale top does
-  // not slide into a grey band across the middle.
-  /* His fixed card: a deep violet panel, nearly black at the bottom, and a thin warm gold frame
-     with a darker inner edge. Sampled from the reference he sent again on 28 Dec. */
-  fillTop: '#32214d',
-  fillMid: '#281944',
-  fillBottom: '#221539',
-  gold: '#bc955e',
-  goldBright: '#d9b184',
-  hairline: '#8f633e',
-  radius: 14,
-  border: 3,
-  inset: 2,
+  fillTop: '#2C1C4E',
+  fillMid: '#1E1340',
+  fillBottom: '#160F33',
+  gold: '#D2A863',
+  goldBright: '#F2CE86',
+  hairline: 'rgba(210,168,99,.55)',
+  radius: 28,
+  border: 2,
+  inset: 10,
   ornament: 18,
   // type
-  wordColor: '#fff0d4',
-  glossColor: '#bc9a74',
+  wordColor: '#FFFDF8',
+  glossColor: '#E8C88A',
   // the speaker and the mic
-  speaker: '#f3c15a',
-  speakerRing: '#ffeaa9',
-  mic: '#51a885',
-  micRing: 'rgba(255,255,255,.30)',
+  speaker: '#F89E04',
+  speakerRing: '#FFD98A',
+  mic: '#22AD75',
+  micRing: '#9FE8C8',
   // the writing card
   chipBg: '#F8E7C2',
   chipColor: '#6B4A18',
@@ -57,44 +50,32 @@ export const CARD4 = {
   optionFill: 'rgba(255,255,255,.055)',
   optionColor: '#FFFFFF',
   // the boy
-  // The boy, baked: each file is the finished picture - cropped to exactly what the card shows,
-  // with the chest faded into the panel inside its own alpha at 2x. Nothing is composited on top
-  // of him and nothing fades him at render time, so no mask, overlay or clip exists to go wrong.
-  boy: '/characters/card/boy-card-2.webp',
-  boyBlink: '/characters/card/boy-card-2.webp',
-  boyWave: '/characters/card/boy-card-2.webp',
-  // The same figure holding a book out, and writing, baked the same way: the gesture is the word.
-  boyBookA: '/characters/card/boy-card-book-a.webp',
-  boyBookB: '/characters/card/boy-card-book-b.webp',
-  boyPenA: '/characters/card/boy-card-pen-a.webp',
-  boyPenB: '/characters/card/boy-card-pen-b.webp',
-  // Eight poses of the same arm, low to high, each one baked: the wave is a stepped sequence,
-  // not two pictures fading into each other.
-  wave: ['/characters/card/boy-card-2.webp','/characters/card/boy-card-1.webp','/characters/card/boy-card-3.webp',
-    '/characters/card/boy-card-4.webp','/characters/card/boy-card-5.webp','/characters/card/boy-card-6.webp',
-    '/characters/card/boy-card-7.webp','/characters/card/boy-card-8.webp'],
-  // The closed eyes, cut to the eye band only, so a blink can happen without touching the arm.
-  blinkEyes: '/characters/card/boy-blink-eyes.webp',
+  // His boy, generated from his own two mocks: one full figure, and two frames of the same
+  // figure that hold the pose - a blink and the waving hand a little higher. The three are
+  // the same size and sit on the same baseline, so swapping them cannot make him jump.
+  boy: '/characters/boy-hello-a.webp',
+  boyBlink: '/characters/boy-hello-b.webp',
+  boyWave: '/characters/boy-hello-c.webp',
 } as const;
 
 /** The four corner filigrees, as one SVG drawn once and placed in each corner. */
 const CORNER =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1.6 22.4V9.2A7.6 7.6 0 0 1 9.2 1.6H22.4' fill='none' stroke='%23bc955e' stroke-width='2.1' stroke-linecap='round'/><circle cx='6.4' cy='6.4' r='2.5' fill='%23bc955e'/></svg>\")";
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'><path d='M0 0h9a9 9 0 0 1-9 9z' fill='%23F2CE86'/></svg>\")";
 
 export const CARD4_CSS = `
 .c4{position:relative;box-sizing:border-box;width:100%;height:100%;
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
     still loading, a frame without dvh), the card carries its own bound. */
  --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
- background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 58%,${CARD4.fillBottom} 100%);
- border:${CARD4.border}px solid ${CARD4.gold};border-radius:calc(var(--c4h) * .033);
- box-shadow:0 24px 54px rgba(6,3,16,.55),0 0 0 1px ${CARD4.hairline} inset;
+ background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 55%,${CARD4.fillBottom} 100%);
+ border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
+ box-shadow:0 26px 60px rgba(6,3,20,.62),0 0 0 1px rgba(0,0,0,.25) inset,0 1px 0 rgba(255,255,255,.10) inset;
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
  padding:0;overflow:hidden;color:${CARD4.wordColor}}
 /* The hairline frame inset from the gold border, and the filigree in its four corners. */
-.c4:before{content:'';position:absolute;inset:0;border:1px solid ${CARD4.hairline};
- border-radius:inherit;pointer-events:none;z-index:1}
-.c4:after{content:'';position:absolute;inset:${CARD4.inset + 4}px;pointer-events:none;z-index:2;
+.c4:before{content:'';position:absolute;inset:${CARD4.inset}px;border:1px solid ${CARD4.hairline};
+ border-radius:${CARD4.radius - 10}px;pointer-events:none;z-index:1}
+.c4:after{content:'';position:absolute;inset:${CARD4.inset}px;pointer-events:none;z-index:2;
  background-image:${CORNER},${CORNER},${CORNER},${CORNER};
  background-repeat:no-repeat;
  background-size:${CARD4.ornament}px ${CARD4.ornament}px;
@@ -119,51 +100,53 @@ export const CARD4_CSS = `
    sway, and a bob timed against it - plus the light behind him. */
 /* The card keeps air above the head and below the button at every size: a twentieth of the card's
    height each, so a short screen shrinks the figure rather than pressing it against the gold. */
-/* He is a bust: head, shoulders and chest, filling the top of the card. The frames are the same
-   full-body renders, cropped by the container rather than rescaled, so the figure keeps its
-   proportions and the crop does the work his reference asks for. */
-/* His box is wider than the card and hangs off both sides, so its own edges are clipped away by the
-   card - which is where the rounded corners need a clip anyway - and never land inside the panel.
-   The box itself never clips him. No mask, no clip-path and no filter anywhere on this figure or
-   between it and the card: a mask made the compositor tile the figure, and a tile edge is a
-   straight line that shows on some GPUs and never in a headless capture. The chest is faded inside
-   the frame's own alpha, so nothing is drawn over him at all. */
-.c4-boy{position:relative;width:150%;flex:0 0 auto;margin-top:0;margin-left:-25%;margin-right:-25%;display:block;
- height:57%;min-height:0;overflow:visible;pointer-events:none}
-/* The figure keeps the baked frame's own 480x482 shape at every size and is never stretched or
-   cropped: it fills the box's height and takes its width from the frame's ratio, which is 210x211
-   on the 251px card at 1280x570. The chest is already faded inside the file's alpha, so there is
-   no mask, no overlay, no clip and no filter here. */
-.c4-fig{position:absolute;left:50%;top:0;transform:translateX(-50%);height:100%;width:auto;
- aspect-ratio:480/482;display:block;line-height:0}
-.c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;object-position:center;
- max-width:none;z-index:1;transform-origin:50% 40%}
-/* One image, always visible. The gesture swaps that single element's src, so nothing here hides
-   or stacks a frame: there is no second element that could ever be composited over him, and a
-   machine with animation turned off still has him on the card. */
-.c4-boy .c4-fig img.w{opacity:1;z-index:1}
-/* Each card gets its own phase, so two cards in a row are never in the same frame. The
-   steps() timing above is what makes a step a cut: with a linear curve every pose faded out
-   over its own eighty-five milliseconds and the boy strobed. */
+.c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:calc(var(--c4h) * .055);display:flex;align-items:flex-end;justify-content:center;
+ height:52%;min-height:0;animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
+.c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
+ border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
+ animation:c4Halo 5.2s ease-in-out infinite}
+/* One figure, three frames, stacked on the same baseline: the whole body breathes together, and
+   the blink and the wave swap in place. The stack is sized by the first frame, so the three
+   cannot drift apart. */
+.c4-fig{position:relative;height:100%;display:block;line-height:0}
+.c4-boy img{position:absolute;inset:0;height:100%;width:auto;max-width:none;z-index:1;
+ filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
+ transform-origin:50% 92%;
+ animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
+@keyframes c4Idle{
+ 0%{transform:translateY(0) rotate(-.6deg) scale(1)}
+ 22%{transform:translateY(-2.2%) rotate(.4deg) scale(1.012)}
+ 48%{transform:translateY(-.6%) rotate(1deg) scale(1.004)}
+ 70%{transform:translateY(-2.6%) rotate(-.2deg) scale(1.014)}
+ 100%{transform:translateY(0) rotate(-.6deg) scale(1)}}
+@keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+/* He moves even when the system asks for less motion: slower, never still. */
+@media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
+.c4-boy img:first-child{position:relative;inset:auto;display:block}
+.c4-boy img.f1{animation:c4Blink 3.2s steps(1,end) infinite;animation-delay:calc(var(--c4phase,0s) - .6s)}
+.c4-boy img.f2{animation:c4Wave 3.6s steps(1,end) infinite;animation-delay:var(--c4phase,0s)}
+/* The wave starts almost as soon as the card does, and comes round every 3.6s: a boy who
+   moves once every six seconds reads as a photograph. Each card is given its own phase, so
+   two cards in a row are never in the same frame. */
+@keyframes c4Blink{0%,76%{opacity:0}77%,84%{opacity:1}85%,100%{opacity:0}}
+@keyframes c4Wave{0%,3%{opacity:0}4%,36%{opacity:1}37%,100%{opacity:0}}
 
 .c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
- margin-top:calc(var(--c4h) * .045)}
-.c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.35;margin-top:calc(var(--c4h) * .022);padding-bottom:.5%;
- flex:0 0 auto;min-height:calc(var(--c4h) * .05);display:flex;align-items:center;justify-content:center}
-.c4-actions{display:flex;align-items:center;justify-content:center;gap:calc(var(--c4h) * .038);
- margin-top:auto;margin-bottom:calc(var(--c4h) * .062)}
+ text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
+.c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
+.c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
+ margin-top:calc(var(--c4h) * .015);margin-bottom:calc(var(--c4h) * .04)}
 
 /* The round buttons: his orange speaker and his green mic, each with its own
    light ring and its own glow. */
 .c4-snd,.c4-mic{border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;
- width:calc(var(--c4h) * .124);aspect-ratio:1;flex:0 0 auto;position:relative}
-.c4-snd{background:radial-gradient(circle at 40% 32%,#fff8de,${CARD4.speakerRing} 46%,${CARD4.speaker} 100%);
- box-shadow:0 0 0 2px rgba(255,234,169,.45),0 8px 18px rgba(0,0,0,.35)}
-.c4-mic{background:radial-gradient(circle at 36% 30%,#6cc7a4,${CARD4.mic} 58%,#3f8f70 100%);
- box-shadow:0 0 0 2px ${CARD4.micRing},0 8px 18px rgba(0,0,0,.32)}
-.c4-snd svg{width:50%;height:50%;color:#7a5a1f}
-.c4-mic svg{width:50%;height:50%;color:#fff}
+ width:17%;aspect-ratio:1;flex:0 0 auto;position:relative}
+.c4-snd{background:radial-gradient(circle at 34% 26%,#FFC24A,${CARD4.speaker} 62%,#E08A00 100%);
+ box-shadow:0 0 0 2px ${CARD4.speakerRing},0 10px 26px rgba(248,158,4,.45),0 0 34px rgba(248,158,4,.35)}
+.c4-mic{background:radial-gradient(circle at 34% 26%,#4FD9A0,${CARD4.mic} 62%,#159463 100%);
+ box-shadow:0 0 0 2px ${CARD4.micRing},0 10px 26px rgba(34,173,117,.45),0 0 34px rgba(34,173,117,.32)}
+.c4-snd svg,.c4-mic svg{width:52%;height:52%;color:#fff}
 .c4-snd:active,.c4-mic:active{transform:translateY(1px) scale(.97)}
 .c4-mic.on{animation:c4Mic 1.1s ease-in-out infinite}
 @keyframes c4Mic{0%,100%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 0 rgba(34,173,117,.55)}50%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 14px rgba(34,173,117,0)}}
@@ -190,9 +173,9 @@ export const CARD4_CSS = `
 
 /* The choosing card: his three buttons along the bottom, gold hairline, no fill
    loud enough to pull the eye off the word. */
-.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3.5%;width:80%;margin-top:auto;margin-bottom:11%}
+.c4-opts{display:flex;justify-content:center;align-items:stretch;gap:3%;width:88%;margin-top:auto;margin-bottom:6%}
 .c4-opt{border:1.5px solid ${CARD4.optionBorder};background:${CARD4.optionFill};color:${CARD4.optionColor};
- font-weight:900;border-radius:999px;padding:.6em .45em;cursor:pointer;white-space:nowrap;flex:1 1 0;min-width:0;
+ font-weight:900;border-radius:999px;padding:.7em 1.1em;cursor:pointer;white-space:nowrap;flex:1 1 0;
  display:flex;align-items:center;justify-content:center;
  box-shadow:0 4px 0 rgba(0,0,0,.28),0 8px 18px rgba(0,0,0,.22)}
 .c4-opt:active{transform:translateY(1px)}
@@ -211,17 +194,13 @@ export const CARD4_CSS = `
 .c4-skip:hover,.c4-skip:focus-visible{color:#F8E7C2}
 /* The saying card carries four lines under the buttons, so the figure gives them room,
    and the buttons sit closer to the word. */
-.c4-say .c4-boy{height:42%}
+.c4-say .c4-boy{height:38%}
 .c4-write .c4-check{margin-bottom:calc(var(--c4h) * .02)}
-.c4-gloss-w{margin-top:1.5%;min-height:calc(var(--c4h) * .05);font-size:calc(var(--c4h) * .050)}
 .c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
-.c4-say .c4-actions{margin-top:auto;margin-bottom:calc(var(--c4h) * .045)}
-.c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .124)}
-/* The choosing card carries the speaker, the meaning and the pills, so the figure gives them
-   room: listen, then choose. */
-.c4-choose .c4-boy{height:50%}
-.c4-choose .c4-actions{margin-top:auto;margin-bottom:calc(var(--c4h) * .045)}
-.c4-choose .c4-snd{width:calc(var(--c4h) * .124)}
+.c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
+.c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
+/* The choosing card has no word to show, so the figure fills the band the buttons leave. */
+.c4-choose .c4-boy{height:60%}
 @supports (height:100dvh){
  .c4{--c4h:min(520px,calc(100dvh - 140px))}
 }
@@ -229,10 +208,7 @@ export const CARD4_CSS = `
  .c4-pair{flex-direction:column;gap:12px;align-items:center}
  .c4{border-radius:22px}
  .c4:before{inset:8px;border-radius:16px}
- /* The boy used to drop to 38% here, which left him at 56% of the card's width on a phone
-    against 84% on the laptop, with a dead band above the buttons. The card is the same
-    347x520 at 390 wide as it is on a 1440-wide laptop, so he keeps his laptop share and the
-    block sits exactly as it does there. */
+ .c4-boy{height:38%}
 }
 `;
 
@@ -251,22 +227,22 @@ export const CARD4_SIZE_CSS = `
 /* dvh where it exists, vh everywhere else: with neither, the height fell back to the content and
    the card grew past the frame, which is how the saying card ended up cut off at the top. */
 @supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}}
-.c4-row>.c4{width:calc(var(--c4h) / 1.5);height:var(--c4h)}
-.c4-word{font-size:calc(var(--c4h) * .086)}
-.c4-gloss{font-size:calc(var(--c4h) * .058)}
+.c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
+.c4-word{font-size:calc(var(--c4h) * .092)}
+.c4-gloss{font-size:calc(var(--c4h) * .062)}
 .c4-chip{font-size:calc(var(--c4h) * .030)}
 .c4-field{font-size:calc(var(--c4h) * .062)}
 .c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
 .c4-check{font-size:calc(var(--c4h) * .034);min-height:calc(var(--c4h) * .085)}
-.c4-opt{font-size:calc(var(--c4h) * .034);min-height:calc(var(--c4h) * .082)}
+.c4-opt{font-size:calc(var(--c4h) * .040);min-height:calc(var(--c4h) * .085)}
 .c4-foot .c4-status{font-size:calc(var(--c4h) * .028)}
 .c4-note{font-size:calc(var(--c4h) * .019)}
 .c4-skip{font-size:calc(var(--c4h) * .026)}
 .c4-status{font-size:calc(var(--c4h) * .026);max-width:88%}
-.c4-snd,.c4-mic{width:calc(var(--c4h) * .124)}
+.c4-snd,.c4-mic{width:calc(var(--c4h) * .169)}
 @media(max-width:759px){
  .c4-row{--c4h:min(460px,calc(100dvh - 190px));flex-direction:column;align-items:center;gap:12px}
- .c4-row>.c4{width:calc(var(--c4h) / 1.5);height:var(--c4h)}
+ .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
 }
 `;
 
@@ -277,11 +253,6 @@ export const CARD4_SIZE_CSS = `
    the left card of the pair cannot drift away from card 1. */
 export const CARD4_JS = `
 var C4_BOY='${CARD4.boy}',C4_BOY_B='${CARD4.boyBlink}',C4_BOY_C='${CARD4.boyWave}';
-/* The movement is the word. Hello is a wave, book is holding the book out, pen is writing:
-   each word gets its own frames, generated from the same figure and cut to the same height
-   and baseline, so swapping the word swaps the gesture without moving him a pixel. */
-var C4_WAVE=${JSON.stringify(CARD4.wave)},C4_BLINK='${CARD4.blinkEyes}';
-var C4_GEST={hello:C4_WAVE,book:['${CARD4.boyBookA}','${CARD4.boyBookB}'],pen:['${CARD4.boyPenA}','${CARD4.boyPenB}']};
 /* How many tries a child has had on each writing card. Module scope, because the card is
    rebuilt on every render and anything kept on the render's own state is lost with it. */
 var C4_TRIES={};
@@ -302,33 +273,18 @@ function c4Pulse(el){if(!el)return;try{el.classList.add('c4-hit');setTimeout(fun
    container: below the lesson bar, above whatever sits under the card. Both bars are measured
    here rather than assumed, because their heights change with the window. */
 function c4Fit(){
- c4Hydrate();c4PoseStart();
  try{
   var card=document.querySelector('.c4');if(!card)return;
   var row=card.parentElement;if(!row||row.className.indexOf('c4-row')<0)return;
   var host=row.parentElement;if(!host)return;
   var hr=host.getBoundingClientRect();var cs=getComputedStyle(host);
   var top=hr.top+(parseFloat(cs.paddingTop)||0),bottom=hr.bottom-(parseFloat(cs.paddingBottom)||0);
-  /* Measure the row where it would sit untransformed: after a first fit the row has been
-     moved up, and a row that has already moved past a bar cannot tell that bar is above it. */
-  var sh0=row.style.getPropertyValue('--c4shift');row.style.setProperty('transition','none');
-  row.style.setProperty('--c4shift','0px');var rr0=row.getBoundingClientRect();
-  row.style.setProperty('--c4shift',sh0||'0px');void row.offsetHeight;row.style.removeProperty('transition');
+  var rr0=row.getBoundingClientRect();
   [].forEach.call(host.children,function(ch){
    if(ch===row)return;var r=ch.getBoundingClientRect();if(!r.height)return;
    if(r.bottom<=rr0.top+1&&r.bottom>top)top=r.bottom;
    if(r.top>=rr0.bottom-1&&r.top<bottom)bottom=r.top;
   });
-  /* The play area is the region between the lesson bar and the bottom bar, and neither is a
-     sibling of the row: the bar is up in the header, the nav is outside the play container.
-     The container itself is sized by the card, so measuring it chases the card's own height.
-     Take the two chrome edges directly, and fall back to the container only if they are gone. */
-  var steps=document.querySelector('.tw-steps');
-  if(steps){var sr=steps.getBoundingClientRect();if(sr.height&&sr.bottom>0)top=sr.bottom}
-  var navTop=null,navs=document.querySelectorAll('nav,footer,[class*="nav"],[class*="bar"]');
-  [].forEach.call(navs,function(nv){var r=nv.getBoundingClientRect();
-   if(r.height>30&&r.top>innerHeight*.55&&(navTop===null||r.top<navTop))navTop=r.top});
-  if(navTop!==null&&navTop-top>120)bottom=navTop;
   if(bottom-top<120)return;
   var margin=Math.max(6,Math.round((bottom-top)*.02));
   var avail=bottom-top-margin*2;
@@ -338,105 +294,25 @@ function c4Fit(){
   var rr=row.getBoundingClientRect();
   row.dataset.c4dy=String(Math.round(top+margin+(avail-h)/2-rr.top));
   c4Sheet();
-  if(!window.__c4fitOn){window.__c4fitOn=1;window.addEventListener('resize',function(){c4Fit()});window.addEventListener('orientationchange',function(){setTimeout(c4Fit,120)});
-   /* The lesson bar and the bottom bar lay out after the card does, and the play area is
-      whatever they leave: watch them, and measure again the moment either changes height.
-      Only the bars are watched, never the row, so a fit cannot trigger another fit. */
-   /* Watch the bars only. Watching the host or the card makes the fit chase its own result:
-      a shorter card shortens the container, which measures a shorter play area again. */
-   try{if(window.ResizeObserver){var ro=new ResizeObserver(function(){clearTimeout(window.__c4rt);window.__c4rt=setTimeout(c4Fit,70)});
-    var b1=document.querySelector('.tw-steps');if(b1)ro.observe(b1);
-    var b2=document.querySelector('.tw-nav,nav.tw-nav');if(b2)ro.observe(b2)}}catch(e){}
-   setTimeout(c4Fit,1500);setTimeout(c4Fit,2600)}
+  if(!window.__c4fitOn){window.__c4fitOn=1;window.addEventListener('resize',function(){c4Fit()});window.addEventListener('orientationchange',function(){setTimeout(c4Fit,120)})}
  }catch(e){}
 }
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
 /* The boy's frames come after the card: show the card's shape, then fill it in. */
-/* The gesture plays once, when the card arrives, and then he holds still: the poses step through
-   to the last one, come back to the first, and the timer clears itself. Nothing is left running -
-   no idle bob, no blink, no second pass. If the script never runs, the stylesheet still shows the
-   first pose, so the boy cannot disappear on a machine with animation turned off. */
-var c4PoseTimer=null;
-function c4PoseStart(){try{
- var boy=document.querySelector('.c4-boy');if(!boy)return;
- if(!boy.hasAttribute('data-ready')||boy.hasAttribute('data-done')||c4PoseTimer)return;
- var img=boy.querySelector('.c4-fig img.w');if(!img)return;
- var seq=String(img.getAttribute('data-seq')||'').split('|').filter(Boolean);
- if(seq.length<2){boy.setAttribute('data-done','1');return}
- var step=0;window.__c4Pose={running:true,step:0};
- c4PoseTimer=setInterval(function(){
-  var b=document.querySelector('.c4-boy');
-  var im=b&&b.querySelector('.c4-fig img.w');
-  if(!b||!im||!b.isConnected){clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:-1};return}
-  step++;
-  if(step>=seq.length){
-   im.setAttribute('src',seq[0]);
-   b.setAttribute('data-pose','0');b.setAttribute('data-done','1');
-   clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:step};return}
-  im.setAttribute('src',seq[step]);
-  b.setAttribute('data-pose',String(step));
-  window.__c4Pose={running:true,step:step};
- },83)}catch(e){}}
-/* The gesture swaps one image's src, so every frame has to be decoded before it starts: an
-   undecoded frame would be a blank instead of a pose. If a frame never decodes he holds the
-   resting pose and the gesture does not run at all. */
-function c4Hydrate(){try{
- var fig=document.querySelector('.c4-boy');if(!fig)return;
- if(fig.hasAttribute('data-ready'))return;
- var img=fig.querySelector('.c4-fig img.w');
- var seq=img?String(img.getAttribute('data-seq')||'').split('|').filter(Boolean):[];
- if(!img||seq.length<2){fig.setAttribute('data-ready','1');fig.setAttribute('data-done','1');return}
- var left=seq.length,failed=false,settled=false;
- var hold=function(){try{img.setAttribute('src',seq[0])}catch(e){}
-  fig.setAttribute('data-pose','0');fig.setAttribute('data-done','1');fig.setAttribute('data-ready','1')};
- var settle=function(){if(settled)return;settled=true;
-  if(failed){hold();return}
-  fig.setAttribute('data-ready','1');c4PoseStart()};
- var one=function(ok){if(!ok)failed=true;if(--left<=0)settle()};
- for(var i=0;i<seq.length;i++){(function(u){
-  var p=new Image();
-  p.onload=function(){try{p.decode().then(function(){one(true)},function(){one(false)})}catch(e){one(true)}};
-  p.onerror=function(){one(false)};
-  try{p.src=u}catch(e){one(false)}
- })(seq[i])}
- setTimeout(function(){if(!settled){settled=true;hold()}},1500)}catch(e){}}
 function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
-function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';
- var fr=frames&&frames.length?frames:C4_WAVE;
- if(!fr[0])return '<div class="c4-boy" data-empty="1"'+st+'></div>';
- /* The poses run up and back down, so the last pose meets the first and the loop has no
-    jump in it. Each pose is on screen for one step and then swaps: at twelve frames a
-    second the hand is moving the whole time, and nothing is ever fading. */
- var seq=fr.length>2?fr.concat(fr.slice(1,fr.length-1).reverse()):fr.slice(0,2);
- var n=seq.length;
- /* Every pose is the same figure at the same size and position, so a swap never moves him. */
- /* ONE image. The sequence travels in its data attribute and the gesture swaps its src: no
-    second element exists in the card that could ever be drawn over him. */
- var imgs='<img class="w" src="'+seq[0]+'" data-seq="'+seq.join('|')+'" alt="" draggable="false">';
- /* The pose he starts on comes from the card's own phase, so two cards in a row are never in the
-    same frame. The first frame is the one the stylesheet shows with no script at all. */
- return '<div class="c4-boy"'+st+' data-pose="0"><span class="c4-fig">'+imgs+'</span></div>'}
+function c4Boy(phase){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';if(!C4_BOY)return '<div class="c4-boy" data-empty="1"'+st+'></div>';return '<div class="c4-boy"'+st+'><span class="c4-fig"><img src="'+C4_BOY+'" alt="" draggable="false">'+'<img class="f f1" src="'+C4_BOY_B+'" alt="" draggable="false">'+'<img class="f f2" src="'+C4_BOY_C+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
-  /* His card carries both round buttons: the speaker, and the mic. The mic is on every card that
-     shows a word to say - the teaching card and the saying card - and not on the choosing card,
-     where the choice is the answer. */
-  if(o.mic||(o.word&&!o.options))acts+='<button class="c4-mic" id="tw-mic" aria-label="ابدأ المايك">'+C4_MIC+'</button>';
+  if(o.mic)acts+='<button class="c4-mic" id="tw-mic" aria-label="ابدأ المايك">'+C4_MIC+'</button>';
   var opts='';
   if(o.options&&o.options.length)opts='<div class="c4-opts">'+o.options.map(function(x){return '<button class="c4-opt" data-opt="'+x+'" lang="en">'+x+'</button>'}).join('')+'</div>';
   var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
   var ph=(o.phase==null?-((String(o.word||'').charCodeAt(0)||0)%9)*0.4:o.phase);
-  var word=o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'';
-  /* The meaning is its own element on every card, with its own box: it is never dropped and
-     never squeezed, because it is the one thing on the card a child can always read. */
-  var gloss='<div class="c4-gloss" dir="rtl">'+(o.gloss||'')+'</div>';
-  var actsRow='<div class="c4-actions">'+acts+'</div>';
-  /* On the choosing card the speaker comes first, above the meaning, then the pills: listen,
-     then choose. That is the order he drew, and without it the child cannot hear the word. */
-  var body=opts?(actsRow+gloss+opts):(word+gloss+actsRow);
-  return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy(ph,C4_GEST[String(o.word||'').toLowerCase().replace(/[^a-z]/g,'')])
-   +body
+  return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy(ph)
+   +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
+   +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
+   +(opts||('<div class="c4-actions">'+acts+'</div>'))
    +(o.extra||'')
    +'</div>';
 }
@@ -446,15 +322,14 @@ function c4WriteCard(o){
    +'<div class="c4-chip">اكتب الكلمة</div>'
    +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true" dir="ltr">'+(o.word||'')+'</span>'
    +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
-   +'<div class="c4-gloss c4-gloss-w" dir="rtl">'+(o.gloss||'')+'</div>'
    +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
    +'<div class="c4-foot">'+(o.feedback||'')+'<button class="c4-skip" id="tw-wskip" hidden>تخطّي التدريب، من غير نقاط</button></div>'
    +'</div>';
 }
 function c4Pair(o){
   o=o||{};
-  setTimeout(c4Fit,0);setTimeout(c4Fit,260);setTimeout(c4Fit,900);setTimeout(c4Skeleton,0);
-  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,gloss:o.gloss,locked:o.locked,feedback:o.feedback})+'</div>';
+  setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);
+  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
-function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Fit,260);setTimeout(c4Fit,900);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
+function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;
