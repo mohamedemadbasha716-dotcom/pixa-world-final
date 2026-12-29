@@ -123,6 +123,11 @@ export const CARD4_CSS = `
 /* He moves even when the system asks for less motion: slower, never still. */
 @media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
 .c4-boy img:first-child{position:relative;inset:auto;display:block}
+/* The blink and the wave frames are hidden in the stylesheet itself, not by their keyframes. On a
+   machine with animation turned off the keyframes never run, and three frames left at opacity 1
+   stack into a ghost hand, a second arm and a second sleeve edge. With this base state the static
+   card is one clean figure, and the keyframes below bring each extra frame up and back down. */
+.c4-boy img.f1,.c4-boy img.f2{opacity:0}
 .c4-boy img.f1{animation:c4Blink 3.2s steps(1,end) infinite;animation-delay:calc(var(--c4phase,0s) - .6s)}
 .c4-boy img.f2{animation:c4Wave 3.6s steps(1,end) infinite;animation-delay:var(--c4phase,0s)}
 /* The wave starts almost as soon as the card does, and comes round every 3.6s: a boy who
