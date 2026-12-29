@@ -60,19 +60,19 @@ export const CARD4 = {
   // The boy, baked: each file is the finished picture - cropped to exactly what the card shows,
   // with the chest faded into the panel inside its own alpha at 2x. Nothing is composited on top
   // of him and nothing fades him at render time, so no mask, overlay or clip exists to go wrong.
-  boy: '/characters/card/boy-card-2.png',
-  boyBlink: '/characters/card/boy-card-2.png',
-  boyWave: '/characters/card/boy-card-2.png',
+  boy: '/characters/card/boy-card-2.webp',
+  boyBlink: '/characters/card/boy-card-2.webp',
+  boyWave: '/characters/card/boy-card-2.webp',
   // The same figure holding a book out, and writing, baked the same way: the gesture is the word.
-  boyBookA: '/characters/card/boy-card-book-a.png',
-  boyBookB: '/characters/card/boy-card-book-b.png',
-  boyPenA: '/characters/card/boy-card-pen-a.png',
-  boyPenB: '/characters/card/boy-card-pen-b.png',
+  boyBookA: '/characters/card/boy-card-book-a.webp',
+  boyBookB: '/characters/card/boy-card-book-b.webp',
+  boyPenA: '/characters/card/boy-card-pen-a.webp',
+  boyPenB: '/characters/card/boy-card-pen-b.webp',
   // Eight poses of the same arm, low to high, each one baked: the wave is a stepped sequence,
   // not two pictures fading into each other.
-  wave: ['/characters/card/boy-card-2.png','/characters/card/boy-card-1.png','/characters/card/boy-card-3.png',
-    '/characters/card/boy-card-4.png','/characters/card/boy-card-5.png','/characters/card/boy-card-6.png',
-    '/characters/card/boy-card-7.png','/characters/card/boy-card-8.png'],
+  wave: ['/characters/card/boy-card-2.webp','/characters/card/boy-card-1.webp','/characters/card/boy-card-3.webp',
+    '/characters/card/boy-card-4.webp','/characters/card/boy-card-5.webp','/characters/card/boy-card-6.webp',
+    '/characters/card/boy-card-7.webp','/characters/card/boy-card-8.webp'],
   // The closed eyes, cut to the eye band only, so a blink can happen without touching the arm.
   blinkEyes: '/characters/card/boy-blink-eyes.webp',
 } as const;
@@ -229,7 +229,10 @@ export const CARD4_CSS = `
  .c4-pair{flex-direction:column;gap:12px;align-items:center}
  .c4{border-radius:22px}
  .c4:before{inset:8px;border-radius:16px}
- .c4-boy{height:38%}
+ /* The boy used to drop to 38% here, which left him at 56% of the card's width on a phone
+    against 84% on the laptop, with a dead band above the buttons. The card is the same
+    347x520 at 390 wide as it is on a 1440-wide laptop, so he keeps his laptop share and the
+    block sits exactly as it does there. */
 }
 `;
 
