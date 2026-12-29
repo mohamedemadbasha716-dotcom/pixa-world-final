@@ -58,21 +58,21 @@ export const CARD4 = {
   // His boy, generated from his own two mocks: one full figure, and two frames of the same
   // figure that hold the pose - a blink and the waving hand a little higher. The three are
   // the same size and sit on the same baseline, so swapping them cannot make him jump.
-  boy: '/characters/boy-hello-a.webp',
-  boyBlink: '/characters/boy-hello-b.webp',
-  boyWave: '/characters/boy-hello-c.webp',
+  boy: '/characters/card/boy-hello-a.webp',
+  boyBlink: '/characters/card/boy-hello-b.webp',
+  boyWave: '/characters/card/boy-hello-c.webp',
   // The same figure, holding a book out, and writing: the gesture is the word.
-  boyBookA: '/characters/boy-book-a.webp',
-  boyBookB: '/characters/boy-book-b.webp',
-  boyPenA: '/characters/boy-pen-a.webp',
-  boyPenB: '/characters/boy-pen-b.webp',
+  boyBookA: '/characters/card/boy-book-a.webp',
+  boyBookB: '/characters/card/boy-book-b.webp',
+  boyPenA: '/characters/card/boy-pen-a.webp',
+  boyPenB: '/characters/card/boy-pen-b.webp',
   // Eight poses of the same arm, low to high: the wave is a stepped sequence, not two
   // pictures fading into each other.
-  wave: ['/characters/boy-wave-2.webp','/characters/boy-wave-1.webp','/characters/boy-wave-3.webp',
-    '/characters/boy-wave-4.webp','/characters/boy-wave-5.webp','/characters/boy-wave-6.webp',
-    '/characters/boy-wave-7.webp','/characters/boy-wave-8.webp'],
+  wave: ['/characters/card/boy-wave-2.webp','/characters/card/boy-wave-1.webp','/characters/card/boy-wave-3.webp',
+    '/characters/card/boy-wave-4.webp','/characters/card/boy-wave-5.webp','/characters/card/boy-wave-6.webp',
+    '/characters/card/boy-wave-7.webp','/characters/card/boy-wave-8.webp'],
   // The closed eyes, cut to the eye band only, so a blink can happen without touching the arm.
-  blinkEyes: '/characters/boy-blink-eyes.webp',
+  blinkEyes: '/characters/card/boy-blink-eyes.webp',
 } as const;
 
 /** The four corner filigrees, as one SVG drawn once and placed in each corner. */
@@ -321,6 +321,7 @@ function c4Pulse(el){if(!el)return;try{el.classList.add('c4-hit');setTimeout(fun
    container: below the lesson bar, above whatever sits under the card. Both bars are measured
    here rather than assumed, because their heights change with the window. */
 function c4Fit(){
+ c4Hydrate();
  try{
   var card=document.querySelector('.c4');if(!card)return;
   var row=card.parentElement;if(!row||row.className.indexOf('c4-row')<0)return;
@@ -370,6 +371,14 @@ function c4Fit(){
 }
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
 /* The boy's frames come after the card: show the card's shape, then fill it in. */
+/* The frames behind the first one are fetched only once he is already on the screen. */
+function c4Hydrate(){try{
+ var fig=document.querySelector('.c4-boy');if(!fig)return;
+ var imgs=fig.querySelectorAll('img[data-src]');if(!imgs.length)return;
+ var wake=function(){for(var i=0;i<imgs.length;i++){var im=imgs[i];var u=im.getAttribute('data-src');if(u){im.removeAttribute('data-src');im.setAttribute('src',u)}}};
+ var first=fig.querySelector('img');
+ if(first&&!first.complete){if(fig.__c4wake)return;fig.__c4wake=1;first.addEventListener('load',wake,{once:true});first.addEventListener('error',wake,{once:true});return}
+ wake()}catch(e){}}
 function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
 function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';
  var fr=frames&&frames.length?frames:[C4_BOY,C4_BOY_B,C4_BOY_C];
@@ -381,7 +390,10 @@ function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c
  var n=seq.length;var cls=n>=12?'w14':(n>=6?'w8':(n>=3?'w4':'w2'));
  var dur=Math.max(.5,n*.085).toFixed(3);
  var step=(dur/n).toFixed(4);
- var imgs='';for(var k=0;k<n;k++){imgs+='<img class="w '+cls+'" style="--d:'+(k*step)+'s" src="'+seq[k]+'" alt="" draggable="false">'}
+ /* One pose is enough to put him on the screen. The rest carry their address and arrive behind
+    it, so a slow connection shows a boy who waves a moment late instead of an empty panel. Every
+    pose is the same figure at the same size, so a late one is invisible until its step comes. */
+ var imgs='';for(var k=0;k<n;k++){imgs+=k?'<img class="w '+cls+'" style="--d:'+(k*step)+'s" src="'+seq[0]+'" data-src="'+seq[k]+'" alt="" draggable="false">':'<img class="w '+cls+'" style="--d:0s" src="'+seq[0]+'" alt="" draggable="false">'}
  return '<div class="c4-boy"'+st+'><span class="c4-fig">'+imgs+'<img class="bk" src="'+C4_BLINK+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};

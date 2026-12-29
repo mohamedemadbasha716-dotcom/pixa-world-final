@@ -27,7 +27,11 @@ import {teachingTake, type TeachingTake} from './teachingTakes';
 export const WELCOME_ENTRY: GuideEntry = {
   id: 'welcome-en',
   text: 'أهلاً بيك! أنا ليو، صاحبك في رحلة تعلم الإنجليزي. أنا هعلّمك كل كلمة الأول، وبعدين تسمعها من السماعة.',
-  audio: '/guide/en/teaching/intro/welcome-en.wav',
+  /* This line was never recorded. intro/ holds five takes - word, colour, body, greeting and the
+     letters example - and none of them is the welcome, so the path that used to sit here answered
+     404 on the first page of every lesson. Nothing is played until the take exists; the caption
+     still carries the words, and recordedOnly keeps a device voice out of it. */
+  audio: '',
   recordedOnly: true,
 };
 
@@ -35,7 +39,9 @@ export const WELCOME_ENTRY: GuideEntry = {
 export const HEAR_AGAIN_ENTRY: GuideEntry = {
   id: 'hear-again',
   text: 'دلوقتي اسمعها تاني من السماعة.',
-  audio: '/guide/en/teaching/card/hear-again.wav',
+  /* card/ holds a README and no takes, so this path 404s on every card that plays a sound. The
+     step is not lost: the card itself plays the word straight after it. Silence, no dead request. */
+  audio: '',
   recordedOnly: true,
 };
 
@@ -44,23 +50,20 @@ const CARD_ENTRY: Record<string, GuideEntry> = {
   choice: {
     id: 'card-choice',
     text: 'اختر الكلمة',
-    audio: '/guide/en/teaching/card/card-choice.wav',
-    // Until the short take is recorded, the card keeps the longer line he
-    // already recorded for it, in his voice, rather than going quiet.
+    // The short take was never recorded, so the recorded line he already made for this card
+    // is the line: one request, his voice, no 404 in between.
     audioFallback: '/guide/en/stages/pick.mp3',
     recordedOnly: true,
   },
   write: {
     id: 'card-write',
     text: 'اكتب الكلمة',
-    audio: '/guide/en/teaching/card/card-write.wav',
     audioFallback: '/guide/en/stages/write.wav',
     recordedOnly: true,
   },
   say: {
     id: 'card-say',
     text: 'اضغط على المايك وقول الكلمة اللي سمعتها بصوتك.',
-    audio: '/guide/en/teaching/card/card-say.wav',
     audioFallback: '/guide/en/letters/speak-word.mp3',
     recordedOnly: true,
   },
