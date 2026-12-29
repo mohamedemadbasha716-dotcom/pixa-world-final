@@ -81,10 +81,6 @@ export const CARD4 = {
 const CORNER =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1.6 22.4V9.2A7.6 7.6 0 0 1 9.2 1.6H22.4' fill='none' stroke='%23bc955e' stroke-width='2.1' stroke-linecap='round'/><circle cx='6.4' cy='6.4' r='2.5' fill='%23bc955e'/></svg>\")";
 
-/* One rule per pose: the container carries data-pose, the stylesheet shows that frame and hides
-   the rest. Fourteen is the longest sequence the card builds - eight poses up and back down. */
-const C4_POSE_RULES = Array.from({length:14},(_,i)=>`.c4-boy[data-pose="${i}"] .c4-fig img.w:nth-child(${i+1}){opacity:1}`).join('\n');
-
 export const CARD4_CSS = `
 .c4{position:relative;box-sizing:border-box;width:100%;height:100%;
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
@@ -141,14 +137,10 @@ export const CARD4_CSS = `
  mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,0) 100%)}
 .c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
  max-width:none;z-index:1;transform-origin:50% 40%}
-/* The pose is an attribute on the container, stepped through once by the script and then left
-   alone, and the stylesheet on its own shows the first pose. Nothing about whether the boy is
-   visible is an animation: a machine with animation turned off (Windows' animation effects, or
-   prefers-reduced-motion) still has him on the card, and once the gesture has played he is still. */
-.c4-boy .c4-fig img.w{opacity:0;z-index:1}
-.c4-boy .c4-fig img.w:first-child{opacity:1}
-.c4-boy[data-pose] .c4-fig img.w{opacity:0}
-${C4_POSE_RULES}
+/* One image, always visible. The gesture swaps that single element's src, so nothing here hides
+   or stacks a frame: there is no second element that could ever be composited over him, and a
+   machine with animation turned off still has him on the card. */
+.c4-boy .c4-fig img.w{opacity:1;z-index:1}
 /* Each card gets its own phase, so two cards in a row are never in the same frame. The
    steps() timing above is what makes a step a cut: with a linear curve every pose faded out
    over its own eighty-five milliseconds and the boy strobed. */
@@ -362,41 +354,48 @@ function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=func
    first pose, so the boy cannot disappear on a machine with animation turned off. */
 var c4PoseTimer=null;
 function c4PoseStart(){try{
- var figs=document.querySelectorAll('.c4-boy');if(!figs.length)return;
- if(!figs[0].hasAttribute('data-ready'))return;
- var pending=false;for(var p=0;p<figs.length;p++){if(!figs[p].hasAttribute('data-done'))pending=true}
- if(!pending||c4PoseTimer)return;
+ var boy=document.querySelector('.c4-boy');if(!boy)return;
+ if(!boy.hasAttribute('data-ready')||boy.hasAttribute('data-done')||c4PoseTimer)return;
+ var img=boy.querySelector('.c4-fig img.w');if(!img)return;
+ var seq=String(img.getAttribute('data-seq')||'').split('|').filter(Boolean);
+ if(seq.length<2){boy.setAttribute('data-done','1');return}
  var step=0;window.__c4Pose={running:true,step:0};
  c4PoseTimer=setInterval(function(){
-  var live=document.querySelectorAll('.c4-boy');
-  if(!live.length){clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:-1};return}
+  var b=document.querySelector('.c4-boy');
+  var im=b&&b.querySelector('.c4-fig img.w');
+  if(!b||!im||!b.isConnected){clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:-1};return}
   step++;
-  var done=true;
-  for(var k=0;k<live.length;k++){var f=live[k];var imgs=f.querySelectorAll('.c4-fig img.w');if(!imgs.length)continue;
-   f.setAttribute('data-pose',String(step%imgs.length));
-   if(step<imgs.length)done=false}
-  if(done){for(var d=0;d<live.length;d++){live[d].setAttribute('data-done','1')}
-   clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:step}}
-  else{window.__c4Pose={running:true,step:step}}
+  if(step>=seq.length){
+   im.setAttribute('src',seq[0]);
+   b.setAttribute('data-pose','0');b.setAttribute('data-done','1');
+   clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:step};return}
+  im.setAttribute('src',seq[step]);
+  b.setAttribute('data-pose',String(step));
+  window.__c4Pose={running:true,step:step};
  },83)}catch(e){}}
-/* The frames behind the first one are fetched only once he is already on the screen. */
+/* The gesture swaps one image's src, so every frame has to be decoded before it starts: an
+   undecoded frame would be a blank instead of a pose. If a frame never decodes he holds the
+   resting pose and the gesture does not run at all. */
 function c4Hydrate(){try{
  var fig=document.querySelector('.c4-boy');if(!fig)return;
- var imgs=fig.querySelectorAll('img[data-src]');
- if(!imgs.length){fig.setAttribute('data-ready','1');c4PoseStart();return}
- /* The gesture waits for its frames: it plays once, so it must not spend itself while the poses
-    are still arriving. The cap is there for a frame that never loads. */
- var wake=function(){
-  var left=imgs.length;
-  var one=function(){if(--left<=0){fig.setAttribute('data-ready','1');c4PoseStart()}};
-  for(var i=0;i<imgs.length;i++){var im=imgs[i];var u=im.getAttribute('data-src');
-   if(!u){one();continue}
-   im.removeAttribute('data-src');im.addEventListener('load',one,{once:true});im.addEventListener('error',one,{once:true});im.setAttribute('src',u)}
-  setTimeout(function(){if(!fig.hasAttribute('data-ready')){fig.setAttribute('data-ready','1');c4PoseStart()}},1500);
- };
- var first=fig.querySelector('img');
- if(first&&!first.complete){if(fig.__c4wake)return;fig.__c4wake=1;first.addEventListener('load',wake,{once:true});first.addEventListener('error',wake,{once:true});return}
- wake()}catch(e){}}
+ if(fig.hasAttribute('data-ready'))return;
+ var img=fig.querySelector('.c4-fig img.w');
+ var seq=img?String(img.getAttribute('data-seq')||'').split('|').filter(Boolean):[];
+ if(!img||seq.length<2){fig.setAttribute('data-ready','1');fig.setAttribute('data-done','1');return}
+ var left=seq.length,failed=false,settled=false;
+ var hold=function(){try{img.setAttribute('src',seq[0])}catch(e){}
+  fig.setAttribute('data-pose','0');fig.setAttribute('data-done','1');fig.setAttribute('data-ready','1')};
+ var settle=function(){if(settled)return;settled=true;
+  if(failed){hold();return}
+  fig.setAttribute('data-ready','1');c4PoseStart()};
+ var one=function(ok){if(!ok)failed=true;if(--left<=0)settle()};
+ for(var i=0;i<seq.length;i++){(function(u){
+  var p=new Image();
+  p.onload=function(){try{p.decode().then(function(){one(true)},function(){one(false)})}catch(e){one(true)}};
+  p.onerror=function(){one(false)};
+  try{p.src=u}catch(e){one(false)}
+ })(seq[i])}
+ setTimeout(function(){if(!settled){settled=true;hold()}},1500)}catch(e){}}
 function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
 function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';
  var fr=frames&&frames.length?frames:[C4_BOY,C4_BOY_B,C4_BOY_C];
@@ -406,10 +405,10 @@ function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c
     second the hand is moving the whole time, and nothing is ever fading. */
  var seq=fr.length>2?fr.concat(fr.slice(1,fr.length-1).reverse()):fr.slice(0,2);
  var n=seq.length;
- /* One pose is enough to put him on the screen. The rest carry their address and arrive behind
-    it, so a slow connection shows a boy who waves a moment late instead of an empty panel. Every
-    pose is the same figure at the same size, so a late one is invisible until its step comes. */
- var imgs='';for(var k=0;k<n;k++){imgs+=k?'<img class="w" src="'+seq[0]+'" data-src="'+seq[k]+'" alt="" draggable="false">':'<img class="w" src="'+seq[0]+'" alt="" draggable="false">'}
+ /* Every pose is the same figure at the same size and position, so a swap never moves him. */
+ /* ONE image. The sequence travels in its data attribute and the gesture swaps its src: no
+    second element exists in the card that could ever be drawn over him. */
+ var imgs='<img class="w" src="'+seq[0]+'" data-seq="'+seq.join('|')+'" alt="" draggable="false">';
  /* The pose he starts on comes from the card's own phase, so two cards in a row are never in the
     same frame. The first frame is the one the stylesheet shows with no script at all. */
  return '<div class="c4-boy"'+st+' data-pose="0"><span class="c4-fig">'+imgs+'</span></div>'}
