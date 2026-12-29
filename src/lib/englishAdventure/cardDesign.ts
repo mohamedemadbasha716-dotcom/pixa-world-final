@@ -125,17 +125,25 @@ export const CARD4_CSS = `
 /* His box is wider than the card and hangs off both sides, so its own edges are clipped away by
    the card instead of landing inside the panel. The figure inside keeps exactly the width it had:
    57.333% of the wide box is the 86% of the card it was, so he is neither bigger nor smaller. */
+/* His box never clips him. The figure is locked to the source's own 240x474 proportions at a
+   fixed 210px width, so there is nothing for a crop to do at any viewport, zoom or pixel ratio:
+   the box does not clip, and contain on a box whose ratio is the image's ratio crops nothing.
+   The bottom fade rides the box rather than the figure, so the fade line stays on the box's own
+   bottom on every card type - the saying and choosing cards carry a shorter box - exactly where
+   it is today. pointer-events is off because the figure now overflows the box downwards. */
 .c4-boy{position:relative;width:150%;flex:0 0 auto;margin-top:0;margin-left:-25%;margin-right:-25%;display:block;
- height:57%;min-height:0;overflow:hidden}
+ height:57%;min-height:0;overflow:visible;pointer-events:none;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,0) 100%);
+ mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,0) 100%);
+ -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
 /* One figure, three frames, stacked on the same baseline: the whole body breathes together, and
    the blink and the wave swap in place. The stack is sized by the first frame, so the three
    cannot drift apart. */
-/* The chest dissolves into the panel instead of being cut off: a static mask, so it holds on a
-   machine that has animation turned off. */
-.c4-fig{position:absolute;left:50%;top:0;transform:translateX(-50%);width:57.333%;height:100%;display:block;line-height:0;
- -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,0) 100%);
- mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,0) 100%)}
-.c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
+/* The chest dissolves into the panel instead of being cut off: a static gradient, so it holds on
+   a machine that has animation turned off. */
+.c4-fig{position:absolute;left:50%;top:0;transform:translateX(-50%);width:210px;height:auto;
+ aspect-ratio:240/474;display:block;line-height:0}
+.c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:top center;
  max-width:none;z-index:1;transform-origin:50% 40%}
 /* One image, always visible. The gesture swaps that single element's src, so nothing here hides
    or stacks a frame: there is no second element that could ever be composited over him, and a
