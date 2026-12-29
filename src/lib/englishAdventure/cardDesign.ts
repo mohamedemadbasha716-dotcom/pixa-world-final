@@ -81,6 +81,10 @@ export const CARD4 = {
 const CORNER =
   "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1.6 22.4V9.2A7.6 7.6 0 0 1 9.2 1.6H22.4' fill='none' stroke='%23bc955e' stroke-width='2.1' stroke-linecap='round'/><circle cx='6.4' cy='6.4' r='2.5' fill='%23bc955e'/></svg>\")";
 
+/* One rule per pose: the container carries data-pose, the stylesheet shows that frame and hides
+   the rest. Fourteen is the longest sequence the card builds - eight poses up and back down. */
+const C4_POSE_RULES = Array.from({length:14},(_,i)=>`.c4-boy[data-pose="${i}"] .c4-fig img.w:nth-child(${i+1}){opacity:1}`).join('\n');
+
 export const CARD4_CSS = `
 .c4{position:relative;box-sizing:border-box;width:100%;height:100%;
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
@@ -140,17 +144,14 @@ export const CARD4_CSS = `
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 /* He moves even when the system asks for less motion: slower, never still. */
 @media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img{animation-duration:6s}}
-/* The poses are stepped, never dissolved: one pose at a time, twelve a second. */
-.c4-boy img.w{opacity:0;animation-timing-function:steps(1,end);animation-iteration-count:infinite;
- animation-delay:calc(var(--c4phase,0s) + var(--d,0s));z-index:1}
-.c4-boy img.w2{animation-name:c4S2;animation-duration:1s}
-.c4-boy img.w4{animation-name:c4S4;animation-duration:.68s}
-.c4-boy img.w8{animation-name:c4S8;animation-duration:.68s}
-.c4-boy img.w14{animation-name:c4S14;animation-duration:1.19s}
-@keyframes c4S2{0%{opacity:1}50%{opacity:0}100%{opacity:0}}
-@keyframes c4S4{0%{opacity:1}25%{opacity:0}100%{opacity:0}}
-@keyframes c4S8{0%{opacity:1}12.5%{opacity:0}100%{opacity:0}}
-@keyframes c4S14{0%{opacity:1}7.15%{opacity:0}100%{opacity:0}}
+/* The pose is an attribute on the container, advanced by the script twelve times a second, and the
+   stylesheet on its own shows the first pose. Nothing about whether the boy is visible is an
+   animation: a machine with animation turned off (Windows' animation effects, or
+   prefers-reduced-motion) still has him on the card, and the timer keeps him waving. */
+.c4-boy .c4-fig img.w{opacity:0;z-index:1}
+.c4-boy .c4-fig img.w:first-child{opacity:1}
+.c4-boy[data-pose] .c4-fig img.w{opacity:0}
+${C4_POSE_RULES}
 /* The blink is its own layer over the eyes, on its own cycle: it never stops the arm. */
 .c4-boy img.bk{opacity:0;z-index:2;animation:c4Blink3 3.7s linear infinite;
  animation-delay:calc(var(--c4phase,0s) + .6s)}
@@ -312,7 +313,7 @@ function c4Pulse(el){if(!el)return;try{el.classList.add('c4-hit');setTimeout(fun
    container: below the lesson bar, above whatever sits under the card. Both bars are measured
    here rather than assumed, because their heights change with the window. */
 function c4Fit(){
- c4Hydrate();
+ c4Hydrate();c4PoseStart();
  try{
   var card=document.querySelector('.c4');if(!card)return;
   var row=card.parentElement;if(!row||row.className.indexOf('c4-row')<0)return;
@@ -362,6 +363,17 @@ function c4Fit(){
 }
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
 /* The boy's frames come after the card: show the card's shape, then fill it in. */
+/* The pose cycle is a timer, not a keyframe animation. A machine that has animation turned off
+   still gets a boy who waves, and if this never runs the stylesheet keeps him on the card. */
+var c4PoseTimer=null;
+function c4PoseStart(){try{
+ if(c4PoseTimer)return;
+ c4PoseTimer=setInterval(function(){
+  var figs=document.querySelectorAll('.c4-boy');
+  for(var k=0;k<figs.length;k++){var f=figs[k];var imgs=f.querySelectorAll('.c4-fig img.w');if(!imgs.length)continue;
+   var i=(parseInt(f.getAttribute('data-pose')||'0',10)+1)%imgs.length;
+   f.setAttribute('data-pose',String(i))}
+ },83)}catch(e){}}
 /* The frames behind the first one are fetched only once he is already on the screen. */
 function c4Hydrate(){try{
  var fig=document.querySelector('.c4-boy');if(!fig)return;
@@ -378,14 +390,15 @@ function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c
     jump in it. Each pose is on screen for one step and then swaps: at twelve frames a
     second the hand is moving the whole time, and nothing is ever fading. */
  var seq=fr.length>2?fr.concat(fr.slice(1,fr.length-1).reverse()):fr.slice(0,2);
- var n=seq.length;var cls=n>=12?'w14':(n>=6?'w8':(n>=3?'w4':'w2'));
- var dur=Math.max(.5,n*.085).toFixed(3);
- var step=(dur/n).toFixed(4);
+ var n=seq.length;
  /* One pose is enough to put him on the screen. The rest carry their address and arrive behind
     it, so a slow connection shows a boy who waves a moment late instead of an empty panel. Every
     pose is the same figure at the same size, so a late one is invisible until its step comes. */
- var imgs='';for(var k=0;k<n;k++){imgs+=k?'<img class="w '+cls+'" style="--d:'+(k*step)+'s" src="'+seq[0]+'" data-src="'+seq[k]+'" alt="" draggable="false">':'<img class="w '+cls+'" style="--d:0s" src="'+seq[0]+'" alt="" draggable="false">'}
- return '<div class="c4-boy"'+st+'><span class="c4-fig">'+imgs+'<img class="bk" src="'+C4_BLINK+'" alt="" draggable="false"></span></div>'}
+ var imgs='';for(var k=0;k<n;k++){imgs+=k?'<img class="w" src="'+seq[0]+'" data-src="'+seq[k]+'" alt="" draggable="false">':'<img class="w" src="'+seq[0]+'" alt="" draggable="false">'}
+ /* The pose he starts on comes from the card's own phase, so two cards in a row are never in the
+    same frame. The first frame is the one the stylesheet shows with no script at all. */
+ var p0=Math.abs(Math.round((ph||0)*7))%n;
+ return '<div class="c4-boy"'+st+' data-pose="'+p0+'"><span class="c4-fig">'+imgs+'<img class="bk" src="'+C4_BLINK+'" alt="" draggable="false"></span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
