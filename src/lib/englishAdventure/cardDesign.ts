@@ -126,12 +126,19 @@ export const CARD4_CSS = `
 /* He is a bust: head, shoulders and chest, filling the top of the card. The frames are the same
    full-body renders, cropped by the container rather than rescaled, so the figure keeps its
    proportions and the crop does the work his reference asks for. */
-.c4-boy{position:relative;width:86%;flex:0 0 auto;margin-top:0;display:block;
+/* His box is wider than the card and hangs off both sides, so its own edges are clipped away by
+   the card instead of landing inside the panel. The figure inside keeps exactly the width it had:
+   57.333% of the wide box is the 86% of the card it was, so he is neither bigger nor smaller. */
+.c4-boy{position:relative;width:150%;flex:0 0 auto;margin-top:0;margin-left:-25%;margin-right:-25%;display:block;
  height:57%;min-height:0;overflow:hidden}
 /* One figure, three frames, stacked on the same baseline: the whole body breathes together, and
    the blink and the wave swap in place. The stack is sized by the first frame, so the three
    cannot drift apart. */
-.c4-fig{position:absolute;inset:0;display:block;line-height:0}
+/* The chest dissolves into the panel instead of being cut off: a static mask, so it holds on a
+   machine that has animation turned off. */
+.c4-fig{position:absolute;left:50%;top:0;transform:translateX(-50%);width:57.333%;height:100%;display:block;line-height:0;
+ -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,0) 100%);
+ mask-image:linear-gradient(180deg,#000 0%,#000 78%,rgba(0,0,0,0) 100%)}
 .c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
  max-width:none;z-index:1;transform-origin:50% 40%}
 /* The pose is an attribute on the container, stepped through once by the script and then left
