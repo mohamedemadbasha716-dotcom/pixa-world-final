@@ -24,24 +24,26 @@ export const CARD4 = {
   // A pale veil over the room at the top, deepening at the bottom so the white word and the
   // gold gloss keep their contrast. Two veils rather than one gradient, so the pale top does
   // not slide into a grey band across the middle.
-  fillTop: 'rgba(255,251,244,.46)',
-  fillMid: 'rgba(255,249,240,.30)',
-  fillBottom: 'rgba(255,249,240,.34)',
-  gold: '#D2A863',
-  goldBright: '#F2CE86',
-  hairline: 'rgba(210,168,99,.55)',
-  radius: 28,
+  /* His fixed card: a deep violet panel, nearly black at the bottom, and a thin warm gold frame
+     with a darker inner edge. Sampled from the reference he sent again on 28 Dec. */
+  fillTop: '#32214d',
+  fillMid: '#281944',
+  fillBottom: '#221539',
+  gold: '#bc955e',
+  goldBright: '#d9b184',
+  hairline: '#8f633e',
+  radius: 14,
   border: 3,
-  inset: 11,
-  ornament: 26,
+  inset: 2,
+  ornament: 18,
   // type
-  wordColor: '#FFFDF8',
-  glossColor: '#E8C88A',
+  wordColor: '#fff0d4',
+  glossColor: '#bc9a74',
   // the speaker and the mic
-  speaker: '#F89E04',
-  speakerRing: '#FFD98A',
-  mic: '#22AD75',
-  micRing: '#9FE8C8',
+  speaker: '#f3c15a',
+  speakerRing: '#ffeaa9',
+  mic: '#51a885',
+  micRing: 'rgba(255,255,255,.30)',
   // the writing card
   chipBg: '#F8E7C2',
   chipColor: '#6B4A18',
@@ -77,25 +79,22 @@ export const CARD4 = {
 
 /** The four corner filigrees, as one SVG drawn once and placed in each corner. */
 const CORNER =
-  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1.6 22.4V9.2A7.6 7.6 0 0 1 9.2 1.6H22.4' fill='none' stroke='%23F2CE86' stroke-width='2.1' stroke-linecap='round'/><circle cx='6.4' cy='6.4' r='2.5' fill='%23F2CE86'/></svg>\")";
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M1.6 22.4V9.2A7.6 7.6 0 0 1 9.2 1.6H22.4' fill='none' stroke='%23bc955e' stroke-width='2.1' stroke-linecap='round'/><circle cx='6.4' cy='6.4' r='2.5' fill='%23bc955e'/></svg>\")";
 
 export const CARD4_CSS = `
 .c4{position:relative;box-sizing:border-box;width:100%;height:100%;
  /* The card can never fall back to its content: if the row's --c4h is missing (a stylesheet
     still loading, a frame without dvh), the card carries its own bound. */
  --c4h:min(520px,calc(100vh - 140px));max-height:var(--c4h);
- background:radial-gradient(120% 52% at 50% -10%,rgba(255,252,246,.30),rgba(255,252,246,0) 70%),
- linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 58%,${CARD4.fillBottom} 100%);
- -webkit-backdrop-filter:blur(28px) brightness(1.16) saturate(1.12);backdrop-filter:blur(28px) brightness(1.16) saturate(1.12);
- border:${CARD4.border}px solid ${CARD4.gold};border-radius:${CARD4.radius}px;
- box-shadow:0 26px 60px rgba(10,6,4,.46),0 0 0 1px rgba(242,206,134,.35),0 0 44px 4px rgba(242,206,134,.26),0 0 96px 22px rgba(242,206,134,.13),0 0 0 1px rgba(0,0,0,.18) inset,0 1px 0 rgba(255,247,228,.22) inset;
+ background:linear-gradient(180deg,${CARD4.fillTop} 0%,${CARD4.fillMid} 58%,${CARD4.fillBottom} 100%);
+ border:${CARD4.border}px solid ${CARD4.gold};border-radius:calc(var(--c4h) * .033);
+ box-shadow:0 24px 54px rgba(6,3,16,.55),0 0 0 1px ${CARD4.hairline} inset;
  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
  padding:0;overflow:hidden;color:${CARD4.wordColor}}
 /* The hairline frame inset from the gold border, and the filigree in its four corners. */
-.c4:before{content:'';position:absolute;inset:${CARD4.inset}px;border:1px solid ${CARD4.hairline};
- border-radius:${CARD4.radius - 10}px;pointer-events:none;z-index:1;
- box-shadow:0 0 18px rgba(242,206,134,.10) inset,0 0 12px rgba(242,206,134,.10)}
-.c4:after{content:'';position:absolute;inset:${CARD4.inset}px;pointer-events:none;z-index:2;
+.c4:before{content:'';position:absolute;inset:0;border:1px solid ${CARD4.hairline};
+ border-radius:inherit;pointer-events:none;z-index:1}
+.c4:after{content:'';position:absolute;inset:${CARD4.inset + 4}px;pointer-events:none;z-index:2;
  background-image:${CORNER},${CORNER},${CORNER},${CORNER};
  background-repeat:no-repeat;
  background-size:${CARD4.ornament}px ${CARD4.ornament}px;
@@ -120,18 +119,17 @@ export const CARD4_CSS = `
    sway, and a bob timed against it - plus the light behind him. */
 /* The card keeps air above the head and below the button at every size: a twentieth of the card's
    height each, so a short screen shrinks the figure rather than pressing it against the gold. */
-.c4-boy{position:relative;width:100%;flex:0 0 auto;margin-top:calc(var(--c4h) * .055);display:flex;align-items:flex-end;justify-content:center;
- height:52%;min-height:0;animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
-.c4-boy:before{content:'';position:absolute;left:50%;top:46%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);
- border-radius:50%;background:radial-gradient(circle,rgba(242,206,134,.20),rgba(242,206,134,0) 62%);z-index:0;
- animation:c4Halo 5.2s ease-in-out infinite}
+/* He is a bust: head, shoulders and chest, filling the top of the card. The frames are the same
+   full-body renders, cropped by the container rather than rescaled, so the figure keeps its
+   proportions and the crop does the work his reference asks for. */
+.c4-boy{position:relative;width:86%;flex:0 0 auto;margin-top:0;display:block;
+ height:57%;min-height:0;overflow:hidden;animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
 /* One figure, three frames, stacked on the same baseline: the whole body breathes together, and
    the blink and the wave swap in place. The stack is sized by the first frame, so the three
    cannot drift apart. */
-.c4-fig{position:relative;height:100%;display:block;line-height:0}
-.c4-boy img{position:absolute;inset:0;height:100%;width:auto;max-width:none;z-index:1;
- filter:drop-shadow(0 14px 22px rgba(0,0,0,.45));
- transform-origin:50% 92%;
+.c4-fig{position:absolute;inset:0;display:block;line-height:0}
+.c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
+ max-width:none;z-index:1;transform-origin:50% 40%;
  animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
 @keyframes c4Idle{
  0%{transform:translateY(0) rotate(-.6deg) scale(1)}
@@ -142,13 +140,6 @@ export const CARD4_CSS = `
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 /* He moves even when the system asks for less motion: slower, never still. */
 @media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img{animation-duration:6s}}
-/* He stands on a patch of grass, and the patch has a shadow under it: it cannot float. The
-   patch is drawn, not an ellipse: an uneven mound with tufts on top, its edge softened so it
-   sits in the panel instead of being pasted on it, and the shadow falls under the mound. */
-.c4-fig:after{content:'';position:absolute;left:50%;bottom:-2.5%;width:118%;height:15%;transform:translateX(-50%);
- z-index:0;background-repeat:no-repeat;background-position:50% 100%;background-size:100% 100%;
- background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 74'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23BEDC8C'/><stop offset='.45' stop-color='%237DAA56'/><stop offset='1' stop-color='%23446536'/></linearGradient><filter id='s' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='3.2'/></filter><filter id='e' x='-20%' y='-20%' width='140%' height='140%'><feGaussianBlur stdDeviation='1.15'/></filter></defs><ellipse cx='100' cy='62' rx='84' ry='9' fill='%23000000' opacity='.42' filter='url(%23s)'/><g filter='url(%23e)'><path d='M14 56C30 46 44 51 58 44 72 37 84 46 100 40 116 34 128 44 144 42 160 40 180 48 190 55 186 62 160 66 120 66 74 66 34 63 14 56Z' fill='url(%23g)'/><path d='M52 44c2-8 5-12 7-15-1 6-1 10 0 14z' fill='%2387B45C'/><path d='M86 41c1-9 4-14 6-17-1 7 0 12 1 16z' fill='%2392BF66'/><path d='M122 40c2-7 5-11 8-14-2 6-2 10-1 14z' fill='%2387B45C'/><path d='M158 42c2-6 5-9 7-11-1 5-1 8 0 11z' fill='%2392BF66'/></g></svg>")}
-.c4-boy img:first-child{position:relative;inset:auto;display:block}
 /* The poses are stepped, never dissolved: one pose at a time, twelve a second. */
 .c4-boy img.w{opacity:0;animation-timing-function:steps(1,end);animation-iteration-count:infinite;
  animation-delay:calc(var(--c4phase,0s) + var(--d,0s));z-index:1}
@@ -170,22 +161,22 @@ export const CARD4_CSS = `
 
 .c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
 .c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
- text-shadow:0 0 20px rgba(46,30,18,.72),0 0 34px rgba(46,30,18,.5),0 2px 3px rgba(0,0,0,.42);margin-top:1.5%}
-.c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.35;margin-top:2.8%;padding-bottom:.5%;
- flex:0 0 auto;min-height:calc(var(--c4h) * .062);display:flex;align-items:center;justify-content:center;
- text-shadow:0 0 16px rgba(46,30,18,.66),0 0 28px rgba(46,30,18,.44),0 1px 2px rgba(0,0,0,.38)}
-.c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
- margin-top:calc(var(--c4h) * .022);margin-bottom:calc(var(--c4h) * .035)}
+ margin-top:calc(var(--c4h) * .045)}
+.c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.35;margin-top:calc(var(--c4h) * .022);padding-bottom:.5%;
+ flex:0 0 auto;min-height:calc(var(--c4h) * .05);display:flex;align-items:center;justify-content:center}
+.c4-actions{display:flex;align-items:center;justify-content:center;gap:calc(var(--c4h) * .038);
+ margin-top:auto;margin-bottom:calc(var(--c4h) * .062)}
 
 /* The round buttons: his orange speaker and his green mic, each with its own
    light ring and its own glow. */
 .c4-snd,.c4-mic{border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0;
- width:17%;aspect-ratio:1;flex:0 0 auto;position:relative}
-.c4-snd{background:radial-gradient(circle at 34% 26%,#FFC24A,${CARD4.speaker} 62%,#E08A00 100%);
- box-shadow:0 0 0 2px ${CARD4.speakerRing},0 10px 26px rgba(248,158,4,.45),0 0 34px rgba(248,158,4,.35)}
-.c4-mic{background:radial-gradient(circle at 34% 26%,#4FD9A0,${CARD4.mic} 62%,#159463 100%);
- box-shadow:0 0 0 2px ${CARD4.micRing},0 10px 26px rgba(34,173,117,.45),0 0 34px rgba(34,173,117,.32)}
-.c4-snd svg,.c4-mic svg{width:52%;height:52%;color:#fff}
+ width:calc(var(--c4h) * .124);aspect-ratio:1;flex:0 0 auto;position:relative}
+.c4-snd{background:radial-gradient(circle at 40% 32%,#fff8de,${CARD4.speakerRing} 46%,${CARD4.speaker} 100%);
+ box-shadow:0 0 0 2px rgba(255,234,169,.45),0 8px 18px rgba(0,0,0,.35)}
+.c4-mic{background:radial-gradient(circle at 36% 30%,#6cc7a4,${CARD4.mic} 58%,#3f8f70 100%);
+ box-shadow:0 0 0 2px ${CARD4.micRing},0 8px 18px rgba(0,0,0,.32)}
+.c4-snd svg{width:50%;height:50%;color:#7a5a1f}
+.c4-mic svg{width:50%;height:50%;color:#fff}
 .c4-snd:active,.c4-mic:active{transform:translateY(1px) scale(.97)}
 .c4-mic.on{animation:c4Mic 1.1s ease-in-out infinite}
 @keyframes c4Mic{0%,100%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 0 rgba(34,173,117,.55)}50%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 14px rgba(34,173,117,0)}}
@@ -233,17 +224,17 @@ export const CARD4_CSS = `
 .c4-skip:hover,.c4-skip:focus-visible{color:#F8E7C2}
 /* The saying card carries four lines under the buttons, so the figure gives them room,
    and the buttons sit closer to the word. */
-.c4-say .c4-boy{height:38%}
+.c4-say .c4-boy{height:42%}
 .c4-write .c4-check{margin-bottom:calc(var(--c4h) * .02)}
 .c4-gloss-w{margin-top:1.5%;min-height:calc(var(--c4h) * .05);font-size:calc(var(--c4h) * .050)}
 .c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
-.c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
-.c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
+.c4-say .c4-actions{margin-top:auto;margin-bottom:calc(var(--c4h) * .045)}
+.c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .124)}
 /* The choosing card carries the speaker, the meaning and the pills, so the figure gives them
    room: listen, then choose. */
 .c4-choose .c4-boy{height:50%}
-.c4-choose .c4-actions{margin-top:1.5%;margin-bottom:1%}
-.c4-choose .c4-snd{width:calc(var(--c4h) * .132)}
+.c4-choose .c4-actions{margin-top:auto;margin-bottom:calc(var(--c4h) * .045)}
+.c4-choose .c4-snd{width:calc(var(--c4h) * .124)}
 @supports (height:100dvh){
  .c4{--c4h:min(520px,calc(100dvh - 140px))}
 }
@@ -271,8 +262,8 @@ export const CARD4_SIZE_CSS = `
    the card grew past the frame, which is how the saying card ended up cut off at the top. */
 @supports (height:100dvh){.c4-row{--c4h:min(520px,calc(100dvh - 140px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)))}}
 .c4-row>.c4{width:calc(var(--c4h) / 1.5);height:var(--c4h)}
-.c4-word{font-size:calc(var(--c4h) * .092)}
-.c4-gloss{font-size:calc(var(--c4h) * .072)}
+.c4-word{font-size:calc(var(--c4h) * .086)}
+.c4-gloss{font-size:calc(var(--c4h) * .058)}
 .c4-chip{font-size:calc(var(--c4h) * .030)}
 .c4-field{font-size:calc(var(--c4h) * .062)}
 .c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
@@ -282,7 +273,7 @@ export const CARD4_SIZE_CSS = `
 .c4-note{font-size:calc(var(--c4h) * .019)}
 .c4-skip{font-size:calc(var(--c4h) * .026)}
 .c4-status{font-size:calc(var(--c4h) * .026);max-width:88%}
-.c4-snd,.c4-mic{width:calc(var(--c4h) * .169)}
+.c4-snd,.c4-mic{width:calc(var(--c4h) * .124)}
 @media(max-width:759px){
  .c4-row{--c4h:min(460px,calc(100dvh - 190px));flex-direction:column;align-items:center;gap:12px}
  .c4-row>.c4{width:calc(var(--c4h) / 1.5);height:var(--c4h)}
@@ -398,7 +389,10 @@ function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
-  if(o.mic)acts+='<button class="c4-mic" id="tw-mic" aria-label="ابدأ المايك">'+C4_MIC+'</button>';
+  /* His card carries both round buttons: the speaker, and the mic. The mic is on every card that
+     shows a word to say - the teaching card and the saying card - and not on the choosing card,
+     where the choice is the answer. */
+  if(o.mic||(o.word&&!o.options))acts+='<button class="c4-mic" id="tw-mic" aria-label="ابدأ المايك">'+C4_MIC+'</button>';
   var opts='';
   if(o.options&&o.options.length)opts='<div class="c4-opts">'+o.options.map(function(x){return '<button class="c4-opt" data-opt="'+x+'" lang="en">'+x+'</button>'}).join('')+'</div>';
   var kind=o.options&&o.options.length?'choose':(o.mic?'say':'word');
