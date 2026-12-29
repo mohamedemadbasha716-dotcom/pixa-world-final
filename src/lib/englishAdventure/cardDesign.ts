@@ -127,35 +127,21 @@ export const CARD4_CSS = `
    full-body renders, cropped by the container rather than rescaled, so the figure keeps its
    proportions and the crop does the work his reference asks for. */
 .c4-boy{position:relative;width:86%;flex:0 0 auto;margin-top:0;display:block;
- height:57%;min-height:0;overflow:hidden;animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
+ height:57%;min-height:0;overflow:hidden}
 /* One figure, three frames, stacked on the same baseline: the whole body breathes together, and
    the blink and the wave swap in place. The stack is sized by the first frame, so the three
    cannot drift apart. */
 .c4-fig{position:absolute;inset:0;display:block;line-height:0}
 .c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
- max-width:none;z-index:1;transform-origin:50% 40%;
- animation:c4Idle 3.4s ease-in-out infinite;animation-delay:var(--c4phase,0s)}
-@keyframes c4Idle{
- 0%{transform:translateY(0) rotate(-.6deg) scale(1)}
- 22%{transform:translateY(-.9%) rotate(.4deg) scale(1.004)}
- 48%{transform:translateY(-.3%) rotate(1deg) scale(1.001)}
- 70%{transform:translateY(-1.1%) rotate(-.2deg) scale(1.005)}
- 100%{transform:translateY(0) rotate(-.6deg) scale(1)}}
-@keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
-/* He moves even when the system asks for less motion: slower, never still. */
-@media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img{animation-duration:6s}}
-/* The pose is an attribute on the container, advanced by the script twelve times a second, and the
-   stylesheet on its own shows the first pose. Nothing about whether the boy is visible is an
-   animation: a machine with animation turned off (Windows' animation effects, or
-   prefers-reduced-motion) still has him on the card, and the timer keeps him waving. */
+ max-width:none;z-index:1;transform-origin:50% 40%}
+/* The pose is an attribute on the container, stepped through once by the script and then left
+   alone, and the stylesheet on its own shows the first pose. Nothing about whether the boy is
+   visible is an animation: a machine with animation turned off (Windows' animation effects, or
+   prefers-reduced-motion) still has him on the card, and once the gesture has played he is still. */
 .c4-boy .c4-fig img.w{opacity:0;z-index:1}
 .c4-boy .c4-fig img.w:first-child{opacity:1}
 .c4-boy[data-pose] .c4-fig img.w{opacity:0}
 ${C4_POSE_RULES}
-/* The blink is its own layer over the eyes, on its own cycle: it never stops the arm. */
-.c4-boy img.bk{opacity:0;z-index:2;animation:c4Blink3 3.7s linear infinite;
- animation-delay:calc(var(--c4phase,0s) + .6s)}
-@keyframes c4Blink3{0%,91%{opacity:0}93.5%,96.5%{opacity:1}100%{opacity:0}}
 /* Each card gets its own phase, so two cards in a row are never in the same frame. The
    steps() timing above is what makes a step a cut: with a linear curve every pose faded out
    over its own eighty-five milliseconds and the boy strobed. */
@@ -363,22 +349,44 @@ function c4Fit(){
 }
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
 /* The boy's frames come after the card: show the card's shape, then fill it in. */
-/* The pose cycle is a timer, not a keyframe animation. A machine that has animation turned off
-   still gets a boy who waves, and if this never runs the stylesheet keeps him on the card. */
+/* The gesture plays once, when the card arrives, and then he holds still: the poses step through
+   to the last one, come back to the first, and the timer clears itself. Nothing is left running -
+   no idle bob, no blink, no second pass. If the script never runs, the stylesheet still shows the
+   first pose, so the boy cannot disappear on a machine with animation turned off. */
 var c4PoseTimer=null;
 function c4PoseStart(){try{
- if(c4PoseTimer)return;
+ var figs=document.querySelectorAll('.c4-boy');if(!figs.length)return;
+ if(!figs[0].hasAttribute('data-ready'))return;
+ var pending=false;for(var p=0;p<figs.length;p++){if(!figs[p].hasAttribute('data-done'))pending=true}
+ if(!pending||c4PoseTimer)return;
+ var step=0;window.__c4Pose={running:true,step:0};
  c4PoseTimer=setInterval(function(){
-  var figs=document.querySelectorAll('.c4-boy');
-  for(var k=0;k<figs.length;k++){var f=figs[k];var imgs=f.querySelectorAll('.c4-fig img.w');if(!imgs.length)continue;
-   var i=(parseInt(f.getAttribute('data-pose')||'0',10)+1)%imgs.length;
-   f.setAttribute('data-pose',String(i))}
+  var live=document.querySelectorAll('.c4-boy');
+  if(!live.length){clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:-1};return}
+  step++;
+  var done=true;
+  for(var k=0;k<live.length;k++){var f=live[k];var imgs=f.querySelectorAll('.c4-fig img.w');if(!imgs.length)continue;
+   f.setAttribute('data-pose',String(step%imgs.length));
+   if(step<imgs.length)done=false}
+  if(done){for(var d=0;d<live.length;d++){live[d].setAttribute('data-done','1')}
+   clearInterval(c4PoseTimer);c4PoseTimer=null;window.__c4Pose={running:false,step:step}}
+  else{window.__c4Pose={running:true,step:step}}
  },83)}catch(e){}}
 /* The frames behind the first one are fetched only once he is already on the screen. */
 function c4Hydrate(){try{
  var fig=document.querySelector('.c4-boy');if(!fig)return;
- var imgs=fig.querySelectorAll('img[data-src]');if(!imgs.length)return;
- var wake=function(){for(var i=0;i<imgs.length;i++){var im=imgs[i];var u=im.getAttribute('data-src');if(u){im.removeAttribute('data-src');im.setAttribute('src',u)}}};
+ var imgs=fig.querySelectorAll('img[data-src]');
+ if(!imgs.length){fig.setAttribute('data-ready','1');c4PoseStart();return}
+ /* The gesture waits for its frames: it plays once, so it must not spend itself while the poses
+    are still arriving. The cap is there for a frame that never loads. */
+ var wake=function(){
+  var left=imgs.length;
+  var one=function(){if(--left<=0){fig.setAttribute('data-ready','1');c4PoseStart()}};
+  for(var i=0;i<imgs.length;i++){var im=imgs[i];var u=im.getAttribute('data-src');
+   if(!u){one();continue}
+   im.removeAttribute('data-src');im.addEventListener('load',one,{once:true});im.addEventListener('error',one,{once:true});im.setAttribute('src',u)}
+  setTimeout(function(){if(!fig.hasAttribute('data-ready')){fig.setAttribute('data-ready','1');c4PoseStart()}},1500);
+ };
  var first=fig.querySelector('img');
  if(first&&!first.complete){if(fig.__c4wake)return;fig.__c4wake=1;first.addEventListener('load',wake,{once:true});first.addEventListener('error',wake,{once:true});return}
  wake()}catch(e){}}
@@ -397,8 +405,7 @@ function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c
  var imgs='';for(var k=0;k<n;k++){imgs+=k?'<img class="w" src="'+seq[0]+'" data-src="'+seq[k]+'" alt="" draggable="false">':'<img class="w" src="'+seq[0]+'" alt="" draggable="false">'}
  /* The pose he starts on comes from the card's own phase, so two cards in a row are never in the
     same frame. The first frame is the one the stylesheet shows with no script at all. */
- var p0=Math.abs(Math.round((ph||0)*7))%n;
- return '<div class="c4-boy"'+st+' data-pose="'+p0+'"><span class="c4-fig">'+imgs+'<img class="bk" src="'+C4_BLINK+'" alt="" draggable="false"></span></div>'}
+ return '<div class="c4-boy"'+st+' data-pose="0"><span class="c4-fig">'+imgs+'</span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
