@@ -122,17 +122,23 @@ export const CARD4_CSS = `
 @keyframes c4Halo{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
 /* He moves even when the system asks for less motion: slower, never still. */
 @media(prefers-reduced-motion:reduce){.c4-boy,.c4-boy img,.c4-boy img.f1,.c4-boy img.f2{animation-duration:6s}}
-.c4-boy img:first-child{position:relative;inset:auto;display:block}
+.c4-boy img:first-child{position:relative;inset:auto;display:block;
+ animation:c4Idle 3.4s ease-in-out infinite var(--c4phase,0s),c4FrameA 3.6s steps(1,end) infinite var(--c4phase,0s)}
 /* The blink and the wave frames are hidden in the stylesheet itself, not by their keyframes. On a
    machine with animation turned off the keyframes never run, and three frames left at opacity 1
    stack into a ghost hand, a second arm and a second sleeve edge. With this base state the static
-   card is one clean figure, and the keyframes below bring each extra frame up and back down. */
+   card is one clean figure. */
 .c4-boy img.f1,.c4-boy img.f2{opacity:0}
-.c4-boy img.f1{animation:c4Blink 3.2s steps(1,end) infinite;animation-delay:calc(var(--c4phase,0s) - .6s)}
-.c4-boy img.f2{animation:c4Wave 3.6s steps(1,end) infinite;animation-delay:var(--c4phase,0s)}
+/* One frame at a time, the whole way through. All three frames run on the same 3.6s timeline from
+   the same phase, and their opacity ranges are complementary - the base frame steps aside for
+   exactly the percentages a blink or a wave frame is up - so no instant of the cycle can show two
+   figures, at the transition moments included. */
+.c4-boy img.f1{animation:c4Idle 3.4s ease-in-out infinite var(--c4phase,0s),c4Blink 3.6s steps(1,end) infinite var(--c4phase,0s)}
+.c4-boy img.f2{animation:c4Idle 3.4s ease-in-out infinite var(--c4phase,0s),c4Wave 3.6s steps(1,end) infinite var(--c4phase,0s)}
 /* The wave starts almost as soon as the card does, and comes round every 3.6s: a boy who
    moves once every six seconds reads as a photograph. Each card is given its own phase, so
    two cards in a row are never in the same frame. */
+@keyframes c4FrameA{0%,3%{opacity:1}4%,36%{opacity:0}37%,76%{opacity:1}77%,84%{opacity:0}85%,100%{opacity:1}}
 @keyframes c4Blink{0%,76%{opacity:0}77%,84%{opacity:1}85%,100%{opacity:0}}
 @keyframes c4Wave{0%,3%{opacity:0}4%,36%{opacity:1}37%,100%{opacity:0}}
 
