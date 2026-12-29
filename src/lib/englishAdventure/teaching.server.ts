@@ -115,13 +115,29 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  // intro and a choose card and no write and no say at all, so the first word was the one word the
  // child never wrote and never said. The card carries no picture - the hand that used to be here
  // was the greeting picture, wrong on every unit that is not about greetings.
+ /* The meaning the opening card prints has to be a translation of the card's own words. Its Arabic
+    field is the question the situation asks - «إنت داخل فصل لأول مرة. تقول إيه؟» - so it is not used.
+    Blanking it left the meaning slot empty on the very first card a child meets, while Leo's line
+    still named the meaning: the caption had «أهلًا» and the card under it had nothing. The book
+    already says what these words mean, in the lesson's own vocabulary, so the meaning is read from
+    there - the whole card first, then the phrase before a comma, then its first word. */
+ const meaningFor=(text:string)=>{
+  const norm=(x:unknown)=>String(x==null?'':x).toLowerCase().replace(/[.,!?;:،؛؟"'\u2019]+/g,' ').replace(/\s+/g,' ').trim();
+  const table=new Map<string,string>();
+  for(const it of items){const k=norm(it.text);if(k&&it.ar&&!table.has(k))table.set(k,String(it.ar))}
+  const raw=String(text||'');if(!norm(raw))return '';
+  const cands:string[]=[norm(raw)];
+  const pieces=raw.split(/\s*[,،]\s*|\s+and\s+/i).filter(Boolean);
+  for(let i=pieces.length-1;i>=1;i--)cands.push(norm(pieces.slice(0,i).join(' ')));
+  const words=norm(raw).split(' ');if(words.length>1)cands.push(words[0]);
+  for(const c of cands){const hit=table.get(c);if(hit)return hit}
+  return '';
+ };
  for(const card of openers){
   const text=String(card.text||card.answer||'');
-  /* A situation card's Arabic field is the question the situation asks - «إنت داخل فصل لأول مرة.
-     تقول إيه؟» - not a translation of the word. Printed in the meaning slot it read as a note to
-     the teacher, in the wrong place. A card with no real translation shows no meaning at all. */
   const rawAr=String(card.ar||''),ar=/[؟?]\s*$/.test(rawAr)?'':rawAr;
-  const base={teach:true,kind:'word',text,gloss:ar,ar,answer:text,art:greetingOpener(text)?{svg:HELLO_ART}:card.art,i:0,n:items.length+1};
+  const gloss=ar||meaningFor(text);
+  const base={teach:true,kind:'word',text,gloss,ar:ar||gloss,answer:text,art:greetingOpener(text)?{svg:HELLO_ART}:card.art,i:0,n:items.length+1};
   tasks.push({...base,id:'open:teach',type:'word-teach',prompt:'Listen.'});
   tasks.push({...base,id:'open:write',type:'word-write',prompt:'Type the word.'});
   /* The opening word carries his third card too: the word it just taught, with its meaning and
