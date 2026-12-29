@@ -57,22 +57,22 @@ export const CARD4 = {
   optionFill: 'rgba(255,255,255,.055)',
   optionColor: '#FFFFFF',
   // the boy
-  // His boy, generated from his own two mocks: one full figure, and two frames of the same
-  // figure that hold the pose - a blink and the waving hand a little higher. The three are
-  // the same size and sit on the same baseline, so swapping them cannot make him jump.
-  boy: '/characters/card/boy-hello-a.webp',
-  boyBlink: '/characters/card/boy-hello-b.webp',
-  boyWave: '/characters/card/boy-hello-c.webp',
-  // The same figure, holding a book out, and writing: the gesture is the word.
-  boyBookA: '/characters/card/boy-book-a.webp',
-  boyBookB: '/characters/card/boy-book-b.webp',
-  boyPenA: '/characters/card/boy-pen-a.webp',
-  boyPenB: '/characters/card/boy-pen-b.webp',
-  // Eight poses of the same arm, low to high: the wave is a stepped sequence, not two
-  // pictures fading into each other.
-  wave: ['/characters/card/boy-wave-2.webp','/characters/card/boy-wave-1.webp','/characters/card/boy-wave-3.webp',
-    '/characters/card/boy-wave-4.webp','/characters/card/boy-wave-5.webp','/characters/card/boy-wave-6.webp',
-    '/characters/card/boy-wave-7.webp','/characters/card/boy-wave-8.webp'],
+  // The boy, baked: each file is the finished picture - cropped to exactly what the card shows,
+  // with the chest faded into the panel inside its own alpha at 2x. Nothing is composited on top
+  // of him and nothing fades him at render time, so no mask, overlay or clip exists to go wrong.
+  boy: '/characters/card/boy-card-2.png',
+  boyBlink: '/characters/card/boy-card-2.png',
+  boyWave: '/characters/card/boy-card-2.png',
+  // The same figure holding a book out, and writing, baked the same way: the gesture is the word.
+  boyBookA: '/characters/card/boy-card-book-a.png',
+  boyBookB: '/characters/card/boy-card-book-b.png',
+  boyPenA: '/characters/card/boy-card-pen-a.png',
+  boyPenB: '/characters/card/boy-card-pen-b.png',
+  // Eight poses of the same arm, low to high, each one baked: the wave is a stepped sequence,
+  // not two pictures fading into each other.
+  wave: ['/characters/card/boy-card-2.png','/characters/card/boy-card-1.png','/characters/card/boy-card-3.png',
+    '/characters/card/boy-card-4.png','/characters/card/boy-card-5.png','/characters/card/boy-card-6.png',
+    '/characters/card/boy-card-7.png','/characters/card/boy-card-8.png'],
   // The closed eyes, cut to the eye band only, so a blink can happen without touching the arm.
   blinkEyes: '/characters/card/boy-blink-eyes.webp',
 } as const;
@@ -122,30 +122,21 @@ export const CARD4_CSS = `
 /* He is a bust: head, shoulders and chest, filling the top of the card. The frames are the same
    full-body renders, cropped by the container rather than rescaled, so the figure keeps its
    proportions and the crop does the work his reference asks for. */
-/* His box is wider than the card and hangs off both sides, so its own edges are clipped away by
-   the card instead of landing inside the panel. The figure inside keeps exactly the width it had:
-   57.333% of the wide box is the 86% of the card it was, so he is neither bigger nor smaller. */
-/* His box is wider than the card and never clips him: its own side edges are cut away by the card,
-   which is where the rounded corners need a clip anyway. No mask, no clip-path and no filter
-   anywhere on this figure or between it and the card - a mask is what made the compositor tile
-   the figure, and a tile edge is a straight line that shows on some GPUs and never here. The chest
-   is faded by a plain overlay instead (.c4-fade). */
+/* His box is wider than the card and hangs off both sides, so its own edges are clipped away by the
+   card - which is where the rounded corners need a clip anyway - and never land inside the panel.
+   The box itself never clips him. No mask, no clip-path and no filter anywhere on this figure or
+   between it and the card: a mask made the compositor tile the figure, and a tile edge is a
+   straight line that shows on some GPUs and never in a headless capture. The chest is faded inside
+   the frame's own alpha, so nothing is drawn over him at all. */
 .c4-boy{position:relative;width:150%;flex:0 0 auto;margin-top:0;margin-left:-25%;margin-right:-25%;display:block;
  height:57%;min-height:0;overflow:visible;pointer-events:none}
-/* One figure, three frames, stacked on the same baseline: the whole body breathes together, and
-   the blink and the wave swap in place. The stack is sized by the first frame, so the three
-   cannot drift apart. */
 /* The figure scales with the card: 57.333% of the wide box is 86% of the card's inner width, and
-   the box is square, so cover fills its width exactly and crops nothing horizontally. */
+   the baked frames are 480x482 - the box's own shape - so fill is a one-to-one match with no crop
+   and no letterbox at any size. The chest is already faded inside the file's alpha: there is no
+   mask, no overlay, no clip and no filter here. */
 .c4-fig{position:absolute;left:50%;top:0;transform:translateX(-50%);width:57.333%;height:100%;display:block;line-height:0}
-.c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;
+.c4-boy img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;object-position:center;
  max-width:none;z-index:1;transform-origin:50% 40%}
-/* The chest dissolves into the panel instead of being cut off. A plain overlay in the panel's own
-   colour - rgb(40,25,68) is CARD4.fillMid, the panel exactly at the figure's bottom - so it is
-   static CSS with no mask, no tiling and no compositor edge, and it holds on a machine with
-   animation turned off. */
-.c4-fade{position:absolute;left:0;right:0;bottom:0;height:22%;z-index:2;pointer-events:none;
- background:linear-gradient(to bottom,rgba(40,25,68,0) 0%,rgb(40,25,68) 100%)}
 /* One image, always visible. The gesture swaps that single element's src, so nothing here hides
    or stacks a frame: there is no second element that could ever be composited over him, and a
    machine with animation turned off still has him on the card. */
@@ -407,7 +398,7 @@ function c4Hydrate(){try{
  setTimeout(function(){if(!settled){settled=true;hold()}},1500)}catch(e){}}
 function c4Skeleton(){try{var fig=document.querySelector('.c4-boy');if(!fig)return;var imgs=fig.querySelectorAll('img');if(!imgs.length)return;var first=imgs[0];if(first.complete){fig.classList.remove('c4-wait');return}fig.classList.add('c4-wait');first.addEventListener('load',function(){fig.classList.remove('c4-wait')},{once:true});first.addEventListener('error',function(){fig.classList.remove('c4-wait')},{once:true})}catch(e){}}
 function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c4phase:'+ph+'s"':'';
- var fr=frames&&frames.length?frames:[C4_BOY,C4_BOY_B,C4_BOY_C];
+ var fr=frames&&frames.length?frames:C4_WAVE;
  if(!fr[0])return '<div class="c4-boy" data-empty="1"'+st+'></div>';
  /* The poses run up and back down, so the last pose meets the first and the loop has no
     jump in it. Each pose is on screen for one step and then swaps: at twelve frames a
@@ -420,7 +411,7 @@ function c4Boy(phase,frames){var ph=(phase==null?0:phase);var st=ph?' style="--c
  var imgs='<img class="w" src="'+seq[0]+'" data-seq="'+seq.join('|')+'" alt="" draggable="false">';
  /* The pose he starts on comes from the card's own phase, so two cards in a row are never in the
     same frame. The first frame is the one the stylesheet shows with no script at all. */
- return '<div class="c4-boy"'+st+' data-pose="0"><span class="c4-fig">'+imgs+'</span><div class="c4-fade"></div></div>'}
+ return '<div class="c4-boy"'+st+' data-pose="0"><span class="c4-fig">'+imgs+'</span></div>'}
 function c4WordCard(o){
   o=o||{};
   var acts='<button class="c4-snd" id="tw-snd" aria-label="اسمع">'+C4_SPK+'</button>';
