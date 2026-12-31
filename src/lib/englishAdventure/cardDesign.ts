@@ -256,6 +256,10 @@ export const CARD4_SIZE_CSS = `
 .c4-snd,.c4-mic{width:calc(var(--c4h) * .169)}
 @media(max-width:759px){
  .c4-row{--c4h:min(460px,calc(100dvh - 190px));flex-direction:column;align-items:center;gap:12px}
+ /* Two cards cannot stack inside a phone frame: 2 x the card height is taller than the screen, and the
+    row does not scroll, so the check button ended up below the fold with no way to reach it. On the
+    write screen the reference card is redundant - the word is already the ghost inside the field. */
+ .c4-row-pair>.c4:not(.c4-write){display:none}
  .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
 }
 `;
@@ -343,7 +347,7 @@ function c4WriteCard(o){
 function c4Pair(o){
   o=o||{};
   setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);
-  return '<div class="c4-row">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
+  return '<div class="c4-row c4-row-pair">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
 function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;
