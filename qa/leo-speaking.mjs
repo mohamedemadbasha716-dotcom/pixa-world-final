@@ -1,0 +1,23 @@
+import {chromium} from 'playwright';
+const BASE=process.env.BASE||'http://127.0.0.1:3112';
+const PLAY=BASE+'/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play?practice=1&map=1&identity=1&lesson=g1u1l1';
+const br=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});
+const ctx=await br.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'});
+const pg=await ctx.newPage();
+const req=[]; pg.on('request',r=>{const u=r.url(); if(/\.(mp3|wav)(\?|$)/.test(u)) req.push({t:Date.now(),f:u.replace(BASE,'')});});
+await pg.goto(PLAY,{waitUntil:'domcontentloaded',timeout:120000});
+await pg.waitForSelector('.c4',{timeout:120000});
+const t0=Date.now();
+await pg.waitForTimeout(900);
+const onEarly=await pg.evaluate(()=>document.querySelector('.tw-leo-bar')?.classList.contains('on'));
+await pg.screenshot({path:'/downloads/leo-speaking-a.png'});
+await pg.waitForTimeout(2600);
+const onLater=await pg.evaluate(()=>document.querySelector('.tw-leo-bar')?.classList.contains('on'));
+await pg.screenshot({path:'/downloads/leo-speaking-b.png'});
+const barText=await pg.evaluate(()=>document.querySelector('.tw-leo-bar')?.textContent?.trim().slice(0,80));
+// interruption: press the card speaker mid-line
+await pg.evaluate(()=>{const s=document.querySelector('#tw-snd'); if(s) s.click();});
+await pg.waitForTimeout(800);
+const afterPress=await pg.evaluate(()=>({on:document.querySelector('.tw-leo-bar')?.classList.contains('on'), playing:[...document.querySelectorAll('audio')].length}));
+console.log(JSON.stringify({barText,onEarly,onLater,afterPress,req:req.map(r=>({ms:r.t-t0,f:r.f}))}));
+await br.close();

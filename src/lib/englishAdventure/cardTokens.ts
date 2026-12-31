@@ -164,6 +164,10 @@ ${WRITE_CARD_CSS}
    the header's dots strip. Measured on the first stage at 1280x720 - the bar at y 58 to 99,
    the header 0 to 92, elementFromPoint on the bar's centre returning SPAN.tw-dots. */
 .tw-leo-bar{position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;left:50%!important;transform:translateX(-50%)!important;z-index:30!important;width:auto!important;max-width:min(640px,calc(100vw - 24px))!important;margin:0!important}
+/* While Leo is speaking the bar lifts its border and shows a dot: a press that changes nothing on
+   the screen is indistinguishable from a press that did nothing at all. */
+.tw-leo-bar.on{border-color:#FFB703!important;box-shadow:0 0 0 1px #FFB70366,0 6px 18px rgba(0,0,0,.35)!important}
+.tw-leo-bar.on b::after{content:'';display:inline-block;width:6px;height:6px;border-radius:999px;background:#FFB703;margin-inline-start:6px;vertical-align:middle}
 .tw{width:100%!important;max-width:100%!important;margin:0 auto!important;justify-content:center!important;align-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important}
 .tw-card{align-items:center!important;justify-content:center!important;text-align:center!important;gap:14px!important;min-height:420px!important;box-sizing:border-box!important}
 .tw-card>.tw-badge,.tw-card>.tw-art,.tw-card>.tw-word,.tw-card>.tw-ar,.tw-card>.tw-snd,.tw-card>.tw-go,.tw-card>.tw-status{margin-left:auto!important;margin-right:auto!important}
