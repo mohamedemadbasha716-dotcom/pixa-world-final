@@ -24,7 +24,8 @@ export function WritePair({word, gloss, art, pill, label, value, onChange, onChe
         <div className="wc-pill">{pill || 'اسمع الكلمة واكتبها'}</div>
         <div className="wc-art">{art}</div>
         <div className="wc-word" lang="en" dir="ltr">{word}</div>
-        <div className="wc-gloss">{gloss}</div>
+        {/* No meaning and no Arabic: omit the row entirely so the card closes up. Never invent one. */}
+        {gloss ? <div className="wc-gloss">{gloss}</div> : null}
         <button className="wc-snd" onClick={onSpeak} aria-label="اسمع"><SpeakerIcon /></button>
       </section>
     </div>

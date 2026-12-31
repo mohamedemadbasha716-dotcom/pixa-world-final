@@ -139,7 +139,9 @@ function writePairHtml(o){
    +'<div class="wc-pill">'+pill+'</div>'
    +(o.art?'<div class="wc-art">'+o.art+'</div>':'<div class="wc-art wc-art-blank" aria-hidden="true"></div>')
    +'<div class="wc-word" lang="en" dir="ltr">'+(o.locked?o.word:'')+'</div>'
-   +'<div class="wc-gloss">'+o.gloss+'</div>'
+   /* No meaning and no Arabic means a listening card: the row is omitted so the card closes up.
+      Nothing here ever invents a meaning - a wrong Arabic line is worse than no line. */
+   +(o.gloss?'<div class="wc-gloss">'+o.gloss+'</div>':'')
    +'<button class="wc-snd" id="tw-snd" aria-label="اسمع">'+WC_SPK+'</button>'
    +'</section></div>';
 }

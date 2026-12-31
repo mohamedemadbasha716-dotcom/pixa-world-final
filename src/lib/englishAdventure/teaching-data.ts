@@ -6029,8 +6029,8 @@ const data:Record<string,TeachingItem[]>={
    }
   },
   {
-   "text": "She draws the dress and hangs the sign.",
-   "ar": "بترسم الفستان وتعلّق اللافتة.",
+   "text": "The carpenter uses a hammer and nails.",
+   "ar": "النجار بيستخدم شاكوش ومسامير.",
    "kind": "sentence",
    "art": {
    }
