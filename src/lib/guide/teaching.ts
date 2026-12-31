@@ -235,6 +235,10 @@ export function allWordTakes(): Record<string, TeachingTake> {
   for (const [slug, g] of Object.entries(GENERATED_TAKES)) {
     const word = String(g.line).split('، معناها ')[0].trim();
     if (word && !out[word]) out[word] = {folder: 'words', slug, line: g.line, audio: g.audio};
+    // The printed line resolves to its own take even when the word already has an older one:
+    // otherwise a card that asks with the whole line misses a take that exists on disk.
+    const full = String(g.line).trim();
+    if (full && !out[full]) out[full] = {folder: 'words', slug, line: g.line, audio: g.audio};
   }
   return out;
 }
