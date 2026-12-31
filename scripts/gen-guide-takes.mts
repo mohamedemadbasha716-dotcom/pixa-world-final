@@ -65,7 +65,7 @@ function openerRows(): Row[] {
     }
     if (end < 0) continue;
     const obj = src.slice(start, end);
-    const ans = /choice\(\s*['"][^'"]+['"]\s*,\s*(['"])(.*?)\1\s*,\s*(['"])(.*?)\3\s*,\s*(['"])(.*?)\5/s.exec(obj);
+    const ans = /choice\(\s*['"][^'"]+['"]\s*,\s*(['"])([^]*?)\1\s*,\s*(['"])([^]*?)\3\s*,\s*(['"])([^]*?)\5/.exec(obj);
     const ar = /ar:\s*'([^']*)'/.exec(obj);
     if (!ans || !ar) continue;
     const answer = ans[6].trim(), arabic = ar[1].trim();
