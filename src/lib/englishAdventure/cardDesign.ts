@@ -159,7 +159,10 @@ export const CARD4_CSS = `
  box-shadow:0 0 0 2px ${CARD4.micRing},0 10px 26px rgba(34,173,117,.45),0 0 34px rgba(34,173,117,.32)}
 .c4-snd svg,.c4-mic svg{width:52%;height:52%;color:#fff}
 .c4-snd:active,.c4-mic:active{transform:translateY(1px) scale(.97)}
-.c4-mic.on{animation:c4Mic 1.1s ease-in-out infinite}
+/* The recording state has to read with motion off. The pulse alone is the whole difference between on
+   and off, and on a machine that asks for less motion the pulse never runs - so the button looked dead.
+   The static ring below is the state; the pulse is extra for the machines that play it. */
+.c4-mic.on{box-shadow:0 0 0 3px ${CARD4.micRing},0 0 0 9px rgba(34,173,117,.55);animation:c4Mic 1.1s ease-in-out infinite}
 @keyframes c4Mic{0%,100%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 0 rgba(34,173,117,.55)}50%{box-shadow:0 0 0 2px ${CARD4.micRing},0 0 0 14px rgba(34,173,117,0)}}
 
 /* The pair: one card height, one card width, the two bottoms on one line. */
