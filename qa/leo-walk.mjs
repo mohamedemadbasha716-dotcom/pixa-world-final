@@ -42,7 +42,7 @@ await pg.waitForTimeout(1500);
 
 const snap = () => pg.evaluate(() => {
   const q = s => document.querySelector(s);
-  const vis = e => !!e && e.offsetParent !== null;
+  const vis = e => { if (!e) return false; const r = e.getBoundingClientRect(); if (!r.width || !r.height) return false; const st = getComputedStyle(e); return st.visibility !== 'hidden' && st.display !== 'none' && st.opacity !== '0'; };
   const card = q('[data-card]');
   const words = [...document.querySelectorAll('.c4-word')].filter(vis).map(e => e.textContent.trim());
   return {
@@ -61,7 +61,8 @@ const snap = () => pg.evaluate(() => {
 const click = sel => pg.evaluate(s => { const el = document.querySelector(s); if (el && !el.disabled) { el.click(); return true; } return false; }, sel);
 
 const stages = [];
-let cur = null, steps = 0, timedOut = false;
+let cur = null, steps = 0, timedOut = false, skipped = 0;
+let lastKey = '', stuck = 0;
 
 const flush = async (why) => {
   if (!cur) return;
@@ -77,6 +78,16 @@ for (let i = 0; i < 500; i++) {
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
   const key = `${s.card}:${s.words}`;
+  stuck = key === lastKey ? stuck + 1 : 0;
+  lastKey = key;
+  // a control that exists but does nothing is worse than a missing one: after three
+  // identical looks, use the app's own skip control with a real click.
+  if (stuck >= 3) {
+    let moved = false;
+    try { await pg.locator('#tw-skip').first().click({timeout: 3000}); moved = true; } catch {}
+    if (!moved) { try { await pg.locator('#tw-next').first().click({timeout: 3000}); moved = true; } catch {} }
+    if (moved) { skipped++; steps++; lastKey = ''; stuck = 0; await pg.waitForTimeout(800); continue; }
+  }
   if (!cur || cur.key !== key) {
     await flush('card-change');
     cur = {key, card: s.card, words: s.words, playStart: s.plays, plays: 0, at: steps};
@@ -101,7 +112,12 @@ for (let i = 0; i < 500; i++) {
   }
   if (s.hasOpt) { await click('.c4-opt'); did = true; }
   else if (s.hasNext) { did = await click('#tw-next'); }
-  else if (s.hasSkip) { did = await click('#tw-skip'); }
+  else if (s.hasSkip) {
+    // the say card waits for a microphone; the app's own skip control is how a walker leaves it
+    try { await pg.locator('#tw-skip').first().click({timeout: 3000}); did = true; }
+    catch { did = await click('#tw-skip'); }
+    if (did) skipped++;
+  }
   else if (s.hasCheck) { did = await click('#tw-check'); }
   else if (await pg.evaluate(() => { const b = document.querySelector('#tw-snd'); if (b) { b.click(); return true; } return false; })) { did = true; }
   if (!did) {
