@@ -104,7 +104,7 @@ const clickControl = async (c) => {
 };
 
 const stages = [];
-let cur = null, steps = 0, timedOut = false, skipped = 0, probes = 0;
+let cur = null, steps = 0, timedOut = false, skipped = 0, probes = 0, listenSkipped = 0, stoppedAt = '';
 let lastKey = '';
 const forwardCache = new Map();   // card type -> control that moved it
 
@@ -143,6 +143,23 @@ for (let i = 0; i < 600; i++) {
     if (filled) { steps++; await pg.waitForTimeout(400); continue; }
   }
 
+  // a listen card: options but no readable answer anywhere on it. Do not guess an answer.
+  const listen = await pg.evaluate(() => {
+    const opts = [...document.querySelectorAll('.c4-opt')].filter(e => e.getBoundingClientRect().width > 0);
+    if (!opts.length) return null;
+    const card = document.querySelector('[data-card]');
+    const attrs = card ? [...card.querySelectorAll('*')].map(e => ['data-word', 'data-answer', 'data-audio', 'data-src'].map(a => e.getAttribute(a)).filter(Boolean).join(' ')).filter(Boolean).join(' ') : '';
+    const audio = [...document.querySelectorAll('audio, [data-audio]')].map(e => e.getAttribute('src') || e.getAttribute('data-audio') || '').filter(Boolean).join(' ');
+    return {opts: opts.length, readable: (attrs + ' ' + audio).slice(0, 200)};
+  });
+  if (listen && !listen.readable) {
+    listenSkipped++;
+    let left = false;
+    try { await pg.locator('#tw-skip').first().click({timeout: 2000}); left = true; } catch {}
+    if (!left) { stoppedAt = `listen card with ${listen.opts} options and no readable answer`; await flush('listen-unreadable'); break; }
+    steps++; await pg.waitForTimeout(700); continue;
+  }
+
   // forward control: the click that moves the stage, whatever the card is called
   const cached = forwardCache.get(s.card);
   const list = await controls();
@@ -178,9 +195,10 @@ await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
 
 const res = {
   lesson, size, finished, timedOut, steps, probes, skipped,
+  listenSkipped, stoppedAt,
   stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
-  blocked: blocked.length, ttsCalls: tts.length,
+  blocked: blocked.length, blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
   ttsKeys: [...new Set(tts)].slice(0, 6),
   voiceTake: voice.filter(v => v.startsWith('[voice] take')).length,
   voiceRoute: voice.filter(v => v.startsWith('[voice] route')).length,
