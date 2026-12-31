@@ -187,18 +187,8 @@ async function main() {
     if (add.length) fs.appendFileSync(MANIFEST, '\n' + add.join('\n') + '\n');
   }
 
+  // The previous map is not merged here: --rebuild writes it from disk after every batch.
   const priorMap: Record<string, { line: string; audio: string }> = {};
-  if (fs.existsSync(GENERATED)) {
-    try {
-      const raw = fs.readFileSync(GENERATED, 'utf8');
-      const body = raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1);
-      const parsed = JSON.parse(body) as Record<string, { line: string; audio: string }>;
-      for (const k of Object.keys(parsed)) priorMap[k] = parsed[k];
-    } catch (e) {
-      console.error('could not parse the previous map, refusing to overwrite it:', String(e).slice(0, 120));
-      process.exit(1);
-    }
-  }
   const all = { ...priorMap, ...map };
   // A file nobody can reach is worse than a missing file: the map and the disk must agree.
   const onDisk = new Set(fs.readdirSync(OUT_DIR).filter((f) => f.endsWith('.mp3')).map((f) => f.replace(/\.mp3$/, '')));
