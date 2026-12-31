@@ -92,7 +92,7 @@
  "g1u7l1": {
   "items": 10,
   "words": 8,
-  "pictures": 2
+  "pictures": 9
  },
  "g1u8l1": {
   "items": 8,
@@ -102,12 +102,12 @@
  "g1u9l1": {
   "items": 10,
   "words": 8,
-  "pictures": 6
+  "pictures": 10
  },
  "g2u10l1": {
-  "items": 9,
-  "words": 7,
-  "pictures": 9
+  "items": 10,
+  "words": 8,
+  "pictures": 5
  },
  "g2u11l1": {
   "items": 10,
@@ -115,9 +115,9 @@
   "pictures": 7
  },
  "g2u12l1": {
-  "items": 8,
-  "words": 6,
-  "pictures": 8
+  "items": 10,
+  "words": 8,
+  "pictures": 5
  },
  "g2u1l1": {
   "items": 15,
@@ -132,7 +132,7 @@
  "g2u3l1": {
   "items": 11,
   "words": 8,
-  "pictures": 11
+  "pictures": 7
  },
  "g2u4l1": {
   "items": 21,
@@ -192,17 +192,17 @@
  "g3u3l1": {
   "items": 8,
   "words": 6,
-  "pictures": 7
+  "pictures": 8
  },
  "g3u4l1": {
   "items": 9,
   "words": 7,
-  "pictures": 4
+  "pictures": 8
  },
  "g3u5l1": {
   "items": 8,
   "words": 6,
-  "pictures": 1
+  "pictures": 6
  },
  "g3u6l1": {
   "items": 8,
@@ -260,8 +260,8 @@
   "pictures": 1
  },
  "g4u5l1": {
-  "items": 13,
-  "words": 9,
+  "items": 12,
+  "words": 8,
   "pictures": 2
  },
  "g4u6l1": {

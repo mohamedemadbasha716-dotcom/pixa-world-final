@@ -868,7 +868,7 @@ export const demoLessons=[{
 {
  id:"g4u5l1",hidden:true,name:"الوحدة ٥: يوم في الشغل",en:"A Day at Work",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يسمّي الوظايف ويقول كل واحد بيعمل إيه.",
- vocab:[["doctor, nurse, teacher", "دكتور, ممرضة, معلّم"], ["engineer, firefighter, police officer", "مهندس, رجل إطفاء, شرطي"], ["design, stop fires, save people", "يصمّم, يطفّي الحرائق, ينقذ الناس"]],
+ vocab:[["photographer, actor, carpenter", "مصوّر, ممثل, نجار"], ["mentor, repair, build", "مرشد, يصلّح, يبني"], ["board, puppets", "لوح, عرايس"]],
  tasks:[
   {...choice("g4u5o1","This person wears a white coat and helps people who are sick. Who is it?","الشخص ده بيلبس بالطو أبيض وبيساعد الناس اللي تعبانة. مين هو؟","A doctor.",["A doctor.", "A firefighter.", "An engineer."]),type:'word-use',opener:true},
   {...choice("g4u5b1","Which word means this?","اختار الكلمة اللي معناها دكتور.","doctor",["doctor", "nurse", "teacher"]),type:'word-use'},
@@ -1167,7 +1167,7 @@ export const demoLessons=[{
 {
  id:"g5u6l1",hidden:true,name:"الوحدة ٦: الأرض اللي بتتكلم",en:"The Talking Earth",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يسمع حكاية عن الطبيعة ويحكيها تاني بكلماته، ويوصف الأرض والهوا.",
- vocab:[["hill, valley, stream", "تل, وادي, جدول مية"], ["breeze, whisper, stone", "نسيم, يهمس, حجر"], ["root, quietly, answer back", "جذر, بهدوء, يرد"], ["listen", "يسمع"]],
+ vocab:[["canoe, Earth, Everglades", "كاياك, الأرض, إيفرجليدز"], ["swamp, National Park, alligator", "مستنقع, محمية طبيعية, تمساح أمريكي"], ["owl, shell, scientist", "بومة, صدفة, عالِم"], ["splash", "رشة مية"]],
  tasks:[
   {...choice("g5u6o1","It is high ground, and people climb it to see far away. What is it?","أرض عالية، والناس بتطلعها عشان تشوف بعيد. إيه هي؟","A hill.",["A hill.", "A stream.", "A stone."]),type:'word-use',opener:true},
   {...choice("g5u6b1","Which word means this?","اختار الكلمة اللي معناها تل.","hill",["hill", "valley", "stream"]),type:'word-use'},

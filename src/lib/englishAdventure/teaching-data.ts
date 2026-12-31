@@ -4520,113 +4520,93 @@ const data:Record<string,TeachingItem[]>={
  ],
  "g5u6l1": [
   {
-   "text": "hill",
-   "ar": "تل",
-   "kind": "word",
-   "art": {
-   }
+   "text": "canoe",
+   "ar": "كاياك",
+   "kind": "word"
   },
   {
-   "text": "valley",
-   "ar": "وادي",
-   "kind": "word",
-   "art": {
-   }
+   "text": "Earth",
+   "ar": "الأرض",
+   "kind": "word"
   },
   {
-   "text": "stream",
-   "ar": "جدول مية",
-   "kind": "word",
-   "art": {
-   }
+   "text": "Everglades",
+   "ar": "إيفرجليدز",
+   "kind": "word"
   },
   {
-   "text": "breeze",
-   "ar": "نسيم",
-   "kind": "word",
-   "art": {
-   }
+   "text": "swamp",
+   "ar": "مستنقع",
+   "kind": "word"
   },
   {
-   "text": "whisper",
-   "ar": "يهمس",
-   "kind": "word",
-   "art": {
-   }
+   "text": "National Park",
+   "ar": "محمية طبيعية",
+   "kind": "word"
   },
   {
-   "text": "stone",
-   "ar": "حجر",
-   "kind": "word",
-   "art": {
-   }
+   "text": "alligator",
+   "ar": "تمساح أمريكي",
+   "kind": "word"
   },
   {
-   "text": "root",
-   "ar": "جذر",
-   "kind": "word",
-   "art": {
-   }
+   "text": "owl",
+   "ar": "بومة",
+   "kind": "word"
   },
   {
-   "text": "quietly",
-   "ar": "بهدوء",
-   "kind": "word",
-   "art": {
-   }
+   "text": "shell",
+   "ar": "صدفة",
+   "kind": "word"
   },
   {
-   "text": "answer back",
-   "ar": "يرد",
-   "kind": "word",
-   "art": {
-   }
+   "text": "scientist",
+   "ar": "عالِم",
+   "kind": "word"
   },
   {
-   "text": "listen",
-   "ar": "يسمع",
-   "kind": "word",
-   "art": {
-   }
+   "text": "splash",
+   "ar": "رشة مية",
+   "kind": "word"
   },
   {
-   "text": "The hill whispers to the valley.",
-   "ar": "التل بيهمس للوادي.",
+   "text": "A scientist studies the Everglades.",
+   "ar": "عالِم بيدرس إيفرجليدز.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "A cool breeze came from the stream.",
-   "ar": "نسيم بارد جه من الجدول.",
+   "text": "An alligator lives in the swamp.",
+   "ar": "التمساح الأمريكي بيعيش في المستنقع.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "The roots hold the stones quietly.",
-   "ar": "الجذور بتمسك الحجارة بهدوء.",
+   "text": "We go by canoe into the National Park.",
+   "ar": "بنروح بالكاياك جوه المحمية.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "Did the earth answer back?",
-   "ar": "الأرض ردّت؟",
+   "text": "An owl sits on a shell by the water.",
+   "ar": "بومة قاعدة على صدفة جنب المية.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "I listen to the breeze every morning.",
-   "ar": "أنا بسمع النسيم كل صباح.",
+   "text": "Splash! The canoe hits the water.",
+   "ar": "رشة مية! الكاياك لمس المية.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "Why does the stream run quietly?",
-   "ar": "ليه الجدول بيجري بهدوء؟",
+   "text": "The Earth is full of living things.",
+   "ar": "الأرض مليانة كائنات حية.",
    "kind": "sentence",
    "art": {
    }
@@ -6058,94 +6038,75 @@ const data:Record<string,TeachingItem[]>={
  ],
  "g4u5l1": [
   {
-   "text": "doctor",
-   "ar": "دكتور",
+   "text": "photographer",
+   "ar": "مصوّر",
+   "kind": "word"
+  },
+  {
+   "text": "actor",
+   "ar": "ممثل",
+   "kind": "word"
+  },
+  {
+   "text": "carpenter",
+   "ar": "نجار",
+   "kind": "word"
+  },
+  {
+   "text": "mentor",
+   "ar": "مرشد",
+   "kind": "word"
+  },
+  {
+   "text": "repair",
+   "ar": "يصلّح",
+   "kind": "word"
+  },
+  {
+   "text": "build",
+   "ar": "يبني",
    "kind": "word",
    "art": {
-    "img": "illustrated/doctor.webp"
+    "img": "illustrated/build.webp"
    }
   },
   {
-   "text": "nurse",
-   "ar": "ممرضة",
+   "text": "board",
+   "ar": "لوح",
    "kind": "word",
    "art": {
+    "img": "illustrated/board.webp"
    }
   },
   {
-   "text": "teacher",
-   "ar": "معلّم",
-   "kind": "word",
-   "art": {
-    "img": "illustrated/teacher.webp"
-   }
+   "text": "puppets",
+   "ar": "عرايس",
+   "kind": "word"
   },
   {
-   "text": "engineer",
-   "ar": "مهندس",
-   "kind": "word",
-   "art": {
-   }
-  },
-  {
-   "text": "firefighter",
-   "ar": "رجل إطفاء",
-   "kind": "word",
-   "art": {
-   }
-  },
-  {
-   "text": "police officer",
-   "ar": "شرطي",
-   "kind": "word",
-   "art": {
-   }
-  },
-  {
-   "text": "design",
-   "ar": "يصمّم",
-   "kind": "word",
-   "art": {
-   }
-  },
-  {
-   "text": "stop fires",
-   "ar": "يطفّي الحرائق",
-   "kind": "word",
-   "art": {
-   }
-  },
-  {
-   "text": "save people",
-   "ar": "ينقذ الناس",
-   "kind": "word",
-   "art": {
-   }
-  },
-  {
-   "text": "A doctor wears a white coat.",
-   "ar": "الدكتور بيلبس بالطو أبيض.",
+   "text": "A photographer takes photos at work.",
+   "ar": "المصوّر بياخد صور في الشغل.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "A nurse wears a white uniform and a cap.",
-   "ar": "الممرضة بتلبس يونيفورم أبيض وطاقية.",
+   "text": "An actor works on a stage.",
+   "ar": "الممثل بيشتغل على مسرح.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "A firefighter stops fires.",
-   "ar": "رجل المطافي بيطفّي الحرائق.",
+   "text": "A carpenter can repair the board.",
+   "ar": "النجار يقدر يصلّح اللوح.",
    "kind": "sentence",
    "art": {
    }
   },
   {
-   "text": "A police officer saves people.",
-   "ar": "الشرطي بينقذ الناس.",
+   "text": "My mentor helps me build the puppets.",
+   "ar": "المرشد بتاعي بيساعدني أبني العرايس.",
    "kind": "sentence",
    "art": {
    }
