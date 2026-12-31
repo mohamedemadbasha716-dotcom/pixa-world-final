@@ -1,0 +1,16 @@
+import {chromium} from 'playwright';
+const BASE='http://127.0.0.1:3112';
+const PLAY=BASE+'/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play?practice=1&map=1&identity=1&lesson=g1u2l1';
+const br=await chromium.launch();
+const pg=await (await br.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'})).newPage();
+const tts=[]; pg.on('request',r=>{if(r.url().includes('/api/tts')) tts.push(decodeURIComponent(r.url().split('text=')[1]||''));});
+const resp=[]; pg.on('response',r=>{if(r.url().includes('/api/tts')) resp.push(r.status());});
+await pg.addInitScript(()=>{window.__play=[];const p=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){const s=this;const r=p.apply(this,arguments);
+    if(r&&r.then)r.then(()=>window.__play.push('ok:'+(s.src.startsWith('blob:')?'blob':s.src.split('/').pop())),()=>window.__play.push('blocked:'+(s.src.startsWith('blob:')?'blob':s.src.split('/').pop())));return r;};});
+await pg.goto(PLAY,{waitUntil:'domcontentloaded',timeout:120000});
+await pg.waitForSelector('.tw-leo-bar',{timeout:120000});
+await pg.waitForTimeout(3000);
+const out=await pg.evaluate(()=>({plays:window.__play, on:document.querySelector('.tw-leo-bar')?.classList.contains('on'), cache:Object.keys(window.__pixaVoice.ttsCache||{})}));
+console.log(JSON.stringify({tts,resp,out}));
+await br.close();
