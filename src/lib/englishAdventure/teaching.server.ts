@@ -20,7 +20,7 @@ export function teachingTasks(lessonId:string):any[][]{
   // keeps its own order card - that one he did not touch - and its write and say cards follow the
   // same write-then-say order as a word.
   const cards:any[]=[{...base,id:'learn:'+i+':teach',type:'word-teach',prompt:'Listen to the word.'}];
-  if(it.kind==='sentence')cards.push({...base,id:'learn:'+i+':use',type:'word-order',prompt:'Put the words in order.',answer:String(it.text).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim(),words:(()=>{const w=String(it.text).replace(/[.,!?;:\u060C\u061B\u061F()\[\]\u2026]/g,'').trim().split(/\s+/);const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()});
+  if(it.kind==='sentence')cards.push({...base,id:'learn:'+i+':use',type:'word-order',prompt:'رتّب الجملة.',answer:String(it.text).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim(),words:(()=>{const w=String(it.text).replace(/[.,!?;:\u060C\u061B\u061F()\[\]\u2026]/g,'').trim().split(/\s+/);const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()});
   cards.push({...base,id:'learn:'+i+':write',type:'word-write',prompt:'Type the word.'});
   /* The third card of a word, the one he drew: the word he has just written, its meaning and
      two other words of the lesson, and nothing to press but the answer. It comes back at his
