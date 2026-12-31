@@ -1,4 +1,5 @@
 import type {GuideEntry} from './script';
+import {GENERATED_TAKES} from './takes.generated';
 import {teachingTake, type TeachingTake} from './teachingTakes';
 
 /**
@@ -82,6 +83,10 @@ export function againEntry(kind: string): GuideEntry | null {
 }
 
 /** A word the lesson teaches, by its English spelling, to its teaching take. */
+/** The same slug rule the generator writes with, so a row and a lookup cannot disagree. */
+const slugOf = (word: string) => String(word).toLowerCase().normalize('NFKD')
+  .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60);
+
 const WORD_SLUGS: Record<string, string> = {
   // greetings and names
   hello: 'gw-hello',
@@ -171,6 +176,8 @@ function take(slug: string | undefined, folder: 'intro' | 'words' | 'fw'): Teach
     const found = teachingTake(name + ':' + slug);
     if (found) return found;
   }
+  const gen = GENERATED_TAKES[slug];
+  if (gen) return {folder: 'words', slug, line: gen.line, audio: gen.audio};
   return null;
 }
 
@@ -202,7 +209,7 @@ export function wordTakes(words: string[]): TeachingTake[] {
     }
     const named = WORD_SLUGS[word];
     if (named) push(named);
-    else push(FUNCTION_SLUGS[word], 'fw');
+    else { push(FUNCTION_SLUGS[word], 'fw'); push(slugOf(word)); }
   }
   return plan;
 }
@@ -233,6 +240,7 @@ export function missingTakes(words: string[]): string[] {
     if (raw === null || raw === undefined || raw === '') continue;
     const word = clean(raw);
     if (SENTENCE_SLUGS[word] || WORD_SLUGS[word] || FUNCTION_SLUGS[word]) continue;
+    if (GENERATED_TAKES[slugOf(word)]) continue;
     const label = String(raw);
     if (!missing.includes(label)) missing.push(label);
   }

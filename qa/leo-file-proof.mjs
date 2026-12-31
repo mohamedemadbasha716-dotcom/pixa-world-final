@@ -1,0 +1,20 @@
+import {chromium} from 'playwright';
+const BASE='http://127.0.0.1:3112';
+const PLAY=BASE+'/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play?practice=1&map=1&identity=1&lesson=g1u2l1';
+const br=await chromium.launch();
+const pg=await (await br.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'})).newPage();
+const tts=[]; pg.on('request',r=>{if(r.url().includes('/api/tts')) tts.push('TTS');});
+const files=[]; pg.on('request',r=>{const u=r.url(); if(/\/guide\/en\/teaching\/.*\.(mp3|wav)$/.test(u)) files.push(u.replace(BASE,''));});
+await pg.addInitScript(()=>{window.__play=[];const p=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){const s=this;const r=p.apply(this,arguments);
+    if(r&&r.then)r.then(()=>window.__play.push('ok:'+(s.src.startsWith('blob:')?'blob':s.src.split('/').pop())),()=>window.__play.push('blocked:'+(s.src.startsWith('blob:')?'blob':s.src.split('/').pop())));return r;};});
+await pg.goto(PLAY,{waitUntil:'domcontentloaded',timeout:120000});
+await pg.waitForSelector('.tw-leo-bar',{timeout:120000});
+await pg.waitForTimeout(3000);
+const st=await pg.evaluate(()=>({word:document.querySelector('.c4-word')?.textContent?.trim(),take:document.querySelector('#tw-leo-bar-snd')?.getAttribute('data-take'),
+  on:document.querySelector('.tw-leo-bar')?.classList.contains('on'), plays:window.__play}));
+await pg.screenshot({path:'/downloads/leo-file-proof.png'});
+const b=await pg.evaluate(()=>{const r=document.querySelector('.tw-leo-bar').getBoundingClientRect();return [Math.round(r.x),Math.round(r.y),Math.round(r.width),Math.round(r.height)];});
+await pg.screenshot({path:'/downloads/leo-file-proof-bar.png', clip:{x:b[0]-10,y:b[1]-10,width:b[2]+20,height:b[3]+20}});
+console.log(JSON.stringify({st,tts,files}));
+await br.close();
