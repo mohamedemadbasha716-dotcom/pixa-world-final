@@ -159,7 +159,11 @@ ${WRITE_CARD_CSS}
    section and took 92px off the top, which put the card 92px below the centre line at every size. */
 .tw-game{position:fixed!important;inset:0!important;max-width:none!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;height:100dvh!important;width:100vw!important;padding:0!important;margin:0!important;box-sizing:border-box!important;grid-template-rows:none!important;align-content:center!important;place-items:center!important;overflow:auto!important}
 .tw-hud{position:fixed!important;top:0!important;left:0!important;right:0!important}
-.tw-leo-bar{position:fixed!important;top:calc(env(safe-area-inset-top,0px) + 58px)!important;left:50%!important;transform:translateX(-50%)!important;z-index:5!important;width:auto!important;max-width:min(640px,calc(100vw - 24px))!important;margin:0!important}
+/* The guide sits at the foot of the frame, not under the top bar. At 58px it sat inside the
+   92px header, which is z-index 20 against its 5: the line was covered and the taps landed on
+   the header's dots strip. Measured on the first stage at 1280x720 - the bar at y 58 to 99,
+   the header 0 to 92, elementFromPoint on the bar's centre returning SPAN.tw-dots. */
+.tw-leo-bar{position:fixed!important;top:auto!important;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)!important;left:50%!important;transform:translateX(-50%)!important;z-index:30!important;width:auto!important;max-width:min(640px,calc(100vw - 24px))!important;margin:0!important}
 .tw{width:100%!important;max-width:100%!important;margin:0 auto!important;justify-content:center!important;align-self:center!important;display:flex!important;flex-direction:column!important;align-items:center!important}
 .tw-card{align-items:center!important;justify-content:center!important;text-align:center!important;gap:14px!important;min-height:420px!important;box-sizing:border-box!important}
 .tw-card>.tw-badge,.tw-card>.tw-art,.tw-card>.tw-word,.tw-card>.tw-ar,.tw-card>.tw-snd,.tw-card>.tw-go,.tw-card>.tw-status{margin-left:auto!important;margin-right:auto!important}
