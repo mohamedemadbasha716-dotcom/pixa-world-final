@@ -37,7 +37,50 @@ const rows: Row[] = raw.map((l) => {
   return { folder: c[col('folder')] || 'words', slug: c[col('slug')], line: c[col('exact_arabic_line')] };
 }).filter((r) => r.slug && r.line);
 
-const todo = LIMIT > 0 ? rows.slice(0, LIMIT) : rows;
+/**
+ * The openers are not in the TSV: they are built from the curriculum at request time. The generator
+ * reads them from the same file the app reads, so a new unit's opener is covered by running it again
+ * rather than by somebody remembering a list.
+ */
+function openerRows(): Row[] {
+  const file = path.join(root, 'src/lib/englishAdventure/curriculum.server.js');
+  const src = fs.readFileSync(file, 'utf8');
+  const out: Row[] = [];
+  const seen = new Set<string>();
+  const slugOf = (t: string) => String(t).toLowerCase().normalize('NFKD')
+    .replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '').slice(0, 60);
+  for (const m of src.matchAll(/opener:true/g)) {
+    const i = m.index!;
+    let depth = 0, start = -1;
+    for (let k = i; k >= 0; k--) {
+      if (src[k] === '}') depth++;
+      else if (src[k] === '{') { if (depth === 0) { start = k; break; } depth--; }
+    }
+    if (start < 0) continue;
+    depth = 0;
+    let end = -1;
+    for (let k = start; k < src.length; k++) {
+      if (src[k] === '{') depth++;
+      else if (src[k] === '}') { depth--; if (depth === 0) { end = k + 1; break; } }
+    }
+    if (end < 0) continue;
+    const obj = src.slice(start, end);
+    const ans = /choice\(\s*['"][^'"]+['"]\s*,\s*(['"])(.*?)\1\s*,\s*(['"])(.*?)\3\s*,\s*(['"])(.*?)\5/s.exec(obj);
+    const ar = /ar:\s*'([^']*)'/.exec(obj);
+    if (!ans || !ar) continue;
+    const answer = ans[6].trim(), arabic = ar[1].trim();
+    if (!answer || !arabic) continue;
+    const slug = 'opener-' + slugOf(answer);
+    if (seen.has(slug)) continue;
+    seen.add(slug);
+    out.push({ folder: 'words', slug, line: `${answer}، معناها ${arabic}` });
+  }
+  return out;
+}
+
+const withOpeners = process.argv.includes('--openers');
+const todoAll = withOpeners ? [...openerRows(), ...rows] : rows;
+const todo = LIMIT > 0 ? todoAll.slice(0, LIMIT) : todoAll;
 
 /** A line over the route's 200-character cap is split on a sentence boundary and stitched. */
 function splitLine(line: string): string[] {
