@@ -30,6 +30,8 @@ await pg.addInitScript(() => {
 });
 
 const tts = [];
+const voice = [];
+pg.on('console', m => { const t = m.text(); if (t.startsWith('[voice] ')) voice.push(t); });
 pg.on('request', r => { if (r.url().includes('/api/tts')) tts.push(r.url().replace(BASE, '')); });
 pg.on('pageerror', e => console.error('PAGEERROR ' + String(e.message).slice(0, 160)));
 
@@ -131,6 +133,9 @@ const res = {
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
   blocked: blocked.length, ttsCalls: tts.length,
   uniqueFiles: [...new Set(filePlays.map(p => p.src))].length,
+  voiceTake: voice.filter(v => v.startsWith('[voice] take')).length,
+  voiceRoute: voice.filter(v => v.startsWith('[voice] route')).length,
+  voiceRouteKeys: [...new Set(voice.filter(v => v.startsWith('[voice] route')).map(v => v.slice(14, 90)))].slice(0, 8),
   sample: [...new Set(filePlays.map(p => p.src))].slice(0, 6),
   stageMap: stages.map(s => `${s.card}:${s.words}:${s.plays}`).slice(0, 40)
 };
@@ -145,6 +150,7 @@ if (blobPlays.length) fails.push(`blob plays ${blobPlays.length}`);
 if (nonePlays.length) fails.push(`plays with no src ${nonePlays.length}`);
 if (blocked.length) fails.push(`blocked plays ${blocked.length}`);
 if (tts.length) fails.push(`/api/tts calls ${tts.length}`);
+if (res.voiceRoute) fails.push(`${res.voiceRoute} voice lookups fell through to the route`);
 
 console.log(JSON.stringify({...res, fails}, null, 1));
 await br.close();
