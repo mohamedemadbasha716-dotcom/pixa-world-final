@@ -1,118 +1,150 @@
-// Walk a guide lesson end to end and assert the sound contract.
-// - every line the lesson has is actually played from a FILE (no blob, no /api/tts)
-// - plays counted by instrumenting HTMLMediaElement.play in the page itself
-// Usage: BASE=http://127.0.0.1:3112 node qa/leo-walk.mjs g1u1l1 1280x720 [shots]
+// Walk a guide lesson end to end and assert the sound contract, from inside the page.
+// - every card the lesson shows actually started a take, from a FILE (no blob, no /api/tts)
+// - plays are counted by hooking HTMLMediaElement.play in the page, not by reading a log
+// Usage: BASE=http://127.0.0.1:3112 node qa/leo-walk.mjs g1u1l1 1280x720
 import {chromium} from 'playwright';
 
 const BASE = process.env.BASE || 'http://127.0.0.1:3112';
 const lesson = process.argv[2] || 'g1u1l1';
 const size = process.argv[3] || '1280x720';
-const shots = process.argv[4] || 'shots';
 const [w, h] = size.split('x').map(Number);
 const PLAY = `${BASE}/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play?practice=1&map=1&identity=1&lesson=${lesson}`;
+const DEADLINE = Date.now() + Number(process.env.WALK_MS || 95000);
 
 const br = await chromium.launch();
 const ctx = await br.newContext({viewport: {width: w, height: h}, reducedMotion: 'reduce'});
 const pg = await ctx.newPage();
 
-// instrument the page, not the log: every play() call is recorded with what it started
 await pg.addInitScript(() => {
   window.__plays = [];
   const p = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
     const el = this;
     const src = el.currentSrc || el.src || '';
-    const rec = {kind: src.startsWith('blob:') ? 'blob' : (src ? 'file' : 'none'), src: src.split('/').pop(), t: Date.now()};
+    const rec = {kind: src.startsWith('blob:') ? 'blob' : (src ? 'file' : 'none'), src: src.split('/').pop(), t: Date.now(), ok: null};
     window.__plays.push(rec);
     const r = p.apply(this, arguments);
-    if (r && r.then) r.then(() => { rec.ok = true; }, (e) => { rec.ok = false; rec.err = String(e && e.message || e); });
+    if (r && r.then) r.then(() => { rec.ok = true; }, (e) => { rec.ok = false; rec.err = String((e && e.message) || e); });
     return r;
   };
 });
 
 const tts = [];
 pg.on('request', r => { if (r.url().includes('/api/tts')) tts.push(r.url().replace(BASE, '')); });
-pg.on('pageerror', e => console.log('PAGEERROR ' + String(e.message).slice(0, 200)));
+pg.on('pageerror', e => console.error('PAGEERROR ' + String(e.message).slice(0, 160)));
 
 await pg.goto(PLAY, {waitUntil: 'domcontentloaded', timeout: 120000});
 await pg.waitForSelector('.tw-leo-bar', {timeout: 120000});
-await pg.waitForTimeout(2500);
-
-// what the lesson has, read from the page: one entry per card the walk reaches
-const seen = new Map();
-let steps = 0, advanced = 0;
+await pg.waitForSelector('.c4, [data-card]', {timeout: 60000});
+await pg.waitForTimeout(1500);
 
 const snap = () => pg.evaluate(() => {
-  const vis = el => !!el && el.offsetParent !== null;
-  const bar = document.querySelector('.tw-leo-bar');
-  const card = document.querySelector('.c4, .word-practice, .sentence-practice, .alphabet-stage');
+  const q = s => document.querySelector(s);
+  const vis = e => !!e && e.offsetParent !== null;
+  const card = q('[data-card]');
   const words = [...document.querySelectorAll('.c4-word')].filter(vis).map(e => e.textContent.trim());
-  const btns = [...document.querySelectorAll('button')].filter(b => vis(b) && !b.closest('.tw-leo-bar') && !b.disabled)
-    .map(b => ({t: (b.textContent || '').trim().slice(0, 60), a: b.getAttribute('aria-label') || ''}));
   return {
-    cardKey: words.join('|') || (card ? (card.className || '') + ':' + (card.textContent || '').trim().slice(0, 40) : ''),
-    words, btns,
-    finished: !!document.querySelector('.finished'),
-    playBtn: !!bar
+    card: card ? card.getAttribute('data-card') : '',
+    words: words.join('|'),
+    finished: !!q('.finished'),
+    plays: window.__plays.length,
+    hasOpt: [...document.querySelectorAll('.c4-opt')].filter(vis).length,
+    hasCheck: !!q('#tw-check') && !q('#tw-check').disabled,
+    hasNext: !!q('#tw-next') && vis(q('#tw-next')),
+    hasSkip: !!q('#tw-skip') && vis(q('#tw-skip')),
+    input: (() => { const i = [...document.querySelectorAll('input[type=text], input:not([type]), textarea')].filter(vis)[0]; return i ? {val: i.value, ph: i.placeholder || ''} : null; })()
   };
 });
 
-const press = async (b) => {
-  const sel = b.a ? `[aria-label="${b.a.replace(/"/g, '\\"')}"]` : null;
-  const loc = sel ? pg.locator(sel).first() : pg.getByRole('button', {name: b.t.slice(0, 40)}).first();
-  try { await loc.click({timeout: 4000}); return true; } catch { return false; }
+const click = sel => pg.evaluate(s => { const el = document.querySelector(s); if (el && !el.disabled) { el.click(); return true; } return false; }, sel);
+
+const stages = [];
+let cur = null, steps = 0, timedOut = false;
+
+const flush = async (why) => {
+  if (!cur) return;
+  const now = await pg.evaluate(() => window.__plays.length);
+  cur.plays = now - cur.playStart;
+  cur.endedBy = why;
+  stages.push(cur);
+  cur = null;
 };
 
-const clickBar = async () => {
-  try { await pg.locator('.tw-leo-bar').first().click({timeout: 3000}); return true; } catch { return false; }
-};
-
-const before = await pg.evaluate(() => window.__plays.length);
-for (let i = 0; i < 400; i++) {
+for (let i = 0; i < 500; i++) {
+  if (Date.now() > DEADLINE) { timedOut = true; break; }
   const s = await snap();
-  if (s.finished) break;
-  steps++;
-  if (s.cardKey && !seen.has(s.cardKey)) {
-    seen.set(s.cardKey, {playsBefore: await pg.evaluate(() => window.__plays.length)});
-    await pg.waitForTimeout(1200);            // the stage line + word take should fire on their own
+  if (s.finished) { await flush('finished'); break; }
+  const key = `${s.card}:${s.words}`;
+  if (!cur || cur.key !== key) {
+    await flush('card-change');
+    cur = {key, card: s.card, words: s.words, playStart: s.plays, plays: 0, at: steps};
+    console.error(`step ${steps} card=${s.card} words="${s.words}"`);
+    await pg.waitForTimeout(700);   // let the stage line and the take fire on their own
+    steps++;
+    continue;
   }
-  // advance: prefer the lesson's own answer/next buttons, never the bar's button
-  const adv = s.btns.find(b => /التالي|التالي|next|تحقّق|تحقق|check|متابعة|continue|أكمل|اختر/i.test(b.t + ' ' + b.a)) || s.btns[0];
-  if (adv && await press(adv)) { advanced++; await pg.waitForTimeout(900); continue; }
-  if (await clickBar()) { await pg.waitForTimeout(900); continue; }
-  await pg.waitForTimeout(700);
+  let did = false;
+  if (s.input && !s.input.val) {
+    // a write card: the line to type is the card's own word
+    const answer = s.words.split('|')[0] || '';
+    did = await pg.evaluate(a => {
+      const i = [...document.querySelectorAll('input[type=text], input:not([type]), textarea')].filter(e => e.offsetParent)[0];
+      if (!i || !a) return false;
+      i.focus(); i.value = a;
+      i.dispatchEvent(new Event('input', {bubbles: true}));
+      i.dispatchEvent(new Event('change', {bubbles: true}));
+      return true;
+    }, answer);
+    if (did) { steps++; await pg.waitForTimeout(400); continue; }
+  }
+  if (s.hasOpt) { await click('.c4-opt'); did = true; }
+  else if (s.hasNext) { did = await click('#tw-next'); }
+  else if (s.hasSkip) { did = await click('#tw-skip'); }
+  else if (s.hasCheck) { did = await click('#tw-check'); }
+  else if (await pg.evaluate(() => { const b = document.querySelector('#tw-snd'); if (b) { b.click(); return true; } return false; })) { did = true; }
+  if (!did) {
+    did = await pg.evaluate(() => {
+      const btns = [...document.querySelectorAll('button')].filter(b => !b.disabled && b.offsetParent && !b.closest('.tw-leo-bar'));
+      const m = btns.find(b => /التالي|كمّل|تمام|متابعة|واصل|تحقّق|Next|Continue|Check/.test(b.textContent || ''));
+      if (m) { m.click(); return true; }
+      return false;
+    });
+  }
+  steps++;
+  await pg.waitForTimeout(did ? 500 : 600);
 }
 
+await flush('end');
 const plays = await pg.evaluate(() => window.__plays);
-const cards = [...seen.keys()];
 const filePlays = plays.filter(p => p.kind === 'file');
 const blobPlays = plays.filter(p => p.kind === 'blob');
 const nonePlays = plays.filter(p => p.kind === 'none');
-const uniqFiles = [...new Set(filePlays.map(p => p.src))];
+const blocked = plays.filter(p => p.ok === false);
+const silentStages = stages.filter(s => s.plays === 0).map(s => `${s.card}:${s.words}`.slice(0, 40));
+const finished = (await snap()).finished;
 
-if (shots !== 'none') {
-  await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
-}
+await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
 
 const res = {
-  lesson, size, steps, advanced,
-  cardsReached: cards.length,
+  lesson, size, finished, timedOut, steps,
+  stages: stages.length, silentStages: silentStages.slice(0, 8), silentCount: silentStages.length,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
-  uniqueFiles: uniqFiles.length, ttsCalls: tts.length,
-  blocked: plays.filter(p => p.ok === false).length,
-  finished: (await snap()).finished,
-  sample: uniqFiles.slice(0, 6)
+  blocked: blocked.length, ttsCalls: tts.length,
+  uniqueFiles: [...new Set(filePlays.map(p => p.src))].length,
+  sample: [...new Set(filePlays.map(p => p.src))].slice(0, 6),
+  stageMap: stages.map(s => `${s.card}:${s.words}:${s.plays}`).slice(0, 40)
 };
 
 const fails = [];
+if (!finished) fails.push('lesson did not reach the end' + (timedOut ? ' (walk deadline hit)' : ''));
 if (plays.length === 0) fails.push('nothing played');
-if (res.cardsReached === 0) fails.push('no cards reached');
-if (filePlays.length !== res.cardsReached) fails.push(`filePlays ${filePlays.length} != cards ${res.cardsReached}`);
+if (stages.length === 0) fails.push('no stages reached');
+if (filePlays.length < stages.length) fails.push(`file plays ${filePlays.length} < stages ${stages.length}`);
+if (silentStages.length) fails.push(`${silentStages.length} stage(s) played nothing`);
 if (blobPlays.length) fails.push(`blob plays ${blobPlays.length}`);
-if (tts.length) fails.push(`/api/tts calls ${tts.length}`);
-if (res.blocked) fails.push(`blocked plays ${res.blocked}`);
 if (nonePlays.length) fails.push(`plays with no src ${nonePlays.length}`);
-if (!res.finished) fails.push('lesson did not reach the end');
+if (blocked.length) fails.push(`blocked plays ${blocked.length}`);
+if (tts.length) fails.push(`/api/tts calls ${tts.length}`);
 
 console.log(JSON.stringify({...res, fails}, null, 1));
 await br.close();
