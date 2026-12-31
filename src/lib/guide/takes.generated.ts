@@ -253,6 +253,7 @@ export const GENERATED_TAKES: Record<string, GeneratedTake> = {
   "level": {"line":"level، معناها مستوى في اللعبة","audio":"/guide/en/teaching/words/level.mp3"},
   "library": {"line":"library، معناها مكتبة","audio":"/guide/en/teaching/words/library.mp3"},
   "linen": {"line":"linen، معناها كتان","audio":"/guide/en/teaching/words/linen.mp3"},
+  "listen-wrong": {"line":"لسه مش دي. اسمع الكلمة تاني وجرّب بهدوء.","audio":"/guide/en/teaching/words/listen-wrong.mp3"},
   "lonely": {"line":"lonely، معناها حاسس بوحدة","audio":"/guide/en/teaching/words/lonely.mp3"},
   "long-ago-people-used-the-sun-and-sand-to-tell-the-time": {"line":"Long ago, people used the sun and sand to tell the time.، معناها من زمان، الناس كانوا بيستخدموا الشمس والرمل عشان يعرفوا الوقت.","audio":"/guide/en/teaching/words/long-ago-people-used-the-sun-and-sand-to-tell-the-time.mp3"},
   "look-at-these-maps-ziad-called-unrolling-a-sheet-of-paper-sh": {"line":"Look at these maps!\" Ziad called, unrolling a sheet of paper showing rivers, mountains, and villages from long ago.، معناها بصّوا على الخرايط دي!\" زياد نادى وهو بيفرد ورقة فيها أنهار وجبال وقرى من زمان.","audio":"/guide/en/teaching/words/look-at-these-maps-ziad-called-unrolling-a-sheet-of-paper-sh.mp3"},

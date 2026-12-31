@@ -80,7 +80,10 @@ const controls = () => pg.evaluate(() => {
     if (b.tagName === 'A' && /انتقل للمحتوى/.test(t)) return;    // the a11y skip link
     // the sound button moves some cards and only replays on others, so it is tried last
     const score = b.id === 'tw-snd' ? -1 : (FWD.test(t + ' ' + (b.getAttribute('aria-label') || '')) ? 1 : 0);
-    out.push({id: b.id || '', cls: (b.className || '').toString(), t: t.slice(0, 40), al: b.getAttribute('aria-label') || '', fwd: score});
+    // an answer option advances the stage too, but it belongs to that one card. Never cache it
+    // as the card type's forward control, or every later card of the type gets answered at random.
+    const answer = !!b.closest('.c4-opt, .c4-answers, .c4-choices, [data-answer]') || b.classList.contains('c4-opt') ? 1 : 0;
+    out.push({id: b.id || '', cls: (b.className || '').toString(), t: t.slice(0, 40), al: b.getAttribute('aria-label') || '', fwd: score, answer});
   });
   return out.sort((a, b) => b.fwd - a.fwd);
 });
@@ -152,7 +155,7 @@ for (let i = 0; i < 600; i++) {
     await pg.waitForTimeout(650);
     const t = await snap();
     if (t.key !== s.key || t.finished) {
-      forwardCache.set(s.card, c);
+      if (!c.answer) forwardCache.set(s.card, c);
       if (/تخطّي|تخطي|skip/i.test(c.t + c.al)) skipped++;
       moved = true;
       break;
