@@ -230,6 +230,12 @@ export function allWordTakes(): Record<string, TeachingTake> {
     const found = wordTakes([key])[0];
     if (found) out[key] = found;
   }
+  // Generated takes are keyed by slug; the client asks by the card's own line, which is the
+  // first half of the take's line ("Hello, bird!، معناها ..." -> "Hello, bird!").
+  for (const [slug, g] of Object.entries(GENERATED_TAKES)) {
+    const word = String(g.line).split('، معناها ')[0].trim();
+    if (word && !out[word]) out[word] = {folder: 'words', slug, line: g.line, audio: g.audio};
+  }
   return out;
 }
 
