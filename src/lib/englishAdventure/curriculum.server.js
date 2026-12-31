@@ -171,7 +171,7 @@ export const demoLessons=[{
 {
  id:"g2u3l1",hidden:true,name:"الوحدة ٣: أوامر الفصل والروتين",en:"Classroom Actions & Routines",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يفهم أوامر الفصل ويقول هو بيعمل إيه.",
- vocab:[["read, draw, sing", "يقرأ, يرسم, يغنّي"], ["play, run, jump", "يلعب, يجري, ينطّ"], ["walk, wash", "يمشي, يغسل"]],
+ vocab:[["read, draw, sing", "يقرأ, يرسم, يغنّي"], ["play, write, open", "يلعب, يكتب, يفتح"], ["close, sit", "يقفل, يقعد"]],
  tasks:[
   {...choice("g2u3o1","The teacher says: stand up, please. What do you do?","المعلّم قال: قف لو سمحت. تعمل إيه؟","Stand up.",["Sit down.", "Stand up.", "Open your book."]),type:'word-use',opener:true},
   {...choice("g2u3b1","Which word means this?","اختار الكلمة اللي معناها يقرأ.","read",["read", "draw", "sing"]),type:'word-use'},
@@ -309,7 +309,7 @@ export const demoLessons=[{
 {
  id:"g2u10l1",hidden:true,name:"الوحدة ١٠: المواصلات",en:"Transportation",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يعرف وسايل المواصلات ويقول بيروح إزاي.",
- vocab:[["car, bus, bicycle", "عربية, أتوبيس, عجلة"], ["walk, train, boat", "يمشي, قطر, مركب"], ["library", "مكتبة"]],
+ vocab:[["car, taxi, bicycle", "عربية, تاكسي, عجلة"], ["plane, motorcycle, walk", "طيارة, موتوسكيل, يمشي"], ["drive, ride", "يسوق, يركب"]],
  tasks:[
   {...choice("g2u10o1","The school bus is here. What do you say to your mother?","أتوبيس المدرسة وصل. تقول لماما إيه؟","Goodbye!",["Goodbye!", "Hello!", "Thank you!"]),type:'word-use',opener:true},
   {...choice("g2u10b1","Which word means this?","اختار الكلمة اللي معناها عربية.","car",["car", "bus", "bicycle"]),type:'word-use'},
@@ -344,7 +344,7 @@ export const demoLessons=[{
 {
  id:"g2u12l1",hidden:true,name:"الوحدة ١٢: يوم مع أسرتي",en:"A Day with My Family",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يحكي عن يوم مع أسرته في الجنينة.",
- vocab:[["family, park, bus", "أسرة, جنينة, أتوبيس"], ["juice, tree, story", "عصير, شجرة, حكاية"]],
+ vocab:[["park, bus, sky", "جنينة, أتوبيس, سما"], ["weather, grass, flowers", "جو, نجيلة, ورد"], ["tree, football", "شجرة, كرة قدم"]],
  tasks:[
   {...choice("g2u12o1","It is Friday morning. What do you say to your family?","صباح الجمعة. تقول لأسرتك إيه؟","Good morning!",["Good night!", "Good morning!", "Goodbye!"]),type:'word-use',opener:true},
   {...choice("g2u12b1","Which word means this?","اختار الكلمة اللي معناها أسرة.","family",["family", "park", "bus"]),type:'word-use'},
@@ -888,7 +888,7 @@ export const demoLessons=[{
 {
  id:"g4u6l1",hidden:true,name:"الوحدة ٦: الفساتين المية",en:"The Hundred Dresses",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يحكي قصة قصيرة ويوصف الشخصيات والأحداث.",
- vocab:[["nail, hammer, carpenter", "مسمار, شاكوش, نجار"], ["dress, closet, playground", "فستان, دولاب, ملعب"], ["competition, drawings, medal", "مسابقة, رسومات, ميدالية"], ["sign, letter, announce", "لافتة, جواب, يعلن"]],
+ vocab:[["dress, closet, playground", "فستان, دولاب, ملعب"], ["competition, drawings, medal", "مسابقة, رسومات, ميدالية"], ["sign, letter, announce", "لافتة, جواب, يعلن"], ["winner, notice, apologize", "فايز, يلاحظ, يعتذر"]],
  tasks:[
   {...choice("g4u6o1","Wanda says she has a hundred dresses in her closet. What does she really have?","واندا بتقول عندها مية فستان في الدولاب. هي عندها إيه بجد؟","A hundred drawings.",["A hundred drawings.", "A hundred medals.", "A hundred signs."]),type:'word-use',opener:true},
   {...choice("g4u6b1","Which word means this?","اختار الكلمة اللي معناها مسمار.","nail",["nail", "hammer", "carpenter"]),type:'word-use'},
@@ -998,7 +998,7 @@ export const demoLessons=[{
 {
  id:"g4u10l1",hidden:true,name:"الوحدة ١٠: خلّينا نحتفل",en:"Let's Celebrate",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يحكي عن الاحتفال ويوصف الناس والأشياء.",
- vocab:[["exchange gifts, perform music, play a game", "يتبادلوا هدايا, يعزفوا موسيقى, يلعبوا لعبة"], ["eat special food, socialize with friends, wear special clothes", "ياكلوا أكل مميز, يتجمعوا مع أصحابهم, يلبسوا هدوم مميزة"], ["clap, take photos, fireworks", "يسقّف, ياخدوا صور, ألعاب نارية"], ["decorated, hung shiny ribbons, cheerful", "متزيّن, علّقوا شرايط لامعة, مبسوط"], ["candies, wrapped the gifts, guests", "حلويات, غلّفوا الهدايا, ضيوف"]],
+ vocab:[["exchange gifts, perform music, play a game", "يتبادلوا هدايا, يعزفوا موسيقى, يلعبوا لعبة"], ["eat special food, socialize with friends, wear special clothes", "ياكلوا أكل مميز, يتجمعوا مع أصحابهم, يلبسوا هدوم مميزة"], ["clap, take photos, fireworks", "يسقّف, ياخدوا صور, ألعاب نارية"], ["decorated, hung shiny ribbons, cheerful", "متزيّن, علّقوا شرايط لامعة, مبسوط"], ["candles, wrapped the giveaways, guests", "حلويات, غلّفوا الهدايا, ضيوف"]],
  tasks:[
   {...choice("g4u10o1","It is a special night and the sky is full of bright colors. What are they?","الليلة مميزة والسماء مليانة ألوان لامعة. إيه دي؟","Fireworks.",["Fireworks.", "Guests.", "Candies."]),type:'word-use',opener:true},
   {...choice("g4u10b1","Which word means this?","اختار الكلمة اللي معناها يتبادلوا هدايا.","exchange gifts",["exchange gifts", "perform music", "play a game"]),type:'word-use'},
