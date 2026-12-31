@@ -1,0 +1,41 @@
+import {chromium} from 'playwright';
+const BASE='http://127.0.0.1:3112';
+const PLAY=BASE+'/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play?practice=1&map=1&identity=1&lesson=g1u1l1';
+const br=await chromium.launch();
+const pg=await (await br.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'})).newPage();
+let blocked=0;
+await pg.route('**/api/tts*', r=>{ blocked++; r.abort('failed'); });
+await pg.goto(PLAY,{waitUntil:'domcontentloaded',timeout:120000});
+await pg.waitForSelector('.c4',{timeout:120000});
+await pg.waitForTimeout(1500);
+// advance to card 2 (the word with no stored take)
+await pg.evaluate(()=>document.querySelector('#tw-snd')?.click());
+await pg.waitForSelector('[data-card="write"]',{timeout:15000}).catch(()=>{});
+await pg.evaluate(()=>{const i=document.querySelector('#tw-in');if(i){const s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;s.call(i,'Hello!');i.dispatchEvent(new Event('input',{bubbles:true}))}});
+await pg.waitForTimeout(300);
+await pg.evaluate(()=>document.querySelector('#tw-check')?.click());
+await pg.waitForSelector('[data-card="choose"]',{timeout:15000}).catch(()=>{});
+await pg.waitForTimeout(600);
+await pg.evaluate(()=>document.querySelector('.c4-opt')?.click());
+await pg.waitForSelector('[data-card="say"]',{timeout:15000}).catch(()=>{});
+await pg.waitForTimeout(600);
+await pg.evaluate(()=>document.querySelector('#tw-skip')?.click());
+await pg.waitForTimeout(2500);
+const state=await pg.evaluate(()=>({
+  word:document.querySelector('.c4-word')?.textContent?.trim(),
+  bar:document.querySelector('.tw-leo-bar')?.textContent?.trim(),
+  on:document.querySelector('.tw-leo-bar')?.classList.contains('on'),
+  card:document.querySelector('[data-card]')?.getAttribute('data-card')
+}));
+await pg.screenshot({path:'/downloads/leo-failure.png'});
+// the stage must still work with no sound: type and submit the write card
+await pg.evaluate(()=>document.querySelector('#tw-snd')?.click());
+await pg.waitForSelector('[data-card="write"]',{timeout:15000}).catch(()=>{});
+const w=await pg.evaluate(()=>document.querySelector('.c4-word')?.textContent?.trim()||'');
+await pg.evaluate((word)=>{const i=document.querySelector('#tw-in');if(i){const s=Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype,'value').set;s.call(i,word);i.dispatchEvent(new Event('input',{bubbles:true}))}},w);
+await pg.waitForTimeout(400);
+const checkEnabled=await pg.evaluate(()=>{const c=document.querySelector('#tw-check');return c? !c.disabled : null;});
+await pg.evaluate(()=>document.querySelector('#tw-check')?.click());
+const advanced=await pg.waitForSelector('[data-card="choose"]',{timeout:8000}).then(()=>true).catch(()=>false);
+console.log(JSON.stringify({blocked,state,writeWord:w,checkEnabled,advanced}));
+await br.close();
