@@ -148,6 +148,28 @@ for (let i = 0; i < 600; i++) {
   if (Date.now() > DEADLINE) { timedOut = true; break; }
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
+  // sampler: an order card is measured on every pass, whichever branch handles it, so a card the
+  // driver advances without recognising still reports where its sentence sits while the track fills.
+  // sampler: measures whichever order card family this player renders, on every pass, so the card
+  // that actually reaches a grade 6 child is the card that gets measured.
+  // sampler: reports whatever the order card calls itself in this player, with geometry, so the
+  // measurement is of the card a child sees rather than of the card I expect.
+  const sample = await pg.evaluate(() => {
+    const named = [...document.querySelectorAll('[class*="bank"],[class*="track"]')].filter(e => e.getBoundingClientRect().width);
+    if (!named.length) return null;
+    const track = named.find(e => /track/.test(e.className)) || named[0];
+    const card = track.closest('[class*="card"]') || track.closest('.activity') || track.parentElement;
+    const cr = card.getBoundingClientRect(), tr = track.getBoundingClientRect();
+    const cs = getComputedStyle(card), ts = getComputedStyle(track);
+    return {classes: named.map(e => e.className).slice(0, 6), cardClass: card.className,
+      cardTop: Math.round(cr.top), cardBottom: Math.round(cr.bottom), cardH: Math.round(cr.height),
+      cardMaxH: cs.maxHeight, cardOverflow: cs.overflowY, cardDisplay: cs.display,
+      trackTop: Math.round(tr.top), trackBottom: Math.round(tr.bottom), trackH: Math.round(tr.height),
+      trackScroll: Math.round(track.scrollHeight), trackClient: Math.round(track.clientHeight),
+      trackOverflow: ts.overflowY, trackFlex: ts.flex, chips: track.querySelectorAll('button').length,
+      viewH: innerHeight};
+  });
+  if (sample) console.error('SAMPLE ' + JSON.stringify(sample));
   const onWriteCard = await pg.evaluate(() => !!document.querySelector('.c4-field'));
   if (onWriteCard) {
     const w = await pg.evaluate(() => {

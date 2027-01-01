@@ -670,3 +670,14 @@ body:has(.language-world.gate) .pixa-audio-dock{top:12px!important;bottom:auto!i
   .language-world.gate .hero-choices[aria-label="سن الطفل"] button{font-size:13px;padding:8px 4px;line-height:1.4;white-space:nowrap}
 }
 .gate-world-label{font-size:14px;letter-spacing:.08em;opacity:.75;margin:0 0 6px}
+
+/* A sentence-order card has to hold what the child has built. The panel takes the screen's height
+   and the line he fills grows into it, so most of a fourteen-chip arrangement is visible at once
+   instead of a one-line window he has to scroll inside. */
+.language-world .activity:has(.sentence-track){display:flex;flex-direction:column;max-height:calc(100dvh - 120px);min-height:0}
+.language-world .activity:has(.sentence-track) .sentence-track{flex:1 1 auto;min-height:140px;overflow-y:auto;align-content:flex-start}
+.language-world .activity:has(.sentence-track) .word-bank{flex:0 0 auto}
+@media (max-width:560px){
+ .language-world .activity:has(.sentence-track){max-height:calc(100dvh - 96px)}
+ .language-world .activity:has(.sentence-track) .sentence-track{min-height:110px}
+}

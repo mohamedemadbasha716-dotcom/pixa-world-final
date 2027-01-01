@@ -34,9 +34,12 @@ function cleanOrder(tasks:any[]):any[]{
   let card:any=task;
   // The curriculum's own cards carry the book's punctuation on the word itself: "Papyrus."
   // is a word, not a sentence, and the child should not be shown or asked to type the full stop.
+  // A word card's text is the word itself, and the book sometimes prints a full stop on it: "Papyrus."
+  // is one word, so the full stop comes off. A sentence keeps every comma and full stop it was
+  // written with: that sentence is what the child is learning to say.
   if(card&&/^word-(teach|write|speech|use)$/.test(String(card.type))&&typeof card.text==='string'){
-   const w=orderTokens(card.text).join(' ');
-   card={...card,text:w,answer:typeof card.answer==='string'?orderTokens(card.answer).join(' '):card.answer};
+   const toks=orderTokens(card.text);
+   if(toks.length<=1){const w=toks.join(' ');card={...card,text:w,answer:w};}
   }
   if(!card||(card.type!=='order'&&card.type!=='word-order')||!Array.isArray(card.words)){out.push(card);continue}
   const words:string[]=(card.words as any[]).flatMap((w:any)=>orderTokens(w));
