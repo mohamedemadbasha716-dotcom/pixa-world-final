@@ -408,9 +408,14 @@ for (let i = 0; i < 2400; i++) {
       return {order: order.map(c => c.textContent.trim())};
     });
     if (placed) {
+      // say which order was used and what the card said back, so a rejected card can be attributed
+      // to the walker's placement or to the card itself without guessing.
+      console.error('PLACED ' + JSON.stringify(placed));
       await pg.waitForTimeout(300);
       try { await pg.locator('#tw-ord').first().click({timeout: 2500}); } catch {}
       await pg.waitForTimeout(900);
+      const fb = await pg.evaluate(() => { const f = document.querySelector('.tw-fb'); return f ? f.textContent.trim().slice(0, 50) : null; });
+      if (fb) console.error('ORD-FB ' + JSON.stringify(fb));
       orderSolved++;
       steps++;
       continue;
