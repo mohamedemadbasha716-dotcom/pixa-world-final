@@ -211,6 +211,9 @@ export const CARD4_CSS = `
 /* The saying card carries four lines under the buttons, so the figure gives them room,
    and the buttons sit closer to the word. */
 .c4-say .c4-boy{height:38%}
+/* A sentence needs the room the illustration is standing in: on a long line the picture gives up
+   height so the words keep their size and are read whole, instead of shrinking to a whisper. */
+.c4.c4-tight .c4-boy{height:34%}
 .c4-write .c4-check{margin-bottom:calc(var(--c4h) * .02)}
 .c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
 .c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
@@ -365,6 +368,8 @@ function c4FitText(){
    var w=card.querySelector('.c4-word');if(!w)return;
    if(!w.getAttribute('data-c4base')){w.setAttribute('data-c4base',String(parseFloat(getComputedStyle(w).fontSize)||0))}
    var base=parseFloat(w.getAttribute('data-c4base'))||0;if(!base)return;
+   // a long line takes room from the picture first, so the words keep their size
+   if(String(w.textContent||'').trim().length>26){card.classList.add('c4-tight')}else{card.classList.remove('c4-tight')}
    var floor=Math.max(15,Math.round(base*.42));
    w.classList.remove('c4-clamp');w.style.fontSize='';
    var guard=0,size=base;

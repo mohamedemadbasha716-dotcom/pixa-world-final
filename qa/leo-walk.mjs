@@ -108,6 +108,7 @@ const stages = [];
 let cur = null, steps = 0, timedOut = false, skipped = 0, probes = 0, listenSkipped = 0, stoppedAt = '';
 const answers = new Map();
 const orderCards = [];
+let orderSolved = 0;
 let sameKey = 0, optTry = 0;
 let lastKey = '';
 const forwardCache = new Map();   // card type -> control that moved it
@@ -215,6 +216,27 @@ for (let i = 0; i < 600; i++) {
     orderCards.push(orderCard);
     console.error('ORDER ' + JSON.stringify(orderCard));
     await pg.screenshot({path: `/downloads/order-${lesson}-${size}-${orderCards.length}.png`});
+    // place the chips in the sentence's own order. The card hands them as a rotation of the
+    // sentence, so the order starts at the word that begins it - the capitalised one - and runs on.
+    const placed = await pg.evaluate(() => {
+      const chips = [...document.querySelectorAll('.tw-bank .tw-w')];
+      if (!chips.length) return null;
+      const texts = chips.map(c => c.textContent.trim());
+      let start = texts.findIndex(t => /^[A-Z]/.test(t));
+      if (start < 0) start = 0;
+      const order = [];
+      for (let i = 0; i < texts.length; i++) order.push(chips[(start + i) % chips.length]);
+      order.forEach(c => { try { c.click(); } catch (e) {} });
+      return {order: order.map(c => c.textContent.trim())};
+    });
+    if (placed) {
+      await pg.waitForTimeout(300);
+      try { await pg.locator('#tw-ord').first().click({timeout: 2500}); } catch {}
+      await pg.waitForTimeout(900);
+      orderSolved++;
+      steps++;
+      continue;
+    }
     if (process.env.ORDER_STOP && orderCard.words.join(' ').toLowerCase().includes(process.env.ORDER_STOP)) {
       stoppedAt = 'order card target reached';
       await flush('order-target');
@@ -342,7 +364,7 @@ await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
 
 const res = {
   lesson, size, finished, timedOut, steps, probes, skipped,
-  listenSkipped, stoppedAt, orderCards, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
+  listenSkipped, stoppedAt, orderSolved, orderCards, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
   stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
   blocked: blocked.length, blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
