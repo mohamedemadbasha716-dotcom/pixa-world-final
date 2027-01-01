@@ -14,6 +14,27 @@ const DEMO = process.env.DEMO || 'u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e';
 const PLAY = process.env.PLAY_URL || `${BASE}/api/${DEMO}/play?practice=1&map=1&identity=1&lesson=${lesson}`;
 const DEADLINE = Date.now() + Number(process.env.WALK_MS || 95000);
 
+// An order card does not always print the English sentence: several print only the Arabic line and
+// hand the chips over shuffled. Guessing the sentence from its capital letter breaks the moment two
+// chips are capitalised (Europe / The), and then the same wrong rotation is retried forever. So read
+// the card's own expected answer out of the lesson payload, keyed by the set of words on the card.
+const lessonAnswers = await (async () => {
+  const out = {};
+  try {
+    const map = new URL(PLAY).searchParams.get('map') || '1';
+    const r = await fetch(`${BASE}/api/${DEMO}/lesson?id=${lesson}&practice=1&map=${map}`);
+    const j = await r.json();
+    const key = a => a.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+    for (const t of (j.tasks || [])) {
+      const a = t.answer || t.sentence;
+      if (!a || !/\s/.test(a)) continue;
+      const tokens = a.replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+      out[key(a)] = tokens;
+    }
+  } catch (e) {}
+  return out;
+})();
+
 const br = await chromium.launch();
 const ctx = await br.newContext({viewport: {width: w, height: h}, reducedMotion: 'reduce'});
 const pg = await ctx.newPage();
@@ -328,6 +349,7 @@ for (let i = 0; i < 2400; i++) {
     await pg.screenshot({path: `/downloads/order-${lesson}-${size}-${orderCards.length}.png`});
     // place the chips in the sentence's own order. The card hands them as a rotation of the
     // sentence, so the order starts at the word that begins it - the capitalised one - and runs on.
+    await pg.evaluate(m => { window.__answers = m; }, lessonAnswers);
     const placed = await pg.evaluate(() => {
       const chips = [...document.querySelectorAll('.tw-bank .tw-w')];
       if (!chips.length) return null;
@@ -344,6 +366,21 @@ for (let i = 0; i < 2400; i++) {
           const at = left.findIndex(i => texts[i].toLowerCase() === p.toLowerCase());
           if (at < 0) { order.length = 0; break; }
           order.push(chips[left[at]]); left.splice(at, 1);
+        }
+      }
+      if (!order.length) {
+        // the card prints no English sentence: take the order the lesson itself expects, matched by
+        // the set of words on the card, before falling back to a guess from capital letters.
+        const answers = window.__answers || {};
+        const k = texts.map(t => t.toLowerCase()).sort().join(' ');
+        const want = answers[k];
+        if (want && want.length === texts.length) {
+          const left = texts.map((t, i) => i);
+          for (const p of want) {
+            const at = left.findIndex(i => texts[i].toLowerCase() === p.toLowerCase());
+            if (at < 0) { order.length = 0; break; }
+            order.push(chips[left[at]]); left.splice(at, 1);
+          }
         }
       }
       if (!order.length) {
