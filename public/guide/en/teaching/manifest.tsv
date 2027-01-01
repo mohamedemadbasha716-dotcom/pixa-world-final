@@ -1241,3 +1241,192 @@ words	i-have-1-brother	I have 1 brother.، معناها عندي أخ واحد.
 words	head	head، معناها راس.
 words	eyes	eyes، معناها عيون.
 words	ears	ears، معناها ودان.
+words	nose	nose، معناها مناخير.
+words	mouth	mouth، معناها بقّ.
+words	hand	hand، معناها إيد.
+words	leg	leg، معناها رجل.
+words	foot	foot، معناها قدم.
+words	i-have-2-eyes	I have 2 eyes.، معناها عندي عينين.
+words	i-can-see-with-my-eyes	I can see with my eyes.، معناها أنا بشوف بعيني.
+words	i-can-hear-with-my-ears	I can hear with my ears.، معناها أنا بسمع بوداني.
+words	farm	farm، معناها مزرعة.
+words	cow	cow، معناها بقرة.
+words	duck	duck، معناها بطة.
+words	chicken	chicken، معناها فرخة.
+words	cheese	cheese، معناها جبنة.
+words	the-cow-gives-us-milk	The cow gives us milk.، معناها البقرة بتدينا لبن.
+words	the-cow-is-big	The cow is big.، معناها البقرة كبيرة.
+words	snake	snake، معناها تعبان.
+words	the-lion-has-4-legs	The lion has 4 legs.، معناها الأسد عنده أربع رجلين.
+words	the-bird-is-in-the-cage	The bird is in the cage.، معناها الطير في القفص.
+words	tree	tree، معناها شجرة.
+words	grass	grass، معناها نجيلة.
+words	flower	flower، معناها زهرة.
+words	bench	bench، معناها دكّة.
+words	rubbish	rubbish، معناها زبالة.
+words	there-is-a-park-in-my-city	There is a park in my city.، معناها في جنينة في مدينتي.
+words	there-is-a-bin	There is a bin.، معناها في سلة زبالة.
+words	we-must-keep-it-clean	We must keep it clean.، معناها لازم نحافظ عليها نضيفة.
+words	pen	pen، معناها قلم.
+words	shoes	shoes، معناها جزمة.
+words	shelf	shelf، معناها رف.
+words	there-are-books-on-the-shelf	There are books on the shelf.، معناها في كتب على الرف.
+words	there-is-a-ruler-in-my-bag	There is a ruler in my bag.، معناها في مسطرة في شنطتي.
+words	football	football، معناها كورة قدم.
+words	basketball	basketball، معناها كرة سلة.
+words	tennis	tennis، معناها تنس.
+words	swimming	swimming، معناها سباحة.
+words	running	running، معناها جري.
+words	racket	racket، معناها مضرب.
+words	ball	ball، معناها كورة.
+words	i-play-football	I play football.، معناها أنا بلعب كورة قدم.
+words	how-many-players-are-there	How many players are there?، معناها في كام لاعب؟.
+words	taxi	taxi، معناها تاكسي.
+words	bicycle	bicycle، معناها عجلة.
+words	plane	plane، معناها طيارة.
+words	motorcycle	motorcycle، معناها موتوسكيل.
+words	walk	walk، معناها يمشي.
+words	drive	drive، معناها يسوق.
+words	ride	ride، معناها يركب.
+words	i-go-to-school-by-bus	I go to school by bus.، معناها أنا بروح المدرسة بالأتوبيس.
+words	the-car-is-fast	The car is fast.، معناها العربية سريعة.
+words	camel	camel، معناها جمل.
+words	juice	juice، معناها عصير.
+words	trip	trip، معناها رحلة.
+words	statue	statue، معناها تمثال.
+words	the-pyramids-are-in-egypt	The Pyramids are in Egypt.، معناها الأهرامات في مصر.
+words	i-take-pictures	I take pictures.، معناها أنا باخد صور.
+words	sky	sky، معناها سما.
+words	weather	weather، معناها جو.
+words	flowers	flowers، معناها ورد.
+words	we-go-to-the-park	We go to the park.، معناها إحنا بنروح الجنينة.
+words	i-play-football-with-my-father	I play football with my father.، معناها بلعب كورة مع بابا.
+words	one	one، معناها واحد.
+words	two	two، معناها اتنين.
+words	three	three، معناها تلاتة.
+words	four	four، معناها أربعة.
+words	five	five، معناها خمسة.
+words	six	six، معناها ستة.
+words	seven	seven، معناها سبعة.
+words	eight	eight، معناها تمانية.
+words	nine	nine، معناها تسعة.
+words	ten	ten، معناها عشرة.
+words	eleven	eleven، معناها حداشر.
+words	twelve	twelve، معناها اتناشر.
+words	thirteen	thirteen، معناها تلتاشر.
+words	fourteen	fourteen، معناها أربعتاشر.
+words	fifteen	fifteen، معناها خمستاشر.
+words	sixteen	sixteen، معناها ستاشر.
+words	seventeen	seventeen، معناها سبعتاشر.
+words	eighteen	eighteen، معناها تمنتاشر.
+words	nineteen	nineteen، معناها تسعتاشر.
+words	twenty	twenty، معناها عشرين.
+words	this-is-a-red-circle	This is a red circle.، معناها دي دايرة حمرا.
+words	what-color-is-this	What color is this?، معناها ده لونه إيه؟.
+words	how-many-pencils-do-you-have	How many pencils do you have?، معناها عندك كام قلم؟.
+words	read	read، معناها يقرأ.
+words	draw	draw، معناها يرسم.
+words	sing	sing، معناها يغنّي.
+words	play	play، معناها يلعب.
+words	write	write، معناها يكتب.
+words	open	open، معناها يفتح.
+words	close	close، معناها يقفل.
+words	sit	sit، معناها يقعد.
+words	i-read-a-book	I read a book.، معناها أنا بقرأ كتاب.
+words	what-do-you-do	What do you do?، معناها بتعمل إيه؟.
+words	baby	baby، معناها طفل رضيع.
+words	rose	rose، معناها وردة.
+words	glue	glue، معناها صمغ.
+words	cube	cube، معناها مكعب.
+words	thin	thin، معناها رقيق.
+words	thumb	thumb، معناها إبهام.
+words	teeth	teeth، معناها أسنان.
+words	thunder	thunder، معناها رعد.
+words	math	math، معناها حساب.
+words	this-is-my-sister	This is my sister.، معناها دي أختي.
+words	this-is-your-brother	This is your brother.، معناها ده أخوك.
+words	table	table، معناها ترابيزة.
+words	lamp	lamp، معناها أباجورة.
+words	the-lamp-is-on-the-table	The lamp is on the table.، معناها الأباجورة على الترابيزة.
+words	i-help-my-mother-clean	I help my mother clean.، معناها أنا بساعد ماما تنضّف.
+words	sofa	sofa، معناها كنبة.
+words	dining-room	dining room، معناها أوضة السفرة.
+words	garden	garden، معناها جنينة.
+words	chin	chin، معناها دقن.
+words	lunch	lunch، معناها غداء.
+words	there-is-a-kitchen-in-my-house	There is a kitchen in my house.، معناها في مطبخ في بيتي.
+words	there-is-a-bed-in-my-room	There is a bed in my room.، معناها في سرير في أوضتي.
+words	black	black، معناها أسود.
+words	white	white، معناها أبيض.
+words	orange	orange، معناها برتقالي.
+words	pink	pink، معناها وردي.
+words	hair	hair، معناها شعر.
+words	eye	eye، معناها عين.
+words	ear	ear، معناها أذن.
+words	arm	arm، معناها ذراع.
+words	this-is-the-kitchen	This is the kitchen.، معناها هذا المطبخ.
+words	pencil	pencil، معناها قلم رصاص.
+words	i-have-got-a-book	I have got a book.، معناها معي كتاب.
+words	have-you-got-a-book	Have you got a book?، معناها هل معك كتاب؟.
+words	yes-i-have	Yes, I have.، معناها أيوه، معايا.
+words	box	box، معناها صندوق.
+words	in	in، معناها داخل.
+words	on	on، معناها على.
+words	under	under، معناها تحت.
+words	where-is-the-ball	Where is the ball?، معناها أين الكرة؟.
+words	it-is-under-the-table	It is under the table.، معناها إنها تحت الطاولة.
+words	classroom	classroom، معناها فصل.
+words	listen-please	Listen, please.، معناها اسمع، من فضلك.
+words	here-you-are	Here you are.، معناها اتفضل.
+words	cat	cat، معناها قطة.
+words	dog	dog، معناها كلب.
+words	fish	fish، معناها سمكة.
+words	rabbit	rabbit، معناها أرنب.
+words	it-is-a-cat	It is a cat.، معناها إنها قطة.
+words	brown	brown، معناها بني.
+words	big	big، معناها كبير.
+words	small	small، معناها صغير.
+words	run	run، معناها يجري.
+words	jump	jump، معناها يقفز.
+words	swim	swim، معناها يسبح.
+words	fly	fly، معناها يطير.
+words	i-can-jump	I can jump.، معناها أستطيع القفز.
+words	i-cannot-fly	I cannot fly.، معناها لا أستطيع الطيران.
+words	can-you-jump	Can you jump?، معناها هل تستطيع القفز؟.
+words	yes-i-can	Yes, I can.، معناها أيوه، أقدر.
+words	banana	banana، معناها موزة.
+words	rice	rice، معناها أرز.
+words	i-like-apples	I like apples.، معناها أحب التفاح.
+words	i-do-not-like-rice	I do not like rice.، معناها لا أحب الأرز.
+words	does-she-like-bananas	Does she like bananas?، معناها هل هي بتحب الموز؟.
+words	no-she-does-not	No, she does not.، معناها لا، هي مش بتحبه.
+words	can-i-have-water-please	Can I have water, please?، معناها هل يمكن أن آخذ ماءً، من فضلك؟.
+words	where-is-the-park	Where is the park?، معناها أين الحديقة؟.
+words	train	train، معناها قطار.
+words	bike	bike، معناها دراجة.
+words	i-go-by-bus	I go by bus.، معناها أذهب بالأتوبيس.
+words	hat	hat، معناها قبعة.
+words	shirt	shirt، معناها قميص.
+words	trousers	trousers، معناها بنطلون.
+words	coat	coat، معناها معطف.
+words	i-am-wearing-a-hat	I am wearing a hat.، معناها أنا أرتدي قبعة.
+words	it-is-sunny	It is sunny.، معناها الجو مشمس.
+words	what-time-is-it	What time is it?، معناها كم الساعة؟.
+words	it-is-three-o-clock	It is three o'clock.، معناها الساعة الثالثة.
+words	it-is-eight-o-clock	It is eight o'clock.، معناها الساعة الثامنة.
+words	you-are-welcome	You are welcome.، معناها العفو.
+words	today-is-monday	Today is Monday.، معناها اليوم الاثنين.
+words	get-up	get up، معناها يستيقظ.
+words	wash	wash، معناها يغسل.
+words	eat-breakfast	eat breakfast، معناها يفطر.
+words	go-to-school	go to school، معناها يذهب إلى المدرسة.
+words	go-to-bed	go to bed، معناها يذهب للنوم.
+words	i-get-up-at-seven	I get up at seven.، معناها أستيقظ الساعة السابعة.
+words	thirsty	thirsty، معناها عطشان.
+words	dance	dance، معناها يرقص.
+words	play-football	play football، معناها يلعب كرة القدم.
+words	i-like-drawing	I like drawing.، معناها أحب الرسم.
+words	let-us-play	Let us play.، معناها هيا نلعب.
+words	birthday	birthday، معناها عيد ميلاد.
+words	cake	cake، معناها كعكة.
+words	present	present، معناها هدية.
