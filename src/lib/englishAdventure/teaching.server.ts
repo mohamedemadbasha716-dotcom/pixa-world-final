@@ -38,6 +38,15 @@ function cleanOrder(tasks:any[]):any[]{
  }
  return out;
 }
+/* The sentence under a word card is there to show the word at work. A sentence that does not
+   contain the word being taught teaches the child nothing about it, so the card shows none. */
+function contextFor(sentence:any,target:string):string|undefined{
+ const s=String(sentence||'').trim();
+ const w=String(target||'').trim();
+ if(!s||!w||s.toLowerCase()===w.toLowerCase())return undefined;
+ const body=w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ return new RegExp('(^|[^\\p{L}])'+body+'(?![\\p{L}])','iu').test(s)?s:undefined;
+}
 function lessonVocab(lessonId:string):{en:string;ar:string}[]{
  const lesson:any=(allLessons as any[]).find((l:any)=>l.id===lessonId);
  const out:{en:string;ar:string}[]=[];
@@ -57,7 +66,7 @@ export function teachingTasks(lessonId:string):any[][]{
   // a sentence item's word cards teach a word: the target comes from the unit's vocabulary and
   // the sentence is carried as context. Without a vocabulary the item keeps its own text.
   const target=(it.kind==='sentence'&&vocab.length)?vocab[i%vocab.length]:null;
-  const wordBase=target?{...base,text:target.en,answer:target.en,gloss:target.ar||it.ar,ar:target.ar||it.ar,context:it.text}:base;
+  const wordBase=target?{...base,text:target.en,answer:target.en,gloss:target.ar||it.ar,ar:target.ar||it.ar,context:contextFor(it.text,target.en)}:base;
   // The flow he described, per word: Leo introduces it, the child writes it, the child says it,
   // then the next word starts. The choose card that used to sit between the intro and the rest is
   // gone: his four steps do not include it, and the one thing he said about it was no. A sentence
