@@ -34,7 +34,7 @@ function cleanOrder(tasks:any[]):any[]{
   if(!t||(t.type!=='order'&&t.type!=='word-order')||!Array.isArray(t.words)){out.push(t);continue}
   const words:string[]=(t.words as any[]).flatMap((w:any)=>orderTokens(w));
   if(!words.length||words.length>14)continue;
-  out.push({...t,words,answer:words.join(' ')});
+  out.push({...t,words,answer:(t.text?orderTokens(t.text):orderTokens(t.answer||'')).join(' ')});
  }
  return out;
 }
