@@ -39,6 +39,19 @@ const br = await chromium.launch();
 const ctx = await br.newContext({viewport: {width: w, height: h}, reducedMotion: 'reduce'});
 const pg = await ctx.newPage();
 
+// The player tells the page where it is: window.parent.postMessage({type:'pixa-stage',index,total}).
+// It never renders a `.finished` element, so the walk reads the end from the player's own stage
+// message instead of from a class that does not exist.
+await pg.addInitScript(() => {
+  window.__stage = null;
+  window.addEventListener('message', e => {
+    const d = e && e.data;
+    if (d && d.type === 'pixa-stage' && typeof d.index === 'number' && typeof d.total === 'number') {
+      window.__stage = {index: d.index, total: d.total};
+    }
+  });
+});
+
 await pg.addInitScript(() => {
   window.__plays = [];
   // the device voice is audible to a child but never touches an audio element, so it is counted
@@ -88,7 +101,10 @@ const snap = () => pg.evaluate(() => {
   const inp = [...document.querySelectorAll('input[type=text], input:not([type]), textarea')].filter(vis)[0];
   return {
     card: card ? card.getAttribute('data-card') : '',
-    words, finished: !!q('.finished'), plays: window.__plays.length,
+    words,
+    finished: !!q('.finished') || !!(window.__stage && window.__stage.total > 0 && window.__stage.index >= window.__stage.total),
+    stageAt: window.__stage ? window.__stage.index + '/' + window.__stage.total : null,
+    plays: window.__plays.length,
     input: inp ? {val: inp.value} : null,
     key: (card ? card.getAttribute('data-card') : '') + ':' + words + ':' + (q('.c4-gloss') ? q('.c4-gloss').textContent.trim() : '')
   };
