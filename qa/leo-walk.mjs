@@ -173,9 +173,13 @@ for (let i = 0; i < 600; i++) {
       trackTop: Math.round(tr.top), trackH: Math.round(tr.height),
       trackScroll: Math.round(track.scrollHeight), trackClient: Math.round(track.clientHeight),
       trackOverflow: getComputedStyle(track).overflowY,
+      cardScrollTop: Math.round(card.scrollTop), cardClientH: Math.round(card.clientHeight), cardScrollH: Math.round(card.scrollHeight),
+      bankH: Math.round((document.querySelector('.tw-bank')||{getBoundingClientRect:()=>({height:0})}).getBoundingClientRect().height),
+      checkVisible: (()=>{const b=[...document.querySelectorAll('button')].find(x=>/تحقق/.test(x.textContent||''));if(!b)return null;const r=b.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom)};})(),
       wordTop: wr ? Math.round(wr.top) : null, wordBottom: wr ? Math.round(wr.bottom) : null, viewH: innerHeight};
   });
   if (sample) console.error('SAMPLE ' + JSON.stringify(sample));
+  if (sample && sample.placed >= 13 && !globalThis.__shot) { globalThis.__shot = 1; await pg.screenshot({path: `/downloads/order-full-${size}.png`}); }
   const onWriteCard = await pg.evaluate(() => !!document.querySelector('.c4-field'));
   if (onWriteCard) {
     const w = await pg.evaluate(() => {
