@@ -210,8 +210,14 @@ for (let i = 0; i < 600; i++) {
     continue;
   }
   // a write card needs its answer before any control will move
-  if (s.input && !s.input.val) {
-    const answer = s.words.split('|')[0] || '';
+  // do not gate the fill on what the snapshot saw: on a touch layout the field can be present
+  // and still be missed by the visibility check, and then the check button stays disabled forever.
+  const emptyField = await pg.evaluate(() => {
+    const i = document.querySelector('.c4-field input, .c4-field textarea');
+    return !!i && !i.value;
+  });
+  if (emptyField || (s.input && !s.input.val)) {
+    const answer = s.words.split('|')[0] || await pg.evaluate(() => (document.querySelector('.c4-word') || {}).textContent || '');
     // type it the way a child does: setting .value from script does not reach the app's own
     // input handling on every card, which is why the phone walk sat on the write card.
     let filled = false;
@@ -398,6 +404,15 @@ for (let i = 0; i < 600; i++) {
       moved = true;
       break;
     }
+  }
+  if (process.env.DEBUG_STUCK === '1' && sameKey >= 1) {
+    const st = await pg.evaluate(() => {
+      const i = [...document.querySelectorAll('input')].filter(e => e.getBoundingClientRect().width > 0)[0];
+      const c = document.querySelector('#tw-check');
+      return {val: i ? i.value : null, check: c ? [Math.round(c.getBoundingClientRect().x), Math.round(c.getBoundingClientRect().y), c.disabled] : null,
+        word: document.querySelector('.c4-word') ? document.querySelector('.c4-word').textContent.trim().slice(0, 20) : ''};
+    });
+    console.error('STUCK ' + JSON.stringify(st) + ' tried=' + JSON.stringify(list.map(c => c.id || c.t).slice(0, 6)));
   }
   if (!moved) { await pg.waitForTimeout(400); }
   steps++;
