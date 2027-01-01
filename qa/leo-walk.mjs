@@ -180,6 +180,7 @@ for (let i = 0; i < 600; i++) {
   });
   if (sample) console.error('SAMPLE ' + JSON.stringify(sample));
   if (sample && sample.placed >= 13 && !globalThis.__shot) { globalThis.__shot = 1; await pg.screenshot({path: `/downloads/order-full-${size}.png`}); }
+  if (sample && sample.placed >= 3 && sample.placed <= 5 && !globalThis.__shotMid) { globalThis.__shotMid = 1; await pg.screenshot({path: `/downloads/order-mid-${size}.png`}); }
   const onWriteCard = await pg.evaluate(() => !!document.querySelector('.c4-field'));
   if (onWriteCard) {
     const w = await pg.evaluate(() => {
