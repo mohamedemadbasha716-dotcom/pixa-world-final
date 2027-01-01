@@ -105,6 +105,7 @@ const clickControl = async (c) => {
 
 const stages = [];
 let cur = null, steps = 0, timedOut = false, skipped = 0, probes = 0, listenSkipped = 0, stoppedAt = '';
+const answers = new Map();
 let lastKey = '';
 const forwardCache = new Map();   // card type -> control that moved it
 
@@ -143,20 +144,63 @@ for (let i = 0; i < 600; i++) {
     if (filled) { steps++; await pg.waitForTimeout(400); continue; }
   }
 
-  // a listen card: options but no readable answer anywhere on it. Do not guess an answer.
-  const listen = await pg.evaluate(() => {
-    const opts = [...document.querySelectorAll('.c4-opt')].filter(e => e.getBoundingClientRect().width > 0);
+  // an options card: answer it from what the card itself shows or says, never by guessing.
+  // The gloss is printed on the card, and the take table maps each option to its Arabic meaning,
+  // so the right option is the one whose meaning is the gloss. With no gloss, the spoken word is
+  // in the speaker's audio path, and the option whose data-opt matches that slug is the answer.
+  const answered = await pg.evaluate(() => {
+    const vis = e => { const r = e.getBoundingClientRect(); return !!r.width && !!r.height; };
+    const opts = [...document.querySelectorAll('.c4-opt')].filter(vis);
     if (!opts.length) return null;
-    const card = document.querySelector('[data-card]');
-    const attrs = card ? [...card.querySelectorAll('*')].map(e => ['data-word', 'data-answer', 'data-audio', 'data-src'].map(a => e.getAttribute(a)).filter(Boolean).join(' ')).filter(Boolean).join(' ') : '';
-    const audio = [...document.querySelectorAll('audio, [data-audio]')].map(e => e.getAttribute('src') || e.getAttribute('data-audio') || '').filter(Boolean).join(' ');
-    return {opts: opts.length, readable: (attrs + ' ' + audio).slice(0, 200)};
+    const norm = s => String(s || '').replace(/[\s.،,؛:!?]+$/, '').trim();
+    const gloss = norm(document.querySelector('.c4-gloss') ? document.querySelector('.c4-gloss').textContent : '');
+    const take = w => { try { return typeof leoWordTake === 'function' ? leoWordTake(w) : null; } catch (e) { return null; } };
+    if (gloss) {
+      const hit = opts.find(o => {
+        const t = take((o.textContent || '').trim());
+        if (!t || !t.text) return false;
+        const parts = String(t.text).split('، معناها ');
+        return parts.length > 1 && norm(parts[1]) === gloss;
+      });
+      if (hit) { hit.click(); return {by: 'gloss', word: hit.getAttribute('data-opt') || (hit.textContent || '').trim()}; }
+    }
+    // what the page just spoke is the strongest readable answer: if the last take played is one
+    // of the options, that option is the word the card is asking about.
+    // the option text is the card's own label ("Hello!"), the take file is a slug ("hello.mp3"),
+    // so both sides are reduced to letters and digits before they are compared.
+    const key = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+    const byKey = new Map(opts.map(o => [key(o.getAttribute('data-opt') || (o.textContent || '').trim()), o]));
+    // a take file can carry a prefix the option does not ("gw-goodbye.wav" for the option
+    // "goodbye"), so a spoken slug counts for an option when it ends with it or starts with it.
+    const spoken = (window.__plays || []).slice().reverse().map(p => key(String(p.src || '').replace(/\.\w+$/, '')));
+    for (const slug of spoken) {
+      const hits = [...byKey.keys()].filter(k => k.length >= 3 && (slug === k || slug.endsWith(k) || slug.startsWith(k)));
+      if (hits.length) {
+        hits.sort((a, b) => b.length - a.length);
+        byKey.get(hits[0]).click();
+        return {by: 'spoken', word: hits[0], from: slug};
+      }
+    }
+    const snd = document.querySelector('#tw-leo-bar-snd') || document.querySelector('.c4-snd');
+    const audio = snd ? (snd.getAttribute('data-audio') || snd.getAttribute('src') || '') : '';
+    const slug = String(audio).split('/').pop().replace(/\.\w+$/, '');
+    if (slug) {
+      const hit = opts.find(o => (o.getAttribute('data-opt') || '') === slug);
+      if (hit) { hit.click(); return {by: 'audio', word: slug}; }
+    }
+    return {by: 'none', gloss, audio: String(audio),
+      opts: opts.map(o => (o.getAttribute('data-opt') || (o.textContent || '').trim())),
+      recent: (window.__plays || []).slice(-10).map(p => p.src)};
   });
-  if (listen && !listen.readable) {
+  if (answered && answered.by !== 'none') {
+    answers.set(answered.by, (answers.get(answered.by) || 0) + 1);
+    steps++; await pg.waitForTimeout(700); continue;
+  }
+  if (answered && answered.by === 'none') {
     listenSkipped++;
     let left = false;
     try { await pg.locator('#tw-skip').first().click({timeout: 2000}); left = true; } catch {}
-    if (!left) { stoppedAt = `listen card with ${listen.opts} options and no readable answer`; await flush('listen-unreadable'); break; }
+    if (!left) { stoppedAt = 'options card with no readable answer (gloss="' + answered.gloss + '" opts=' + JSON.stringify(answered.opts) + ' recent=' + JSON.stringify(answered.recent) + ')'; await flush('unanswerable'); break; }
     steps++; await pg.waitForTimeout(700); continue;
   }
 
@@ -195,7 +239,7 @@ await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
 
 const res = {
   lesson, size, finished, timedOut, steps, probes, skipped,
-  listenSkipped, stoppedAt,
+  listenSkipped, stoppedAt, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
   stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
   blocked: blocked.length, blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,

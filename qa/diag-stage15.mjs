@@ -23,7 +23,10 @@ for(let i=0;i<200;i++){
     const c=document.querySelector('#tw-check');if(c&&!c.disabled){c.click();return true}
     const i=[...document.querySelectorAll('input')].filter(e=>e.offsetParent)[0];if(i&&!i.value){i.value=document.querySelector('.c4-word')?.textContent||'';i.dispatchEvent(new Event('input',{bubbles:true}));return true}
     return false});
-  if(!o){await pg.waitForTimeout(300);}
+  if(!o){
+    // the say card: leave it by the app's own skip control, like a learner would
+    try{ await pg.locator('#tw-skip').first().click({timeout:1500}); }catch{ await pg.waitForTimeout(250); }
+  }
 }
 const dump=await pg.evaluate(()=>{
   const vis=e=>!!e&&e.offsetParent!==null;
@@ -33,7 +36,10 @@ const dump=await pg.evaluate(()=>{
     cards:[...document.querySelectorAll('[data-card]')].map(e=>e.getAttribute('data-card')),
     buttons:[...document.querySelectorAll('button')].map(b=>({cls:(b.className||'').toString().slice(0,30),id:b.id,t:(b.textContent||'').trim().slice(0,24),al:b.getAttribute('aria-label'),vis:vis(b),d:b.disabled})),
     finished:!!document.querySelector('.finished'), finH:document.querySelector('.finished h1')?.textContent||'',
-    main:document.querySelector('#main')?.innerHTML?.slice(0,800)||''};
+    main:document.querySelector('#main')?.innerHTML?.slice(0,800)||'',
+    cardHtml:(document.querySelector('[data-card]')?.outerHTML||'').slice(0,1600),
+    allButtons:[...document.querySelectorAll('button')].map(b=>({cls:(b.className||'').toString(),id:b.id,t:(b.textContent||'').trim().slice(0,30),attrs:[...b.attributes].map(a=>a.name+'='+a.value.slice(0,30)).join(' ').slice(0,160)})),
+    cardAttrs:document.querySelector('[data-card]')?[...document.querySelector('[data-card]').attributes].map(a=>a.name+'='+a.value).join(' '):''};
 });
 await pg.screenshot({path:'/downloads/walk-stall-'+lesson+'.png'});
 console.log(JSON.stringify({stall,dump},null,1));
