@@ -217,6 +217,13 @@ export const CARD4_CSS = `
 .c4-write .c4-check{margin-bottom:calc(var(--c4h) * .02)}
 .c4-foot .tw-fb{font-size:calc(var(--c4h) * .024);line-height:1.5;padding:.4em .7em;border-radius:10px}
 .c4-say .c4-actions{margin-top:1.5%;margin-bottom:1.5%}
+/* The say card carries the buttons, a status line, a notice and the skip link in one column.
+   Reserving their room here is what keeps the skip inside the card instead of hanging below it. */
+.c4-say{padding-bottom:calc(var(--c4h) * .02)}
+.c4-say .c4-actions{margin-top:.8%;margin-bottom:.8%}
+.c4-say .c4-foot{margin-top:0;padding-bottom:calc(var(--c4h) * .01)}
+.c4-say .tw-note{font-size:calc(var(--c4h) * .020);line-height:1.25;margin:0}
+.c4-say #tw-skip{min-height:0;padding:5px 10px;font-size:calc(var(--c4h) * .022)}
 .c4-say .c4-snd,.c4-say .c4-mic{width:calc(var(--c4h) * .150)}
 /* The choosing card has no word to show, so the figure fills the band the buttons leave. */
 .c4-choose .c4-boy{height:60%}
@@ -249,6 +256,7 @@ export const CARD4_SIZE_CSS = `
 .c4-row>.c4{width:calc(var(--c4h) / 1.447);height:var(--c4h)}
 .c4-word{font-size:calc(var(--c4h) * .092)}
 .c4-gloss{font-size:calc(var(--c4h) * .062)}
+.c4-context{font-size:calc(var(--c4h) * .036);line-height:1.25;color:rgba(226,214,255,.72);margin-top:1%;max-width:92%;margin-inline:auto}
 .c4-chip{font-size:calc(var(--c4h) * .030)}
 .c4-field{font-size:calc(var(--c4h) * .062)}
 .c4-field .c4-ghost{font-size:calc(var(--c4h) * .062)}
@@ -335,6 +343,9 @@ function c4WordCard(o){
   return '<div class="c4'+(o.cls?' '+o.cls:'')+'" data-card="'+kind+'">'+c4Boy(ph)
    +(o.withWord?'<div class="c4-word" lang="en" dir="ltr">'+o.word+'</div>':'')
    +(o.gloss?'<div class="c4-gloss" dir="rtl">'+o.gloss+'</div>':'')
+   // A word card that came from a sentence keeps the sentence in view as context, so the child
+   // sees where the word lives - but the answer stays the word.
+   +(o.context?'<div class="c4-context" dir="ltr" lang="en">'+o.context+'</div>':'')
    +(opts||('<div class="c4-actions">'+acts+'</div>'))
    +(o.extra||'')
    +'</div>';
@@ -358,7 +369,7 @@ function c4WriteCard(o){
 function c4Pair(o){
   o=o||{};
   setTimeout(c4Fit,0);setTimeout(c4FitText,0);setTimeout(c4Skeleton,0);
-  return '<div class="c4-row c4-row-pair">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
+  return '<div class="c4-row c4-row-pair">'+c4WordCard({word:o.word,gloss:o.gloss,context:o.context,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
 
 /* A sentence is one thing to read, so it has to fit the panel it is printed on. The card's height

@@ -1,8 +1,9 @@
 import {chromium} from 'playwright';
 const B='http://127.0.0.1:3112';
 const U=`${B}/api/g6demo-t4wq8mz3vk7rn2yb9h5c1dxpls6ae0f/play?practice=1&map=1&identity=1&lesson=g6u12l1`;
+const SIZE=(process.argv[3]||'1280x720').split('x').map(Number);
 const GLOSS=process.argv[2]||'إن المشكلة ماشية في سورة مسدودة ومفيش حد عارف يوصل لحل ليها لحد دلوقتي';
-const br=await chromium.launch();const pg=await(await br.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'})).newPage();
+const br=await chromium.launch();const pg=await(await br.newContext({viewport:{width:SIZE[0],height:SIZE[1]},reducedMotion:'reduce'})).newPage();
 await pg.goto(U,{waitUntil:'domcontentloaded',timeout:60000});
 await pg.waitForSelector('.tw-leo-bar',{timeout:60000});await pg.waitForTimeout(1200);
 for(let i=0;i<40;i++){
@@ -23,5 +24,5 @@ const d=await pg.evaluate((gloss)=>{
     skipOverlapsNote:overlap(s,n), skipOverlapsCard:overlap(s,card), noteOverlapsCard:overlap(n,card)};
 },GLOSS);
 console.log(JSON.stringify(d,null,1));
-await pg.screenshot({path:'/downloads/mic-card-longgloss.png'});
+await pg.screenshot({path:'/downloads/mic-card-longgloss-'+SIZE[0]+'x'+SIZE[1]+'.png'});
 await br.close();
