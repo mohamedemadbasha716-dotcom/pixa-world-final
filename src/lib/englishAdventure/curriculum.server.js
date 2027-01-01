@@ -1616,7 +1616,7 @@ export const demoLessons=[{
   order("g6u6b19","Put the words in order.","لأن الميه حياة. كلنا محتاجينها، وكلنا لازم نحميها.",["need", "to", "protect", "it", "Because", "water", "is", "life", "We", "all", "need", "it,", "and", "we", "all"],"Because water is life. We all need it, and we all need to protect it.")
  ]},
 {
- id:"g6u7l1",hidden:true,name:"الوحدة ١ (الترم التاني): نحتفل بالإبداع",en:"Celebrating Creativity",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g6u7l1",hidden:true,name:"الوحدة ١ (الترم الثاني): نحتفل بالإبداع",en:"Celebrating Creativity",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن الفن والرسم والنحت في معرض فني، ويستخدم either/or وboth/and وneither/nor.",
  vocab:[["palette, carve, sculpture", "لوحة ألوان, ينحت, تمثال / نحت"], ["masterpiece, incredible, art gallery", "تحفة فنية, مذهل, معرض فني"], ["mural, sculptor, talented", "جدارية, نحّات, موهوب"], ["renaissance, sketch", "عصر النهضة, رسم سريع"]],
  tasks:[
@@ -1644,7 +1644,7 @@ export const demoLessons=[{
   order("g6u7b21","Put the words in order.","الفن في كل مكان؛ لا هو ممل ولا صعب.",["it's", "neither", "boring", "nor", "difficult", "Art", "is", "everywhere;"],"Art is everywhere; it's neither boring nor difficult.")
  ]},
 {
- id:"g6u8l1",hidden:true,name:"الوحدة ٢ (الترم التاني): اختراعات رائعة",en:"Wonderful Inventions",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g6u8l1",hidden:true,name:"الوحدة ٢ (الترم الثاني): اختراعات رائعة",en:"Wonderful Inventions",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن اختراع وإزاي بيشتغل، ويوصف خطوات عمله، ويستخدم who وwhich وthat وwhose.",
  vocab:[["invention, gadgets, blueprint", "اختراع, أجهزة صغيرة, مخطط"], ["tools, assemble, create", "أدوات, يجمّع, يعمل حاجة جديدة"], ["fabric, linen, wooden", "قماش, كتان, خشبي"], ["threads, measure, time", "خيوط, يقيس, وقت"], ["gear, pendulum, design", "ترس, بندول, تصميم"], ["accurate, machine, build", "دقيق, ماكينة, يبني"], ["fix, model, idea", "يصلّح, موديل / نموذج, فكرة"], ["innovate", "يبتكر"]],
  tasks:[
@@ -1698,7 +1698,7 @@ export const demoLessons=[{
   order("g6u8b47","Put the words in order.","السد العالي واحد من المباني الحديثة العظيمة اللي غيّرت مستقبل مصر.",["Egypt's", "future", "The", "Aswan", "Dam", "is", "one", "of", "the", "great", "modern", "buildings", "that", "changed"],"The Aswan Dam is one of the great modern buildings that changed Egypt's future.")
  ]},
 {
- id:"g6u9l1",hidden:true,name:"الوحدة ٣ (الترم التاني): كنوز مصر المخفية",en:"Hidden Gems of Egypt",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g6u9l1",hidden:true,name:"الوحدة ٣ (الترم الثاني): كنوز مصر المخفية",en:"Hidden Gems of Egypt",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن أماكن أثرية مصرية مخفية، ويستخدم المضارع التام (have/has + التصريف التالت) عشان يحكي عن حاجات حصلت ونتايجها باينة.",
  vocab:[["burial, archaeologist, mummy", "دفن, عالم آثار, مومياء"], ["discovery, chamber, mystery", "اكتشاف, حجرة, لغز / سر"], ["temple, ruler, monument", "معبد, حاكم, أثر / نصب تذكاري"], ["border, restore, tour guide", "حدود, يرمّم, مرشد سياحي"], ["craftsman, design, discover", "حرفي / صانع ماهر, تصميم, يكتشف"], ["pattern, fossil, skeleton", "نقشة / نمط, حفرية, هيكل عظمي"], ["symbol, appreciate, heritage", "رمز, يقدّر, تراث"], ["trails", "دروب / مسارات"]],
  tasks:[
@@ -1746,7 +1746,7 @@ export const demoLessons=[{
   order("g6u9b41","Put the words in order.","وادي الحيتان مش مكان علم بس، هو رمز لتاريخ مصر الطبيعي الغني، وبيفكّر الشباب يقدّروا كنوز بلدهم ويحسوا بالفخر بيها.",["young", "people", "to", "appreciate", "and", "feel", "proud", "of", "their", "country's", "treasures", "Wadi", "El-Hitan", "is", "not", "just", "a", "place", "of", "science,", "it", "is", "a", "symbol", "of", "Egypt's", "rich", "natural", "history,", "reminding"],"Wadi El-Hitan is not just a place of science, it is a symbol of Egypt's rich natural history, reminding young people to appreciate and feel proud of their country's treasures.")
  ]},
 {
- id:"g6u10l1",hidden:true,name:"الوحدة ٤ (الترم التاني): مصر بتتحرك",en:"Egypt on the Move",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g6u10l1",hidden:true,name:"الوحدة ٤ (الترم الثاني): مصر بتتحرك",en:"Egypt on the Move",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن مشروعات مصر الجديدة وصناعتها، ويستخدم used to / didn't use to عشان يقارن بين مصر زمان والنهاردة.",
  vocab:[["innovation, extend, textile", "ابتكار, يمدّ / يوسّع, منسوجات / قماش"], ["manufacture, steel industry, power source", "يصنّع, صناعة الحديد والصلب, مصدر طاقة"], ["industry, self-reliant, highway", "صناعة, معتمد على نفسه, طريق سريع"], ["infrastructure, determination, goods", "بنية تحتية, عزيمة / إصرار, بضايع / سلع"], ["industrial", "صناعي"]],
  tasks:[
@@ -1804,7 +1804,7 @@ export const demoLessons=[{
   order("g6u10b51","Put the words in order.","لسه واحد من أبرز رموز التاريخ والثقافة في البلد.",["one", "of", "the", "country's", "most", "remarkable", "symbols", "of", "history", "and", "culture", "It", "remains"],"It remains one of the country's most remarkable symbols of history and culture.")
  ]},
 {
- id:"g6u11l1",hidden:true,name:"الوحدة ٥ (الترم التاني): مواصلات آمنة وذكية لمستقبل مصر",en:"Safe and Smart Transportation",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g6u11l1",hidden:true,name:"الوحدة ٥ (الترم الثاني): مواصلات آمنة وذكية لمستقبل مصر",en:"Safe and Smart Transportation",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يتكلم عن المونوريل والأتوبيسات الكهربائية والمواصلات الصديقة للبيئة، ويستخدم الشرط الأول (If + مضارع بسيط، will + فعل) عشان يتكلم عن احتمالات المستقبل.",
  vocab:[["monorail, electric bus, ticket machine", "مونوريل / قطار على قضيب واحد, أتوبيس كهربائي, ماكينة تذاكر"], ["elevator, escalator, digital screen", "أسانسير / مصعد, سلم كهربائي, شاشة رقمية"], ["pay by card, smart doors, announcement", "يدفع بالكارت, أبواب ذكية, إعلان / بلاغ"], ["passengers, eco-friendly, pollution", "ركاب, صديق للبيئة, تلوث"], ["self-driving, renewable energy", "بيسوق نفسه / ذاتي القيادة, طاقة متجددة"]],
  tasks:[
@@ -1861,7 +1861,7 @@ export const demoLessons=[{
   order("g6u11b50","Put the words in order.","أنا متحمس جدًا للمستقبل الذكي والأخضر ده!",["this", "smart", "and", "green", "future", "I'm", "really", "excited", "about"],"I'm really excited about this smart and green future!")
  ]},
 {
- id:"g6u12l1",hidden:true,name:"الوحدة ٦ (الترم التاني): المكتبة اللي الزمن نسيها",en:"The Library That Time Forgot",icon:'⌂',color:'#e7a876',x:50,y:50,
+ id:"g6u12l1",hidden:true,name:"الوحدة ٦ (الترم الثاني): المكتبة اللي الزمن نسيها",en:"The Library That Time Forgot",icon:'⌂',color:'#e7a876',x:50,y:50,
  goal:"يقرا القصة ويعيد يحكي أحداثها بالترتيب، ويستخدم الماضي البسيط والماضي المستمر، ويتكلم عن معناها إن العلم والعمل الجماعي بيغيّروا المجتمع.",
  vocab:[["library, stacks, dust", "مكتبة, أكوام / رفوف متراكمة, تراب / غبار"], ["storage, rusty, clinked", "مخزن, مصدّي, رنّ (صوت معدن بيخبط في معدن)"], ["creak, cracks, handwritten", "صرير, شقوق, مكتوب بالإيد"], ["windmill, pipe, clogged", "طاحونة هوا, ماسورة / أنبوب, مسدود"], ["plumber, fountain, treasure", "سبّاك, نافورة, كنز"], ["volunteers, town", "متطوعين, بلدة"]],
  tasks:[
