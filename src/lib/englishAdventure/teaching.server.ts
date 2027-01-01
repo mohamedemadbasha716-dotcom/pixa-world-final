@@ -30,16 +30,21 @@ function orderTokens(text:any):string[]{
    that cannot fit on the screen is not shown at all. */
 function cleanOrder(tasks:any[]):any[]{
  const out:any[]=[];
- for(const t of tasks){
-  if(!t||(t.type!=='order'&&t.type!=='word-order')||!Array.isArray(t.words)){out.push(t);continue}
-  const words:string[]=(t.words as any[]).flatMap((w:any)=>orderTokens(w));
+ for(const task of tasks){
+  let card:any=task;
+  // The curriculum's own cards carry the book's punctuation on the word itself: "Papyrus."
+  // is a word, not a sentence, and the child should not be shown or asked to type the full stop.
+  if(card&&/^word-(teach|write|speech|use)$/.test(String(card.type))&&typeof card.text==='string'){
+   const w=orderTokens(card.text).join(' ');
+   card={...card,text:w,answer:typeof card.answer==='string'?orderTokens(card.answer).join(' '):card.answer};
+  }
+  if(!card||(card.type!=='order'&&card.type!=='word-order')||!Array.isArray(card.words)){out.push(card);continue}
+  const words:string[]=(card.words as any[]).flatMap((w:any)=>orderTokens(w));
   if(!words.length||words.length>14)continue;
-  out.push({...t,words,answer:(t.text?orderTokens(t.text):orderTokens(t.answer||'')).join(' ')});
+  out.push({...card,words,answer:(card.text?orderTokens(card.text):orderTokens(card.answer||'')).join(' ')});
  }
  return out;
 }
-/* The sentence under a word card is there to show the word at work. A sentence that does not
-   contain the word being taught teaches the child nothing about it, so the card shows none. */
 function contextFor(sentence:any,target:string):string|undefined{
  const s=String(sentence||'').trim();
  const w=String(target||'').trim();
@@ -66,7 +71,8 @@ export function teachingTasks(lessonId:string):any[][]{
   // a sentence item's word cards teach a word: the target comes from the unit's vocabulary and
   // the sentence is carried as context. Without a vocabulary the item keeps its own text.
   const target=(it.kind==='sentence'&&vocab.length)?vocab[i%vocab.length]:null;
-  const wordBase=target?{...base,text:target.en,answer:target.en,gloss:target.ar||it.ar,ar:target.ar||it.ar,context:contextFor(it.text,target.en)}:base;
+  const tgt=target?String(target.en).replace(EDGE_PUNCT,'').trim():'';
+  const wordBase=target?{...base,text:tgt,answer:tgt,gloss:target.ar||it.ar,ar:target.ar||it.ar,context:contextFor(it.text,tgt)}:base;
   // The flow he described, per word: Leo introduces it, the child writes it, the child says it,
   // then the next word starts. The choose card that used to sit between the intro and the rest is
   // gone: his four steps do not include it, and the one thing he said about it was no. A sentence
