@@ -154,20 +154,26 @@ for (let i = 0; i < 600; i++) {
   // that actually reaches a grade 6 child is the card that gets measured.
   // sampler: reports whatever the order card calls itself in this player, with geometry, so the
   // measurement is of the card a child sees rather than of the card I expect.
+  // sampler: reports the order card as this player builds it - any container holding the chips -
+  // with geometry, so the measurement is of the card a child sees rather than the card I expect.
+  // sampler: one dump of the card markup the first time a screen carries enough buttons to be an
+  // order card, so the class names come from the player rather than from my expectations.
+  // sampler: the order card's own classes, re-queried on every pass (a held reference goes stale
+  // across the player's re-render), with the track's height at whatever fill it is in now.
   const sample = await pg.evaluate(() => {
-    const named = [...document.querySelectorAll('[class*="bank"],[class*="track"]')].filter(e => e.getBoundingClientRect().width);
-    if (!named.length) return null;
-    const track = named.find(e => /track/.test(e.className)) || named[0];
-    const card = track.closest('[class*="card"]') || track.closest('.activity') || track.parentElement;
+    const track = document.querySelector('.tw-track');
+    if (!track || !track.getBoundingClientRect().width) return null;
+    const card = document.querySelector('.tw-card');
+    const word = card ? card.querySelector('.tw-word') : null;
     const cr = card.getBoundingClientRect(), tr = track.getBoundingClientRect();
-    const cs = getComputedStyle(card), ts = getComputedStyle(track);
-    return {classes: named.map(e => e.className).slice(0, 6), cardClass: card.className,
+    const wr = word ? word.getBoundingClientRect() : null;
+    return {placed: document.querySelectorAll('.tw-track .tw-w').length,
+      bankLeft: document.querySelectorAll('.tw-bank .tw-w').length,
       cardTop: Math.round(cr.top), cardBottom: Math.round(cr.bottom), cardH: Math.round(cr.height),
-      cardMaxH: cs.maxHeight, cardOverflow: cs.overflowY, cardDisplay: cs.display,
-      trackTop: Math.round(tr.top), trackBottom: Math.round(tr.bottom), trackH: Math.round(tr.height),
+      trackTop: Math.round(tr.top), trackH: Math.round(tr.height),
       trackScroll: Math.round(track.scrollHeight), trackClient: Math.round(track.clientHeight),
-      trackOverflow: ts.overflowY, trackFlex: ts.flex, chips: track.querySelectorAll('button').length,
-      viewH: innerHeight};
+      trackOverflow: getComputedStyle(track).overflowY,
+      wordTop: wr ? Math.round(wr.top) : null, wordBottom: wr ? Math.round(wr.bottom) : null, viewH: innerHeight};
   });
   if (sample) console.error('SAMPLE ' + JSON.stringify(sample));
   const onWriteCard = await pg.evaluate(() => !!document.querySelector('.c4-field'));
