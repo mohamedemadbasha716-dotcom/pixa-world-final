@@ -377,6 +377,25 @@ function c4FitText(){
    w.classList.remove('c4-clamp');w.style.fontSize='';
    var guard=0,size=base;
    while(card.scrollHeight>card.clientHeight+1&&size>floor&&guard++<90){size-=1;w.style.fontSize=size+'px'}
+   // the meaning is part of the card, not a footnote: if the card still does not fit, the gloss
+   // gives up size before anything is cut, and only then does it show fewer lines.
+   var gl=card.querySelector('.c4-gloss');
+   if(gl&&card.scrollHeight>card.clientHeight+1){
+    if(!gl.getAttribute('data-c4base')){gl.setAttribute('data-c4base',String(parseFloat(getComputedStyle(gl).fontSize)||0))}
+    var gbase=parseFloat(gl.getAttribute('data-c4base'))||0, gfloor=Math.max(11,Math.round(gbase*.62)), gsize=gbase, guard2=0;
+    while(card.scrollHeight>card.clientHeight+1&&gsize>gfloor&&guard2++<40){gsize-=1;gl.style.fontSize=gsize+'px'}
+    if(card.scrollHeight>card.clientHeight+1){gl.style.display='-webkit-box';gl.style.webkitBoxOrient='vertical';gl.style.overflow='hidden'}
+   }
+   // the skip link sits in the card's footer; if it hangs below the card's own box, the card is
+   // overflowing even when its scroll height says otherwise, so the same shrink applies.
+   var sk=card.querySelector('#tw-skip,#tw-wskip');
+   if(sk){
+    var guard3=0, gsize3=parseFloat(getComputedStyle(gl||w).fontSize)||base;
+    while(sk.getBoundingClientRect().bottom>card.getBoundingClientRect().bottom+1&&gsize3>Math.max(11,Math.round(base*.42))&&guard3++<60){
+      gsize3-=1;
+      if(gl) gl.style.fontSize=gsize3+'px'; else w.style.fontSize=gsize3+'px';
+    }
+   }
    if(card.scrollHeight>card.clientHeight+1){
     // still too tall at the readable floor: show fewer lines rather than clipping words mid-line
     w.classList.add('c4-clamp');
