@@ -412,8 +412,9 @@ for (let i = 0; i < 2400; i++) {
     if (placed && placed.order && placed.order.length) {
       for (const word of placed.order) {
         const hit = await pg.evaluate(w => {
+          const norm = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}']+/gu, '');
           const chip = [...document.querySelectorAll('.tw-bank .tw-w')]
-            .find(c => !c.disabled && c.textContent.trim() === w);
+            .find(c => !c.disabled && norm(c.textContent) === norm(w));
           if (!chip) return false;
           chip.click(); return true;
         }, word);
