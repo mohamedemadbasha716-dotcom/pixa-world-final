@@ -341,13 +341,16 @@ function c4WordCard(o){
 }
 function c4WriteCard(o){
   o=o||{};
+  // A sentence is not a word: the card asks for what it is actually asking for, so a child reading
+  // «اكتب الكلمة» over a fifteen-word sentence is not told to do something impossible.
+  var label=/\s/.test(String(o.word||'').trim())?'اكتب الجملة':'اكتب الكلمة';
   return '<div class="c4 c4-write" data-card="write">'
-   +'<div class="c4-chip">اكتب الكلمة</div>'
+   +'<div class="c4-chip">'+label+'</div>'
    // The answer used to sit inside the writing box as a faint ghost: unreadable as a hint and, when
    // it was readable, the answer itself sitting where the child is meant to write. It is gone; the
    // card already prints the sentence on the panel beside it.
    +'<div class="c4-field" id="c4-field">'
-   +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
+   +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="'+label+'"'+(o.locked?' disabled':'')+'></div>'
    +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
    +'<div class="c4-foot">'+(o.feedback||'')+'<button class="c4-skip" id="tw-wskip" hidden>تخطّي التدريب، من غير نقاط</button></div>'
    +'</div>';
