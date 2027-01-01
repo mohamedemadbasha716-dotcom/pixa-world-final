@@ -160,7 +160,18 @@ for (let i = 0; i < 600; i++) {
 
   // a sentence-order card: measure it before anything else, because fitting the viewport is
   // what a child needs and it is the one card shape that can grow without bound.
-  const orderCard = await pg.evaluate(() => {
+  const orderCard = await pg.evaluate(async () => {
+    // measure only after layout settles: a card caught mid-render reports a height it never had,
+    // which is exactly how a false overflow flag gets raised. Wait for two frames, then require
+    // the height to be unchanged across two more before trusting it.
+    const wait = () => new Promise(r => requestAnimationFrame(() => r()));
+    const h = el => Math.round(el.getBoundingClientRect().height);
+    const bank0 = document.querySelector('.tw-bank');
+    if (bank0) {
+      let a = 0, b = -1, tries = 0;
+      const el = document.querySelector('.tw-card') || bank0;
+      while (a !== b && tries < 12) { a = h(el); await wait(); await wait(); b = h(el); tries++; }
+    }
     const bank = document.querySelector('.tw-bank');
     if (!bank || !bank.getBoundingClientRect().width) return null;
     const card = document.querySelector('.tw-card') || bank.closest('div');
