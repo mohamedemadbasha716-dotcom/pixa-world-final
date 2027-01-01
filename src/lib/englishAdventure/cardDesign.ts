@@ -42,7 +42,7 @@ export const CARD4 = {
   chipColor: '#6B4A18',
   fieldBorder: 'rgba(210,168,99,.75)',
   fieldFill: 'rgba(255,255,255,.055)',
-  ghost: 'rgba(255,255,255,.09)',
+  ghost: 'rgba(226,214,255,.34)',   // a hint the child can actually read, still clearly not typed text
   checkBg: '#3FBF44',
   checkEdge: '#2E9A33',
   // the choosing card
@@ -143,7 +143,9 @@ export const CARD4_CSS = `
 @keyframes c4Wave{0%,3%{opacity:0}4%,36%{opacity:1}37%,100%{opacity:0}}
 
 .c4-word,.c4-gloss,.c4-actions{flex:0 0 auto}
-.c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;
+.c4-word{font-weight:900;color:${CARD4.wordColor};line-height:1;letter-spacing:-.5px;}
+.c4-word.c4-clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:5;overflow:hidden;text-overflow:ellipsis;line-height:1.06}
+.c4-word{
  text-shadow:0 2px 10px rgba(0,0,0,.55);margin-top:1%}
 .c4-gloss{font-weight:800;color:${CARD4.glossColor};line-height:1.3;margin-top:1.5%}
 .c4-actions{display:flex;align-items:center;justify-content:center;gap:6%;
@@ -312,7 +314,7 @@ function c4Fit(){
   var rr=row.getBoundingClientRect();
   row.dataset.c4dy=String(Math.round(top+margin+(avail-h)/2-rr.top));
   c4Sheet();
-  if(!window.__c4fitOn){window.__c4fitOn=1;window.addEventListener('resize',function(){c4Fit()});window.addEventListener('orientationchange',function(){setTimeout(c4Fit,120)})}
+  if(!window.__c4fitOn){window.__c4fitOn=1;window.addEventListener('resize',function(){c4Fit();c4FitText()});window.addEventListener('orientationchange',function(){setTimeout(c4Fit,120)})}
  }catch(e){}
 }
 function c4Sheet(){try{var vv=window.visualViewport;if(!vv)return;var apply=function(){try{var row=document.querySelector('.c4-row');if(!row)return;var card=document.querySelector('.c4-write');var lift=0;if(card){var r=card.getBoundingClientRect();var visible=vv.height+vv.offsetTop;var hidden=window.innerHeight-visible;if(hidden>60){var over=r.bottom-(visible-8);if(over>0)lift=over}}var dy=parseInt(row.dataset.c4dy||'0',10)||0;row.style.setProperty('--c4shift',Math.round(dy-lift)+'px')}catch(e){}};vv.addEventListener('resize',apply);vv.addEventListener('scroll',apply);setTimeout(apply,0)}catch(e){}}
@@ -338,7 +340,10 @@ function c4WriteCard(o){
   o=o||{};
   return '<div class="c4 c4-write" data-card="write">'
    +'<div class="c4-chip">اكتب الكلمة</div>'
-   +'<div class="c4-field" id="c4-field"><span class="c4-ghost" aria-hidden="true" dir="ltr">'+(o.word||'')+'</span>'
+   // The answer used to sit inside the writing box as a faint ghost: unreadable as a hint and, when
+   // it was readable, the answer itself sitting where the child is meant to write. It is gone; the
+   // card already prints the sentence on the panel beside it.
+   +'<div class="c4-field" id="c4-field">'
    +'<input id="tw-in" autocomplete="off" autocapitalize="off" spellcheck="false" lang="en" dir="ltr" aria-label="اكتب الكلمة"'+(o.locked?' disabled':'')+'></div>'
    +'<button class="c4-check" id="tw-check" disabled>تحقق '+C4_CHECK+'</button>'
    +'<div class="c4-foot">'+(o.feedback||'')+'<button class="c4-skip" id="tw-wskip" hidden>تخطّي التدريب، من غير نقاط</button></div>'
@@ -346,8 +351,32 @@ function c4WriteCard(o){
 }
 function c4Pair(o){
   o=o||{};
-  setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);
+  setTimeout(c4Fit,0);setTimeout(c4FitText,0);setTimeout(c4Skeleton,0);
   return '<div class="c4-row c4-row-pair">'+c4WordCard({word:o.word,gloss:o.gloss,withWord:true})+c4WriteCard({word:o.word,locked:o.locked,feedback:o.feedback})+'</div>';
 }
-function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
+
+/* A sentence is one thing to read, so it has to fit the panel it is printed on. The card's height
+   is measured by c4Fit; the type inside it is not. This shrinks the line until it fits, stops at a
+   floor that stays readable, and only then shortens what is shown with an ellipsis - a card that
+   clips the last words of a sentence teaches a child the wrong sentence. */
+function c4FitText(){
+ try{
+  [].forEach.call(document.querySelectorAll('.c4'),function(card){
+   var w=card.querySelector('.c4-word');if(!w)return;
+   if(!w.getAttribute('data-c4base')){w.setAttribute('data-c4base',String(parseFloat(getComputedStyle(w).fontSize)||0))}
+   var base=parseFloat(w.getAttribute('data-c4base'))||0;if(!base)return;
+   var floor=Math.max(15,Math.round(base*.42));
+   w.classList.remove('c4-clamp');w.style.fontSize='';
+   var guard=0,size=base;
+   while(card.scrollHeight>card.clientHeight+1&&size>floor&&guard++<90){size-=1;w.style.fontSize=size+'px'}
+   if(card.scrollHeight>card.clientHeight+1){
+    // still too tall at the readable floor: show fewer lines rather than clipping words mid-line
+    w.classList.add('c4-clamp');
+    for(var n=5;n>=1&&card.scrollHeight>card.clientHeight+1;n--){w.style.webkitLineClamp=String(n)}
+   }
+  });
+ }catch(e){}
+}
+try{window.c4Fit=c4Fit;window.c4FitText=c4FitText}catch(e){}
+function c4Single(o){setTimeout(c4Fit,0);setTimeout(c4FitText,0);setTimeout(c4Skeleton,0);return '<div class="c4-row">'+c4WordCard(o)+'</div>'}
 `;

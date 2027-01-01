@@ -124,6 +124,25 @@ for (let i = 0; i < 600; i++) {
   if (Date.now() > DEADLINE) { timedOut = true; break; }
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
+  if (process.env.WORD_STOP && s.words.toLowerCase().includes(process.env.WORD_STOP.toLowerCase())) {
+    const fit = await pg.evaluate(() => {
+      const card = document.querySelector('.c4');
+      const w = card ? card.querySelector('.c4-word') : null;
+      if (!card || !w) return null;
+      const r = card.getBoundingClientRect(), wr = w.getBoundingClientRect();
+      return {cardTop: Math.round(r.top), cardBottom: Math.round(r.bottom), cardH: Math.round(r.height),
+        scrollH: card.scrollHeight, clientH: card.clientHeight,
+        overflow: card.scrollHeight > card.clientHeight + 1,
+        fontPx: Math.round(parseFloat(getComputedStyle(w).fontSize)),
+        wordTop: Math.round(wr.top), wordBottom: Math.round(wr.bottom), viewH: innerHeight,
+        clamp: w.classList.contains('c4-clamp'), text: w.textContent.trim().slice(0, 60)};
+    });
+    console.error('WORDFIT ' + JSON.stringify(fit));
+    await pg.screenshot({path: `/downloads/writefit-${lesson}-${size}.png`});
+    stoppedAt = 'word stop: ' + s.words.slice(0, 40);
+    await flush('word-stop');
+    break;
+  }
   sameKey = s.key === lastKey ? sameKey + 1 : 0;
   if (sameKey >= 2) {
     // a card that will not move and offers the app's own skip: take it, with a real click,
