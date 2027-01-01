@@ -175,12 +175,15 @@ for (let i = 0; i < 600; i++) {
       trackOverflow: getComputedStyle(track).overflowY,
       cardScrollTop: Math.round(card.scrollTop), cardClientH: Math.round(card.clientHeight), cardScrollH: Math.round(card.scrollHeight),
       bankH: Math.round((document.querySelector('.tw-bank')||{getBoundingClientRect:()=>({height:0})}).getBoundingClientRect().height),
+      feedback: (()=>{const f=document.querySelector('.tw-fb');return f?f.textContent.trim().slice(0,40):null})(),
+      taskId: (()=>{const t=document.querySelector('[data-task-id],[data-task]');return t?t.getAttribute('data-task-id')||t.getAttribute('data-task'):null})(),
       checkVisible: (()=>{const b=[...document.querySelectorAll('button')].find(x=>/تحقق/.test(x.textContent||''));if(!b)return null;const r=b.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom)};})(),
       wordTop: wr ? Math.round(wr.top) : null, wordBottom: wr ? Math.round(wr.bottom) : null, viewH: innerHeight};
   });
   if (sample) console.error('SAMPLE ' + JSON.stringify(sample));
   if (sample && sample.placed >= 13 && !globalThis.__shot) { globalThis.__shot = 1; await pg.screenshot({path: `/downloads/order-full-${size}.png`}); }
   if (sample && sample.placed >= 3 && sample.placed <= 5 && !globalThis.__shotMid) { globalThis.__shotMid = 1; await pg.screenshot({path: `/downloads/order-mid-${size}.png`}); }
+  if (sample && sample.placed === 0 && sample.bankLeft > 0 && !globalThis.__shotFresh) { globalThis.__shotFresh = 1; await pg.screenshot({path: `/downloads/order-fresh-${size}.png`}); }
   const onWriteCard = await pg.evaluate(() => !!document.querySelector('.c4-field'));
   if (onWriteCard) {
     const w = await pg.evaluate(() => {
