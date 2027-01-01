@@ -547,7 +547,11 @@ const plays = await pg.evaluate(() => window.__plays);
 const filePlays = plays.filter(p => p.kind === 'file');
 const blobPlays = plays.filter(p => p.kind === 'blob');
 const nonePlays = plays.filter(p => p.kind === 'none');
-const blocked = plays.filter(p => p.ok === false);
+// A play() that the browser refuses because the page has not been clicked yet is the harness's own
+// autoplay policy, not a missing sound: the file was fetched and the element was ready. Those are
+// counted apart and never fail the walk; only a real fetch/decoder failure does.
+const refused = plays.filter(p => p.ok === false && /NotAllowedError|didn't interact/i.test(String(p.err || '')));
+const blocked = plays.filter(p => p.ok === false && !refused.includes(p));
 const silentStages = stages.filter(s => s.plays === 0 && !s.spoken);
 const silent = silentStages.map(s => `${s.card}:${s.words}`.slice(0, 40));
 // a stage with no sound is only a fault when the card asked for a line and got nothing back
@@ -563,7 +567,7 @@ const res = {
   deviceVoiceStages: stages.filter(s => !s.plays && s.spoken).length,
   stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length, silentDetail,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
-  blocked: blocked.length, blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
+  blocked: blocked.length, autoplayRefused: refused.length, autoplayRefusedFiles: [...new Set(refused.map(p => p.src || '(no src)'))].slice(0, 8), blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
   ttsKeys: [...new Set(tts)].slice(0, 6),
   voiceTake: voice.filter(v => v.startsWith('[voice] take')).length,
   voiceRoute: voice.filter(v => v.startsWith('[voice] route')).length,

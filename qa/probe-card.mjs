@@ -8,6 +8,17 @@ const STAGE=process.env.STAGE||'176';
 const br=await chromium.launch();
 const ctx=await br.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'});
 const pg=await ctx.newPage();
+pg.on('console', m=>{ const t=m.text(); if(t.startsWith('PLAYSRC ')||t.startsWith('PLAYERR ')) console.log(t.slice(0,700)); });
+pg.on('request', r=>{ const u=r.url(); if(/\.mp3/.test(u)) console.log('MP3 '+u.replace(BASE,'')); });
+await pg.addInitScript(()=>{
+  const pl=HTMLMediaElement.prototype.play;
+  HTMLMediaElement.prototype.play=function(){
+    try{ console.log('PLAYSRC '+String(this.src||'')+' :: '+String((new Error()).stack||'').split('\n').slice(1,4).join(' | ')); }catch(e){}
+    const r=pl.apply(this,arguments);
+    try{ r.catch(e=>console.log('PLAYERR '+String(this.src||'')+' '+e.name+' '+e.message)); }catch(e){}
+    return r;
+  };
+});
 await pg.route(/\/lesson\?/, async route=>{
   try{
     const res=await route.fetch(); const j=await res.json();
