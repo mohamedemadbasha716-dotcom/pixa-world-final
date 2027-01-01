@@ -324,10 +324,25 @@ for (let i = 0; i < 600; i++) {
       const chips = [...document.querySelectorAll('.tw-bank .tw-w')];
       if (!chips.length) return null;
       const texts = chips.map(c => c.textContent.trim());
-      let start = texts.findIndex(t => /^[A-Z]/.test(t));
-      if (start < 0) start = 0;
+      // the sentence the card asks for, when the card prints it: a two-sentence card defeats the
+      // capital-letter guess, so order the chips to match the printed sentence first.
+      const word = document.querySelector('.tw-card .tw-word');
+      const printed = (word ? word.textContent : '').trim().split(/\s+/)
+        .map(w => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '')).filter(Boolean);
       const order = [];
-      for (let i = 0; i < texts.length; i++) order.push(chips[(start + i) % chips.length]);
+      if (printed.length === texts.length) {
+        const left = texts.map((t, i) => i);
+        for (const p of printed) {
+          const at = left.findIndex(i => texts[i].toLowerCase() === p.toLowerCase());
+          if (at < 0) { order.length = 0; break; }
+          order.push(chips[left[at]]); left.splice(at, 1);
+        }
+      }
+      if (!order.length) {
+        let start = texts.findIndex(t => /^[A-Z]/.test(t));
+        if (start < 0) start = 0;
+        for (let i = 0; i < texts.length; i++) order.push(chips[(start + i) % chips.length]);
+      }
       order.forEach(c => { try { c.click(); } catch (e) {} });
       return {order: order.map(c => c.textContent.trim())};
     });
