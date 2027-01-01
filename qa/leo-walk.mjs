@@ -271,6 +271,9 @@ for (let i = 0; i < 600; i++) {
       placed: document.querySelectorAll('.tw-track .tw-w').length,
       rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
       cardScrollH: card.scrollHeight, mainScrollH: mainEl ? mainEl.scrollHeight : 0,
+      wordTop: (()=>{const w=card.querySelector('.tw-word');return w?Math.round(w.getBoundingClientRect().top):null})(),
+      rowTop: (()=>{const r=card.querySelector('.tw-row');return r?Math.round(r.getBoundingClientRect().top):null})(),
+      rowScroll: (()=>{const r=card.querySelector('.tw-row');return r?Math.round(r.scrollHeight):null})(),
       viewH: innerHeight, docScrollH: document.documentElement.scrollHeight,
       mainOverflow: mainEl ? getComputedStyle(mainEl).overflowY : '',
       bodyOverflow: getComputedStyle(document.body).overflowY};
