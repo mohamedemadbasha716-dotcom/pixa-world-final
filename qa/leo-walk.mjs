@@ -567,7 +567,7 @@ const res = {
   deviceVoiceStages: stages.filter(s => !s.plays && s.spoken).length,
   stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length, silentDetail,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
-  blocked: blocked.length, autoplayRefused: refused.length, autoplayRefusedFiles: [...new Set(refused.map(p => p.src || '(no src)'))].slice(0, 8), blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
+  blocked: blocked.length, blockedWhy: blocked.slice(0, 6).map(p => (p.src || '(no src)') + ' :: ' + String(p.err || 'no error text')), autoplayRefused: refused.length, autoplayRefusedFiles: [...new Set(refused.map(p => p.src || '(no src)'))].slice(0, 8), blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
   ttsKeys: [...new Set(tts)].slice(0, 6),
   voiceTake: voice.filter(v => v.startsWith('[voice] take')).length,
   voiceRoute: voice.filter(v => v.startsWith('[voice] route')).length,
