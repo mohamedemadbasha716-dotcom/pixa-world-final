@@ -148,6 +148,14 @@ for (let i = 0; i < 600; i++) {
   if (Date.now() > DEADLINE) { timedOut = true; break; }
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
+  // a speech card needs a microphone, which a headless browser does not have; the card offers its
+  // own skip for exactly this case, so take it and keep walking.
+  const skippedMic = await pg.evaluate(() => {
+    const b = document.querySelector('#tw-wskip, .tw-skip, [id$="wskip"]');
+    if (!b || b.hidden || !b.getBoundingClientRect().width) return false;
+    b.click(); return true;
+  });
+  if (skippedMic) { steps++; await pg.waitForTimeout(350); continue; }
   // sampler: an order card is measured on every pass, whichever branch handles it, so a card the
   // driver advances without recognising still reports where its sentence sits while the track fills.
   // sampler: measures whichever order card family this player renders, on every pass, so the card
