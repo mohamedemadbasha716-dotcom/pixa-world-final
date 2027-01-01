@@ -17,6 +17,13 @@ import {allLessons} from './curriculum.server.js';
  * A word-level card teaches a word: when an item is a sentence, the card takes its target from
  * here and the sentence stays on the card as context, never as the answer key.
  */
+/* A separator sits at the edge of a word. An apostrophe inside one is spelling: "I'm" is one
+   word and stays whole, so the chips and the accepted answer are built by the same rule and can
+   always be assembled into each other. */
+const EDGE_PUNCT=/^[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026\u2018\u2019\u201C\u201D\u2013\u2014\u2015-]+|[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026\u2018\u2019\u201C\u201D\u2013\u2014\u2015-]+$/g;
+function orderTokens(text:any):string[]{
+ return String(text).trim().split(/\s+/).map((w:string)=>w.replace(EDGE_PUNCT,'')).filter(Boolean);
+}
 function lessonVocab(lessonId:string):{en:string;ar:string}[]{
  const lesson:any=(allLessons as any[]).find((l:any)=>l.id===lessonId);
  const out:{en:string;ar:string}[]=[];
@@ -46,8 +53,8 @@ export function teachingTasks(lessonId:string):any[][]{
   // A sentence long enough to need more than fourteen chips cannot be arranged on a card a child
   // can see: the track wraps, the card grows past the screen and the head of the sentence leaves
   // the frame. Those sentences keep their listen, write and say cards and skip the arrangement.
-  const orderChips=String(it.text).replace(/[.,!?;:\u060C\u061B\u061F()\[\]\u2026"'\u2018\u2019\u201C\u201D\u2013\u2014]/g,'').trim().split(/\s+/).filter(Boolean).length;
-  if(it.kind==='sentence'&&orderChips<=14)cards.push({...base,id:'learn:'+i+':use',type:'word-order',prompt:'رتّب الجملة.',answer:String(it.text).replace(/[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026-]/g,' ').replace(/\s+/g,' ').trim(),words:(()=>{const w=String(it.text).replace(/[.,!?;:\u060C\u061B\u061F()\[\]\u2026"'\u2018\u2019\u201C\u201D\u2013\u2014]/g,'').trim().split(/\s+/);const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()});
+  const orderWords=orderTokens(it.text);
+  if(it.kind==='sentence'&&orderWords.length<=14)cards.push({...base,id:'learn:'+i+':use',type:'word-order',prompt:'رتّب الجملة.',answer:orderWords.join(' '),words:(()=>{const w=orderWords;const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()});
   cards.push({...wordBase,id:'learn:'+i+':write',type:'word-write',prompt:'Type the word.'});
   /* The third card of a word, the one he drew: the word he has just written, its meaning and
      two other words of the lesson, and nothing to press but the answer. It comes back at his
