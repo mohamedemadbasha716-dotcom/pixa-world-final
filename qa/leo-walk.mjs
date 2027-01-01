@@ -20,6 +20,16 @@ const pg = await ctx.newPage();
 
 await pg.addInitScript(() => {
   window.__plays = [];
+  // the device voice is audible to a child but never touches an audio element, so it is counted
+  // separately: a card that spoke through it is not silent, and calling it silent is a false alarm.
+  window.__spoken = [];
+  try {
+    const sp = window.speechSynthesis;
+    if (sp) {
+      const orig = sp.speak.bind(sp);
+      sp.speak = function (u) { window.__spoken.push(String(u && u.text || '').slice(0, 80)); return orig(u); };
+    }
+  } catch (e) {}
   const p = HTMLMediaElement.prototype.play;
   HTMLMediaElement.prototype.play = function () {
     const el = this;
@@ -116,6 +126,13 @@ const forwardCache = new Map();   // card type -> control that moved it
 const flush = async (why) => {
   if (!cur) return;
   cur.plays = (await pg.evaluate(() => window.__plays.length)) - cur.playStart;
+  const spokenNow = await pg.evaluate(() => (window.__spoken || []).length);
+  cur.spoken = spokenNow - (cur.spokenStart || 0);
+  cur.spokenStart = spokenNow;
+  cur.voice = voice.length - (cur.voiceStart || 0);
+  cur.tts = tts.length - (cur.ttsStart || 0);
+  cur.voiceLines = voice.slice(cur.voiceStart || 0).map(v => v.slice(0, 90));
+  cur.ttsLines = tts.slice(cur.ttsStart || 0).map(v => v.slice(0, 90));
   cur.endedBy = why;
   stages.push(cur);
   cur = null;
@@ -126,6 +143,16 @@ for (let i = 0; i < 600; i++) {
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
   const onWriteCard = await pg.evaluate(() => !!document.querySelector('.c4-field'));
+  if (onWriteCard) {
+    const w = await pg.evaluate(() => {
+      const f = document.querySelector('.c4-field');
+      const card = f ? f.closest('.c4') : null;
+      const word = document.querySelector('.c4-word');
+      return {field: !!f, cls: card ? card.className : '', word: word ? word.textContent.trim().slice(0, 60) : '',
+        input: f ? !!f.querySelector('input') : false};
+    });
+    console.error('WRITECARD ' + JSON.stringify(w));
+  }
   if (process.env.WORD_STOP && s.words.toLowerCase().includes(process.env.WORD_STOP.toLowerCase()) && (!process.env.WORD_STOP_WRITE || onWriteCard)) {
     const fit = await pg.evaluate(() => {
       const card = document.querySelector('.c4');
@@ -166,7 +193,10 @@ for (let i = 0; i < 600; i++) {
   }
   if (s.key !== lastKey) {
     await flush('card-change');
-    cur = {key: s.key, card: s.card, words: s.words, playStart: s.plays, plays: 0, at: steps};
+    const spokenNow = await pg.evaluate(() => (window.__spoken || []).length);
+    cur = {key: s.key, card: s.card, words: s.words, playStart: s.plays, plays: 0, at: steps,
+      voiceStart: voice.length, ttsStart: tts.length, order: stages.length,
+      spokenStart: spokenNow};
     lastKey = s.key;
     console.error(`step ${steps} card=${s.card} words="${s.words}"`);
     await pg.waitForTimeout(700);   // let the stage line and the take fire on their own
@@ -206,7 +236,10 @@ for (let i = 0; i < 600; i++) {
     const card = document.querySelector('.tw-card') || bank.closest('div');
     const r = card.getBoundingClientRect();
     const mainEl = document.querySelector('#main');
-    return {words: [...document.querySelectorAll('.tw-w')].map(b => b.textContent.trim()),
+    // the bank holds the words still to place; the track holds the ones already placed. Counting
+    // both reads as every word twice, which is a measurement fault, not a card fault.
+    return {words: [...document.querySelectorAll('.tw-bank .tw-w')].map(b => b.textContent.trim()),
+      placed: document.querySelectorAll('.tw-track .tw-w').length,
       rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
       cardScrollH: card.scrollHeight, mainScrollH: mainEl ? mainEl.scrollHeight : 0,
       viewH: innerHeight, docScrollH: document.documentElement.scrollHeight,
@@ -358,7 +391,11 @@ const filePlays = plays.filter(p => p.kind === 'file');
 const blobPlays = plays.filter(p => p.kind === 'blob');
 const nonePlays = plays.filter(p => p.kind === 'none');
 const blocked = plays.filter(p => p.ok === false);
-const silent = stages.filter(s => s.plays === 0).map(s => `${s.card}:${s.words}`.slice(0, 40));
+const silentStages = stages.filter(s => s.plays === 0 && !s.spoken);
+const silent = silentStages.map(s => `${s.card}:${s.words}`.slice(0, 40));
+// a stage with no sound is only a fault when the card asked for a line and got nothing back
+const silentDetail = silentStages.map(s => ({screen: s.order + 1, card: s.card, text: (s.words || '').slice(0, 60),
+  askedVoice: s.voice || 0, askedRoute: s.tts || 0, deviceVoice: s.spoken || 0, voiceLines: s.voiceLines || [], ttsLines: s.ttsLines || []}));
 const finished = (await snap()).finished;
 
 await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
@@ -366,7 +403,8 @@ await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
 const res = {
   lesson, size, finished, timedOut, steps, probes, skipped,
   listenSkipped, stoppedAt, orderSolved, orderCards, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
-  stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length,
+  deviceVoiceStages: stages.filter(s => !s.plays && s.spoken).length,
+  stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length, silentDetail,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
   blocked: blocked.length, blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
   ttsKeys: [...new Set(tts)].slice(0, 6),
