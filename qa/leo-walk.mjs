@@ -10,7 +10,8 @@ const BASE = process.env.BASE || 'http://127.0.0.1:3112';
 const lesson = process.argv[2] || 'g1u1l1';
 const size = process.argv[3] || '1280x720';
 const [w, h] = size.split('x').map(Number);
-const PLAY = `${BASE}/api/u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e/play?practice=1&map=1&identity=1&lesson=${lesson}`;
+const DEMO = process.env.DEMO || 'u1demo-8oq2qr59mdonzukdarklfywxu41knmocaa4e';
+const PLAY = process.env.PLAY_URL || `${BASE}/api/${DEMO}/play?practice=1&map=1&identity=1&lesson=${lesson}`;
 const DEADLINE = Date.now() + Number(process.env.WALK_MS || 95000);
 
 const br = await chromium.launch();
@@ -106,6 +107,8 @@ const clickControl = async (c) => {
 const stages = [];
 let cur = null, steps = 0, timedOut = false, skipped = 0, probes = 0, listenSkipped = 0, stoppedAt = '';
 const answers = new Map();
+const orderCards = [];
+let sameKey = 0, optTry = 0;
 let lastKey = '';
 const forwardCache = new Map();   // card type -> control that moved it
 
@@ -121,6 +124,17 @@ for (let i = 0; i < 600; i++) {
   if (Date.now() > DEADLINE) { timedOut = true; break; }
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
+  sameKey = s.key === lastKey ? sameKey + 1 : 0;
+  if (process.env.FORCE === '1' && sameKey >= 3) {
+    // a card that will not move: try its options in turn, the way a child would
+    const tried = await pg.evaluate(n => {
+      const o = [...document.querySelectorAll('.c4-opt')].filter(e => e.getBoundingClientRect().width > 0);
+      if (!o.length) return false;
+      o[n % o.length].click();
+      return true;
+    }, optTry++);
+    if (tried) { sameKey = 0; steps++; await pg.waitForTimeout(800); continue; }
+  }
   if (s.key !== lastKey) {
     await flush('card-change');
     cur = {key: s.key, card: s.card, words: s.words, playStart: s.plays, plays: 0, at: steps};
@@ -142,6 +156,32 @@ for (let i = 0; i < 600; i++) {
       return true;
     }, answer);
     if (filled) { steps++; await pg.waitForTimeout(400); continue; }
+  }
+
+  // a sentence-order card: measure it before anything else, because fitting the viewport is
+  // what a child needs and it is the one card shape that can grow without bound.
+  const orderCard = await pg.evaluate(() => {
+    const bank = document.querySelector('.tw-bank');
+    if (!bank || !bank.getBoundingClientRect().width) return null;
+    const card = document.querySelector('.tw-card') || bank.closest('div');
+    const r = card.getBoundingClientRect();
+    const mainEl = document.querySelector('#main');
+    return {words: [...document.querySelectorAll('.tw-w')].map(b => b.textContent.trim()),
+      rect: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)],
+      cardScrollH: card.scrollHeight, mainScrollH: mainEl ? mainEl.scrollHeight : 0,
+      viewH: innerHeight, docScrollH: document.documentElement.scrollHeight,
+      mainOverflow: mainEl ? getComputedStyle(mainEl).overflowY : '',
+      bodyOverflow: getComputedStyle(document.body).overflowY};
+  });
+  if (orderCard) {
+    orderCards.push(orderCard);
+    console.error('ORDER ' + JSON.stringify(orderCard));
+    await pg.screenshot({path: `/downloads/order-${lesson}-${size}-${orderCards.length}.png`});
+    if (process.env.ORDER_STOP && orderCard.words.join(' ').toLowerCase().includes(process.env.ORDER_STOP)) {
+      stoppedAt = 'order card target reached';
+      await flush('order-target');
+      break;
+    }
   }
 
   // an options card: answer it from what the card itself shows or says, never by guessing.
@@ -200,6 +240,11 @@ for (let i = 0; i < 600; i++) {
     listenSkipped++;
     let left = false;
     try { await pg.locator('#tw-skip').first().click({timeout: 2000}); left = true; } catch {}
+    if (!left && process.env.FORCE === '1') {
+      // reaching a later screen for a layout measurement, not judging this card: press on.
+      try { await pg.locator('.c4-opt').first().click({timeout: 2000}); } catch {}
+      steps++; await pg.waitForTimeout(700); continue;
+    }
     if (!left) { stoppedAt = 'options card with no readable answer (gloss="' + answered.gloss + '" opts=' + JSON.stringify(answered.opts) + ' recent=' + JSON.stringify(answered.recent) + ')'; await flush('unanswerable'); break; }
     steps++; await pg.waitForTimeout(700); continue;
   }
@@ -239,7 +284,7 @@ await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
 
 const res = {
   lesson, size, finished, timedOut, steps, probes, skipped,
-  listenSkipped, stoppedAt, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
+  listenSkipped, stoppedAt, orderCards, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
   stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
   blocked: blocked.length, blockedFiles: [...new Set(blocked.map(p => p.src || '(no src)'))].slice(0, 8), ttsCalls: tts.length,
