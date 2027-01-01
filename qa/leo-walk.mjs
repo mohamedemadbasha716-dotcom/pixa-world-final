@@ -125,7 +125,8 @@ for (let i = 0; i < 600; i++) {
   if (Date.now() > DEADLINE) { timedOut = true; break; }
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
-  if (process.env.WORD_STOP && s.words.toLowerCase().includes(process.env.WORD_STOP.toLowerCase())) {
+  const onWriteCard = await pg.evaluate(() => !!document.querySelector('.c4-field'));
+  if (process.env.WORD_STOP && s.words.toLowerCase().includes(process.env.WORD_STOP.toLowerCase()) && (!process.env.WORD_STOP_WRITE || onWriteCard)) {
     const fit = await pg.evaluate(() => {
       const card = document.querySelector('.c4');
       const w = card ? card.querySelector('.c4-word') : null;
