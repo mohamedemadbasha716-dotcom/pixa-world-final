@@ -222,9 +222,14 @@ for (let i = 0; i < 600; i++) {
     // input handling on every card, which is why the phone walk sat on the write card.
     let filled = false;
     try {
-      const box = pg.locator('input[type=text], input:not([type]), textarea').first();
-      await box.fill('');
-      await box.type(answer, {delay: 12});
+      const box = pg.locator('.c4-field input:visible, .c4-field textarea:visible, .c4-field input, .c4-field textarea').first();
+      // tapping the field first re-renders the card and the element goes stale; fill alone is what
+      // worked when the same card was answered by hand.
+      await box.fill('', {timeout: 2500});
+      // type through the keyboard once the field has focus: a covered field rejects fill on touch
+      await pg.keyboard.type(answer, {delay: 15});
+      const got = await box.inputValue().catch(() => '');
+      if (!got) { await box.type(answer, {delay: 15}); }
       filled = true;
     } catch (e) {
       filled = await pg.evaluate(a => {
@@ -407,9 +412,13 @@ for (let i = 0; i < 600; i++) {
   }
   if (process.env.DEBUG_STUCK === '1' && sameKey >= 1) {
     const st = await pg.evaluate(() => {
-      const i = [...document.querySelectorAll('input')].filter(e => e.getBoundingClientRect().width > 0)[0];
       const c = document.querySelector('#tw-check');
-      return {val: i ? i.value : null, check: c ? [Math.round(c.getBoundingClientRect().x), Math.round(c.getBoundingClientRect().y), c.disabled] : null,
+      return {inputs: [...document.querySelectorAll('input, textarea')].map(e => {
+          const r = e.getBoundingClientRect();
+          return {cls: (e.className || '').toString().slice(0, 24), type: e.type, val: e.value,
+            box: [Math.round(r.x), Math.round(r.y), Math.round(r.width), Math.round(r.height)], disabled: e.disabled};
+        }),
+        check: c ? [Math.round(c.getBoundingClientRect().x), Math.round(c.getBoundingClientRect().y), c.disabled] : null,
         word: document.querySelector('.c4-word') ? document.querySelector('.c4-word').textContent.trim().slice(0, 20) : ''};
     });
     console.error('STUCK ' + JSON.stringify(st) + ' tried=' + JSON.stringify(list.map(c => c.id || c.t).slice(0, 6)));
