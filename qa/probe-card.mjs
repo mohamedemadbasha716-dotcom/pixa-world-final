@@ -36,9 +36,11 @@ const dump=async(tag)=>{
     chips:[...document.querySelectorAll('.tw-bank .tw-w')].map(e=>e.textContent.trim()),
     fb:(document.querySelector('.tw-fb')||{}).textContent?.trim().slice(0,90)||null,
     btns:[...document.querySelectorAll('button')].filter(b=>b.getBoundingClientRect().width>0).map(b=>(b.id||b.className||'')+':'+(b.textContent||'').trim().slice(0,16)),
+    stage:window.__stage||null,
     head:document.body.innerText.replace(/\s+/g,' ').slice(0,140)}));
   console.log(tag+' '+JSON.stringify(d)); return d;
 };
+await pg.addInitScript(()=>{window.__stage=null;window.addEventListener('message',e=>{const d=e&&e.data;if(d&&d.type==='pixa-stage'&&typeof d.index==='number'&&typeof d.total==='number'){window.__stage={index:d.index,total:d.total};}});});
 await pg.goto(`${BASE}/api/${DEMO}/play?practice=1&map=6&identity=1&lesson=${LESSON}`,{waitUntil:'domcontentloaded',timeout:120000});
 await pg.waitForTimeout(4000);
 const started=await pg.evaluate(()=>{const b=document.querySelector('#start')||[...document.querySelectorAll('button')].find(x=>/ابدأ المغامرة/.test(x.textContent||''));if(b){b.click();return true}return false});
