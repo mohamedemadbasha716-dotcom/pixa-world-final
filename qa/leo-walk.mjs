@@ -404,9 +404,23 @@ for (let i = 0; i < 2400; i++) {
         if (start < 0) start = 0;
         for (let i = 0; i < texts.length; i++) order.push(chips[(start + i) % chips.length]);
       }
-      order.forEach(c => { try { c.click(); } catch (e) {} });
-      return {order: order.map(c => c.textContent.trim())};
+      // place the words one at a time, re-reading the bank between clicks: the card disables a chip
+      // once it is placed and re-renders, so a batch of clicks on cached elements places nothing.
+      const want = order.map(c => c.textContent.trim());
+      return {order: want, chips: chips.length};
     });
+    if (placed && placed.order && placed.order.length) {
+      for (const word of placed.order) {
+        const hit = await pg.evaluate(w => {
+          const chip = [...document.querySelectorAll('.tw-bank .tw-w')]
+            .find(c => !c.disabled && c.textContent.trim() === w);
+          if (!chip) return false;
+          chip.click(); return true;
+        }, word);
+        if (!hit) console.error('PLACE-MISS ' + JSON.stringify(word));
+        await pg.waitForTimeout(140);
+      }
+    }
     if (placed) {
       // say which order was used and what the card said back, so a rejected card can be attributed
       // to the walker's placement or to the card itself without guessing.
