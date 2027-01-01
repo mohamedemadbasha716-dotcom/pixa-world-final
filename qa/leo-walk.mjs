@@ -125,6 +125,14 @@ for (let i = 0; i < 600; i++) {
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
   sameKey = s.key === lastKey ? sameKey + 1 : 0;
+  if (sameKey >= 2) {
+    // a card that will not move and offers the app's own skip: take it, with a real click,
+    // because a synthetic click on a fixed-position control does not always land.
+    const hadSkip = await pg.evaluate(() => { const b = document.querySelector('#tw-skip'); return !!b && b.getBoundingClientRect().width > 0; });
+    if (hadSkip) {
+      try { await pg.locator('#tw-skip').first().click({timeout: 2500}); skipped++; sameKey = 0; steps++; await pg.waitForTimeout(700); continue; } catch {}
+    }
+  }
   if (process.env.FORCE === '1' && sameKey >= 3) {
     // a card that will not move: try its options in turn, the way a child would
     const tried = await pg.evaluate(n => {
@@ -199,9 +207,29 @@ for (let i = 0; i < 600; i++) {
   // The gloss is printed on the card, and the take table maps each option to its Arabic meaning,
   // so the right option is the one whose meaning is the gloss. With no gloss, the spoken word is
   // in the speaker's audio path, and the option whose data-opt matches that slug is the answer.
+  // a listening card publishes the spoken word behind its own reading alternative: open it,
+  // read the word, and pick that option. The card says it; nothing is guessed.
+  const readingWord = await pg.evaluate(() => {
+    const btn = document.querySelector('#tw-reading');
+    const out = document.querySelector('#tw-reading-text');
+    if (!btn || !out) return '';
+    try { btn.click(); } catch {}
+    return (out.textContent || '').trim();
+  });
+  if (readingWord) {
+    const picked = await pg.evaluate(w => {
+      const k = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+      const hit = [...document.querySelectorAll('.c4-opt, .tw-opt')].filter(o => o.getBoundingClientRect().width > 0)
+        .find(o => k(o.getAttribute('data-opt') || o.textContent) === k(w));
+      if (hit) { hit.click(); return true; }
+      return false;
+    }, readingWord);
+    if (picked) { answers.set('reading', (answers.get('reading') || 0) + 1); steps++; await pg.waitForTimeout(700); continue; }
+  }
+
   const answered = await pg.evaluate(() => {
     const vis = e => { const r = e.getBoundingClientRect(); return !!r.width && !!r.height; };
-    const opts = [...document.querySelectorAll('.c4-opt')].filter(vis);
+    const opts = [...document.querySelectorAll('.c4-opt, .tw-opt')].filter(vis);
     if (!opts.length) return null;
     const norm = s => String(s || '').replace(/[\s.،,؛:!?]+$/, '').trim();
     const gloss = norm(document.querySelector('.c4-gloss') ? document.querySelector('.c4-gloss').textContent : '');
