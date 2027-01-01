@@ -9,7 +9,8 @@ const KEEP=Number(process.env.KEEP||10);
 const WRONG=Number(process.env.WRONG||0);
 const TAG=process.env.TAG||(WRONG?'wrong':'right');
 const br=await chromium.launch();
-const ctx=await br.newContext({viewport:{width:1280,height:720},reducedMotion:'reduce'});
+const [VW,VH]=(process.env.SIZE||'1280x720').split('x').map(Number);
+const ctx=await br.newContext({viewport:{width:VW,height:VH},reducedMotion:'reduce'});
 const pg=await ctx.newPage();
 await pg.route(/\/lesson\?/, async route=>{
   try{
@@ -83,5 +84,7 @@ for(let i=0;i<KEEP+2;i++){
 await pg.waitForTimeout(1500);
 const text=await pg.evaluate(()=>document.body.innerText.replace(/\s+/g,' ').slice(0,400));
 console.log('END '+JSON.stringify({tag:TAG,text}));
-await pg.screenshot({path:`/downloads/end-${TAG}-1280x720.png`});
+const fit=await pg.evaluate(()=>{const c=document.querySelector('.result');if(!c)return null;const r=c.getBoundingClientRect();return {top:Math.round(r.top),bottom:Math.round(r.bottom),h:Math.round(r.height),viewH:innerHeight,viewW:innerWidth,fits:r.bottom<=innerHeight&&r.top>=0,docScroll:document.documentElement.scrollHeight};});
+console.log('FIT '+JSON.stringify(fit));
+await pg.screenshot({path:`/downloads/end-${TAG}-${VW}x${VH}.png`});
 await br.close();

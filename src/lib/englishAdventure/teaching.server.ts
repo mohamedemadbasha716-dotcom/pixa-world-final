@@ -305,7 +305,7 @@ export function teachingApp(app:string):string{
  // silently. Cleared on the change of card, not by loosening the grading.
  must('function renderTask(){','function renderTask(){try{const _tk=state.lesson&&state.lesson.tasks?state.lesson.tasks[state.index]:null;const _id=_tk?_tk.id:"";if(_id!==state.lastTaskId){state.lastTaskId=_id;state.feedback=null;state.pending=false;state.teachOutcome=null}}catch(e){}if(teachRender(state.lesson,state.lesson?.tasks?.[state.index]))return;');
  must('readingAlternative:state.assisted}','readingAlternative:state.assisted,outcome:state.teachOutcome||undefined}');
- must('state.feedback={correct:serverResult.correct};','state.feedback=teachFeedbackOf(serverResult);if(state.feedback&&state.feedback.correct===false)state.wrongThisCard=true;c4CountWrong(serverResult);');
+ must('state.feedback={correct:serverResult.correct};','state.feedback=teachFeedbackOf(serverResult);if(state.feedback&&state.feedback.correct===false&&!state.wrongThisCard){state.wrongThisCard=true;state.missed=(Number(state.missed)||0)+1};c4CountWrong(serverResult);');
  must("$('#settings').onclick",CLIENT+CARD_STYLE_SCRIPT+"\n"+GAME+"\n$('#settings').onclick");
  // Failed or incomplete station: do not claim the station is complete/saved; keep the legacy wording only for a verified pass.
  {const old='<p class="quiet">تقدّمك محفوظ على حسابك بعد اكتمال المحطة.</p>';if(app.includes(old))app=app.replace(old,()=>'<p class="quiet">${passed?\'تقدّمك محفوظ على حسابك بعد اكتمال المحطة.\':\'المحطة لسه ما اكتملتش، فمفيش محطة جديدة اتفتحت. العب المحطة تاني لما تحب.\'}</p>')}
