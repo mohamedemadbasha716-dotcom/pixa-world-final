@@ -24,6 +24,20 @@ const EDGE_PUNCT=/^[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026\u2018\u2019\u201C\u20
 function orderTokens(text:any):string[]{
  return String(text).trim().split(/\s+/).map((w:string)=>w.replace(EDGE_PUNCT,'')).filter(Boolean);
 }
+/* Two producers hand a child chips: this generator's word-order cards and the lesson's own order
+   cards, which are written by hand in the curriculum with their punctuation still on them. One
+   rule applies to both, so chips and the accepted answer are always the same tokens, and a card
+   that cannot fit on the screen is not shown at all. */
+function cleanOrder(tasks:any[]):any[]{
+ const out:any[]=[];
+ for(const t of tasks){
+  if(!t||(t.type!=='order'&&t.type!=='word-order')||!Array.isArray(t.words)){out.push(t);continue}
+  const words:string[]=(t.words as any[]).flatMap((w:any)=>orderTokens(w));
+  if(!words.length||words.length>14)continue;
+  out.push({...t,words,answer:words.join(' ')});
+ }
+ return out;
+}
 function lessonVocab(lessonId:string):{en:string;ar:string}[]{
  const lesson:any=(allLessons as any[]).find((l:any)=>l.id===lessonId);
  const out:{en:string;ar:string}[]=[];
@@ -211,7 +225,7 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  const orderIdx=tasks.map((t:any)=>t.type).lastIndexOf('word-order');
  if(orderIdx>=0){const [closing]=tasks.splice(orderIdx,1);tasks.push({...closing,review:true})}
  else{const closer=gameOver('close:game',items,items.length-1,true);if(closer)tasks.push(closer)}
- return {...lesson,tasks};
+ return {...lesson,tasks:cleanOrder(tasks)};
 }
 /**
  * Leo's recorded takes, wired into the cards.
