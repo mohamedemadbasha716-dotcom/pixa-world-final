@@ -102,7 +102,13 @@ const controls = () => pg.evaluate(() => {
 const clickControl = async (c) => {
   const sel = c.id ? `#${c.id}` : null;
   try {
-    if (sel) { await pg.locator(sel).first().click({timeout: 2500}); return true; }
+    if (sel) {
+      const el = pg.locator(sel).first();
+      // a touch layout can listen for the tap rather than the click, so both are tried
+      try { await el.tap({timeout: 2500}); return true; } catch {}
+      await el.click({timeout: 2500});
+      return true;
+    }
     const byText = c.t ? pg.getByRole('button', {name: c.t.slice(0, 30)}).first() : null;
     if (byText) { await byText.click({timeout: 2500}); return true; }
   } catch {}
@@ -206,14 +212,26 @@ for (let i = 0; i < 600; i++) {
   // a write card needs its answer before any control will move
   if (s.input && !s.input.val) {
     const answer = s.words.split('|')[0] || '';
-    const filled = await pg.evaluate(a => {
-      const i = [...document.querySelectorAll('input[type=text], input:not([type]), textarea')].filter(e => e.getBoundingClientRect().width > 0)[0];
-      if (!i || !a) return false;
-      i.focus(); i.value = a;
-      i.dispatchEvent(new Event('input', {bubbles: true}));
-      i.dispatchEvent(new Event('change', {bubbles: true}));
-      return true;
-    }, answer);
+    // type it the way a child does: setting .value from script does not reach the app's own
+    // input handling on every card, which is why the phone walk sat on the write card.
+    let filled = false;
+    try {
+      const box = pg.locator('input[type=text], input:not([type]), textarea').first();
+      await box.fill('');
+      await box.type(answer, {delay: 12});
+      filled = true;
+    } catch (e) {
+      filled = await pg.evaluate(a => {
+        const i = [...document.querySelectorAll('input[type=text], input:not([type]), textarea')].filter(e => e.getBoundingClientRect().width > 0)[0];
+        if (!i || !a) return false;
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, 'value');
+        i.focus();
+        if (setter) setter.set.call(i, a); else i.value = a;
+        i.dispatchEvent(new Event('input', {bubbles: true}));
+        i.dispatchEvent(new Event('change', {bubbles: true}));
+        return true;
+      }, answer);
+    }
     if (filled) { steps++; await pg.waitForTimeout(400); continue; }
   }
 
