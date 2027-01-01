@@ -144,7 +144,7 @@ const flush = async (why) => {
   cur = null;
 };
 
-for (let i = 0; i < 600; i++) {
+for (let i = 0; i < 2400; i++) {
   if (Date.now() > DEADLINE) { timedOut = true; break; }
   const s = await snap();
   if (s.finished) { await flush('finished'); break; }
