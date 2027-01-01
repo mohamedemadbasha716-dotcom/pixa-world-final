@@ -12,7 +12,8 @@ await pg.route(/\/lesson\?/, async route=>{
   try{
     const res=await route.fetch(); const j=await res.json();
     const i=(j.tasks||[]).findIndex(t=>t.id===process.env.CARD);
-    if(i>0){ const [t]=j.tasks.splice(i,1); j.tasks.unshift(t); console.log('MOVED '+process.env.CARD+' from '+i+' to 0 of '+j.tasks.length); }
+    if(i>=0 && process.env.ONLY==='1'){ j.tasks=[j.tasks[i]]; console.log('ONLY '+process.env.CARD+' - lesson cut to 1 card, so finishing it lands on the closing screen'); }
+    else if(i>0){ const [t]=j.tasks.splice(i,1); j.tasks.unshift(t); console.log('MOVED '+process.env.CARD+' from '+i+' to 0 of '+j.tasks.length); }
     await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(j)});
   }catch(e){ await route.continue(); }
 });
@@ -74,5 +75,6 @@ if(before.chips.length){
   const moved=JSON.stringify(after.printed)!==JSON.stringify(before.printed)||JSON.stringify(after.chips)!==JSON.stringify(before.chips);
   console.log('VERDICT '+(moved?'CARD MOVED ON':'CARD DID NOT MOVE')+' fb='+JSON.stringify(after.fb));
   await pg.screenshot({path:`/downloads/probe-card-${STAGE}.png`});
+  if(process.env.ONLY==='1'){ await pg.waitForTimeout(2500); console.log('CLOSING '+JSON.stringify(await pg.evaluate(()=>({stage:window.__stage,text:document.body.innerText.replace(/\s+/g,' ').slice(0,220)})))); await pg.screenshot({path:'/downloads/closing-'+LESSON+'-1280x720.png'}); }
 }
 await br.close();
