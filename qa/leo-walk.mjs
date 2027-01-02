@@ -34,6 +34,7 @@ const lessonAnswers = await (async () => {
   } catch (e) {}
   return out;
 })();
+console.error('ANSWERS ' + Object.keys(lessonAnswers).length);
 
 const br = await chromium.launch();
 const ctx = await br.newContext({viewport: {width: w, height: h}, reducedMotion: 'reduce'});
@@ -82,7 +83,23 @@ pg.on('request', r => { if (r.url().includes('/api/tts')) tts.push(decodeURIComp
 pg.on('console', m => { const t = m.text(); if (t.startsWith('[voice] ')) voice.push(t); });
 pg.on('pageerror', e => console.error('PAGEERROR ' + String(e.message).slice(0, 160)));
 
+// ONLY_CARD keeps one card in the lesson, so a single order card can be walked end to end in
+// seconds instead of after a twenty-minute lesson.
+if (process.env.ONLY_CARD) {
+  await pg.route(/\/lesson\?/, async route => {
+    try {
+      const res = await route.fetch(); const j = await res.json();
+      const one = (j.tasks || []).filter(t => t.id === process.env.ONLY_CARD);
+      if (one.length) { j.tasks = one; console.error('ONLY-CARD ' + process.env.ONLY_CARD); }
+      await route.fulfill({status: 200, contentType: 'application/json', body: JSON.stringify(j)});
+    } catch (e) { await route.continue(); }
+  });
+}
 await pg.goto(PLAY, {waitUntil: 'domcontentloaded', timeout: 120000});
+// a lesson cut to one card opens on the station intro, so take the player's own start button first
+await pg.waitForTimeout(1200);
+await pg.evaluate(() => { const b = document.querySelector('#start') || [...document.querySelectorAll('button')].find(x => /ابدأ المغامرة/.test(x.textContent || '')); if (b && b.getBoundingClientRect().width) b.click(); });
+await pg.waitForTimeout(1500);
 await pg.waitForSelector('.tw-leo-bar', {timeout: 120000});
 await pg.waitForSelector('[data-card]', {timeout: 60000});
 await pg.waitForTimeout(1500);
@@ -388,7 +405,11 @@ for (let i = 0; i < 2400; i++) {
         // the card prints no English sentence: take the order the lesson itself expects, matched by
         // the set of words on the card, before falling back to a guess from capital letters.
         const answers = window.__answers || {};
-        const k = texts.map(t => t.toLowerCase()).sort().join(' ');
+        // the key must be built the same way the payload keys were: punctuation inside a word
+        // becomes a space, so "high-quality" and "high quality" are the same key. Using the raw
+        // chip text here silently missed every card with a hyphen, an apostrophe or a comma.
+        const key = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+        const k = key(texts.join(' '));
         const want = answers[k];
         if (want && want.length === texts.length) {
           const left = texts.map((t, i) => i);
