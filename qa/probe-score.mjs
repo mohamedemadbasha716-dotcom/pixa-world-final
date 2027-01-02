@@ -38,7 +38,7 @@ const place=async(wrong)=>{
     const chips=[...document.querySelectorAll('.tw-bank .tw-w')];
     if(!chips.length) return {placed:0};
     const texts=chips.map(c=>c.textContent.trim());
-    const k=texts.map(t=>t.toLowerCase()).sort().join(' ');
+    const k=texts.map(t=>t.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu,'').toLowerCase()).sort().join(' ');
     const want=(window.__answers||{})[k];
     let seq=want&&want.length===texts.length?want.slice():texts.slice();
     if(bad) seq=seq.slice().reverse();

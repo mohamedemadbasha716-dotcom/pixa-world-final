@@ -33,11 +33,11 @@ const answers = await (async () => {
   try {
     const r = await fetch(`${BASE}/api/${DEMO}/lesson?id=${LESSON}&practice=1&map=6`);
     const j = await r.json();
-    const key = a => a.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+    const key = a => a.trim().split(/\s+/).map(w => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '').toLowerCase()).filter(Boolean).sort().join(' ');
     for (const t of (j.tasks || [])) {
       const a = t.answer || t.sentence;
       if (!a || !/\s/.test(a)) continue;
-      out[key(a)] = a.replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+      out[key(a)] = a.trim().split(/\s+/).map(w => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '')).filter(Boolean);
     }
   } catch (e) {}
   return out;
