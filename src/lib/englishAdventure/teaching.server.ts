@@ -115,6 +115,14 @@ export function teachingTasks(lessonId:string):any[][]{
  const genSkipped:any[]=[]; GEN_SKIPPED=genSkipped;
  const items=teachingItemsFor(lessonId);
  const vocab=lessonVocab(lessonId);
+ /* A sentence the lesson already arranges with its own hand-written order card is not arranged
+    again by the generator. The card he wrote carries the Arabic meaning line and is the lesson's
+    design; the generated one only repeated it, so every lesson served the same sentence twice. */
+ const handOrdered=new Set<string>();
+ const ownLesson:any=(allLessons as any[]).find((l:any)=>l.id===lessonId);
+ for(const t of (ownLesson&&ownLesson.tasks)||[]){
+  if(t&&t.type==='order')handOrdered.add(String(t.answer||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim());
+ }
  return items.map((it,i)=>{
   const base={teach:true,i,n:items.length,kind:it.kind,text:it.text,gloss:it.ar,ar:it.ar,art:it.art,answer:it.text};
   // a sentence item's word cards teach a word: the target comes from the unit's vocabulary and
@@ -132,8 +140,9 @@ export function teachingTasks(lessonId:string):any[][]{
   // can see: the track wraps, the card grows past the screen and the head of the sentence leaves
   // the frame. Those sentences keep their listen, write and say cards and skip the arrangement.
   const orderWords=orderTokens(it.text);
-  if(it.kind==='sentence'&&orderWords.length>14)genSkipped.push({id:'learn:'+i+':use',reason:'gen-long',words:orderWords.length,text:String(it.text||'')});
-  if(it.kind==='sentence'&&orderWords.length<=14)cards.push({...base,id:'learn:'+i+':use',type:'word-order',prompt:'رتّب الجملة.',answer:orderWords.join(' '),words:(()=>{const w=orderWords;const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()});
+  const covered=handOrdered.has(String(it.text||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim());
+  if(it.kind==='sentence'&&!covered&&orderWords.length>14)genSkipped.push({id:'learn:'+i+':use',reason:'gen-long',words:orderWords.length,text:String(it.text||'')});
+  if(it.kind==='sentence'&&orderWords.length<=14&&!covered)cards.push({...base,id:'learn:'+i+':use',type:'word-order',prompt:'رتّب الجملة.',answer:orderWords.join(' '),words:(()=>{const w=orderWords;const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()});
   cards.push({...wordBase,id:'learn:'+i+':write',type:'word-write',prompt:'Type the word.'});
   /* The third card of a word, the one he drew: the word he has just written, its meaning and
      two other words of the lesson, and nothing to press but the answer. It comes back at his
