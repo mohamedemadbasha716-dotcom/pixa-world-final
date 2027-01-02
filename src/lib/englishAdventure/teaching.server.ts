@@ -28,7 +28,7 @@ function orderTokens(text:any):string[]{
    cards, which are written by hand in the curriculum with their punctuation still on them. One
    rule applies to both, so chips and the accepted answer are always the same tokens, and a card
    that cannot fit on the screen is not shown at all. */
-function cleanOrder(tasks:any[],audit?:{dropped:string[]}):any[]{
+function cleanOrder(tasks:any[],audit?:{dropped:any[]}):any[]{
  const out:any[]=[];
  for(const task of tasks){
   let card:any=task;
@@ -43,7 +43,7 @@ function cleanOrder(tasks:any[],audit?:{dropped:string[]}):any[]{
   }
   if(!card||(card.type!=='order'&&card.type!=='word-order')||!Array.isArray(card.words)){out.push(card);continue}
   const words:string[]=(card.words as any[]).flatMap((w:any)=>orderTokens(w));
-  if(!words.length||words.length>14){audit?.dropped.push('long:'+String(card.id||''));continue}
+  if(!words.length||words.length>14){audit?.dropped.push({id:String(card.id||''),reason:'long',words:words.length,text:String(card.text||card.answer||'')});continue}
   /* The book's own text lost some apostrophes ("Egypt s", "didn t") while the chips kept them
      ("Egypt's", "didn't"), which left an answer the chips could never be assembled into. Repair the
      answer against the chips: a fragment that belongs to the word before it is joined back, so the
@@ -85,7 +85,7 @@ function cleanOrder(tasks:any[],audit?:{dropped:string[]}):any[]{
      solved would be a wall, and one skipped in silence would be a lesson shorter than designed.
      Either way it is counted, so every sweep can print how many were dropped beside how many
      were broken. */
-  if(!sameSet(answerTokens,words)){audit?.dropped.push('mismatch:'+String(card.id||''));continue}
+  if(!sameSet(answerTokens,words)){audit?.dropped.push({id:String(card.id||''),reason:'mismatch',words:words.length,text:String(card.text||card.answer||'')});continue}
   out.push({...card,words,answer:answerTokens.join(' ')});
  }
  return out;
@@ -108,7 +108,11 @@ function lessonVocab(lessonId:string):{en:string;ar:string}[]{
  return out;
 }
 
+/* Sentences the generator withholds for length, so a sweep can count them beside the ones
+   cleanOrder drops. Written and read inside one synchronous call. */
+let GEN_SKIPPED:any[]=[];
 export function teachingTasks(lessonId:string):any[][]{
+ const genSkipped:any[]=[]; GEN_SKIPPED=genSkipped;
  const items=teachingItemsFor(lessonId);
  const vocab=lessonVocab(lessonId);
  return items.map((it,i)=>{
@@ -128,6 +132,7 @@ export function teachingTasks(lessonId:string):any[][]{
   // can see: the track wraps, the card grows past the screen and the head of the sentence leaves
   // the frame. Those sentences keep their listen, write and say cards and skip the arrangement.
   const orderWords=orderTokens(it.text);
+  if(it.kind==='sentence'&&orderWords.length>14)genSkipped.push({id:'learn:'+i+':use',reason:'gen-long',words:orderWords.length,text:String(it.text||'')});
   if(it.kind==='sentence'&&orderWords.length<=14)cards.push({...base,id:'learn:'+i+':use',type:'word-order',prompt:'رتّب الجملة.',answer:orderWords.join(' '),words:(()=>{const w=orderWords;const k=w.length>1?(i%(w.length-1))+1:0;return [...w.slice(k),...w.slice(0,k)]})()});
   cards.push({...wordBase,id:'learn:'+i+':write',type:'word-write',prompt:'Type the word.'});
   /* The third card of a word, the one he drew: the word he has just written, its meaning and
@@ -285,9 +290,10 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  const orderIdx=tasks.map((t:any)=>t.type).lastIndexOf('word-order');
  if(orderIdx>=0){const [closing]=tasks.splice(orderIdx,1);tasks.push({...closing,review:true})}
  else{const closer=gameOver('close:game',items,items.length-1,true);if(closer)tasks.push(closer)}
- const audit={dropped:[] as string[]};
+ const audit={dropped:[] as any[]};
  const cleaned=cleanOrder(tasks,audit);
- return {...lesson,tasks:cleaned,droppedCards:audit.dropped.length,droppedCardIds:audit.dropped} as T;
+ for(const g of GEN_SKIPPED)audit.dropped.push(g);
+ return {...lesson,tasks:cleaned,droppedCards:audit.dropped.length,droppedCardsDetail:audit.dropped} as T;
 }
 /**
  * Leo's recorded takes, wired into the cards.
