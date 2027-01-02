@@ -24,11 +24,13 @@ const lessonAnswers = await (async () => {
     const map = new URL(PLAY).searchParams.get('map') || '1';
     const r = await fetch(`${BASE}/api/${DEMO}/lesson?id=${lesson}&practice=1&map=${map}`);
     const j = await r.json();
-    const key = a => a.toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+    const key = a => a.trim().split(/\s+/).map(w => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '').toLowerCase()).filter(Boolean).sort().join(' ');
     for (const t of (j.tasks || [])) {
       const a = t.answer || t.sentence;
       if (!a || !/\s/.test(a)) continue;
-      const tokens = a.replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean);
+      // one token per chip: split on spaces only and trim the ends, so "high-quality" stays one
+      // word, exactly as the card hands it over.
+      const tokens = a.trim().split(/\s+/).map(w => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '')).filter(Boolean);
       out[key(a)] = tokens;
     }
   } catch (e) {}
@@ -408,7 +410,7 @@ for (let i = 0; i < 2400; i++) {
         // the key must be built the same way the payload keys were: punctuation inside a word
         // becomes a space, so "high-quality" and "high quality" are the same key. Using the raw
         // chip text here silently missed every card with a hyphen, an apostrophe or a comma.
-        const key = v => String(v || '').toLowerCase().replace(/[^\p{L}\p{N}' ]+/gu, ' ').split(/\s+/).filter(Boolean).sort().join(' ');
+        const key = v => String(v || '').trim().split(/\s+/).map(w => w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu, '').toLowerCase()).filter(Boolean).sort().join(' ');
         const k = key(texts.join(' '));
         const want = answers[k];
         if (want && want.length === texts.length) {
