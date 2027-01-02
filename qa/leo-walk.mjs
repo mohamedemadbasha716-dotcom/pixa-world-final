@@ -180,6 +180,7 @@ const stages = [];
 let cur = null, steps = 0, timedOut = false, skipped = 0, probes = 0, listenSkipped = 0, stoppedAt = '';
 const answers = new Map();
 const orderCards = [];
+let orderIncomplete = 0;
 let orderSolved = 0;
 let sameKey = 0, optTry = 0;
 let lastKey = '';
@@ -450,6 +451,10 @@ for (let i = 0; i < 2400; i++) {
       // to the walker's placement or to the card itself without guessing.
       console.error('PLACED ' + JSON.stringify(placed));
       await pg.waitForTimeout(300);
+      // the card only lets the check fire when every word is placed, so a skipped chip cannot pass a
+      // card - but say it out loud rather than assume it, and fail the walk if it ever happens.
+      const ready = await pg.evaluate(() => { const b = document.querySelector('#tw-ord'); return !!b && !b.disabled; });
+      if (!ready) { orderIncomplete++; console.error('ORDER-INCOMPLETE placed=' + placed.order.length); }
       try { await pg.locator('#tw-ord').first().click({timeout: 2500}); } catch {}
       await pg.waitForTimeout(900);
       const fb = await pg.evaluate(() => { const f = document.querySelector('.tw-fb'); return f ? f.textContent.trim().slice(0, 50) : null; });
@@ -606,7 +611,7 @@ await pg.screenshot({path: `/downloads/walk-${lesson}-${size}.png`});
 
 const res = {
   lesson, size, finished, timedOut, steps, probes, skipped,
-  listenSkipped, stoppedAt, orderSolved, orderCards, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
+  listenSkipped, stoppedAt, orderSolved, orderIncomplete, orderCards, answers: [...answers.entries()].map(([k,v]) => k + ':' + v).join(' '),
   deviceVoiceStages: stages.filter(s => !s.plays && s.spoken).length,
   stages: stages.length, silentStages: silent.slice(0, 8), silentCount: silent.length, silentDetail,
   plays: plays.length, filePlays: filePlays.length, blobPlays: blobPlays.length, nonePlays: nonePlays.length,
@@ -627,6 +632,7 @@ if (silent.length) fails.push(`${silent.length} stage(s) played nothing`);
 if (blobPlays.length) fails.push(`blob plays ${blobPlays.length}`);
 if (nonePlays.length) fails.push(`plays with no src ${nonePlays.length}`);
 if (blocked.length) fails.push(`blocked plays ${blocked.length}`);
+if (orderIncomplete) fails.push(`order cards finished with a word missing ${orderIncomplete}`);
 if (tts.length) fails.push(`/api/tts calls ${tts.length}`);
 if (res.voiceRoute) fails.push(`${res.voiceRoute} voice lookups fell through to the route`);
 
