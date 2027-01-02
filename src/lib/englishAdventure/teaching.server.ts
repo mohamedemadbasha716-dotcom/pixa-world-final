@@ -28,7 +28,7 @@ function orderTokens(text:any):string[]{
    cards, which are written by hand in the curriculum with their punctuation still on them. One
    rule applies to both, so chips and the accepted answer are always the same tokens, and a card
    that cannot fit on the screen is not shown at all. */
-function cleanOrder(tasks:any[]):any[]{
+function cleanOrder(tasks:any[],audit?:{dropped:string[]}):any[]{
  const out:any[]=[];
  for(const task of tasks){
   let card:any=task;
@@ -43,7 +43,7 @@ function cleanOrder(tasks:any[]):any[]{
   }
   if(!card||(card.type!=='order'&&card.type!=='word-order')||!Array.isArray(card.words)){out.push(card);continue}
   const words:string[]=(card.words as any[]).flatMap((w:any)=>orderTokens(w));
-  if(!words.length||words.length>14)continue;
+  if(!words.length||words.length>14){audit?.dropped.push('long:'+String(card.id||''));continue}
   /* The book's own text lost some apostrophes ("Egypt s", "didn t") while the chips kept them
      ("Egypt's", "didn't"), which left an answer the chips could never be assembled into. Repair the
      answer against the chips: a fragment that belongs to the word before it is joined back, so the
@@ -81,6 +81,11 @@ function cleanOrder(tasks:any[]):any[]{
     }
    }
   }
+  /* A card the chips cannot build is never shown to a child: an order card that cannot be
+     solved would be a wall, and one skipped in silence would be a lesson shorter than designed.
+     Either way it is counted, so every sweep can print how many were dropped beside how many
+     were broken. */
+  if(!sameSet(answerTokens,words)){audit?.dropped.push('mismatch:'+String(card.id||''));continue}
   out.push({...card,words,answer:answerTokens.join(' ')});
  }
  return out;
@@ -280,7 +285,9 @@ export function withTeaching<T extends {id:string;tasks:any[]}>(lesson:T):T{
  const orderIdx=tasks.map((t:any)=>t.type).lastIndexOf('word-order');
  if(orderIdx>=0){const [closing]=tasks.splice(orderIdx,1);tasks.push({...closing,review:true})}
  else{const closer=gameOver('close:game',items,items.length-1,true);if(closer)tasks.push(closer)}
- return {...lesson,tasks:cleanOrder(tasks)};
+ const audit={dropped:[] as string[]};
+ const cleaned=cleanOrder(tasks,audit);
+ return {...lesson,tasks:cleaned,droppedCards:audit.dropped.length,droppedCardIds:audit.dropped} as T;
 }
 /**
  * Leo's recorded takes, wired into the cards.
