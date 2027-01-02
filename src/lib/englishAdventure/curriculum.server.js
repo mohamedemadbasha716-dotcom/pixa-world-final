@@ -1604,7 +1604,8 @@ export const demoLessons=[{
   listen("g6u6b7","tap","tap",["drip", "tap", "overflow"]),
   {...choice("g6u6b8","Which one is the pipe?","اختار ماسورة.","pipe",["pipe", "drip", "overflow"]),type:'word-use'},
   order("g6u6b9","Put the words in order.","صنبور في حمام المدرسة فضل ينقّط حتى لما محدش استخدمه.",["tap", "in", "the", "school", "bathroom", "kept", "dripping,", "even", "when", "no", "one", "used", "it", "A"],"A tap in the school bathroom kept dripping, even when no one used it."),
-  order("g6u6b10","Put the words in order.","في الجنينة، الميه فاضت من ماسورة مكسورة وعملت بِرَك صغيرة جنب الممشى.",["garden,", "water", "overflowed", "from", "a", "broken", "pipe", "and", "formed", "little", "puddles", "near", "the", "walkway", "In", "the"],"In the garden, water overflowed from a broken pipe and formed little puddles near the walkway."),
+  order("g6u6b10a","Put the words in order.","في الجنينة، الميه فاضت من ماسورة مكسورة.",["broken","pipe","water","overflowed","from","a","In","the","garden,"],"In the garden, water overflowed from a broken pipe."),
+order("g6u6b10b","Put the words in order.","الميه عملت بِرَك صغيرة جنب الممشى.",["little","puddles","near","the","walkway","formed","Water"],"Water formed little puddles near the walkway."),
   order("g6u6b11","Put the words in order.","إحنا بندهدر ميه كتير جدًا.",["much", "water", "We", "waste", "too"],"We waste too much water."),
   order("g6u6b12","Put the words in order.","لازم نهتم أكتر بمواردنا.",["better", "care", "of", "our", "resources", "We", "need", "to", "take"],"We need to take better care of our resources."),
   order("g6u6b13","Put the words in order.","نقدر نورّي كل الناس إن الأفعال الصغيرة ليها قيمة.",["small", "actions", "matter", "We", "can", "show", "everyone", "that"],"We can show everyone that small actions matter."),
@@ -1613,7 +1614,8 @@ export const demoLessons=[{
   order("g6u6b16","Put the words in order.","نور كتبت كل حاجة لاحظتها: صنابير بتسرّب، طلبة بيسيبوا الميه شغالة وهما بيغسلوا إيديهم، وخراطيم سايبينها مفتوحة كتير في الجنينة.",["students", "leaving", "water", "running", "while", "washing", "their", "hands,", "and", "hoses", "left", "on", "too", "long", "in", "the", "garden", "Noor", "wrote", "down", "everything", "she", "noticed:", "leaky", "taps,"],"Noor wrote down everything she noticed: leaky taps, students leaving water running while washing their hands, and hoses left on too long in the garden."),
   order("g6u6b17","Put the words in order.","كل نقطة بتفرق. صلّح التسريب بسرعة!",["leaks", "fast", "Every", "drop", "counts", "Fix"],"Every drop counts. Fix leaks fast!"),
   order("g6u6b18","Put the words in order.","شرح إزاي نقّطة صغيرة تقدر تهدر لترات ميه كل يوم.",["water", "each", "day", "He", "explained", "how", "a", "small", "drip", "could", "waste", "liters", "of"],"He explained how a small drip could waste liters of water each day."),
-  order("g6u6b19","Put the words in order.","لأن الميه حياة. كلنا محتاجينها، وكلنا لازم نحميها.",["need", "to", "protect", "it", "Because", "water", "is", "life", "We", "all", "need", "it,", "and", "we", "all"],"Because water is life. We all need it, and we all need to protect it.")
+  order("g6u6b19a","Put the words in order.","لأن الميه حياة.",["is","life","Because","water"],"Because water is life."),
+order("g6u6b19b","Put the words in order.","كلنا محتاجينها، وكلنا لازم نحميها.",["all","need","it,","and","we","all","need","to","protect","it","We"],"We all need it, and we all need to protect it.")
  ]},
 {
  id:"g6u7l1",hidden:true,name:"الوحدة ١ (الترم الثاني): نحتفل بالإبداع",en:"Celebrating Creativity",icon:'⌂',color:'#e7a876',x:50,y:50,
@@ -1638,8 +1640,10 @@ export const demoLessons=[{
   order("g6u7b15","Put the words in order.","المتحف عرض تمثال حجري جميل لملك قديم.",["beautiful", "stone", "sculpture", "of", "an", "ancient", "king", "The", "museum", "displayed", "a"],"The museum displayed a beautiful stone sculpture of an ancient king."),
   order("g6u7b16","Put the words in order.","لوحة الفنان الأخيرة كانت تحفة فنية حقيقية الكل اتعجب بيها.",["a", "true", "masterpiece", "that", "everyone", "admired", "The", "artist's", "final", "painting", "was"],"The artist's final painting was a true masterpiece that everyone admired."),
   order("g6u7b17","Put the words in order.","كل برواز بيحكي حكاية.",["tells", "a", "story", "Every", "frame"],"Every frame tells a story."),
-  order("g6u7b18","Put the words in order.","الفنانين بيستخدموا الفرشاة ولوحة الألوان عشان يخلطوا ألوان ويعملوا صور جميلة على الكانفس.",["mix", "colors", "and", "create", "beautiful", "images", "on", "a", "canvas", "Artists", "use", "their", "paintbrush", "and", "palette", "to"],"Artists use their paintbrush and palette to mix colors and create beautiful images on a canvas."),
-  order("g6u7b19","Put the words in order.","فنانين بيفضلوا النحت وغيرهم بيحبوا الرسم، بس النوعين بيورّوا موهبة وإبداع.",["but", "both", "types", "of", "art", "show", "talent", "and", "creativity", "Some", "artists", "prefer", "sculpture,", "while", "others", "enjoy", "painting,"],"Some artists prefer sculpture, while others enjoy painting, but both types of art show talent and creativity."),
+  order("g6u7b18a","Put the words in order.","الفنانين بيستخدموا الفرشاة ولوحة الألوان.",["their","paintbrush","and","palette","use","Artists"],"Artists use their paintbrush and palette."),
+order("g6u7b18b","Put the words in order.","الفنانين بيخلطوا ألوان ويعملوا صور جميلة على الكانفس.",["colors","and","create","beautiful","images","on","a","canvas","mix","Artists"],"Artists mix colors and create beautiful images on a canvas."),
+  order("g6u7b19a","Put the words in order.","فنانين بيفضلوا النحت وغيرهم بيحبوا الرسم.",["sculpture,","while","others","enjoy","painting,","prefer","Some","artists"],"Some artists prefer sculpture, while others enjoy painting."),
+order("g6u7b19b","Put the words in order.","النوعين بيورّوا موهبة وإبداع.",["both","types","of","art","show","talent","and","creativity","But"],"But both types of art show talent and creativity."),
   order("g6u7b20","Put the words in order.","الفنانين الكبار بيقدروا ينحتوا خشب أو حجر ويعملوا أشكال قوية كأنها حية!",["strong", "shapes", "that", "seem", "alive", "Great", "artists", "can", "carve", "wood", "or", "stone", "to", "make"],"Great artists can carve wood or stone to make strong shapes that seem alive!"),
   order("g6u7b21","Put the words in order.","الفن في كل مكان؛ لا هو ممل ولا صعب.",["it's", "neither", "boring", "nor", "difficult", "Art", "is", "everywhere;"],"Art is everywhere; it's neither boring nor difficult.")
  ]},
