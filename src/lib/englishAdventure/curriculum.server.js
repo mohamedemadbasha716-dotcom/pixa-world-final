@@ -1965,11 +1965,13 @@ order("g6u11b49b","Put the words in order.","الشوارع هتبقى أقل ز
   order("g6u12b47","Put the words in order.","ناظر المدرسة زار المكتبة، ومتفاجئ إنها رجعت للحياة تاني.",["see", "it", "alive", "again", "The", "school", "principal", "visited", "the", "library,", "surprised", "to"],"The school principal visited the library, surprised to see it alive again."),
   order("g6u12b48","Put the words in order.","المكان ده كنز،\" قال.",["place", "is", "a", "treasure,\"", "he", "said", "This"],"This place is a treasure,\" he said."),
   order("g6u12b49","Put the words in order.","لازم يكون مفتوح للكل.",["be", "open", "to", "everyone", "It", "should"],"It should be open to everyone."),
-  order("g6u12b50","Put the words in order.","خلينا نطلب من أهل البلدة يساعدوا؛ كلنا نقدر نشتغل مع بعض نصلّحها،\" آدم قال.",["townspeople", "to", "help;", "we", "can", "all", "work", "together", "to", "fix", "it,\"", "Adam", "said", "Let's", "ask", "the"],"Let's ask the townspeople to help; we can all work together to fix it,\" Adam said."),
+  order("g6u12b50a","Put the words in order.","خلينا نطلب من أهل البلدة يساعدوا، آدم قال.",["the","townspeople","to","help,","Adam","said","Let's","ask"],"Let's ask the townspeople to help, Adam said."),
+order("g6u12b50b","Put the words in order.","كلنا نقدر نشتغل مع بعض نصلّحها.",["together","to","fix","it","We","can","all","work"],"We can all work together to fix it."),
   order("g6u12b51","Put the words in order.","بمساعدة البلدة، المكتبة اتنضفت واتصلحت واتفتحت تاني.",["the", "library", "was", "cleaned,", "repaired,", "and", "reopened", "With", "the", "town's", "help,"],"With the town's help, the library was cleaned, repaired, and reopened."),
   order("g6u12b52","Put the words in order.","الأصحاب بقوا أول متطوعين رسميين فيها، بيساعدوا غيرهم يلاقوا كتب وخرايط وأفكار.",["find", "books,", "maps,", "and", "ideas", "The", "friends", "became", "its", "first", "official", "volunteers,", "helping", "others"],"The friends became its first official volunteers, helping others find books, maps, and ideas."),
   order("g6u12b53","Put the words in order.","وهم واقفين مع بعض في حفل إعادة الافتتاح، فادي ابتسم.",["smiled", "As", "they", "stood", "together", "at", "the", "reopening", "ceremony,", "Fady"],"As they stood together at the reopening ceremony, Fady smiled."),
-  order("g6u12b54","Put the words in order.","إحنا كنا فاكرين إن المفتاح فتح باب بس،\" قال، \"بس هو فعلاً فتح عقولنا.",["door,\"", "he", "said,", "\"but", "it", "actually", "opened", "our", "minds", "We", "thought", "the", "key", "only", "opened", "a"],"We thought the key only opened a door,\" he said, \"but it actually opened our minds.")
+  order("g6u12b54a","Put the words in order.","إحنا كنا فاكرين إن المفتاح فتح باب بس، قال.",["the","key","only","opened","a","door,","he","said","We","thought"],"We thought the key only opened a door, he said."),
+order("g6u12b54b","Put the words in order.","هو فعلاً فتح عقولنا.",["minds","It","actually","opened","our"],"It actually opened our minds.")
  ]},
 {
  id:"g1u1l1",hidden:true,name:"الوحدة ١: يلا نبدأ!",en:"Let's Get Started!",icon:'⌂',color:'#e7a876',x:50,y:50,
