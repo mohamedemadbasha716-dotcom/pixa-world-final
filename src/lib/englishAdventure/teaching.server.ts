@@ -44,7 +44,44 @@ function cleanOrder(tasks:any[]):any[]{
   if(!card||(card.type!=='order'&&card.type!=='word-order')||!Array.isArray(card.words)){out.push(card);continue}
   const words:string[]=(card.words as any[]).flatMap((w:any)=>orderTokens(w));
   if(!words.length||words.length>14)continue;
-  out.push({...card,words,answer:(card.text?orderTokens(card.text):orderTokens(card.answer||'')).join(' ')});
+  /* The book's own text lost some apostrophes ("Egypt s", "didn t") while the chips kept them
+     ("Egypt's", "didn't"), which left an answer the chips could never be assembled into. Repair the
+     answer against the chips: a fragment that belongs to the word before it is joined back, so the
+     accepted answer is always buildable from the chips a child is given. */
+  let answerTokens=(card.text?orderTokens(card.text):orderTokens(card.answer||''));
+  const sameSet=(a:string[],b:string[])=>a.length===b.length&&a.slice().sort().join('\u0001')===b.slice().sort().join('\u0001');
+  if(!sameSet(answerTokens,words)){
+   const FRAG:Record<string,boolean>={'s':true,'t':true,'re':true,'ve':true,'ll':true,'d':true,'m':true};
+   const chipSet:Record<string,boolean>={}; words.forEach((w:string)=>{chipSet[w]=true});
+   const merged:string[]=[];
+   for(const tok of answerTokens){
+    const prev=merged[merged.length-1];
+    if(FRAG[tok]&&prev&&chipSet[prev+"'"+tok]){merged[merged.length-1]=prev+"'"+tok;}
+    else merged.push(tok);
+   }
+   if(sameSet(merged,words))answerTokens=merged;
+   else{
+    // and for any pair the chips join with an apostrophe or a hyphen that the book's text split
+    // ("o clock" -> "o'clock", "eco friendly" -> "eco-friendly").
+    const ap:string[]=[];
+    for(let i3=0;i3<merged.length;i3++){
+     const a=merged[i3],b=merged[i3+1];
+     if(b&&chipSet[a+"'"+b]){ap.push(a+"'"+b);i3++;}
+     else ap.push(a);
+    }
+    if(sameSet(ap,words))answerTokens=ap;
+    else{
+    const hy:string[]=[];
+    for(let i2=0;i2<merged.length;i2++){
+     const a=merged[i2],b=merged[i2+1];
+     if(b&&chipSet[a+"-"+b]){hy.push(a+"-"+b);i2++;}
+     else hy.push(a);
+    }
+    if(sameSet(hy,words))answerTokens=hy;
+    }
+   }
+  }
+  out.push({...card,words,answer:answerTokens.join(' ')});
  }
  return out;
 }
