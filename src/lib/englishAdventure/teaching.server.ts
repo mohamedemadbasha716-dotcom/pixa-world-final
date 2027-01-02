@@ -312,5 +312,8 @@ export function teachingApp(app:string):string{
  {const e="${isFinal?'رحلة التاج':'محطة مكتملة'}";if(app.includes(e))app=app.replace(e,()=>"${isFinal?'رحلة التاج':passed?'محطة مكتملة':'محاولة غير مكتملة'}")}
  {const e="`كمّلت تدريب ${String(l.name).replace(/[.!؟…]+$/,'')}. تقدر ترجع لها في أي وقت.`";if(app.includes(e))app=app.replace(e,()=>"passed?`كمّلت تدريب ${String(l.name).replace(/[.!؟…]+$/,'')}. تقدر ترجع لها في أي وقت.`:`محاولة ${l.name} ما اكتملتش. تقدر ترجع لها في أي وقت.`")}
  {const e="`${state.score} من 10 إجابات مستقلة صحيحة. ${passed?'كمّلت تحدّي الخريطة الأولى.':'التحدّي محتاج ٨ إجابات صحيحة. راجع المحطات وجرب تاني، من غير عقاب.'}`";if(app.includes(e))app=app.replace(e,()=>"`النتيجة الكلية في الممارسة: ${Math.max(0,Math.min(100,Math.round(Number(state.score)||0)))}%. ${passed?'كمّلت تحدّي الخريطة الأولى.':'التحدّي لسه ما اتحقّقش. راجع المحطات وجرب تاني، من غير عقاب.'}`")}
- return app;
+  // The child sees one number: the accuracy and its stars. A second percentage from the server
+ // score sat next to it and could contradict it, so the sentence keeps the completion state only.
+ app=app.replace("النتيجة الكلية في الممارسة: ${Math.max(0,Math.min(100,Math.round(Number(state.score)||0)))}%. ","");
+return app;
 }
