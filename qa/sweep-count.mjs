@@ -8,7 +8,7 @@ const EDGE=/^[.,!?;:\u060C\u061B\u061F"'()\[\]\u2026\u2018\u2019\u201C\u201D\u20
 const tok=t=>String(t).trim().split(/\s+/).map(w=>w.replace(EDGE,'')).filter(Boolean);
 const same=(a,b)=>a.length===b.length&&a.slice().sort().join('\u0001')===b.slice().sort().join('\u0001');
 const ids=process.env.LESSONS?process.env.LESSONS.split(','):null;
-let broken=0, dropped=0, mism=0, lessons=0, bad=[], drop=[], longDrop=[];
+let broken=0, dropped=0, mism=0, gen=0, lessons=0, bad=[], drop=[], longDrop=[];
 const list=[];
 for(let g=1;g<=6;g++)for(let u=1;u<=12;u++)list.push(`g${g}u${u}l1`);
 for(const id of (ids||list)){
@@ -21,14 +21,16 @@ for(const id of (ids||list)){
     if(t.type!=='order'&&t.type!=='word-order')continue;
     if(!same(tok(t.answer||''),tok((t.words||[]).join(' ')))){broken++;bad.push(`${id}/${t.id}`)}
   }
-  const ids2=(j.droppedCardIds||[]);
+  const ids2=(j.droppedCardsDetail||[]).map(d=>`${d.reason}:${d.id}`);
   const mm=ids2.filter(x=>String(x).startsWith('mismatch:'));
-  const lg=ids2.length-mm.length;
+  const lg=ids2.filter(x=>String(x).startsWith('long:')).length;
+  const gn=ids2.length-mm.length-lg;
   dropped+=lg; mism+=mm.length;
   if(mm.length)drop.push(`${id}: ${mm.join(',')}`);
   if(lg)longDrop.push(`${id}:${lg}`);
+  gen+=gn;
 }
-console.log(`lessons ${lessons}  broken ${broken}  hidden-too-long ${dropped}  hidden-unbuildable ${mism}`);
+console.log(`lessons ${lessons}  broken ${broken}  hidden-too-long ${dropped}  hidden-unbuildable ${mism}  generator-skipped ${gen}`);
 if(bad.length)console.log('BROKEN '+bad.join(' '));
 if(drop.length)console.log('UNBUILDABLE '+drop.join(' '));
 if(longDrop.length)console.log('TOOLONG '+longDrop.join(' '));

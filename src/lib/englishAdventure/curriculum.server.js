@@ -1614,7 +1614,7 @@ order("g6u6b10b","Put the words in order.","الميه عملت بِرَك صغ�
   order("g6u6b16","Put the words in order.","نور كتبت كل حاجة لاحظتها: صنابير بتسرّب، طلبة بيسيبوا الميه شغالة وهما بيغسلوا إيديهم، وخراطيم سايبينها مفتوحة كتير في الجنينة.",["students", "leaving", "water", "running", "while", "washing", "their", "hands,", "and", "hoses", "left", "on", "too", "long", "in", "the", "garden", "Noor", "wrote", "down", "everything", "she", "noticed:", "leaky", "taps,"],"Noor wrote down everything she noticed: leaky taps, students leaving water running while washing their hands, and hoses left on too long in the garden."),
   order("g6u6b17","Put the words in order.","كل نقطة بتفرق. صلّح التسريب بسرعة!",["leaks", "fast", "Every", "drop", "counts", "Fix"],"Every drop counts. Fix leaks fast!"),
   order("g6u6b18","Put the words in order.","شرح إزاي نقّطة صغيرة تقدر تهدر لترات ميه كل يوم.",["water", "each", "day", "He", "explained", "how", "a", "small", "drip", "could", "waste", "liters", "of"],"He explained how a small drip could waste liters of water each day."),
-  order("g6u6b19a","Put the words in order.","لأن الميه حياة.",["is","life","Because","water"],"Because water is life."),
+  order("g6u6b19a","Put the words in order.","الميه حياة.",["is","life","Water"],"Water is life."),
 order("g6u6b19b","Put the words in order.","كلنا محتاجينها، وكلنا لازم نحميها.",["all","need","it,","and","we","all","need","to","protect","it","We"],"We all need it, and we all need to protect it.")
  ]},
 {
@@ -1643,7 +1643,7 @@ order("g6u6b19b","Put the words in order.","كلنا محتاجينها، وكل
   order("g6u7b18a","Put the words in order.","الفنانين بيستخدموا الفرشاة ولوحة الألوان.",["their","paintbrush","and","palette","use","Artists"],"Artists use their paintbrush and palette."),
 order("g6u7b18b","Put the words in order.","الفنانين بيخلطوا ألوان ويعملوا صور جميلة على الكانفس.",["colors","and","create","beautiful","images","on","a","canvas","mix","Artists"],"Artists mix colors and create beautiful images on a canvas."),
   order("g6u7b19a","Put the words in order.","فنانين بيفضلوا النحت وغيرهم بيحبوا الرسم.",["sculpture,","while","others","enjoy","painting,","prefer","Some","artists"],"Some artists prefer sculpture, while others enjoy painting."),
-order("g6u7b19b","Put the words in order.","النوعين بيورّوا موهبة وإبداع.",["both","types","of","art","show","talent","and","creativity","But"],"But both types of art show talent and creativity."),
+order("g6u7b19b","Put the words in order.","النوعين بيورّوا موهبة وإبداع.",["show","Both","types","of","art","talent","and","creativity"],"Both types of art show talent and creativity."),
   order("g6u7b20","Put the words in order.","الفنانين الكبار بيقدروا ينحتوا خشب أو حجر ويعملوا أشكال قوية كأنها حية!",["strong", "shapes", "that", "seem", "alive", "Great", "artists", "can", "carve", "wood", "or", "stone", "to", "make"],"Great artists can carve wood or stone to make strong shapes that seem alive!"),
   order("g6u7b21","Put the words in order.","الفن في كل مكان؛ لا هو ممل ولا صعب.",["it's", "neither", "boring", "nor", "difficult", "Art", "is", "everywhere;"],"Art is everywhere; it's neither boring nor difficult.")
  ]},
